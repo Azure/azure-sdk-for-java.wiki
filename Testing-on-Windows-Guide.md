@@ -3,14 +3,14 @@
    2. Install Eclipse IDE for Java EE Developer at http://www.eclipse.org/downloads/ (need to download and extract zip files)
    3. Install and add env variable for Maven on Windows, as instruction from http://www.mkyong.com/maven/how-to-install-maven-in-windows/ 
    4. Install Maven Eclipse Integration from Eclipse Market Place.
-       Start Eclipse, go to Help - Eclipse Marketplace, search "maven integration for eclipse" and install the  "Maven Integration for Eclipse"
+      Start Eclipse, go to Help - Eclipse Marketplace, search "maven integration for eclipse" and install the  "Maven Integration for Eclipse"
    5. Remove 128 bit encryption key limitation. 
-       Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 7 at http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html, 
-       Unzip the file and copy all the files to JRE/lib/security directory to replace the existed files, and do this for all the /JRE/lib/security/ folders (if you have multiple JRE on the machine)
+      Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 7 at http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html, 
+      unzip the file and copy all the files to JRE/lib/security directory to replace the existed files, and do this for all the /JRE/lib/security/ folders (if you have multiple JRE on the machine)
    6. Install Git for Window from here http://git-scm.com/downloads 
 
 ## Get Azure SDK for Java via Git
-1. Create test folder and from the test folder, launch Git Bash, type the following command 
+1. Create test folder and from the test folder, launch Git Bash, type the following command:
  
 ```
 git clone git://github.com/WindowsAzure/azure-sdk-for-java.git 
@@ -24,15 +24,15 @@ git checkout dev
 ```
 
 ## Setup Project in Eclipse 
-1. Launch Eclipse from admin cmd prompt  at where the eclipse installed.
-2. From Eclipse - File - Import, select maven - Existing Maven Project, click Next.
+1. Launch Eclipse from admin cmd prompt at where the Eclipse is installed.
+2. From Eclipse, File - Import, select Maven - Existing Maven Project, click Next.
 3. Browse to Azure SDK for Java folder created from step above (e.g. c:\test\azure-sdk-for-java\microsoft-azure-api\), make sure the checkbox under projects is checked (if not, click the Advanced arrow, and type in new profiles and name template, then check the checkbox above), click Next, Click Finish.
 4. Close Eclipse. 
 
 ## Setup for Azure Account 
-1. Setup the Windows Azure Account, login https://windows.azure.com with your own credential.
-Create a storage account, a Service Bus account,a media service account.
-2. Setup the following  environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
+1. Setup the Windows Azure Account. Login https://windows.azure.com with your own credential,
+create a storage account, a Service Bus account,a media service account.
+2. Setup the following env variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
 
 ```
 set JAVA_OPTS="-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888"
@@ -58,7 +58,7 @@ set media.oauth.scope=urn:WindowsAzureMediaServices
 ```
 
 ## Run Unit Test
-1. Launch the Eclipse.exe from the same admin console where the env setup done, make sure the Java project created from the above step can be built without errors. 
-2. To run all the JUnit test, right click src/test/java and pick "Run As - JUnit Test". 
-3. To run one of the JUnit test, right click the component you want to run under src/test/java and pick "Run As - JUnit Test". 
+1. Launch the Eclipse.exe from the same admin console where the env setup done, make sure the Java SDK  project created from the above step can be built without errors. 
+2. To run all the JUnit test, right click src/test/java and choose "Run As - JUnit Test". 
+3. To run one of the JUnit test, right click the component you want to run under src/test/java and choose "Run As - JUnit Test". 
 4. Status of pass or fail for unit test should show in the JUnit console (green is pass, red is fail)
