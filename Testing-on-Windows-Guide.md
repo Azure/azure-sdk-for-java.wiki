@@ -26,7 +26,7 @@ git checkout dev
 3. Browse to Azure SDK for Java folder created from step above (e.g. c:\test\azure-sdk-for-java\microsoft-azure-api\), make sure the checkbox under projects is checked (if not, click the Advanced arrow, and type in new profiles and name template, then check the checkbox above), click Next, Click Finish.
 4. Close Eclipse. 
 
-# Setup for Azure Account 
+## Setup for Azure Account 
 1. Setup the Windows Azure Account, Login https://windows.azure.com with your own credential.
 Create a storage account, a Service Bus account,a media service account.
 2. Setup the following  environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
@@ -56,6 +56,4 @@ set media.oauth.scope=urn:WindowsAzureMediaServices
 1. relaunch the Eclipse.exe from the same admin console where the env setup done.make sure the java project can be build without errors. 
 2. Run all the JUnit test, right click src/test/java and pick "Run As - JUnit Test". 
 3. Run one of the Unit test, right click the componet you want to run under src/test/java and pick "Run As - JUnit Test". 
-
-
-the status of pass or fail will show in the JUnit console (green is pass, red is fail)
+4. Status of pass or fail for unit test should show in the JUnit console (green is pass, red is fail)
