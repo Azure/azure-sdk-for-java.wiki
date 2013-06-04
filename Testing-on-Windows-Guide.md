@@ -9,49 +9,24 @@
        Unzip the file and copy all the files to JRE/lib/security directory to replace the existed files (do this for all /JRE/lib/security/ folders on the machine)
    6. install Git for Window from here http://git-scm.com/downloads 
 
-
- 
-2.
-get Azure SDK for Java via Git 
-
-
-
-2.1 create test folder and from the test folder, launch Git Bash, type the following command  
-
-
+## Get Azure SDK for Java via Git
+1. Create test folder and from the test folder, launch Git Bash, type the following command  
+```
 git clone git://github.com/WindowsAzure/azure-sdk-for-java.git 
-
-
 cd ./azure-sdk-for-java/microsoft-azure-api/ 
+```
+2. Type command for the branch you like to run (below is for dev branch here, if run on master branch, no need to run "git checkout dev" cmd below, default is master branch. if for release branch, should run git checkout release) 
+```
+git checkout dev 
+```
 
+## Setup Project in Eclipse 
+1. Launch Eclipse from admin cmd prompt  at where the eclipse installed.
+2. From Eclipse - File - Import, select maven - Existing Maven Project, click Next.
+3. Browse to Azure SDK for Java folder created from step above (e.g. c:\test\azure-sdk-for-java\microsoft-azure-api\), make sure the checkbox under projects is checked (if not, click the Advanced arrow, and type in new profiles and name template, then check the checkbox above), click Next, Click Finish.
+4. Close Eclipse. 
 
-2.2 then type command for the branch you like to run (below is for dev branch here, if run on master branch, no need to run "git checkout dev" cmd below, default is master branch) 
-
-
-                      git checkout dev  
-
-
- 
-3.
-run test in Eclipse 
-
-
-
-3.1 launch Eclipse from admin cmd prompt  at where the eclipse installed, 
-
-
-3.2 from Eclipse - File - Import, select maven - Existing Maven Project, click Next,  
-
-
-3.3. Browse to Azure SDK for Java folder created from step above (e.g. c:\test\azure-sdk-for-java\microsoft-azure-api\), make sure the checkbox under projects is checked (if not, click the Advanced arrow, and type in new profiles and name template, then check the checkbox above), click Next, Click Finish. 
-
-
-3.4 close Eclipse. 
-
-
- 
-4.
-run the env setup for Azure account 
+# Setup for Azure Account 
 
 
 
