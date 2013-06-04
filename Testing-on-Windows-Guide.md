@@ -1,13 +1,13 @@
-1. Install Pre-Requisites 
-   1.1 install latest Java SDK (e.g. 1.7) at http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html and add env variable for the Java SDK, like JAVA_HOME=C:\Program Files\Java\jdk1.7.0_09\
-   1.2 Install Eclipse IDE for Java EE Developer at http://www.eclipse.org/downloads/ (need to download and extract zip files)
-   1.3 Install and add env variable for Maven on Windows, as instruction from http://www.mkyong.com/maven/how-to-install-maven-in-windows/ 
-   1.4 Install Maven Eclipse Integration from Eclipse Market Place
+## Install Pre-Requisites
+   1. install latest Java SDK (e.g. 1.7) at http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html and add env variable for the Java SDK, like JAVA_HOME=C:\Program Files\Java\jdk1.7.0_09\
+   2. Install Eclipse IDE for Java EE Developer at http://www.eclipse.org/downloads/ (need to download and extract zip files)
+   3. Install and add env variable for Maven on Windows, as instruction from http://www.mkyong.com/maven/how-to-install-maven-in-windows/ 
+   4. Install Maven Eclipse Integration from Eclipse Market Place
        Start Eclipse, go to Help-eclipse marketplace, search "maven integration for eclipse" and install the  "maven integration for Eclipse"
-   1.5 Remove 128 bit encryption key limitation. 
+   5. Remove 128 bit encryption key limitation. 
        Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 7 at http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html 
        Unzip the file and copy all the files to JRE/lib/security directory to replace the existed files (do this for all /JRE/lib/security/ folders on the machine)
-   1.6 install Git for Window from here http://git-scm.com/downloads 
+   6. install Git for Window from here http://git-scm.com/downloads 
 
 
  
