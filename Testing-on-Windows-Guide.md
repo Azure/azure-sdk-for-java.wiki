@@ -3,7 +3,7 @@
    2. Install Eclipse IDE for Java EE Developer at http://www.eclipse.org/downloads/ (need to download and extract zip files)
    3. Install and add env variable for Maven on Windows, as instruction from http://www.mkyong.com/maven/how-to-install-maven-in-windows/ 
    4. Install Maven Eclipse Integration from Eclipse Market Place
-       Start Eclipse, go to Help-eclipse marketplace, search "maven integration for eclipse" and install the  "maven integration for Eclipse"
+       Start Eclipse, go to Help-eclipse marketplace, search "maven integration for eclipse" and install the  "Maven Integration for Eclipse"
    5. Remove 128 bit encryption key limitation. 
        Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 7 at http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html 
        Unzip the file and copy all the files to JRE/lib/security directory to replace the existed files (do this for all /JRE/lib/security/ folders on the machine)
