@@ -27,84 +27,29 @@ git checkout dev
 4. Close Eclipse. 
 
 # Setup for Azure Account 
-
-
-
-Setup the Windows Azure Account   
-
-
-Login https://windows.azure.com with your own credential.   
-
-
-Create a storage account,   
-
-
-Create a Service Bus, account.   
-
-
-create a media service account,  
-
-
-In  order to run the unit test, you will need to setup the following  environment variables. Please create new account for each machine that  is running the unit test to avoid unit tests from different machine to  confront each other.   
-
-
-set JAVA_OPTS="-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888"  
-
-
-set blob.accountName=azuresdkdev  
-
-
-set blob.accountKey=lhURaXGhNOOV8Tq0PSaxsn7pxjh7Y3WfUVaDqRdyHjkQNXqUqbZb4M46sn18EBw7KKiCSf821eaTlMrbJY1szg==  
-
-
-set blob.uri=http://azuresdkdev.blob.core.windows.net  
-
-
-set queue.accountName=azuresdkdev  
-
-
-set queue.accountKey=lhURaXGhNOOV8Tq0PSaxsn7pxjh7Y3WfUVaDqRdyHjkQNXqUqbZb4M46sn18EBw7KKiCSf821eaTlMrbJY1szg==  
-
-
-set queue.uri=http://azuresdkdev.queue.core.windows.net  
-
-
-set table.accountName=azuresdkdev  
-
-
-set table.accountKey=lhURaXGhNOOV8Tq0PSaxsn7pxjh7Y3WfUVaDqRdyHjkQNXqUqbZb4M46sn18EBw7KKiCSf821eaTlMrbJY1szg==  
-
-
-set table.uri=http://azuresdkdev.table.core.windows.net  
-
-
-set serviceBus.uri=https://javasdksb2.servicebus.windows.net/  
-
-
-set serviceBus.wrap.uri=https://javasdksb2-sb.accesscontrol.windows.net/WRAPv0.9  
-
-
-set serviceBus.wrap.name=owner  
-
-
-set serviceBus.wrap.password=IxZSJvtYItrIHJIBuCzlqjbdG56xEJWDkZZ9qOoi/Sk=  
-
-
-set serviceBus.connection.string=<connection string from portal>  
-
-
-set media.uri=https://wamsbluclus001rest-hs.cloudapp.net/  
-
-
-set media.oauth.uri=https://wamsprodglobal001acs.accesscontrol.windows.net/v2/OAuth2-13  
-
-
-set media.oauth.client.id=gongchen2  
-
-
-set media.oauth.client.secret=DLcdyfSvllFFoO19k3NoDGgFaQ3Z08iD1nyFPQmZ47k=  
-
-
+1. Setup the Windows Azure Account, Login https://windows.azure.com with your own credential.
+Create a storage account, a Service Bus account,a media service account.
+2. Setup the following  environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
+  ```
+set JAVA_OPTS="-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888"
+set blob.accountName=yourstorageaccount
+set blob.accountKey=lhURaXGhNOOV8Tq0PSaxsn7pxjh7Y3WfUVaDqRdyHjkQNXqUqbZb4M46sn18E...
+set blob.uri=http://yourstorageaccount.blob.core.windows.net 
+set queue.accountName=yourstorageaccount
+set queue.accountKey=lhURaXGhNOOV8Tq0PSaxsn7pxjh7Y3WfUVaDqRdyHjkQNXqUqbZb4M46sn18E...
+set queue.uri=http://yourstorageaccount.queue.core.windows.net
+set table.accountName=yourstorageaccount
+set table.accountKey=lhURaXGhNOOV8Tq0PSaxsn7pxjh7Y3WfUVaDqRdyHjkQNXqUqbZb4M46sn18E...
+set table.uri=http://yourstorageaccount.table.core.windows.net 
+set serviceBus.uri=https://yourservicebusnamespace.servicebus.windows.net/
+set serviceBus.wrap.uri=https://yourservicebusnamespace-sb.accesscontrol.windows.net/WRAPv0.9
+set serviceBus.wrap.name=owner
+set serviceBus.wrap.password=IxZSJvtYItrIHJIBuCzlqjbd....
+set serviceBus.connection.string=<connection string from portal>
+set media.uri=https://wamsbluclus001rest-hs.cloudapp.net/
+set media.oauth.uri=https://wamsprodglobal001acs.accesscontrol.windows.net/v2/OAuth2-13
+set media.oauth.client.id=yourmediaserviceaccount
+set media.oauth.client.secret=DLcdyfSvllFFoO19k3NoDGg..... 
 set media.oauth.scope=urn:WindowsAzureMediaServices  
 
 
