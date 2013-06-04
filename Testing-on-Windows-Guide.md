@@ -10,12 +10,15 @@
    6. install Git for Window from here http://git-scm.com/downloads 
 
 ## Get Azure SDK for Java via Git
-1. Create test folder and from the test folder, launch Git Bash, type the following command  
+1. Create test folder and from the test folder, launch Git Bash, type the following command 
+ 
 ```
 git clone git://github.com/WindowsAzure/azure-sdk-for-java.git 
 cd ./azure-sdk-for-java/microsoft-azure-api/ 
 ```
+
 2. Type command for the branch you like to run (below is for dev branch here, if run on master branch, no need to run "git checkout dev" cmd below, default is master branch. if for release branch, should run git checkout release) 
+
 ```
 git checkout dev 
 ```
@@ -30,6 +33,7 @@ git checkout dev
 1. Setup the Windows Azure Account, Login https://windows.azure.com with your own credential.
 Create a storage account, a Service Bus account,a media service account.
 2. Setup the following  environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
+
 ```
 set JAVA_OPTS="-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888"
 set blob.accountName=yourstorageaccount
@@ -52,7 +56,8 @@ set media.oauth.client.id=yourmediaserviceaccount
 set media.oauth.client.secret=DLcdyfSvllFFoO19k3NoDGg..... 
 set media.oauth.scope=urn:WindowsAzureMediaServices  
 ```
-## Run Unit Test 
+
+## Run Unit Test
 1. relaunch the Eclipse.exe from the same admin console where the env setup done.make sure the java project can be build without errors. 
 2. Run all the JUnit test, right click src/test/java and pick "Run As - JUnit Test". 
 3. Run one of the Unit test, right click the componet you want to run under src/test/java and pick "Run As - JUnit Test". 
