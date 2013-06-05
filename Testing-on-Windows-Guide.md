@@ -10,14 +10,14 @@
    6. Install Git for Window from here http://git-scm.com/downloads 
 
 ## Get Azure SDK for Java via Git
-1. Create test folder and from the test folder, launch Git Bash, type the following command:
+    Create test folder and from the test folder, launch Git Bash, type the following command:
  
 ```
 git clone git://github.com/WindowsAzure/azure-sdk-for-java.git 
 cd ./azure-sdk-for-java/microsoft-azure-api/ 
 ```
 
-2. Type command for the branch you like to run (below is for dev branch here, if run on master branch, no need to run "git checkout dev" cmd below, default is master branch. if for release branch, should run git checkout release) 
+    Type command for the branch you like to run (below is for dev branch here, if run on master branch, no need to run "git checkout dev" cmd below, default is master branch. if for release branch, should run git checkout release) 
 
 ```
 git checkout dev 
