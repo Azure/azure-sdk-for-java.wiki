@@ -1,0 +1,79 @@
+Install Pre-requisites
+
+	1. Install Eclipse IDE for java EE Developer,
+	2. Install Maven on Windows 
+	http://maven.apache.org/guides/getting-started/windows-prerequisites.html
+	3. Install Maven Eclipse Integration 
+	http://www.eclipse.org/m2e/download/
+	4. The Maven Eclipse plugin can also be installed from Eclipse Market Place. 
+	5. In Eclipse -> Import -> Maven Projects, select the root of the JAVA SDK on your machine. 
+
+Obtain Enlistment
+
+Run Unit Test
+    mvn package 
+Command will run the unit tests. If you want to skip the unit test, run the following command 
+    mvn package -DskipTests
+
+Setup the Windows Azure Account 
+	1. Login https://windows.azure.com with your own credential. 
+	2. Create a storage account, 
+	3. Create a Service Bus, Access Control and Caching account. 
+	4. Add root container to the blob storage account. This can be achieved using the Azure Storage Explorer (http://azurestorageexplorer.codeplex.com/)
+
+Configure system environment variable
+
+In order to run the unit test, you will need to setup the following environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
+
+set JAVA_OPTS="-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888"
+set blob.accountName=[blob account name]
+set blob.accountKey=[blob key]
+set blob.uri=http://[blob account name].blob.core.windows.net
+set queue.accountName=[queue account name]
+set queue.accountKey=[queue account key]
+set queue.uri=http://[queue account name].queue.core.windows.net
+set table.accountName=[table account name]
+set table.accountKey=[table account key]
+set table.uri=http://[table account name].table.core.windows.net
+set serviceBus.uri=https://[service bus account name].servicebus.windows.net/
+set serviceBus.wrap.uri=https://[service bus account name]-sb.accesscontrol.windows.net/WRAPv0.9
+set serviceBus.wrap.name=owner
+set serviceBus.wrap.password=[wrap password]
+set serviceBus.connection.string=<connection string from portal>
+set media.uri=https://wamsbluclus001rest-hs.cloudapp.net/
+set media.oauth.uri=https://wamsprodglobal001acs.accesscontrol.windows.net/v2/OAuth2-13
+set media.oauth.client.id=[media service account name]
+set media.oauth.client.secret=[media service account secret]
+set media.oauth.scope=urn:WindowsAzureMediaServices
+
+Remove 128 bit encryption key limitation. 
+1. Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 6. 
+http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html
+
+2. Unzip the file and copy all the files to JRE/lib/security directory 
+
+Install EclEmma
+Emma can be installed from the Eclispe->Help->Eclipse Marketplace. 
+
+Run Emma 
+Mvn emma:emma
+
+Set up the fiddler to work in a Java environment
+
+3. For HTTPS, need to get the Fiddler cert. (Can skip if only interested in HTTP)
+	a. In Fiddler, Export Fiddler's root certificate
+	Tools -> Fiddler Options... -> HTTPS -> check "Descript HTTPS traffic" checkbox-> Export Root Certificate to Desktop
+	b. Create a keystore with this certificate, by opening a command line as administrator (keytool doesn't work otherwise)
+	
+	You should import it into the system certificate store. <JDK_HOME>\bin\keytool -import -alias fiddlerroot -keystore ..\lib\security\cacerts -file c:\users\<Username>\Desktop\FiddlerRoot.cer ) 
+	
+	c. Enter a password when prompted. This should create a file called FiddlerKeystore.
+4. To set the default JRE VM arguments in Eclipse, 
+	a. Go to 
+	Window -> Preferences->Java->Installed JREs-><your JRE>
+	b. Add the following to the default VM arguments, for HTTP support:
+	-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888
+	c. Add the following for HTTPS
+	-Dhttps.proxyHost=localhost -Dhttps.proxyPort=8888
+	-Djavax.net.ssl.trustStore=<path\to\FiddlerKeystore>
+	-Djavax.net.ssl.trustStorePassword=<Keystore Password>
