@@ -1,4 +1,4 @@
-Install Pre-requisites
+# Install Pre-requisites
 
 	1. Install Eclipse IDE for java EE Developer,
 	2. Install Maven on Windows 
@@ -8,20 +8,20 @@ Install Pre-requisites
 	4. The Maven Eclipse plugin can also be installed from Eclipse Market Place. 
 	5. In Eclipse -> Import -> Maven Projects, select the root of the JAVA SDK on your machine. 
 
-Obtain Enlistment
+# Obtain Enlistment
 
-Run Unit Test
+# Run Unit Test
     mvn package 
 Command will run the unit tests. If you want to skip the unit test, run the following command 
     mvn package -DskipTests
 
-Setup the Windows Azure Account 
+# Setup the Windows Azure Account 
 	1. Login https://windows.azure.com with your own credential. 
 	2. Create a storage account, 
 	3. Create a Service Bus, Access Control and Caching account. 
 	4. Add root container to the blob storage account. This can be achieved using the Azure Storage Explorer (http://azurestorageexplorer.codeplex.com/)
 
-Configure system environment variable
+# Configure system environment variable
 
 In order to run the unit test, you will need to setup the following environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
 
@@ -46,19 +46,19 @@ set media.oauth.client.id=[media service account name]
 set media.oauth.client.secret=[media service account secret]
 set media.oauth.scope=urn:WindowsAzureMediaServices
 
-Remove 128 bit encryption key limitation. 
+# Remove 128 bit encryption key limitation. 
 1. Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 6. 
 http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html
 
 2. Unzip the file and copy all the files to JRE/lib/security directory 
 
-Install EclEmma
+# Install and run emma to obtain code coverage. 
 Emma can be installed from the Eclispe->Help->Eclipse Marketplace. 
 
 Run Emma 
-Mvn emma:emma
+mvn emma:emma
 
-Set up the fiddler to work in a Java environment
+# Set up the fiddler to work in a Java environment
 
 3. For HTTPS, need to get the Fiddler cert. (Can skip if only interested in HTTP)
 	a. In Fiddler, Export Fiddler's root certificate
