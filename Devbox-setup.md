@@ -1,3 +1,5 @@
+This page describes how to setup a development machine for Windows Azure SDK for Java. 
+
 # Install Pre-requisites
 
 	1. Install Eclipse IDE for java EE Developer,
