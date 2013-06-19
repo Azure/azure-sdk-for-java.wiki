@@ -6,7 +6,7 @@
       Start Eclipse, go to Help - Eclipse Marketplace, search "maven integration for eclipse" and install the  "Maven Integration for Eclipse"
    5. Remove 128 bit encryption key limitation. 
       Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 7 at http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html, 
-      unzip the file and copy all the files to JRE/lib/security directory to replace the existed files, and do this for all the /JRE/lib/security/ folders (if you have multiple JRE on the machine)
+      unzip the file and copy all the files to JRE/lib/security directory to replace the existed files, and do this for all the /JRE/lib/security/ folders including the jre folder under jdk (if you have multiple JRE, JDK on the machine)
    6. Install Git for Window from here http://git-scm.com/downloads 
 
 ## Get Azure SDK for Java via Git
