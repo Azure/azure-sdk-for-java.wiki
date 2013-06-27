@@ -9,6 +9,7 @@ This page describes how to setup a development machine for Windows Azure SDK for
 	3. Install Maven Eclipse Integration 
 	http://www.eclipse.org/m2e/download/
 	4. The Maven Eclipse plugin can also be installed from Eclipse Market Place. 
+        5. Install git from http://git-scm.com/downloads
 
 # Obtain Enlistment
 
