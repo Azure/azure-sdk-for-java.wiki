@@ -2,15 +2,19 @@ This page describes how to setup a development machine for Windows Azure SDK for
 
 # Install Pre-requisites
 
-	1. Install Eclipse IDE for java EE Developer,
-	2. Install Maven on Windows 
+	1. Install Eclipse IDE for Java EE Developer, following the link
+        http://www.eclipse.org/downloads/moreinfo/jee.php
+	2. Install Maven on Windows, following the link
 	http://maven.apache.org/guides/getting-started/windows-prerequisites.html
 	3. Install Maven Eclipse Integration 
 	http://www.eclipse.org/m2e/download/
 	4. The Maven Eclipse plugin can also be installed from Eclipse Market Place. 
-	5. In Eclipse -> Import -> Maven Projects, select the root of the JAVA SDK on your machine. 
 
 # Obtain Enlistment
+
+
+# Import project into Eclipse
+    In Eclipse -> Import -> Maven Projects, select the root of the JAVA SDK on your machine. 
 
 # Run Unit Test
     mvn package 
