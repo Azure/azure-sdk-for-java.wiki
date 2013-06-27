@@ -1,4 +1,4 @@
-This page describes how to setup a development machine for Windows Azure SDK for Java. 
+This page describes how to setup a Windows based development machine for Windows Azure SDK for Java. 
 
 # Install Pre-requisites
 
