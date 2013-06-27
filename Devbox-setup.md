@@ -33,24 +33,43 @@ Command will run the unit tests. If you want to skip the unit test, run the foll
 In order to run the unit test, you will need to setup the following environment variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
 
 set JAVA_OPTS="-Dhttp.proxyHost=localhost -Dhttp.proxyPort=8888"
+
 set blob.accountName=[blob account name]
+
 set blob.accountKey=[blob key]
+
 set blob.uri=http://[blob account name].blob.core.windows.net
+
 set queue.accountName=[queue account name]
+
 set queue.accountKey=[queue account key]
+
 set queue.uri=http://[queue account name].queue.core.windows.net
+
 set table.accountName=[table account name]
+
 set table.accountKey=[table account key]
+
 set table.uri=http://[table account name].table.core.windows.net
+
 set serviceBus.uri=https://[service bus account name].servicebus.windows.net/
+
 set serviceBus.wrap.uri=https://[service bus account name]-sb.accesscontrol.windows.net/WRAPv0.9
+
 set serviceBus.wrap.name=owner
+
 set serviceBus.wrap.password=[wrap password]
+
 set serviceBus.connection.string=<connection string from portal>
+
 set media.uri=https://wamsbluclus001rest-hs.cloudapp.net/
+
 set media.oauth.uri=https://wamsprodglobal001acs.accesscontrol.windows.net/v2/OAuth2-13
+
 set media.oauth.client.id=[media service account name]
+
 set media.oauth.client.secret=[media service account secret]
+
 set media.oauth.scope=urn:WindowsAzureMediaServices
 
 # Remove 128 bit encryption key limitation. 
