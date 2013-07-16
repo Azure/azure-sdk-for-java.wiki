@@ -20,8 +20,11 @@ This page describes how to setup a Windows based development machine for Windows
     In Eclipse -> Import -> Maven Projects, select the root (containing pom.xml) of Windows Azure SDK for Java on your machine. 
 
 # Run Unit Test
+The following command will run all the unit tests from the root of Windows Azure SDK for Java. 
     mvn package 
-Command will run the unit tests. If you want to skip the unit test, run the following command 
+
+If you just want to compile Windows Azure SDK for Java without running the unit test, the following command can serve your purpose. 
+
     mvn package -DskipTests
 
 # Setup the Windows Azure Account 
