@@ -31,9 +31,12 @@ If you just want to compile Windows Azure SDK for Java without running the unit 
 
 # Setup the Windows Azure Account 
 	1. Login https://windows.azure.com with your own credential. 
-	2. Create a storage account, 
-	3. Create a Service Bus, Access Control and Caching account. 
-	4. Add root container to the blob storage account. This can be achieved using the Azure Storage Explorer (http://azurestorageexplorer.codeplex.com/)
+	2. Create a storage account. (A storage account is needed for running storage service unit tests.)
+	3. Add root container to the blob storage account. This can be achieved using the Azure Storage Explorer (http://azurestorageexplorer.codeplex.com/)
+	4. Create a Service Bus account. (A service bus account is needed for running service bus unit tests.)
+        5. Create a Media Services account. (A media services account is needed for running media services unit tests). 
+        6. Create a self signed certificate and upload it to Windows Azure. (A valid certificate is needed for running service management unit tests). 
+
 
 # Configure system environment variable
 
