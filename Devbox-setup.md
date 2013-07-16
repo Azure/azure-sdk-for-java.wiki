@@ -18,7 +18,7 @@ The source code of Windows Azure SDK for Java can be obtained using the followin
      
 
 # Import project into Eclipse
-    In Eclipse -> Import -> Maven Projects, select the root (containing pom.xml) of Windows Azure SDK for Java on your machine. 
+In Eclipse -> Import -> Maven Projects, select the root (containing pom.xml) of Windows Azure SDK for Java on your machine. 
 
 # Run Unit Test
 The following command will run all the unit tests from the root of Windows Azure SDK for Java. 
