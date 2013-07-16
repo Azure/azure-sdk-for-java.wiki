@@ -17,7 +17,7 @@ This page describes how to setup a Windows based development machine for Windows
      
 
 # Import project into Eclipse
-    In Eclipse -> Import -> Maven Projects, select the root of the JAVA SDK on your machine. 
+    In Eclipse -> Import -> Maven Projects, select the root (containing pom.xml) of Windows Azure SDK for Java on your machine. 
 
 # Run Unit Test
     mvn package 
