@@ -21,6 +21,7 @@ This page describes how to setup a Windows based development machine for Windows
 
 # Run Unit Test
 The following command will run all the unit tests from the root of Windows Azure SDK for Java. 
+
     mvn package 
 
 If you just want to compile Windows Azure SDK for Java without running the unit test, the following command can serve your purpose. 
