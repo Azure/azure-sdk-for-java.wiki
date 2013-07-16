@@ -12,7 +12,9 @@ This page describes how to setup a Windows based development machine for Windows
         5. Install git client from http://git-scm.com/downloads
 
 # Obtain Enlistment
-
+     The source code of Windows Azure SDK for Java can be obtained using the following git command :
+        git clone https://github.com/WindowsAzure/azure-sdk-for-java.git
+     
 
 # Import project into Eclipse
     In Eclipse -> Import -> Maven Projects, select the root of the JAVA SDK on your machine. 
