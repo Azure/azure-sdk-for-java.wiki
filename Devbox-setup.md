@@ -89,10 +89,10 @@ http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.ht
 2. Unzip the file and copy all the files to JRE/lib/security directory 
 
 # Install and run emma to obtain code coverage. 
-Emma can be installed from the Eclispe->Help->Eclipse Marketplace. 
+Emma is a plugin to generate code coverage report for JUnit. Emma can be installed from the Eclispe->Help->Eclipse Marketplace. 
 
-Run Emma 
-mvn emma:emma
+    Run Emma 
+    mvn emma:emma
 
 # Set up the fiddler to work in a Java environment
 
