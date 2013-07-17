@@ -96,7 +96,7 @@ Emma is a plugin to generate code coverage report for JUnit. Emma can be install
 
 # Set up the fiddler to work in a Java environment
 
-3. For HTTPS, need to get the Fiddler cert. (Can skip if only interested in HTTP)
+3. For HTTPS decryption, the certificate of the fiddler needs to be passed to JVM. (This step is optional, only for those who are interested in analyzing HTTPS traffic)
 	a. In Fiddler, Export Fiddler's root certificate
 	Tools -> Fiddler Options... -> HTTPS -> check "Descript HTTPS traffic" checkbox-> Export Root Certificate to Desktop
 	b. Create a keystore with this certificate, by opening a command line as administrator (keytool doesn't work otherwise)
@@ -104,7 +104,8 @@ Emma is a plugin to generate code coverage report for JUnit. Emma can be install
 	You should import it into the system certificate store. <JDK_HOME>\bin\keytool -import -alias fiddlerroot -keystore ..\lib\security\cacerts -file c:\users\<Username>\Desktop\FiddlerRoot.cer ) 
 	
 	c. Enter a password when prompted. This should create a file called FiddlerKeystore.
-4. To set the default JRE VM arguments in Eclipse, 
+4. For HTTPS 
+5. To configure the default JRE VM arguments in Eclipse to use Fiddler. 
 	a. Go to 
 	Window -> Preferences->Java->Installed JREs-><your JRE>
 	b. Add the following to the default VM arguments, for HTTP support:
