@@ -1,6 +1,6 @@
 This page describes how to setup a Windows based development machine for Windows Azure SDK for Java. 
 
-# Install Pre-requisites
+# Install Third Party Software
 
         1. Install Eclipse IDE for Java EE Developer, following the link
         http://www.eclipse.org/downloads/moreinfo/jee.php
@@ -17,7 +17,7 @@ The source code of Windows Azure SDK for Java can be obtained using the followin
         git clone https://github.com/WindowsAzure/azure-sdk-for-java.git
      
 
-# Import project into Eclipse
+# Import Windows Azure SDK for Java project into Eclipse
 In Eclipse -> Import -> Maven Projects, select the root (containing pom.xml) of Windows Azure SDK for Java on your machine. 
 
 # Run Unit Test
