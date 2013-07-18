@@ -35,8 +35,11 @@ If you just want to compile Windows Azure SDK for Java without running the unit 
     3. Add root container to the blob storage account. This can be achieved using the Azure Storage Explorer (http://azurestorageexplorer.codeplex.com/)
     4. Create a Service Bus account. (A service bus account is needed for running service bus unit tests.)
     5. Create a Media Services account. (A media services account is needed for running media services unit tests). 
-    6. Create a self signed certificate and upload it to Windows Azure. (A valid certificate is needed for running service management unit tests). 
 
+# Configure client certificate (This step is only applicable if you want to run service management related features). 
+    1. Create a self signed certificate 
+    2. upload it to Windows Azure. 
+    3. Convert the .pfx file to a jks file (Java Keystore file). 
 
 # Configure system environment variable
 
