@@ -92,7 +92,9 @@ set media.oauth.client.secret=[media service account secret]
 
 set media.oauth.scope=urn:WindowsAzureMediaServices
 
-# Remove 128 bit encryption key limitation. 
+# Remove 128 bit encryption key size limitation. 
+The standard Oracle Java only support 64 bit encryption, to enable 128 bit encryption, a few extra steps need to be performed. 
+
 1. Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 6. 
 http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html
 
