@@ -72,6 +72,16 @@ set serviceBus.wrap.password=[wrap password]
 
 set serviceBus.connection.string=<connection string from portal>
 
+set management.uri=https://management.core.windows.net/ 
+
+set management.subscription.id=[Windows Azure subscription ID]
+
+set management.keystore.path=[The path to the keystore]
+
+set management.keystore.password=[The password of the keystore]
+
+set management.keystore.type=[The type of the keystore, such as jks]
+
 set media.uri=https://wamsbluclus001rest-hs.cloudapp.net/
 
 set media.oauth.uri=https://wamsprodglobal001acs.accesscontrol.windows.net/v2/OAuth2-13
@@ -104,7 +114,9 @@ Emma is a plugin to generate code coverage report for JUnit. Emma can be install
 	You should import it into the system certificate store. <JDK_HOME>\bin\keytool -import -alias fiddlerroot -keystore ..\lib\security\cacerts -file c:\users\<Username>\Desktop\FiddlerRoot.cer ) 
 	
 	c. Enter a password when prompted. This should create a file called FiddlerKeystore.
-4. For HTTPS 
+4. Fiddler with HTTPS Client Certificate support. 
+    Some HTTPS service requires clients to provide client certificate to authenticate the client. For example, Windows Azure Service Management is using this mechanism to secure the communications. 
+
 5. To configure the default JRE VM arguments in Eclipse to use Fiddler. 
 	a. Go to 
 	Window -> Preferences->Java->Installed JREs-><your JRE>
