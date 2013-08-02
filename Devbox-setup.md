@@ -41,7 +41,7 @@ If you just want to compile Windows Azure SDK for Java without running the unit 
 
 
     1. Create a self signed certificate 
-    2. upload it to Windows Azure. 
+    2. upload the certificate to your Windows Azure subscription. This step can be archived via either PowerShell or Windows Azure Portal. 
     3. Convert the .pfx file to a jks file (Java Keystore file). 
 keytool -importkeystore -srckeystore mypfxfile.pfx -srcstoretype pkcs12 
 -destkeystore clientcert.jks -deststoretype JKS
