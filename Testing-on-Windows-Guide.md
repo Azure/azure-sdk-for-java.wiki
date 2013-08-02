@@ -60,6 +60,6 @@ set media.oauth.scope=urn:WindowsAzureMediaServices
 
 ## Run Unit Test
 1. Launch the Eclipse.exe from the same admin console where the env setup done, make sure the Java SDK  project created from the above step can be built without errors. 
-2. To run all the JUnit test, right click src/test/java and choose "Run As - JUnit Test". 
+2. To run all the JUnit test, right click src/test/java and choose "Debug As - JUnit Test". 
 3. To run one of the JUnit test, right click the component you want to run under src/test/java and choose "Run As - JUnit Test". 
 4. Status of pass or fail for unit test should show in the JUnit console (green is pass, red is fail)
