@@ -51,11 +51,19 @@ set serviceBus.wrap.uri=https://yourservicebusnamespace-sb.accesscontrol.windows
 set serviceBus.wrap.name=owner
 set serviceBus.wrap.password=IxZSJvtYItrIHJIBuCzlqjbd....
 set serviceBus.connection.string=<connection string from portal>
+set management.uri=https://management.core.windows.net/ 
+set management.subscription.id=[Windows Azure subscription ID]
+set management.keystore.path=[The path to the keystore]
+set management.keystore.password=[The password of the keystore]
+set management.keystore.type=[The type of the keystore, such as jks]
 set media.uri=https://wamsbluclus001rest-hs.cloudapp.net/
 set media.oauth.uri=https://wamsprodglobal001acs.accesscontrol.windows.net/v2/OAuth2-13
-set media.oauth.client.id=yourmediaserviceaccount
-set media.oauth.client.secret=DLcdyfSvllFFoO19k3NoDGg..... 
-set media.oauth.scope=urn:WindowsAzureMediaServices  
+set media.oauth.client.id=[media service account name]
+set media.oauth.client.secret=[media service account secret]
+set media.oauth.scope=urn:WindowsAzureMediaServices
+set media.queue.account.name=[storagequeuename]
+set media.queue.account.key=lhURaXGhNOOV8Tq0PSaxs......
+set media.queue.uri=http://[storagequeuename].queue.core.windows.net
 ```
 
 ## Run Unit Test
