@@ -100,6 +100,10 @@ set media.oauth.client.secret=[media service account secret]
 
 set media.oauth.scope=urn:WindowsAzureMediaServices
 
+set media.queue.account.name=[media service queue account name]
+set media.queue.account.key=[media service queue account key]
+set media.queue.uri=[the uri of the queue used by media service]
+
 # Remove 128 bit encryption key size limitation. 
 The standard Oracle Java only support 64 bit encryption, to enable 128 bit encryption, a few extra steps need to be performed. 
 
