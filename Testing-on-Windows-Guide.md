@@ -13,7 +13,7 @@
 1. Create test folder and from the test folder, launch Git Bash, type the following command:
  
 ```
-git clone git://github.com/WindowsAzure/azure-sdk-for-java.git 
+git clone https://github.com/Azure/azure-sdk-for-java.git
 cd ./azure-sdk-for-java/microsoft-azure-api/ 
 ```
 
