@@ -31,7 +31,7 @@ git checkout dev
 5. Close Eclipse. 
 
 ## Setup for Azure Account 
-1. Setup the Windows Azure Account. Login https://windows.azure.com with your own credential,
+1. Setup the Windows Azure Account. Login https://manage.windowsazure.com with your own credential,
 create a storage account, a Service Bus account,a media service account.
 2. Setup the following env variables. Please create new account for each machine that is running the unit test to avoid unit tests from different machine to confront each other. 
 
