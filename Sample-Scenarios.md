@@ -1,0 +1,15 @@
+Please pick up one and put your names aside: 
+
+1. Template Deployment using the SDK.
+2. Create VM (already present)
+3. Create Availability Set.
+4. Create Virtual Network.
+5. Create Load balancer.
+6. Create VM from User Image.
+7. Storage:
+
+1.     Create account, get account, delete account
+2.     Regenerate keys for an account
+3.     List accounts via subscription or resource group, update each accounts tags
+
+8. Add an Extension to the VM.
