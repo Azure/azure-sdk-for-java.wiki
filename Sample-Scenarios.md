@@ -1,6 +1,6 @@
 Please pick up one and put your names aside: 
 
-1. Template Deployment using the SDK.
+1. Template Deployment using the SDK - **Raj**.
 2. Create VM (already present)
 3. Create Availability Set (helper function available in utility module).
 4. Create Virtual Network (helper function available in utility module.
