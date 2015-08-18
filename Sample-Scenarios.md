@@ -5,7 +5,7 @@ Please pick up one and put your names aside:
 3. Create Availability Set (helper function available in utility module).
 4. Create Virtual Network (helper function available in utility module.
 5. Create Load balancer.
-6. Create VM from User Image.
+6. Create VM from User Image - **Guada**.
 7. Storage:
 
     1.     Create account, get account, delete account - **jim**
