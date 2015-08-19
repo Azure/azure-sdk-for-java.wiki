@@ -4,7 +4,7 @@ Please pick up one and put your names aside:
    1. Listing and create operations are done. PR has been merged.
 2. Create VM (already present)
 3. Create Availability Set (helper function available in utility module) - **Elena**.
-4. Create Virtual Network (helper function available in utility module.
+4. Create Virtual Network (helper function available in utility module) - **Nava**
 5. Create Load balancer.
 6. Create VM from User Image - **Guada**.
 7. Storage:  - **jim**
