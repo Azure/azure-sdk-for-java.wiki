@@ -4,9 +4,13 @@ To improve the Java SDK customer experience we would like to start adding utilit
 # Candidates
 
 ## Disks
+* Add VHD
 
 ## Images
+* Query/SET OS Image for VM creation (resourceContext)
 
 ## Extensions
+* CRUD customScriptExtension
+* CRUD diagonosticExt
 
 ## AAD services
