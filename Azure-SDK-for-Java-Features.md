@@ -1,7 +1,7 @@
 ## The Java SDK for Azure Contains the Following Libraries
 [View a listing of all of the libraries in maven.](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.microsoft.azure%22)
 
-### Azure Resource Manager (ARM - Preview 0.8.0)
+### Azure Resource Manager (ARM - Preview 0.9.0)
 Azure Resource Manager (aka Azure v2 Management APIs) are the latest version of the management REST APIs for Azure. These libraries target this API are below. For help getting started with these APIs see the azure-mgmt-samples package. 
 * Compute Management: (azure-mgmt-compute)
 * DNS Management: (azure-mgmt-dns)
@@ -13,7 +13,7 @@ Azure Resource Manager (aka Azure v2 Management APIs) are the latest version of 
 * Utilities and Helpers: (azure-mgmt-utility)
 * WebSites / WebApps Management: (azure-mgmt-websites)
 
-### Azure Service Management (ASM - 0.8.0)
+### Azure Service Management (ASM - 0.9.0)
 The Azure Service Management (aka Azure v1 Management APIs) are the original version of the management REST APIs for Azure. The libraries below target this API.
 * Service Management: (azure-svc-mgmt)
 * Compute Management: (azure-svc-mgmt-compute)
