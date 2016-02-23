@@ -1,5 +1,3 @@
-# Overview
-
 Azure SDK for Java contains Java clients for Azure Resource Management REST APIs. The code is generated from the [Azure OpenAPI specs](https://github.com/Azure/azure-rest-api-specs) with [AutoRest Java Azure code generator](https://github.com/Azure/autorest). Azure SDK for Java runs on both JDK & Android with individual authentication supports.
 
 The runtime of the generated libraries are not in this repository. They live in the [AutoRest repository](https://github.com/Azure/autorest/tree/master/ClientRuntimes/Java/azure-client-runtime). Please refer to our contributors' guide for further information.

@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Installation
 Download via Maven snapshot repo:
 ```xml
@@ -117,5 +115,30 @@ An android `Activity` object is required for the 1st argument, simply for shared
 Two factor auth is supported on Android.
 
 ## Synchronous calls
-
+Once you have your client created, you will have a set of operations available to you. You can access them through
+```java
+VirtualMachinesOperations vmOps = computeManagementClient.getVirtualMachinesOperations();
+AvailabilitySetsOperations asOps = computeManagementClient.getAvailabilitySetsOperations();
+// etc
+```
+Each operation is a method group containing a set of methods accessing a type of resource.
+```java
+List<VirtualMachine> vms = vmOps.listAll().getBody();
+```
+will list all the VMs in your subscription.
 ## Asynchronous calls
+The `listAll()` call above has an asynchronous version:
+```java
+vmOps.listAll(new ListOperationCallback<VirtualMachine>() {
+    @Override
+    public void failure(Throwable t) {
+        // handle failure
+    }
+
+    @Override
+    public void success(final ServiceResponse<List<ResourceGroup>> result) {
+        // handle result
+    }
+});
+```
+Please note that by default, the callbacks run on main thread on JDK, and the UI thread on Android. In order to let callbacks run on asynchronous threads, configure the `Retrofit.Builder` instance with `callbackExecutor(Executor executor)`.
