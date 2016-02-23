@@ -11,7 +11,7 @@
   * [[Synchronous calls|getting-started#synchronous-calls]]
   * [[Asynchronous calls|getting-started#asynchronous-calls]]
 * Logging
-* `ListOperationCallback`
+* [[`ListOperationCallback`|listoperationcallback]]
 * Exception handling
 * Sending raw JSON
 * Migration from 0.9.x to 1.0

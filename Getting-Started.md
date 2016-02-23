@@ -129,7 +129,7 @@ will list all the VMs in your subscription.
 ## Asynchronous calls
 The `listAll()` call above has an asynchronous version:
 ```java
-vmOps.listAll(new ListOperationCallback<VirtualMachine>() {
+vmOps.listAllAsync(new ListOperationCallback<VirtualMachine>() {
     @Override
     public void failure(Throwable t) {
         // handle failure
