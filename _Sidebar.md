@@ -13,7 +13,7 @@
 * Logging
 * [[ListOperationCallback]]
 * Exception handling
-* Sending raw JSON
+* [[Sending raw JSON]]
 * Migration from 0.9.x to 1.0
 * Long Running Operations
 

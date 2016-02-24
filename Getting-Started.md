@@ -36,17 +36,22 @@ dependencies {
 Creating a service client is simple. Every Azure Resource Manager client provides 4 constructors to use with simple parameters.
 ```java
 ComputeManagementClient client;
+
 // Default environment, no credentials
 client = new ComputeManagementClientImpl();
+
 // Custom environment with AzureChinaCloud endpoint
 String chinaCloudEndpoint = "https://management.chinacloudapi.cn/";
 client = new ComputeManagementClientImpl(chinaCloudEndpoint);
+
 // Default environment with credentials
 ApplicationTokenCredentials credentials = new ApplicationTokenCredentials(
         "client-id", "tenant-id", "secret", null);
 client = new ComputeManagementClientImpl(credentials);
+
 // Custom environment with credentials
 client = new ComputeManagementClientImpl(chinaCloudEndpoint, credentials);
+
 // Fully customized, with HTTP client and Retrofit modifiable
 client = new ComputeManagementClientImpl(
         chinaCloudEndpoint,
@@ -101,6 +106,7 @@ UserTokenCredentials credentials = new UserTokenCredentials(
         "client-id",
         "tenant-id/domain",
         "client-redirect-uri");
+        
 // Detailed constructor
 UserTokenCredentials credentials = new UserTokenCredentials(
         getApplicationContext(),
