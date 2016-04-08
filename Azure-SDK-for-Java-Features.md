@@ -30,6 +30,7 @@ The libraries below are used to access their corresponding Azure services.
 * Media Services: (azure-media)
 * Key Vault: (azure-keyvault, azure-keyvault-core, azure-keyvault-extensions)
 * Service Runtime: (azure-serviceruntime)
+* Batch Service: (azure-batch)
 
 ## Azure Java SDKs of Note Outside of this Repository
 * Storage: The Azure Storage SDK for Java is maintained in a separate repository. You can find the Azure Storage SDK for Java at [https://github.com/Azure/azure-storage-java](https://github.com/Azure/azure-storage-java). 
