@@ -1,12 +1,12 @@
-**Azure SDK for Java**
-1. Getting Started
-+ [[Up and running|getting-started/up-and-running]]
-+ [[Authentication|getting-started#authentication]]
-+ [[Client configuration|getting-started#client-configuration]]
-+ [[Synchronous calls|getting-started#synchronous-calls]]
-+ [[Asynchronous calls|getting-started#asynchronous-calls]]
-2. [[List Operations]]
-3. Exception handling
+** Azure SDK for Java
+**Getting Started**
+* [[Up and running|getting-started/up-and-running]]
+* [[Authentication|getting-started#authentication]]
+* [[Client configuration|getting-started#client-configuration]]
+* [[Synchronous calls|getting-started#synchronous-calls]]
+* [[Asynchronous calls|getting-started#asynchronous-calls]]
+** [[List Operations]] **
+** Exception handling **
 4. Migration from 0.9.x to 1.0
 5. Generate code from OpenAPI Specs
 6. Long Running Operations
