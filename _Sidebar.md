@@ -1,6 +1,6 @@
 **Azure SDK for Java**
 * [[Getting Started]]
-  * [[Up and running|#getting-started/up-and-running]]
+  * [[Up and running|getting-started/up-and-running]]
   * [[Authentication|getting-started#authentication]]
   * [[Client configuration|getting-started#client-configuration]]
   * [[Synchronous calls|getting-started#synchronous-calls]]
