@@ -1,5 +1,3 @@
-# Generate code from OpenAPI specs
-
 ## Requirements
 - npm 3+ in your PATH
 - gulp 3+ in installed globally (`npm install -g gulp`)

@@ -1,5 +1,3 @@
-# Asynchronous calls
-
 ## RxJava observables
 
 One way of working asynchronously with the SDK is to integrate with RxJava. 

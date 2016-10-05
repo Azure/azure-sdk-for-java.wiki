@@ -1,4 +1,3 @@
-# Synchronous calls
 ## Access to resource collections
 
 Once you have your Azure client created, you will have a set of resource collections available to you. You can access them through
@@ -35,17 +34,17 @@ Will delete the VM.
 
 Resource collections that allow you to create a new resource will have a `define()` method available. This will start the fluent builder pattern for defining a virtual machine in Azure. You will be prompted with a chain of `withBlah()` methods to provide all the required information, before `.create()` method is availble to you.
 
-You will first be asked for the region to deploy the virtual machine. At this stage, you cannot specifiy any other information: ![synchronous-calls-vm-create](../media/synchronous-calls-vm-create.png)
+You will first be asked for the region to deploy the virtual machine. At this stage, you cannot specifiy any other information: ![synchronous-calls-vm-create](media/synchronous-calls-vm-create.png)
 
 You will then be asked about the resource group, the network, and operation system about the VM. In many situations, depending on the previous `withBlah()` method you called, more required information may be required.
 
-For example, SSH key information is only available in Linux VM configuration: ![synchronous-calls-ssh](../media/synchronous-calls-ssh.png)
+For example, SSH key information is only available in Linux VM configuration: ![synchronous-calls-ssh](media/synchronous-calls-ssh.png)
 
- but not on Windows VM configuration: ![synchronous-calls-nossh](../media/synchronous-calls-nossh.png)
+ but not on Windows VM configuration: ![synchronous-calls-nossh](media/synchronous-calls-nossh.png)
 
 In the above example, you can also see that `withSubnet()` is required if you are providing an exiting virtual network.
 
-After you've provided all the required information you will have access to all the optional configurations and `.create()` method: ![synchronous-calls-create](../media/synchronous-calls-create.png)
+After you've provided all the required information you will have access to all the optional configurations and `.create()` method: ![synchronous-calls-create](media/synchronous-calls-create.png)
 
 `create()` will block, and return you a resource model upon completion.
 

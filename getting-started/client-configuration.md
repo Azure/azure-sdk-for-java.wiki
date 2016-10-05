@@ -1,5 +1,3 @@
-# Client configuration
-
 ## .Configure()
 
 Other than calling `Azure.authenticate()` directly, you can also call `Azure.configure()` to configure the client before calling `.authenticate()`.

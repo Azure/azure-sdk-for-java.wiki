@@ -1,5 +1,3 @@
-# Authentication
-
 ## Context
 Being authenticated to Azure requires the following information:
 - **Credential** - This can be a username / password combination, or a service principal. 

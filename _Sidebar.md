@@ -2,15 +2,15 @@
 
 **Getting Started**
 
-* [[Up and running|getting-started/up-and-running]]
+* [[Up and running|Up-and-running]]
 
-* [[Authentication|getting-started/authentication]]
+* [[Authentication|Authentication]]
 
-* [[Client configuration|getting-started/client-configuration]]
+* [[Client configuration|Client-configuration]]
 
-* [[Synchronous calls|getting-started/synchronous-calls]]
+* [[Synchronous calls|Synchronous-calls]]
 
-* [[Asynchronous calls|getting-started/asynchronous-calls]]
+* [[Asynchronous calls|Asynchronous-calls]]
 
 **Advanced Topics**
 
@@ -26,9 +26,9 @@
 
 **Azure Service Contributors**
 
-- [[Generate code from OpenAPI Specs | azure-service-contributors/generate-code-from-openapi-specs]]
+- [[Generate code from OpenAPI Specs | Generate-code-from-openapi-specs]]
 
-- [[Publish one module to maven central | azure-service-contributors/publish-one-module-to-maven-central]]
+- [[Publish one module to maven central | Publish-one-module-to-maven-central]]
 
 **Community Contributors**
 

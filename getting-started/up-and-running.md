@@ -1,5 +1,3 @@
-# Up and Running
-
 ## Requirements
 - Java 7+
 - Android 2.3+
