@@ -18,4 +18,4 @@ The other way of working asynchronously with the SDK is to use the Future.
 ServiceCall<VirtualMachine> vmFuture = vmCreatable.createAsync(null);
 ```
 
-`ServiceCall` is an internal type that implements Guava's `ListenableFuture`. This createAsync() overload aslo access an optional `ServiceCallback` which allows registration of success and failure actions.
+`ServiceCall` is an internal type that implements Guava's `ListenableFuture`. This `createAsync()` overload aslo accepts an optional `ServiceCallback` which allows the registration of success and failure actions.

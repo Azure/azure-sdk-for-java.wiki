@@ -1,6 +1,6 @@
 ## Requirements
 - npm 3+ in your PATH
-- gulp 3+ in installed globally (`npm install -g gulp`)
+- gulp 3+ installed globally (`npm install -g gulp`)
 
 ## Steps
 
@@ -26,11 +26,11 @@ If you open [gulpfile.js](https://github.com/Azure/azure-sdk-for-java/blob/maste
 
 ```json
 var mappings = {
-    'compute': {
-        'dir': 'azure-mgmt-compute',
-        'source': 'arm-compute/2016-03-30/swagger/compute.json',
-        'package': 'com.microsoft.azure.management.compute',
-        'args': '-FT 1'
+    "compute": {
+        "dir": "azure-mgmt-compute",
+        "source": "arm-compute/2016-03-30/swagger/compute.json",
+        "package": "com.microsoft.azure.management.compute",
+        "args": "-FT 1"
     },
     ...
 }
@@ -41,12 +41,12 @@ Add yours in it:
 ```json
 var mappings = {
     ...
-    '<simple name>': {
-        'dir': 'azure-mgmt-<service>',
-        'source': '<path to OpenAPI JSON>',
-        'package': 'com.microsoft.azure.management.<service>',
-        'args': '-FT 1',
-        'fluent': 'true'
+    "<simple name>": {
+        "dir": "azure-mgmt-<service>",
+        "source": "<path to OpenAPI JSON>",
+        "package": "com.microsoft.azure.management.<service>",
+        "args": "-FT 1",
+        "fluent": "true"
     },
     ...
 }
@@ -54,9 +54,9 @@ var mappings = {
 
 Fields explained:
 
-- **<simple name>** - this is the unique identifier user types in command line to generate the code, in lower case
-- **<service>** - the name of your service, in lower case
-- **<path to OpenAPI JSON>** - the relative path to your specs file in [azure-rest-api-specs repo](https://github.com/azure/azure-rest-api-specs).
+- **&lt;simple name&gt;** - this is the unique identifier user types in command line to generate the code, in lower case
+- **&lt;service&gt;** - the name of your service, in lower case
+- **&lt;path to OpenAPI JSON&gt;** - the relative path to your specs file in [azure-rest-api-specs repo](https://github.com/azure/azure-rest-api-specs).
 - **fluent** - Use false if there's no fluent interface built on top of the AutoRest generated code. This is usually true for management libraries, and false for data plane libraries.
 
 ## Which version should I use?
