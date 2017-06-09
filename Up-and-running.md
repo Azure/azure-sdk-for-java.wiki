@@ -7,7 +7,7 @@
 <dependency>
     <groupId>com.microsoft.azure</groupId>
     <artifactId>azure</artifactId>
-    <version>1.0.0-beta3</version>
+    <version>1.1.0</version>
 </dependency>
 ```
 
