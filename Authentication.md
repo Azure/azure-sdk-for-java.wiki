@@ -10,7 +10,7 @@ After providing these information you will be able to see your subscriptions. By
 The arguably easiest way of getting authenticated to Azure through Java SDK is through Azure CLI. The tutorial can be found here: https://github.com/Azure/azure-sdk-for-java/blob/master/AUTH.md.
 
 ## Authenticate using a file
-If the environment the SDK is deployed to doesn't have Azure CLI installed, you can also create an authentication file. The tutorial can be found here: https://github.com/Azure/azure-sdk-for-java/blob/master/AUTH.md.
+If the environment the SDK is deployed to doesn't have Azure CLI installed, you can also create an authentication file. The tutorial can be found here: https://github.com/Azure/azure-libraries-for-java/blob/master/AUTH.md
 
 ## Authenticate using a service principal
 If the credentials are not statically available, you can create an `ApplicationTokenCredentials` using the same information.
