@@ -1,7 +1,7 @@
 ### User Guides
 
 * Getting started
-* Logging
+* [Logging](https://github.com/Azure/azure-sdk-for-java/wiki/Logging-with-Azure-SDK)
 * Configuration
 * Tracing
 * HTTP pipelines
