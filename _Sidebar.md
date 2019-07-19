@@ -4,6 +4,7 @@
 * Logging
 * Configuration
 * Tracing
+* HTTP pipelines
 
 ### Contributor Guides
 
