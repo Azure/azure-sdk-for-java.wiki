@@ -8,5 +8,5 @@
 ### Contributor Guides
 
 * Building
-* [[Client - Stable developer docs|Client---Stable-Developer-Documentation]] 
+* [[1.x Developer docs|Client---Stable-Developer-Documentation]] 
 
