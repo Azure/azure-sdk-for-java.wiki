@@ -1,5 +1,3 @@
-# Logging
-
 Azure SDK uses [slf4j](https://www.slf4j.org/) loggers. So, you can use any logging framework 
 like `java.util.logging`, `logback` or `log4j`. More details on logging using slf4j can be found 
 [here](https://www.slf4j.org/manual.html). 
