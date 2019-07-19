@@ -1,6 +1,14 @@
-Welcome to the Azure SDK for Java wiki!
+Welcome to the Azure SDK for Java wiki! This wiki contains useful content and links for users of the Azure SDK for Java, as well as contributors to this SDK.
 
-- [[Azure SDK For Java Features]]: A list of libraries and structure for the SDK.
-- [[Devbox Setup]]: Steps for setting up a development machine for developing Windows Azure SDK for Java.
-- [[Testing-on-Windows-Guide]]: Steps for setting up a Windows testing machine for the SDK
+### User Guides
+
+* Getting started
+* Logging
+* Configuration
+* Tracing
+
+### Contributor Guides
+
+* Building
+* [[1.x Developer docs|Client---Stable-Developer-Documentation]] 
  
