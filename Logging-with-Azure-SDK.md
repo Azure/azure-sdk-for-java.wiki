@@ -5,9 +5,7 @@ like `java.util.logging`, `logback` or `log4j`. More details on logging using sl
 #### Configuring log level for Azure SDK
 In order for Azure SDK to attempt logging, set the logging level in your environment variable.
 `export AZURE_LOG_LEVEL <n>` where `n` can range from 1 to 5. By default, the log level is set to
- 5 (disabled). If a log message from Azure SDK has to be logged, first it has to be at a level 
- above the log level set in this environment variable. Next, the underlying logging framework should
- be enabled to log messages at this level.
+ 5 (disabled). If a log message from Azure SDK has to be logged, first it has to be at a level above the log level set in this environment variable. Next, the underlying logging framework should be enabled to log messages at this level.
 
 Azure SDK log levels
 ```
@@ -18,14 +16,13 @@ Azure SDK log levels
 5 - Disabled
 ```
 
-#### Configuring logback
+#### Configuring logback in a Spring Boot application
 [Logback](https://logback.qos.ch/manual/introduction.html) is one of the popular logging frameworks.
- To enable logback logging, create a file called `logback.xml` under `./src/main/resources` directory.
+ To enable logback logging, create a file called `logback.xml` under `./src/main/resources` directory of your project.
  This file will contain the logging configurations to customize your logging needs. More information 
  on configuring `logback.xml` can be found [here](https://logback.qos.ch/manual/configuration.html). 
  Create another file called `application.properties` under the same directory `./src/main/resources`.
- Spring looks at this file for various configurations including logging. You can configure your application
- to read logback configurations from any file. So, this is where you will link your `logback.xml` to 
+ Spring looks at this file for various configurations including logging. You can configure your application to read logback configurations from any file. So, this is where you will link your `logback.xml` to 
  your spring application. Add the following line to do so:
  ```
 logging.config=classpath:logback.xml
