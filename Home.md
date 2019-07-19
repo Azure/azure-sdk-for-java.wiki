@@ -6,6 +6,8 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 * Logging
 * Configuration
 * Tracing
+* HTTP pipelines
+* Long-running operations
 
 ### Contributor Guides
 
