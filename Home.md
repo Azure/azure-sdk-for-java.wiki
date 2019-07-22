@@ -8,6 +8,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 * Exceptions
 * Tracing
 * HTTP pipelines
+* Pagination
 * Long-running operations
 
  
