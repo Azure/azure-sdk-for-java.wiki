@@ -30,7 +30,7 @@ logging.config=classpath:logback.xml
 
 A simple logback configuration to log to console can be configured as follows:
 
-``` 
+```xml 
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
   <appender name="Console"
@@ -49,7 +49,7 @@ A simple logback configuration to log to console can be configured as follows:
 ```
 
 To configure logging to a file which is rolled over after each hour and archived in gzip format:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
   <property name="LOGS" value="./logs" />
