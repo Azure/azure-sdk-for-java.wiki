@@ -1,0 +1,35 @@
+This document currently details Maven commands for building the brand-new preview client libraries.
+
+### JDK 8 vs JDK 11
+The build system is configured to support JDK, as well as the current long-term support version of the JDK (currently JDK 11). If the commands below are run on JDK 8, there is no additional configuration required. If the commands below are to be run on JDK 11, then the `-Djava-lot` flag must also be provided.
+
+### Installing the build tools
+A lot of the commands that follow will depend on the availability of the build tooling. This can be installed by running the following:
+
+```shell
+mvn -f eng/code-quality-reports/pom.xml install
+```
+
+### Testing for SpotBugs and CheckStyle issues
+SpotBugs and CheckStyle are configured to break the build if there is any issues discovered by them. It is therefore strongly recommended to run this locally before submitting a pull request:
+
+```shell
+mvn -f pom.client.xml -DskipTests -Dgpg.skip spotbugs:spotbugs checkstyle:checkstyle
+```
+
+### Generating HTML reports
+To generate HTML reports for 'Maven Site', as well as aggregate CheckStyle, SpotBugs, Jacoco, and JavaDoc reports, you need to run the following commands:
+
+```shell
+mvn -f pom.client.xml -Dgpg.skip install site:site site:stage
+```
+
+Once this completes, the generated reports are available in the following locations:
+
+| Tool       | Output Location                                                   |
+|------------|-------------------------------------------------------------------|
+| SpotBugs   | `/eng/spotbugs-aggregate-report/target/spotbugs/spotbugsXml.html` |
+| CheckStyle | `/target/staging/checkstyle-aggregate.html`                       |
+| JavaDoc    | `/target/staging/apidocs/index.html`                              |
+| Maven Site | `/target/staging/index.html`                                      |
+| JaCoCo     | `/eng/jacoco-test-coverage/target/site/test-coverage/index.html`  |
