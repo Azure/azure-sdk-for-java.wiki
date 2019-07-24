@@ -1,7 +1,7 @@
 This document currently details Maven commands for building the brand-new preview client libraries.
 
 ### JDK 8 vs JDK 11
-The build system is configured to support JDK, as well as the current long-term support version of the JDK (currently JDK 11). If the commands below are run on JDK 8, there is no additional configuration required. If the commands below are to be run on JDK 11, then the `-Djava-lot` flag must also be provided.
+The build system is configured to support JDK, as well as the current long-term support version of the JDK (currently JDK 11). If the commands below are run on JDK 8, there is no additional configuration required. If the commands below are to be run on JDK 11, then the `-Djava-lts` flag must also be provided.
 
 ### Installing the build tools
 A lot of the commands that follow will depend on the availability of the build tooling. This can be installed by running the following:
