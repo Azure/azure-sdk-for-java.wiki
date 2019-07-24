@@ -3,7 +3,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 ### User Guides
 
 * Getting started
-* [Logging](https://github.com/Azure/azure-sdk-for-java/wiki/Logging-with-Azure-SDK)
+* [[Logging|Logging-with-Azure-SDK]]
 * Configuration
 * Exceptions
 * Tracing
@@ -14,6 +14,5 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
  
 ### Contributor Guides
 
-* Building
+* [[Building|Building]]
 * [[1.x Developer docs|Client---Stable-Developer-Documentation]] 
- 
