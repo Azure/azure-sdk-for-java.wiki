@@ -3,6 +3,9 @@ This document currently details Maven commands for building the brand-new previe
 ### JDK 8 vs JDK 11
 The build system is configured to support JDK, as well as the current long-term support version of the JDK (currently JDK 11). If the commands below are run on JDK 8, there is no additional configuration required. If the commands below are to be run on JDK 11, then the `-Djava-lts` flag must also be provided.
 
+### pom.client.xml vs pom.data.xml
+This repository contains two pom files for client libraries. `pom.client.xml` is the pom file for the newer, more modern client libraries, whereas `pom.data.xml` is the pom file for the previous generation of client libraries. The commands below all use `pom.client.xml`, as this document focuses on these client libraries. For client libraries that are from the previous generation, please refer to the relevant documentation for them.
+
 ### Installing the build tools
 A lot of the commands that follow will depend on the availability of the build tooling. This can be installed by running the following:
 
