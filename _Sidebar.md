@@ -1,11 +1,14 @@
 ### User Guides
 
-* Getting started
+* [[Creating Service Clients]]
 * [[Logging|Logging-with-Azure-SDK]]
-* Configuration
-* Tracing
-* HTTP pipelines
-* Long-running operations
+* [[Client Configuration]]
+* [[Exceptions]]
+* [[Identity and Authentication]]
+* [[Tracing]]
+* [[HTTP pipelines]]
+* [[Pagination and Iteration]]
+* [[Long-running operations]]
 
 ### Contributor Guides
 
