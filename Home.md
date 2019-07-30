@@ -8,7 +8,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 * Exceptions
 * Tracing
 * HTTP pipelines
-* Pagination
+* [[Pagination and Iteration|Pagination-and-Iteration]]
 * Long-running operations
 
  
