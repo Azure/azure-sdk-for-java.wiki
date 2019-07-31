@@ -8,7 +8,7 @@
 
 * [[Up and running|Up-and-running]]
 * [[Authentication|Authentication]]
-* [[Client configuration|Client-configuration]]
+* [[Client configuration|Client-configuration-(1.x)]]
 * [[Synchronous calls|Synchronous-calls]]
 * [[Asynchronous calls|Asynchronous-calls]]
 
