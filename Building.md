@@ -14,10 +14,16 @@ mvn -f eng/code-quality-reports/pom.xml install
 ```
 
 ### Testing for SpotBugs and CheckStyle issues
-SpotBugs and CheckStyle are configured to break the build if there is any issues discovered by them. It is therefore strongly recommended to run this locally before submitting a pull request:
+SpotBugs and CheckStyle are configured to break the build if there is any issues discovered by them. It is therefore strongly recommended to run the following maven goals locally for both JDK8 and JDK11 before submitting a pull request:
 
+JDK 8
 ```shell
 mvn -f pom.client.xml -DskipTests -Dgpg.skip spotbugs:check checkstyle:checkstyle-aggregate
+```
+
+JDK11
+```shell
+mvn -f pom.client.xml -DskipTests -Dgpg.skip -Djava-lts spotbugs:check checkstyle:checkstyle-aggregate
 ```
 
 ### Generating HTML reports
