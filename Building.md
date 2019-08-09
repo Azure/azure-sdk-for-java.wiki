@@ -17,7 +17,7 @@ mvn -f eng/code-quality-reports/pom.xml install
 SpotBugs and CheckStyle are configured to break the build if there is any issues discovered by them. It is therefore strongly recommended to run this locally before submitting a pull request:
 
 ```shell
-mvn -f pom.client.xml -DskipTests -Dgpg.skip spotbugs:spotbugs checkstyle:checkstyle
+mvn -f pom.client.xml -DskipTests -Dgpg.skip spotbugs:check checkstyle:checkstyle-aggregate
 ```
 
 ### Generating HTML reports
