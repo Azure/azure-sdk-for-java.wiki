@@ -2,6 +2,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 
 ### User Guides
 
+* [[Frequently Asked Questions]]
 * [[Creating Service Clients]]
 * [[Logging|Logging-with-Azure-SDK]]
 * [[Client Configuration]]
