@@ -31,11 +31,11 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 
 ### User Guides
 
-* [[Authentication|Authentication]]
-* [[Client configuration|Client-configuration-(1.x)]]
-* [[Synchronous calls|Synchronous-calls]]
-* [[Asynchronous calls|Asynchronous-calls]]
+* [[Authentication|Management:-Authentication]]
+* [[Client configuration|Management:-Configuration]]
+* [[Synchronous calls|Management:-Synchronous-calls]]
+* [[Asynchronous calls|Management:-Asynchronous-calls]]
 
 ### Contributor Guides
 
-* [[Generate code from OpenAPI Specs | Generate-code-from-openapi-specs]]
+* [[Generate code from OpenAPI Specs | Management:-OpenAPI-specs]]
