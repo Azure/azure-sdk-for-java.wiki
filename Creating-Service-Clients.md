@@ -25,3 +25,6 @@ KeyAsyncClient client = new KeyClientBuilder()
         .credential(new DefaultAzureCredential())
         .buildAsyncClient();
 ```
+
+## Customizing the HTTP Client
+If more extensive customization of the HTTP client is required, to achieve custom thread pooling, to change the client used, or similar, take a look at the [HTTP clients](HTTP-clients) documentation to learn more about how this can be configured.
