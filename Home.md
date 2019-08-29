@@ -15,11 +15,11 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 * [[Exceptions]]
 * [[Identity and Authentication]]
 * [[Tracing]]
-* [[HTTP pipelines]]
+* [[HTTP clients]]
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
 * Extension Points:
-  * [[HTTP clients]]
+  * [[Custom HTTP clients]]
   * [[Tracing plugins]]
   * [[PartitionManagers for Event Processor]]
  
