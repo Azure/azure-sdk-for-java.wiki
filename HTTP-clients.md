@@ -47,4 +47,4 @@ ConfigurationClient configurationClient = new ConfigurationClientBuilder()
 The API that is offered on the `NettyAsyncHttpClientBuilder` is Netty-specific, and similarly, the `OkHttpAsyncHttpClientBuilder` has OkHttp-specific APIs.
 
 ## Writing a Custom HTTP Client Plugin
-There is also support for writing a custom HTTP client plugin, and then using this throughout the Azure Java client libraries. This is explained in more detail in the [HTTP clients extension points](HTTP-clients) documentation.
+There is also support for writing a custom HTTP client plugin, and then using this throughout the Azure Java client libraries. This is explained in more detail in the [HTTP clients extension points](Custom-HTTP-clients) documentation.
