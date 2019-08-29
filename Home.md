@@ -1,4 +1,10 @@
-Welcome to the Azure SDK for Java wiki! This wiki contains useful content and links for users of the Azure SDK for Java, as well as contributors to this SDK.
+Welcome to the Azure SDK for Java wiki! This wiki contains useful content and links for users of the Azure SDK for Java, as well as contributors to this SDK. There are two sections: for client libraries and for management libraries.
+
+**Client** libraries follow the [Azure SDK Design Guidelines for Java](https://azure.github.io/azure-sdk/java/guidelines/) and share a number of core features such as HTTP retries, logging, transport protocols, authentication protocols, etc., so that once you learn how to use these features in one client library, you will know how to use them in other client libraries.
+
+**Management** libraries enable you to provision specific resources. They are responsible for directly mirroring and consuming Azure service's REST endpoints.
+
+## Client Library
 
 ### User Guides
 
@@ -20,4 +26,16 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 ### Contributor Guides
 
 * [[Building|Building]]
-* [[1.x Developer docs|Client---Stable-Developer-Documentation]] 
+
+## Management Library
+
+### User Guides
+
+* [[Authentication|Authentication]]
+* [[Client configuration|Client-configuration-(1.x)]]
+* [[Synchronous calls|Synchronous-calls]]
+* [[Asynchronous calls|Asynchronous-calls]]
+
+### Contributor Guides
+
+* [[Generate code from OpenAPI Specs | Generate-code-from-openapi-specs]]
