@@ -12,6 +12,7 @@
 * [[HTTP clients]]
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
+* [[Performance Tuning]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Tracing plugins]]
