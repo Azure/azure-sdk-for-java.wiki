@@ -18,6 +18,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 * [[HTTP clients]]
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
+* [[Performance Tuning]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Tracing plugins]]
