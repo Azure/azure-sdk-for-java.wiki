@@ -10,7 +10,7 @@ This repository contains two pom files for client libraries. `pom.client.xml` is
 A lot of the commands that follow will depend on the availability of the build tooling. This can be installed by running the following:
 
 ```shell
-mvn -f eng/code-quality-reports/pom.xml install
+mvn install -f eng/code-quality-reports/pom.xml 
 ```
 
 ### Testing for SpotBugs and CheckStyle issues
@@ -18,19 +18,24 @@ SpotBugs and CheckStyle are configured to break the build if there is any issues
 
 JDK 8
 ```shell
-mvn -f pom.client.xml -DskipTests -Dgpg.skip spotbugs:check checkstyle:checkstyle-aggregate
+mvn spotbugs:check checkstyle:checkstyle-aggregate -f pom.client.xml -DskipTests -Dgpg.skip
 ```
 
 JDK11
 ```shell
-mvn -f pom.client.xml -DskipTests -Dgpg.skip -Djava-lts spotbugs:check checkstyle:checkstyle-aggregate
+mvn spotbugs:check checkstyle:checkstyle-aggregate -f pom.client.xml -DskipTests -Dgpg.skip -Djava-lts 
 ```
 
 ### Generating HTML reports
 To generate HTML reports for 'Maven Site', as well as aggregate CheckStyle, SpotBugs, Jacoco, and JavaDoc reports, you need to run the following commands:
 
+##### Spotbugs, checkstyles and Javadocs
 ```shell
-mvn -f pom.client.xml -Dgpg.skip install site:site site:stage
+mvn install site:site site:stage -f pom.client.xml -Dgpg.skip 
+```
+##### JaCoCo test coverage
+```shell
+mvn test -f pom.client.xml -Dgpg.skip -Dinclude-non-shipping-modules
 ```
 
 Once this completes, the generated reports are available in the following locations:
