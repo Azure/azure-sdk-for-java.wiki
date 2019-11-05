@@ -1,4 +1,9 @@
-## <a name="async-block"></a>My app uses the async client libraries, but it never seems to get any results?
+#### Table of Contents
+
+* [My app uses the async client libraries, but it never seems to get any results?](#async-block)
+* [I'm getting a NoSuchMethodError or NoClassDefFoundError](#dependency-conflict)
+
+### <a name="async-block"></a>My app uses the async client libraries, but it never seems to get any results?
 
 The Java client library asynchronous methods returns reactive types - `Flux<T>` and `Mono<T>`, or types extending from these.
 
@@ -26,16 +31,16 @@ result.subscribe(response -> {
 }).block();
 ```
 
-## <a name="dependency-conflict"></a>I'm getting a NoSuchMethodError or NoClassDefFoundError
+### <a name="dependency-conflict"></a>I'm getting a NoSuchMethodError or NoClassDefFoundError
 
-### Explanation of the Cause
+#### Explanation of the Cause
 This exception is commonly the result of dependency conflicts. When two libraries depend on different versions of the same package, Maven will simply pick the first version that it sees and ignore the others ("First" is determined by which version is closer to the root project, and if they are the same distance, then the one declared first in the pom will be chosen) . If the two versions are sufficiently incompatible, it is possible that they offer a different set of types and methods. The library depending on the version that wasn't picked may then be unable to find the types or methods it depends on at runtime, resulting in these errors. 
 
 For example, suppose package A depends on version 1.0 of package C and package B depends on version 2.0 of version C. Version 1 contains type Foo, but in version 2 this type was removed and replaced with type Bar. If my application specifies a dependency on package A and then package B, only version 1 of package C will be included in my build. When my application's code requires package B to do something using type Bar, the JVM will throw this error.
 
-### Resolution
+#### Resolution
 - Step 1: Validate the Cause of the Error
-In the same directory as the pom for your project, run the command `mvn dependency:tree`. This will output a recursive list of all your dependencies and their dependencies. In this list, search for the package that contains the type or method that is throwing the error. In our case, it is most likely to be netty or reactor that is causing the conflict. There will likely be multiple entries of different versions. Be aware that not all packages follow semantic versioning strictly. Just because both entries specify the same major version of a given package, that is not sufficient to assume they are compatible.
+In the same directory as the pom for your project, run the command `mvn dependency:tree`. This will output a recursive list of all your dependencies and their dependencies. In this list, search for the package that contains the type or method that is throwing the error. There will likely be multiple entries of different versions. Be aware that not all packages follow semantic versioning strictly. Just because both entries specify the same major version of a given package, that is not sufficient to assume they are compatible.
 
 - Step 2: Resolve the dependency conflict
 In your project's pom, include a dependency entry that specifies the version of the shared dependency you want both packages to use. This will force Maven to use the specified version that should work for both. Because only one version can be included at a time, you must pick a single version that works for both packages. In the event that this is not possible, it may be necessary to upgrade one of your direct dependencies. If this still does not resolve the problem, your best course of action is to post an issue on the repo on each of the projects and request that they upgrade their dependencies. 
