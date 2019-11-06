@@ -59,7 +59,7 @@ client.listSecrets()
       .forEach(page -> System.out.println("Secret page is: " + page));
 ```
 
-## Lazy generation of the continuation token
+## Lazy generation of continuation token
 Most Azure services that support pagination will provide a continuation token in the response and clients can directly use this continuation token to request for the next page. However, some services, like Cosmos, generate continuation token on the client-side using complex operations which can be quite expensive. To support such scenarios, Java has a `Page` interface that can be implemented by custom paged responses to lazily generate the continuation token when requested. See below example:
 
 ```java
