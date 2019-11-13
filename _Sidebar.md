@@ -21,6 +21,7 @@
 ### Contributor Guides
 
 * [[Building|Building]]
+* [[Deprecation|Deprecation]]
 
 ## Management Library
 
