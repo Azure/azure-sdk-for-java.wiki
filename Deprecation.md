@@ -16,3 +16,5 @@ For a very long time, Java releases applied the appropriate deprecation annotati
 It could be said that deprecation is baked into the Java ethos. We should strive to see deprecation and removal as a last resort, but also as a useful tool in our toolset to ensure that we deliver developers the best developer experience.
 
 Whenever we decide to deprecate an API, we should use the JavaDoc `@deprecated` tag to document the deprecation, as well as the `@Deprecated` annotation.
+
+Before an API is deprecated, it needs to be specifically approved by other Java engineers in the team, as well as the Java architect.
