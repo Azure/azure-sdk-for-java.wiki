@@ -27,6 +27,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 ### Contributor Guides
 
 * [[Building|Building]]
+* [[Deprecation|Deprecation]]
 
 ## Management Library
 
