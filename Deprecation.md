@@ -1,4 +1,4 @@
-In the Java client libraries our goal is to not introduce breaking API changes. However, there are times when APIs need to evolve to take into account changes in requirements, understands, or user demands. There are various ways in which an API may evolve:
+In the Java client libraries our goal is to not introduce breaking API changes. However, there are times when APIs need to evolve to take into account changes in requirements, understanding, or user demands. There are various ways in which an API may evolve:
 
 * Adding or removing an additional argument into a method.
 * Changing the type of an argument into a method.
