@@ -20,13 +20,21 @@ SpotBugs and CheckStyle are configured to break the build if there is any issues
 mvn spotbugs:check checkstyle:checkstyle-aggregate -f pom.client.xml -DskipTests -Dgpg.skip
 ```
 
-### Generating HTML reports
-To generate HTML reports for 'Maven Site', as well as aggregate CheckStyle, SpotBugs, Jacoco, and JavaDoc reports, you need to run the following commands:
+### Testing for breaking API changes
+The build is configured with [Revapi](http://revapi.org) to check builds against the latest GA release in Maven. At present the build is not configured to fail, but very soon it will be configured to fail the build when a breaking change is detected. To check for breaking changes, run the following:
 
-##### Spotbugs, checkstyles and Javadocs
+```shell
+mvn revapi:check -f pom.client.xml
+```
+
+### Generating HTML reports
+To generate HTML reports for 'Maven Site', as well as aggregate CheckStyle, SpotBugs, Jacoco, Revapi, and JavaDoc reports, you need to run the following commands:
+
+##### Spotbugs, checkstyles, Revapi, and Javadocs
 ```shell
 mvn install site:site site:stage -f pom.client.xml -Dgpg.skip 
 ```
+
 ##### JaCoCo test coverage
 ```shell
 mvn test -f pom.client.xml -Dgpg.skip -Dinclude-non-shipping-modules
@@ -39,5 +47,6 @@ Once this completes, the generated reports are available in the following locati
 | SpotBugs   | `/eng/spotbugs-aggregate-report/target/spotbugs/spotbugsXml.html` |
 | CheckStyle | `/target/staging/checkstyle-aggregate.html`                       |
 | JavaDoc    | `/target/staging/apidocs/index.html`                              |
+| Revapi     | `/target/staging/revapi-aggregate-report.html`                    |
 | Maven Site | `/target/staging/index.html`                                      |
 | JaCoCo     | `/eng/jacoco-test-coverage/target/site/test-coverage/index.html`  |
