@@ -144,3 +144,8 @@ The Jackson relocation configuration defined in the plugin will result in renami
     b. Choose task as "Set JAR", this will bring up option to upload the JAR, point it to the shaded JAR
 
     c. Enter Main class name that you provided for `mainClass` entry of shaded plugin
+
+#### What if application still fail with conflict?
+
+Jackson is the known conflict at the time of writing this. If you run into more conflicts (`NoSuchMethodError`/`NoClassDefFoundError` exceptions) then follow the sample relocation approach outlined above for other conflicting dependencies.
+
