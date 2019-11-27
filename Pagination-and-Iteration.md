@@ -59,6 +59,8 @@ client.listSecrets()
       .forEach(page -> System.out.println("Secret page is: " + page));
 ```
 
+When using PagedIterable, iterating by page will result in fetching the first page of results and in addition to the first page, an additional page is eagerly retrieved as the underlying publishers for the first page and the next page are concatenated. This is because the iterable is created by stringing together a series of `Mono` publishers and when the first page is retrieved, the underlying flux needs to know whether to complete the flux or to wait for more data from the concatenated `Mono`. `PagedFlux` doesn't require this eager retrieval as the flux is directly handed to the user and nothing happens until user subscribes and depending on the subscription type, the flux will fetch only the necessary pages lazily.
+
 ## Lazy generation of continuation token
 Most Azure services that support pagination will provide a continuation token in the response and clients can directly use this continuation token to request for the next page. However, some services, like Cosmos, generate continuation token on the client-side using complex operations which can be quite expensive. To support such scenarios, Java has a `Page` interface that can be implemented by custom paged responses to lazily generate the continuation token when requested. See below example:
 
