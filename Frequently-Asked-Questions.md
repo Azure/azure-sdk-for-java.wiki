@@ -48,11 +48,11 @@ In your project's pom, include a dependency entry that specifies the version of 
 
 ### <a name="application-dependencies-adb"></a>How to manage dependencies of my application running on Azure Data Bricks?
 
-The [Azure Data Brick](https://azure.microsoft.com/en-us/services/databricks/) provides Apache Spark environment for your application. For example, Azure Data Bricks Runtime version 6.1 comes with Apache Spark 2.4.4 pre-installed. ADB injects Apache Spark and it’s dependencies into your application's class-path. Given runtime is providing Spark, your application uses `<provided>` scope for Spark dependency.
+The [Azure Data Brick](https://azure.microsoft.com/en-us/services/databricks/) provides Apache Spark environment for your application. For example, Azure Data Bricks Runtime version [6.1](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1) comes with [Apache Spark 2.4.4](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1#apache-spark) pre-installed. ADB injects Apache Spark and it’s dependencies into your application's class-path. Given runtime is providing Spark, your application uses `<provided>` scope for Spark dependency.
 
 A side effect of ADB injecting Spark and it’s dependencies into your class path is, they take precedence over the direct and transitive dependencies that your application want to use. This is true for many hosting service that offer environment similar to ADB. When your application dependencies conflict with the ADB injected dependencies, errors such as `NoSuchMethodError`/`NoClassDefFoundError` can occur.
 
-As an example- Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. When your application uses this version of storage SDK in ADB, it conflicts with the Jackson version 6.0 that DBRv1.6 place in the class-path.
+As an example- Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. When your application uses this version of storage SDK in ADB, it conflicts with the Jackson version 2.6.7 that DBRv1.6 place in the class-path. Jackson v2.10.0 is not back compact with v2.6.7, hence in this setup your application fail with `NoSuchMethodError`/`NoClassDefFoundError` linkage error.
 
 #### Workaround: Create relocated Uber version of the application JAR
  
