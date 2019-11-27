@@ -52,7 +52,7 @@ The [Azure Data Brick](https://azure.microsoft.com/en-us/services/databricks/) p
 
 A side effect of ADB injecting Spark and it’s dependencies into your class path is, they take precedence over the direct and transitive dependencies that your application want to use. This is true for many hosting service that offer environment similar to ADB. When your application dependencies conflict with the ADB injected dependencies, errors such as `NoSuchMethodError`/`NoClassDefFoundError` can occur.
 
-As an example: Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. When your application uses this version of storage SDK in ADB, it conflicts with the Jackson version 2.6.7 that DBRv1.6 place in the class-path. Jackson v2.10.0 is not back compact with v2.6.7, hence in this setup your application is likely to fail with `NoSuchMethodError`/`NoClassDefFoundError` linkage error.
+As an example: Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. When your application uses this version of storage SDK in ADB, it conflicts with the Jackson version 2.6.7 that DBRv6.1 place in the class-path. Jackson v2.10.0 is not back compact with v2.6.7, hence in this setup your application is likely to fail with `NoSuchMethodError`/`NoClassDefFoundError` linkage error.
 
 #### Workaround: Create relocated Uber version of the application JAR (aka Shaded JAR)
  
