@@ -48,17 +48,17 @@ In your project's pom, include a dependency entry that specifies the version of 
 
 ### <a name="application-dependencies-adb"></a>How to manage dependencies of my application running on Azure Data Bricks?
 
-The [Azure Data Brick](https://azure.microsoft.com/en-us/services/databricks/) provides Apache Spark environment for your application. For example: Azure Data Bricks Runtime version [6.1](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1) comes with [Apache Spark 2.4.4](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1#apache-spark) pre-installed. ADB injects Apache Spark and it’s dependencies into your application's class-path. Given runtime is providing Spark, your application uses `<provided>` scope for Spark dependency.
+The [Azure Data Brick](https://azure.microsoft.com/en-us/services/databricks/) provides Apache Spark environment for your application. For example: Azure Data Bricks Runtime version [6.1](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1) comes with [Apache Spark 2.4.4](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1#apache-spark) pre-installed. When running applications in ADB, ADB injects Apache Spark and it’s dependencies into application's class-path. Given runtime is providing Spark, normally application uses `<provided>` scope for Spark dependency.
 
-A side effect of ADB injecting Spark and it’s dependencies into your class path is, they take precedence over the direct and transitive dependencies that your application want to use. This is true for many hosting service that offer environment similar to ADB. When your application dependencies conflict with the ADB injected dependencies, errors such as `NoSuchMethodError`/`NoClassDefFoundError` can occur.
+A side effect of ADB injecting Spark and it’s dependencies into the app class-path is, they take precedence over the direct and transitive dependencies that the application want to use. This is true for many hosting service that offer environment similar to ADB. When the application dependencies conflict with the ADB injected dependencies, errors such as `NoSuchMethodError`/`NoClassDefFoundError` can occur.
 
-As an example: Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. When your application uses this version of storage SDK in ADB, it conflicts with the Jackson version 2.6.7 that DBRv6.1 place in the class-path. Jackson v2.10.0 is not back compact with v2.6.7, hence in this setup your application is likely to fail with `NoSuchMethodError`/`NoClassDefFoundError` linkage error.
+As an example: Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. If an application uses this version of storage SDK in ADB, it conflicts with the Jackson version 2.6.7 that DBRv6.1 place in the class-path. Jackson v2.10.0 is not back compact with v2.6.7, hence in this setup the application is likely to fail with `NoSuchMethodError`/`NoClassDefFoundError` linkage error.
 
 #### Workaround: Create relocated Uber version of the application JAR (aka Shaded JAR)
  
-The workaround is to shade your application using apache [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/). Using this plugin, you will create a self contained version of your application, which is a single `Uber JAR` that contains the application and all of its dependencies (both immediate and transitive dependencies). Using the same plugin, you will relocate the conflicting dependency packages in this Uber JAR to prevent their path names from conflicting with those that ADB bring into the class-path. The resulting JAR after applying relocation to `Uber JAR` is called `Shaded JAR`.
+The workaround is to shade your application using apache [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/). Using this plugin, you will create a self contained version of your application, which is a single `Uber JAR` that contains the application package and all of its dependency packages (both immediate and transitive dependencies). Using the same plugin, you will relocate the conflicting dependency packages in this `Uber JAR` to prevent their path names from conflicting with those that ADB bring into the class-path. The resulting JAR after applying relocation to `Uber JAR` is called `Shaded JAR`.
 
-To create Uber version of your application and to relocate conflicting Jackson dependency, add following shaded plugin entry under `<build><plugins>` section of application POM file. 
+To create Uber version of your application and to relocate conflicting Jackson dependency in the `Uber JAR`, add following shaded plugin entry under `<build><plugins>` section of application POM. 
 
 ```
 <plugin>
@@ -110,7 +110,7 @@ then run:
 mvn package
 ```
 
-This will generate a shaded version of your application in target directory. For example: if your application POM has following maven co-ordinates defined:
+This will generate a shaded version of the application in target directory. For example: if your application POM has following maven co-ordinates defined:
 
 ```
 <artifactId>adb-app</artifactId>
