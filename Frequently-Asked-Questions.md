@@ -125,10 +125,9 @@ adb-app-1.0-SNAPSHOT-shaded.jar
 
 This name is derived from the `finalName` entry in shaded plugin `${project.arifactId}-${project.version}-shaded`.
 
-The Jackson relocation configuration defined in the plugin will result in renaming the `com.fasterxml.jackson` package in the Uber JAR to `com.microsoft.shaded.com.fasterxml.jackson` and update all references to the classes from the original package.
+The Jackson relocation configuration defined in the plugin will result in renaming the `com.fasterxml.jackson` package in the `Uber JAR` to `com.microsoft.shaded.com.fasterxml.jackson` and update all references to the classes from the original package.
 
-#### Uploading the relocated Uber JAR to ADB
-
+#### Uploading Shaded JAR to ADB
 
 1. From azure portal navigate to your Azure Data bricks portal (e.g. [West US ADB portal](https://westus2.azuredatabricks.net/))
 2. Create a cluster based on Runtime: 6.1 (Scala 2.11, Spark 2.4.4)
@@ -138,4 +137,4 @@ The Jackson relocation configuration defined in the plugin will result in renami
 
     b. Choose task as "Set JAR", this will bring up option to upload the JAR, point it to the shaded JAR
 
-    c. Enter Main class name that you provided for `mainClass` in plugin
+    c. Enter Main class name that you provided for `mainClass` entry of shaded plugin
