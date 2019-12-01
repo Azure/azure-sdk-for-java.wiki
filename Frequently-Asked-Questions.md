@@ -2,6 +2,7 @@
 
 * [My app uses the async client libraries, but it never seems to get any results?](#async-block)
 * [I'm getting a NoSuchMethodError or NoClassDefFoundError](#dependency-conflict)
+* [Creating shaded Jars to avoid dependency conflicts](#shaded-jars)
 * [How to manage dependencies of my application running on Azure Data Bricks?](#application-dependencies-adb)
 
 ### <a name="async-block"></a>My app uses the async client libraries, but it never seems to get any results?
@@ -32,6 +33,8 @@ result.subscribe(response -> {
 }).block();
 ```
 
+***
+
 ### <a name="dependency-conflict"></a>I'm getting a NoSuchMethodError or NoClassDefFoundError
 
 #### Explanation of the Cause
@@ -46,98 +49,32 @@ In the same directory as the pom for your project, run the command `mvn dependen
 - Step 2: Resolve the dependency conflict
 In your project's pom, include a dependency entry that specifies the version of the shared dependency you want both packages to use. This will force Maven to use the specified version that should work for both. Because only one version can be included at a time, you must pick a single version that works for both packages. In the event that this is not possible, it may be necessary to upgrade one of your direct dependencies. If this still does not resolve the problem, your best course of action is to post an issue on the repo on each of the projects and request that they upgrade their dependencies. 
 
+***
+
+### <a href="shaded-jars"></a>Creating shaded Jars to avoid dependency conflicts
+ 
+We have documented [[how you can create a shaded JAR file that includes all dependencies|Creating-a-Shaded-Jar]]. This should allow for dependency conflicts to be mitigated. 
+
+***
+
 ### <a name="application-dependencies-adb"></a>How to manage dependencies of my application running on Azure Data Bricks?
 
-#### Azure Data Bricks (ADB)
-
-The [Azure Data Bricks](https://azure.microsoft.com/en-us/services/databricks/) provides Apache Spark environment for your application. For example: Azure Data Bricks Runtime version [6.1](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1) comes with [Apache Spark 2.4.4](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1#apache-spark) pre-installed. When running applications in ADB, ADB injects Apache Spark and it’s dependencies into application's class-path. Given runtime is providing Spark, normally application uses `<provided>` scope for Spark dependency.
+[Azure Data Bricks](https://azure.microsoft.com/services/databricks/) provides an Apache Spark environment for your application. For example: Azure Data Bricks Runtime version [6.1](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1) comes with [Apache Spark 2.4.4](https://docs.microsoft.com/en-us/azure/databricks/release-notes/runtime/6.1#apache-spark) pre-installed. When running applications in ADB, ADB injects Apache Spark and it’s dependencies into application's class-path. Given runtime is providing Spark, normally application uses `<provided>` scope for Spark dependency.
 
 #### Side effect of dependency injection
 
-A side effect of ADB injecting Spark and it’s dependencies into the app class-path is, they take precedence over the direct and transitive dependencies that the application want to use. This is true for many hosting service that offer environment similar to ADB. When the application dependencies conflict with the ADB injected dependencies, errors such as `NoSuchMethodError`/`NoClassDefFoundError` can occur.
+A side effect of ADB injecting Spark and its dependencies into the app class-path is, they take precedence over the direct and transitive dependencies that the application want to use. This is true for many hosting service that offer environment similar to ADB. When the application dependencies conflict with the ADB injected dependencies, errors such as `NoSuchMethodError`/`NoClassDefFoundError` can occur.
 
 *Example:* Azure Storage SDK v12.0.0 has a dependency on Jackson version 2.10.0. If an application uses this version of storage SDK in ADB, it conflicts with the Jackson version 2.6.7 that DBRv6.1 place in the class-path. Jackson v2.10.0 is not back compact with v2.6.7, hence in this setup the application is likely to fail with `NoSuchMethodError`/`NoClassDefFoundError` linkage error.
 
-#### Workaround for conflict: Create relocated Uber version of the application JAR (aka Shaded JAR)
- 
-The workaround is to shade your application using apache [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/). This plugin can be used to create a self contained version of the application, which is a single `Uber JAR` that contains the application package and all of its dependency packages (both immediate and transitive dependencies). The same plugin can be used to relocate the conflicting dependency packages in this `Uber JAR` to prevent their path names from conflicting with those that ADB bring into the class-path. The resulting JAR after applying relocation to `Uber JAR` is called `Shaded JAR`.
+#### How do I use these libraries in Azure Data Bricks?
 
-#### Creating Shaded JAR, example
+Follow the steps below to upload these libraries into Azure Data Bricks:
 
-To create Uber version of your application and to relocate conflicting Jackson dependency in the `Uber JAR`, add following shaded plugin entry under `<build><plugins>` section of application POM. 
-
-```
-<plugin>
-<groupId>org.apache.maven.plugins</groupId>
-<artifactId>maven-shade-plugin</artifactId>
-<version>3.0.0</version>
-<executions>
-    <execution>
-    <phase>package</phase>
-    <goals>
-        <goal>shade</goal>
-    </goals>
-    <configuration>
-        <transformers>
-        <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-            <mainClass><!-- YOUR_APPLICATION_MAIN_CLASS --></mainClass>
-        </transformer>
-        </transformers>
-        <finalName>${project.arifactId}-${project.version}-shaded</finalName>
-        <filters>
-        <filter>
-            <artifact>*:*</artifact>
-            <excludes>
-            <exclude>META-INF/maven/**</exclude>
-            <exclude>META-INF/*.SF</exclude>
-            <exclude>META-INF/*.DSA</exclude>
-            <exclude>META-INF/*.RSA</exclude>
-            </excludes>
-        </filter>
-        </filters>
-        <relocations>
-        <relocation>
-            <pattern>com</pattern>
-            <shadedPattern>com.microsoft.shaded.com.fasterxml.jackson</shadedPattern>
-            <includes>
-            <include>com.fasterxml.jackson.**</include>
-            </includes>
-        </relocation>
-        </relocations>
-    </configuration>
-    </execution>
-</executions>
-</plugin>
-```
-
-then run:
-
-```
-mvn package
-```
-
-This will generate a shaded version of the application in target directory. For example: if your application POM has following maven co-ordinates defined:
-
-```
-<artifactId>adb-app</artifactId>
-<version>1.0-SNAPSHOT</version>
-```
-
-then the shaded jar will be named as:
-
-```
-adb-app-1.0-SNAPSHOT-shaded.jar
-```
-
-This name is derived from the `finalName` entry in shaded plugin `${project.arifactId}-${project.version}-shaded`.
-
-The Jackson relocation configuration defined in the plugin will result in renaming the `com.fasterxml.jackson` package in the `Uber JAR` to `com.microsoft.shaded.com.fasterxml.jackson` and update all references to the classes from the original package.
-
-#### Uploading Shaded JAR to ADB
-
-1. From azure portal navigate to your Azure Data bricks portal (e.g. [West US ADB portal](https://westus2.azuredatabricks.net/))
-2. Create a cluster based on Runtime: 6.1 (Scala 2.11, Spark 2.4.4)
-3. Once cluster is ready, create a Job:
+1. Follow the guidance above to [[create a shaded Jar|Creating-a-Shaded-Jar]].
+2. From azure portal navigate to your Azure Data bricks portal (e.g. [West US ADB portal](https://westus2.azuredatabricks.net/))
+3. Create a cluster based on Runtime: 6.1 (Scala 2.11, Spark 2.4.4)
+4. Once cluster is ready, create a Job:
 
     a. Provide name for job
 
@@ -148,4 +85,3 @@ The Jackson relocation configuration defined in the plugin will result in renami
 #### What if application still fail with conflict?
 
 Jackson is the known conflict at the time of writing this. If you run into more conflicts (`NoSuchMethodError`/`NoClassDefFoundError` exceptions) then follow the sample relocation approach outlined above for other conflicting dependencies.
-
