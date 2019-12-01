@@ -1,4 +1,6 @@
-The workaround is to shade your application using apache [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/). This plugin can be used to create a self contained version of the application, which is a single `Uber JAR` that contains the application package and all of its dependency packages (both immediate and transitive dependencies). The same plugin can be used to relocate the conflicting dependency packages in this `Uber JAR` to prevent their path names from conflicting with those that ADB bring into the class-path. The resulting JAR after applying relocation to `Uber JAR` is called `Shaded JAR`.
+Java applications of a certain complexity often run into dependency conflicts due to their nature of bringing in many external dependencies, each with their own set of transitive dependencies. One way of resolving this issue is to introduce a 'shaded Jar' - a single jar file including the library code, as well as the code of all of its dependencies, with the dependency package names renamed into a different namespace to avoid conflicts.
+
+The following guide will shade your application using apache [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/). This plugin can be used to create a self contained version of the application, which is a single `Uber JAR` that contains the application package and all of its dependency packages (both immediate and transitive dependencies). The same plugin can be used to relocate the conflicting dependency packages in this `Uber JAR` to prevent their path names from conflicting with those that ADB bring into the class-path. The resulting JAR after applying relocation to `Uber JAR` is called `Shaded JAR`.
 
 #### Creating Shaded JAR, example
 
@@ -70,19 +72,3 @@ adb-app-1.0-SNAPSHOT-shaded.jar
 This name is derived from the `finalName` entry in shaded plugin `${project.arifactId}-${project.version}-shaded`.
 
 The Jackson relocation configuration defined in the plugin will result in renaming the `com.fasterxml.jackson` package in the `Uber JAR` to `com.microsoft.shaded.com.fasterxml.jackson` and update all references to the classes from the original package.
-
-#### Uploading Shaded JAR to ADB
-
-1. From azure portal navigate to your Azure Data bricks portal (e.g. [West US ADB portal](https://westus2.azuredatabricks.net/))
-2. Create a cluster based on Runtime: 6.1 (Scala 2.11, Spark 2.4.4)
-3. Once cluster is ready, create a Job:
-
-    a. Provide name for job
-
-    b. Choose task as "Set JAR", this will bring up option to upload the JAR, point it to the shaded JAR
-
-    c. Enter Main class name that you provided for `mainClass` entry of shaded plugin
-
-#### What if application still fail with conflict?
-
-Jackson is the known conflict at the time of writing this. If you run into more conflicts (`NoSuchMethodError`/`NoClassDefFoundError` exceptions) then follow the sample relocation approach outlined above for other conflicting dependencies.
