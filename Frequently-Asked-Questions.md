@@ -4,6 +4,7 @@
 * [I'm getting a NoSuchMethodError or NoClassDefFoundError](#dependency-conflict)
 * [Creating shaded Jars to avoid dependency conflicts](#shaded-jars)
 * [How to manage dependencies of my application running on Azure Data Bricks?](#application-dependencies-adb)
+* [Why does synchronous paged iterator fetches 2 pages eagerly when iterating by page?](#sync-paged-iterable)
 
 ### <a name="async-block"></a>My app uses the async client libraries, but it never seems to get any results?
 
@@ -85,3 +86,6 @@ Follow the steps below to upload these libraries into Azure Data Bricks:
 #### What if application still fail with conflict?
 
 Jackson is the known conflict at the time of writing this. If you run into more conflicts (`NoSuchMethodError`/`NoClassDefFoundError` exceptions) then follow the sample relocation approach outlined above for other conflicting dependencies.
+
+### <a name="sync-paged-iterable"></a> Why does synchronous paged iterator fetches 2 pages eagerly when iterating by page?
+When using PagedIterable, iterating by page will result in fetching the first page of results and in addition to the first page, an additional page is eagerly retrieved as the underlying publishers for the first page and the next page are concatenated. This is because the iterable is created by stringing together a series of Mono publishers and when the first page is retrieved, the underlying flux needs to know whether to complete the flux or to wait for more data from the concatenated Mono. PagedFlux doesn't require this eager retrieval as the flux is directly handed to the user and nothing happens until user subscribes and depending on the subscription type, the flux will fetch only the necessary pages lazily.
