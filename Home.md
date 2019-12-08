@@ -8,6 +8,8 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 
 ### User Guides
 
+This section contains guidance for people *using* the Azure Java SDK:
+
 * [[Frequently Asked Questions]]
 * [[Creating Service Clients]]
 * [[Logging|Logging-with-Azure-SDK]]
@@ -26,10 +28,15 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
  
 ### Contributor Guides
 
+This section contains guidance for people *building* the Azure Java SDK:
+
 * [[Building|Building]]
 * [[Deprecation|Deprecation]]
+* [[Supporting long running operations in a client library]]
 
 ## Management Library
+
+This section contains guidance for people *managing* services through the Azure Java management SDK:
 
 ### User Guides
 
