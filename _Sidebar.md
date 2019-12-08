@@ -22,6 +22,7 @@
 
 * [[Building|Building]]
 * [[Deprecation|Deprecation]]
+* [[Supporting long running operations in a client library]]
 
 ## Management Library
 
