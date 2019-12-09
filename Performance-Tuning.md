@@ -13,7 +13,7 @@ By default, uber jar of Tomcat-Native Boring SSL library  is used in Azure SDKs 
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative-boringssl-static</artifactId>
-      <version>2.0.0.Final</version>
+      <version>2.0.25.Final</version>
       <classifier>${os.detected.classifier}</classifier>
     </dependency>
     ...
@@ -35,7 +35,7 @@ By default, uber jar of Tomcat-Native Boring SSL library  is used in Azure SDKs 
 ```
 
 ### Use JDK SSL
-If you'd rather use the default JDK SSL instead of Tomcat-Native Boring SSL then you need to exclucde the Tomcat-native Boring SSL library.
+If you'd rather use the default JDK SSL instead of Tomcat-Native Boring SSL then you need to exclucde the Tomcat-native Boring SSL library. Note, based on our tests the performance of JDK SSL is 30% slower compared to Tomact-Native Boring SSL.
 You can exclude this default SSL library, as such:
 
 ```xml
