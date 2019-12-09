@@ -1,8 +1,9 @@
 ## Tuning SSL
 
-By default, the Azure SDKs for Java use standard encryption / decryption algorithms provided by the JDK. This enables the greatest degree of portability, at the cost of lower performance. In testing performed by the Azure SDK for Java team, we find that the performance penalty of using the standard Java algorithms is approximately 30% slower than native algorithms. To include native SSL code in your application, you should refer to the [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) documentation. Once the correct dependency has been included with your library (i.e. through Maven), the Azure SDKs for Java are able to pick this up with no additional configuration required.
+By default, the Azure SDKs for Java use the Tomcat-native Boring SSL library to enable native-level performance for SSL operations. The Boring SSL library is an uber jar containing native libraries for Linux / macOS / Windows, and provides better performance compared to the default SSL implementation within the JDK.
 
-In our testing, we simply used the 'uber' jar in our dependency, as such:
+### Reduce Tomcat-Native SSL dependency size
+By default, uber jar of Tomcat-Native Boring SSL library  is used in Azure SDKs for java. To reduce the size of this dependency, you need to include the dependency with an os classifier as per [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html).
 
 ```xml
 <project>
@@ -12,7 +13,46 @@ In our testing, we simply used the 'uber' jar in our dependency, as such:
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative-boringssl-static</artifactId>
-      <version>2.0.25.Final</version>
+      <version>2.0.0.Final</version>
+      <classifier>${os.detected.classifier}</classifier>
+    </dependency>
+    ...
+  </dependencies>
+  ...
+  <build>
+    ...
+    <extensions>
+      <extension>
+        <groupId>kr.motd.maven</groupId>
+        <artifactId>os-maven-plugin</artifactId>
+        <version>1.4.0.Final</version>
+      </extension>
+    </extensions>
+    ...
+  </build>
+  ...
+</project>
+```
+
+### Use JDK SSL
+If you'd rather use the default JDK SSL instead of Tomcat-Native Boring SSL then you need to exclucde the Tomcat-native Boring SSL library.
+You can exclude this default SSL library, as such:
+
+```xml
+<project>
+  ...
+  <dependencies>
+    ...
+    <dependency>
+     <groupId>com.azure</groupId>
+       <artifactId>azure-core</artifactId>
+       <version>1.1.0</version>
+       <exclusions>
+         <exclusion>
+           <groupId>io.netty</groupId>
+           <artifactId>netty-tcnative-boringssl-static</artifactId>
+         </exclusion>
+       </exclusions>
     </dependency>
     ...
   </dependencies>
