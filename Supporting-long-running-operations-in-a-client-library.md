@@ -75,16 +75,17 @@ When executing "LRO initiation" stage, this Function will be called with an inst
 example: we can create such a Function for the example FooClientImpl as below:
 
 ```java
-Function<PollingContext<FooCreateLroResult>, Mono<FooCreateLroResult>> initFunc = new (context) -> {
-    fooClient.createFoo(params)
-        .map(r) -> {
-            context.setData("operationId", r.operationId);
-            return new FooCreateLroResult(r);
-        })
-};
+Function<PollingContext<FooCreateLroResult>, Mono<FooCreateLroResult>> initFunc 
+    = (context) -> {
+                       fooClient.createFoo(params)
+                       .map(r) -> {
+                           context.setData("operationId", r.operationId);
+                           return new FooCreateLroResult(r);
+                       })
+                   };
 ```
 
-This example "LRO initiation" Function make use of `PollingContext` to store the `operationId` returned by the `createFoo` call. Any such stored data will be available in "LRO Poll" Function.
+This example "LRO initiation" Function make use of `PollingContext` to store the `operationId` returned by the `createFoo` call. Any such stored data will be available for "LRO Poll" Function from its context.
 
 `FooCreateLroResult` is a POJO which contain any interesting information from the Foo service that we want to expose to the consumer. 
 
@@ -105,7 +106,7 @@ The Mono returned by this Function should compose/contain the work to be execute
 example: we can create such a Function for the example FooClientImpl like below:
 
 ```java
-Function<PollingContext<FooCreateLroResult>, Mono<PollResponse<FooCreateLroResult>>> pollFunc = new (context) -> {
+Function<PollingContext<FooCreateLroResult>, Mono<PollResponse<FooCreateLroResult>>> pollFunc = (context) -> {
     fooClient.checkCreateFooStatus(context.getData("operationId"))
         .map(r) -> {
             if (r.statusCode == 201) {
