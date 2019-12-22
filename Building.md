@@ -63,7 +63,7 @@ Samples in all `README.md` files should use compilable code to ensure they are u
 ```java
 ```
 ~~~
-- To embed the code using the tool, run the following command
+- To embed code using the tool, run the following command
 ```shell
 npx embedme path/to/README.md
 ```
