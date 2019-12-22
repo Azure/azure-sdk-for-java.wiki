@@ -60,6 +60,7 @@ Samples in all `README.md` files should use compilable code to ensure they are u
 - Now, in README.md, add the `embedme` tag as shown below (the sample shows inserting code from line number 10 to 20)
 ~~~text
 <!-- embedme path/to/ReadmeSamples.java#L10-L20 -->
+```java
 ```
 ~~~
 - To embed the code using the tool, run the following command
