@@ -50,3 +50,20 @@ Once this completes, the generated reports are available in the following locati
 | Revapi     | `/target/staging/revapi-aggregate-report.html`                    |
 | Maven Site | `/target/staging/index.html`                                      |
 | JaCoCo     | `/eng/jacoco-test-coverage/target/site/test-coverage/index.html`  |
+
+### Code snippets in README
+
+Samples in all `README.md` files should use compilable code to ensure they are updated when source code is updated. To do so, we use [a utility tool](https://github.com/zakhenry/embedme) to embed source code from Java files into README markdown files. Steps to add code snippets in README using the tool:
+- [Download](https://nodejs.org/en/download/) and install NodeJS 
+- Create `ReadmeSamples.java` file in src/samples/java/<main-package> for which README.md should be updated
+- Add all the code snippets in the above Java file that should be included in README.md
+- Now, in README.md, add the `embedme` tag as shown below (the sample shows inserting code from line number 10 to 20)
+~~~text
+<!-- embedme path/to/ReadmeSamples.java#L10-L20 -->
+```
+~~~
+- To embed the code using the tool, run the following command
+```shell
+npx embedme path/to/README.md
+```
+- Verify the README.md file to confirm the samples are inserted as expected
