@@ -18,11 +18,13 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Identity and Authentication]]
 * [[Tracing]]
 * [[HTTP clients]]
+* [[HTTP pipelines]]
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
 * [[Performance Tuning]]
 * Extension Points:
   * [[Custom HTTP clients]]
+  * [[Custom HTTP pipeline policies]]
   * [[Tracing plugins]]
   * [[PartitionManagers for Event Processor]]
  
