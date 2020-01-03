@@ -20,7 +20,7 @@
  
 ### Contributor Guides
 
-* [[Adding a Client Module]]
+* [[Adding a Module]]
 * [[Building|Building]]
 * [[Deprecation|Deprecation]]
 * [[Supporting long running operations in a client library]]
