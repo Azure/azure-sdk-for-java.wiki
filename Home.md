@@ -32,7 +32,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 
 This section contains guidance for people *building* the Azure Java SDK:
 
-* [[Adding a Client Module]]
+* [[Adding a Module]]
 * [[Building|Building]]
 * [[Deprecation|Deprecation]]
 * [[Supporting long running operations in a client library]]
