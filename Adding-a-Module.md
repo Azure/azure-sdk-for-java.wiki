@@ -57,6 +57,10 @@ There are additional, but optional, changes that may be required when setting up
 
 During PR validation a script will run to ensure that all README.md files contained within the repository match a given structure. If your new module leverages code generation the README file which contains the AutoRest configuration and Swagger transforms won't, nor should, comply with this structure. An entry will need to be added to [docsettings](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/.docsettings.yml) configuration file in the `known_content_issues` section to suppress this file from failing PR validation.
 
+#### Configuring CODEOWNERS
+
+If a new module group is being added, which requires adding a new sub-folder directory, you'll want to add a new entry to [CODEOWNERS](https://github.com/Azure/azure-sdk-for-java/blob/master/.github/CODEOWNERS). This allows GitHub to automatically assign the specified users as reviewers to all PRs opened against the new module group.
+
 ### Common Issues
 
 This section will outline commonly ran into issues when setting up a new module and outline how to resolve them.
