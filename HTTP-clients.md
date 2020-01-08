@@ -1,23 +1,30 @@
-## Default HTTP Client
-By default all client libraries ship without any baked-in HTTP client. Users who want to use a client library are encouraged to opt-in to the relevant HTTP client for their needs. For most situations, this is achieved by including the following dependency in the Maven pom.xml file:
+## Replacing the Default HTTP Client
+All client libraries, by default, use the Netty HTTP client, and there is no additional dependencies required to include this client. If, instead of Netty it is preferable to use OkHTTP, there is a HTTP client available for that too. To use this, exclude the default Netty HTTP client, and include OkHTTP client in your pom.xml. For example, if you are using `azure-security-keyvault-secrets`, your Maven pom would be updated to the following:
 
+[//]: # ({x-version-update-start;com.azure:azure-security-keyvault-secrets;current})
 ```xml
 <dependency>
-  <groupId>com.azure</groupId>
-  <artifactId>azure-core-http-netty</artifactId>
+    <groupId>com.azure</groupId>
+    <artifactId>azure-security-keyvault-secrets</artifactId>
+    <version>4.1.0</version>
+    <exclusions>
+      <exclusion>
+        <groupId>com.azure</groupId>
+        <artifactId>azure-core-http-netty</artifactId>
+      </exclusion>
+    </exclusions>
 </dependency>
 ```
-
-This will automatically configure all client libraries on the same classpath to make use of Netty for the HTTP client.
-
-If, instead of Netty it is preferable to use OkHTTP, there is a HTTP client available for that too. Simply include the following dependency instead:
-
+[//]: # ({x-version-update-end})
+[//]: # ({x-version-update-start;com.azure:azure-core-http-okhttp;current})
 ```xml
 <dependency>
   <groupId>com.azure</groupId>
   <artifactId>azure-core-http-okhttp</artifactId>
+  <version>1.1.0</version>
 </dependency>
 ```
+[//]: # ({x-version-update-end})
 
 ## Configuring HTTP Clients
 When an HTTP client is included on the classpath, as shown above, it is not necessary to specify it in the client library [builders](Creating-Service-Clients), unless you want to customize the HTTP client in some fashion. If this is desired, the `httpClient` builder method is often available to achieve just this, by allowing users to provide a custom (or customized) `com.azure.core.http.HttpClient` instances.
