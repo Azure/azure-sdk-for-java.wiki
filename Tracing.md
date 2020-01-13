@@ -4,9 +4,21 @@ Azure SDK uses [OpenTelemetery](https://opentelemetry.io/) API implementation `a
 
 ## Configure Tracer:
 To enable tracing for the client libraries, the user will have to add `azure-core-tracing-opentelemetry` plugin and `opentelemetry-sdk` package dependency to their application.
+```xml
+<dependency>
+  <groupId>com.azure</groupId>
+  <artifactId>azure-core-tracing-opentelemetry</artifactId>
+  <version>1.0.0-beta.2</version>
+</dependency>
 
+<dependency>
+  <groupId>io.opentelemetry</groupId>
+  <artifactId>opentelemetry-sdk</artifactId>
+  <version>0.2.0</version>
+</dependency>
+```
 ### Customizing Tracer spans:
-Client libraries further allows the user to provide a `parent span` for encapsulating all the outgoing requests in the application. This can be done by using the `Context` parameter on the client methods.
+Users can additionally create a root span in their application and pass it down to the client calls for encapsulating all the outgoing requests in the application. This can be done by using the `Context` parameter on the client methods.
 ```java
 Context traceContext = new Context(PARENT_SPAN_KEY, span);
 appConfigClient.setConfigurationSettingWithResponse(new ConfigurationSetting().setKey("hello").setValue("world"), true, traceContext);
@@ -15,7 +27,8 @@ appConfigClient.setConfigurationSettingWithResponse(new ConfigurationSetting().s
 >In case of no parent span provided, a new parent span will be created to encapsulate all the client libraries outgoing requests.
 
 Each client call results in two spans, convenience layer span and outgoing HTTP request span.
-#### Tracer Span Attributes
+
+#### Tracer Span Attributes:
 In addition to OpenTelemetry's required standard attributes mentioned [here](https://github.com/open-telemetry/opentelemetry-specification/blob/e9340d74f1ba0b651b3581d6bd5df6a92b772e18/semantic-conventions.md), client libraries annotates the spans with below mentioned attributes:
 
 * `az.namespace`: Microsoft resource provider namespaces mapped to Azure services.
@@ -30,7 +43,7 @@ For example, an App Configuration client request to set Configuration setting i.
 * Library method span named `AppConfig.setKey`.
 * HTTP outgoing request span named `/kv/hello`.
 
-### Configure Exporter:
+## Configure Exporter:
 User applications can export traces to different distributed tracing stores (such as Zipkin, Jeager, Stackdriver Trace).
 ```java
 // 1. Configure exporter to export traces to Jaeger.
