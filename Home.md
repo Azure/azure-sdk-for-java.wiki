@@ -13,7 +13,6 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Frequently Asked Questions]]
 * [[Creating Service Clients]]
 * [[Logging|Logging-with-Azure-SDK]]
-* [[Client Configuration]]
 * [[Exceptions]]
 * [[Identity and Authentication]]
 * [[Tracing]]
