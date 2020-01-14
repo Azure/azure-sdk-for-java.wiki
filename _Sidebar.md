@@ -5,7 +5,6 @@
 * [[Frequently Asked Questions]]
 * [[Creating Service Clients]]
 * [[Logging|Logging-with-Azure-SDK]]
-* [[Client Configuration]]
 * [[Exceptions]]
 * [[Identity and Authentication]]
 * [[Tracing]]
@@ -13,6 +12,7 @@
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
 * [[Performance Tuning]]
+* [[Android Support]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Tracing plugins]]
