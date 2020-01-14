@@ -21,6 +21,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
 * [[Performance Tuning]]
+* [[Android Support]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Custom HTTP pipeline policies]]
