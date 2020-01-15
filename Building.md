@@ -1,4 +1,4 @@
-This document currently details Maven commands for building the brand-new preview client libraries.
+This document currently details Maven commands for building Azure SDK For Java.
 
 ### JDK 8 vs JDK 11
 The build system is configured to support JDK, as well as the current long-term support version of the JDK (currently JDK 11). The commands presented below will work on both JDKs.
