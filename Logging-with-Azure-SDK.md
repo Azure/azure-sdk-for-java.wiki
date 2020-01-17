@@ -11,7 +11,7 @@ For the azure-core above 1.2.0, there are two different settings for Azure SDK t
 
 `export AZURE_LOG_LEVEL <log_level>`
 
-check the following table for allowed values of `log_level` environment variable (Refer as "ENV" below).
+Refer the following table for allowed values of `log_level` environment variable (Refer as "ENV" below).
 
 | LogLevel in Azure SDK  | Allowed values for ENV  |
 |---|---|
