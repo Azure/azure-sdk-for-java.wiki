@@ -6,6 +6,7 @@ like `java.util.logging`, `logback` or `log4j`. More details on logging using sl
 For the azure-core above 1.2.0, there are two different settings for Azure SDK to attempt logging.
 1. If SLF4J is binding with any logging framework, then you can follow the usage of logging framework.
 1. If no SLF4J binding, then you can setup environment variable to use Azure SDK default logging framework.
+1. if SLF4J binding is not available and there's no environment variable set, then logs will be disabled.
  
 **To set the logging level in your environment variable.**
 
@@ -15,10 +16,10 @@ Refer the following table for allowed values of `log_level` environment variable
 
 | LogLevel in Azure SDK  | Allowed values for ENV  |
 |---|---|
-| VERBOSE  | "1", "verboes", "debug"  | 
-| INFOMATIONAL  | "2", "info", "information", "informational"  |  
-| WARNING  | "3", "warn", "warning"  |  
-| ERROR  | "4", "err", "error"  |
+| VERBOSE  | "verboes", "debug"  | 
+| INFOMATIONAL  | "info", "information", "informational"  |  
+| WARNING  |  "warn", "warning"  |  
+| ERROR  |  "err", "error"  |
 
 ### Configuring log4j/log4j2 in a config file
 For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html)
