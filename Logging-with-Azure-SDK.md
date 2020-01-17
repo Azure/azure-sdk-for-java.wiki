@@ -9,7 +9,7 @@ For the azure-core above 1.2.0, there are two different settings for Azure SDK t
  
 **To set the logging level in your environment variable.**
 
-`export AZURE_LOG_LEVEL <log_level>`, check the following table for allowed value of `log_level` in environment variables (Refer as "ENV").
+`export AZURE_LOG_LEVEL <log_level>`, check the following table for allowed values of `log_level` environment variables (Refer as "ENV" below).
 
 | LogLevel in Azure SDK  | Allowed values for ENV  |
 |---|---|
