@@ -94,22 +94,15 @@ log4j2 example:
 To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project.
 For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
 ```
-<!-- The default logback configuration that Play uses in dev mode if no other configuration is provided -->
-<configuration>
-
-  <conversionRule conversionWord="coloredLevel" converterClass="play.api.libs.logback.ColoredLevel" />
-
   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
     <encoder>
-      <pattern>%coloredLevel %logger{15} - %message%n%xException{10}</pattern>
+      <pattern>%message%n</pattern>
     </encoder>
   </appender>
 
-  <logger name="play" level="INFO" />
+  <logger name="com.azure.core" level="ERROR" />
 
-  <logger name="com.gargoylesoftware.htmlunit.javascript" level="OFF" />
-
-  <root level="WARN">
+  <root level="INFO">
     <appender-ref ref="STDOUT" />
   </root>
 
