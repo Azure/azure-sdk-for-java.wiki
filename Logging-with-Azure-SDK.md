@@ -39,7 +39,7 @@ appender.console.type = Console
 appender.console.name = LogToConsole
 appender.console.layout.type = PatternLayout
 appender.console.layout.pattern = %msg%n
-logger.app.name=com.azire.core
+logger.app.name=com.azure.core
 logger.app.level=ERROR
 ```
 
@@ -55,7 +55,7 @@ log4j example:
   <appender name="console" class="org.apache.log4j.ConsoleAppender">
     <param name="Target" value="System.out"/>
     <layout class="org.apache.log4j.PatternLayout">
-    <param name="ConversionPattern" value="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+    <param name="ConversionPattern" value="%m%n" />
     </layout>
   </appender>
   <logger name="com.azure.core" additivity="true">
