@@ -6,7 +6,7 @@ like `java.util.logging`, `logback` or `log4j`. More details on logging using sl
 For the azure-core above 1.2.0, there are two different settings for Azure SDK to attempt logging.
 1. If SLF4J is binding with any logging framework, then you can follow the usage of logging framework.
 1. If no SLF4J binding, then you can setup environment variable to use Azure SDK default logging framework.
-1. if SLF4J binding is not available and there's no environment variable set, then logs will be disabled.
+1. If SLF4J binding is not available and there's no environment variable set, then logs will be disabled.
  
 **To set the logging level in your environment variable.**
 
