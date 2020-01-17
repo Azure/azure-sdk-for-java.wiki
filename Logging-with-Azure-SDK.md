@@ -19,7 +19,7 @@ For the azure-core above 1.2.0, there are two different settings for Azure SDK t
 | ERROR  | "err", "error"  |
 
 ### Configuring log4j/log4j2 in a config file
-For more information, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html)
+For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html)
 
 **Using property file**
 
@@ -92,7 +92,7 @@ log4j2 example:
 ```
 ### Configuring logback in a config file
 To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project.
-For more information, please refer [here](http://logback.qos.ch/manual/configuration.html)
+For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
 ```
 <!-- The default logback configuration that Play uses in dev mode if no other configuration is provided -->
 <configuration>
