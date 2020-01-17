@@ -13,10 +13,10 @@ For the azure-core above 1.2.0, there are two different settings for Azure SDK t
 
 | LogLevel in Azure SDK  | Allowed values for ENV  |
 |---|---|
-| VERBOSE  | "verboes", "debug"  | 
-| INFOMATIONAL  | "info", "information", "informational"  |  
-| WARNING  | "warn", "warning"  |  
-| ERROR  | "err", "error"  |
+| VERBOSE  | "1", "verboes", "debug"  | 
+| INFOMATIONAL  | "2", "info", "information", "informational"  |  
+| WARNING  | "3", "warn", "warning"  |  
+| ERROR  | "4", "err", "error"  |
 
 ### Configuring log4j/log4j2 in a config file
 For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html)
