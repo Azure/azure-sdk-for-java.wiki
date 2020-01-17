@@ -1,19 +1,23 @@
-Azure SDK uses [slf4j](https://www.slf4j.org/) loggers. So, you can use any logging framework 
+Azure SDK uses [slf4j](https://www.slf4j.org/) loggers, which is an abstract layer. So, you can use any logging framework 
 like `java.util.logging`, `logback` or `log4j`. More details on logging using slf4j can be found 
 [here](https://www.slf4j.org/manual.html). 
 
 #### Configuring log level for Azure SDK
-In order for Azure SDK to attempt logging, set the logging level in your environment variable.
+For the azure-core above 1.2.0, there are two different settings for Azure SDK to attempt logging.
+1. If SLF4J is binding with any logging framework, then you can follow the usage of logging framework.
+1. If no SLF4J binding, then you can setup environment variable to use Azure SDK default logging framework.
+ 
+**To set the logging level in your environment variable.**
+
 `export AZURE_LOG_LEVEL <n>` where `n` can range from 1 to 5. By default, the log level is set to
  5 (disabled). If a log message from Azure SDK has to be logged, first it has to be at a level above the log level set in this environment variable. Next, the underlying logging framework should be enabled to log messages at this level.
 
-Azure SDK log levels
+**Azure SDK log levels**
 ```
 1 - Verbose
 2 - Info
 3 - Warning
 4 - Error
-5 - Disabled
 ```
 
 #### Configuring logback in a Spring Boot application
