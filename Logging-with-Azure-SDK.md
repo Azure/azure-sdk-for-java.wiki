@@ -1,43 +1,44 @@
-Azure SDK uses [slf4j](https://www.slf4j.org/) loggers, which is an abstract layer. So, you can use any logging framework 
-like `java.util.logging`, `logback` or `log4j`. More details on logging using slf4j can be found 
-[here](https://www.slf4j.org/manual.html). 
+The Azure client libraries for Java log using [SLF4J](https://www.slf4j.org/), allowing for applications using these libraries to use their preferred logging framework. More details on logging using SLF4J can be found 
+[in the SLF4J manual](https://www.slf4j.org/manual.html). 
 
-### Configuring log level for Azure SDK
-For the azure-core above 1.2.0, there are two different settings for Azure SDK to attempt logging.
-1. If SLF4J is binding with any logging framework, then you can follow the usage of logging framework.
-1. If no SLF4J binding, then you can setup environment variable to use Azure SDK default logging framework.
-1. If SLF4J binding is not available and there's no environment variable set, then logs will be disabled.
- 
-**To set the logging level in your environment variable.**
+### Configuring Logging
 
-`export AZURE_LOG_LEVEL <log_level>`
+By default, logging should be configured using an SLF4J-supported logging framework. This starts by including a [relevant SLF4J logging implementation as a dependency from your project](http://www.slf4j.org/manual.html#projectDep), but then continues onward to configuring your logger to work as necessary in your environment (such as setting log levels, configuring which classes do and do not log, etc). Some examples are provided below, but for more detail, refer to the documentation for your chosen logging framework.
 
-Refer the following table for allowed values of `log_level` environment variable (Refer as "ENV" below).
+### Fall-Back Logging (For Temporary Debugging)
 
-| LogLevel in Azure SDK  | Allowed values for ENV  |
-|---|---|
-| VERBOSE  | "verboes", "debug"  | 
-| INFOMATIONAL  | "info", "information", "informational"  |  
-| WARNING  |  "warn", "warning"  |  
-| ERROR  |  "err", "error"  |
+Logging, as already stated, uses SLF4J, but there is a fall-back, default logger built into the Azure client libraries for Java for circumstances where an application is deployed, and logging is required, but it is not possible to redeploy the application with an SLF4J logger included. To enable this logger, you must firstly be certain that there exists no SLF4J logger (as this will take precedence), and then set the `AZURE_LOG_LEVEL` environment variable. Refer to the following table for the allowed values this environment variable:
+
+| Log Level              | Allowed Environment Variable Values     |
+|------------------------|-----------------------------------------|
+| VERBOSE                | "verbose", "debug"                      | 
+| INFORMATIONAL          | "info", "information", "informational"  |  
+| WARNING                | "warn", "warning"                       |  
+| ERROR                  | "err", "error"                          |
+
+## Configuration Examples
 
 ### Configuring log4j/log4j2 in a config file
-For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html)
+
+For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
 
 **Using property file**
 
-Usually, to enable log4j/log4j2 in property file, you can create `log4j.properties`/`log4j2.properies` under `./src/main/resource` directory of your project.
+Usually, to enable log4j/log4j2 in property file, you can create `log4j.properties`/`log4j2.properties` under `./src/main/resource` directory of your project.
 
 Log4j example:
-```
+
+```properties
 log4j.rootLogger=INFO, A1
 log4j.appender.A1=org.apache.log4j.ConsoleAppender
 log4j.appender.A1.layout=org.apache.log4j.PatternLayout
 log4j.appender.A1.layout.ConversionPattern=%m%n
 log4j.logger.com.azure.core=ERROR
 ```
+
 Log4j2 example:
-```
+
+```properties
 appender.console.type = Console
 appender.console.name = LogToConsole
 appender.console.layout.type = PatternLayout
@@ -51,7 +52,8 @@ logger.app.level=ERROR
 Usually, to enable log4j/log4j2 in property file, you can create `log4j.xml`/`log4j2.xml` under `./src/main/resource` directory of your project.
 
 log4j example:
-```
+
+```xml
 <!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
 <log4j:configuration debug="true" xmlns:log4j='http://jakarta.apache.org/log4j/'>
  
@@ -73,8 +75,10 @@ log4j example:
  
 </log4j:configuration>
 ```
+
 log4j2 example:
-```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="INFO">
     <Appenders>
@@ -93,10 +97,12 @@ log4j2 example:
      </Loggers>
 </Configuration>
 ```
+
 ### Configuring logback in a config file
-To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project.
-For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
-```
+To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project. For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
+
+```xml
+<configuration>
   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
     <encoder>
       <pattern>%message%n</pattern>
@@ -108,10 +114,11 @@ For more information relate to logback, please refer [here](http://logback.qos.c
   <root level="INFO">
     <appender-ref ref="STDOUT" />
   </root>
-
 </configuration>
 ```
+
 ### Configuring logback in a Spring Boot application
+
 [Logback](https://logback.qos.ch/manual/introduction.html) is one of the popular logging frameworks.
  To enable logback logging, create a file called `logback.xml` under `./src/main/resources` directory of your project.
  This file will contain the logging configurations to customize your logging needs. More information 
@@ -119,7 +126,8 @@ For more information relate to logback, please refer [here](http://logback.qos.c
  Create another file called `application.properties` under the same directory `./src/main/resources`.
  Spring looks at this file for various configurations including logging. You can configure your application to read logback configurations from any file. So, this is where you will link your `logback.xml` to 
  your spring application. Add the following line to do so:
- ```
+
+```properties
 logging.config=classpath:logback.xml
 ```
 
@@ -144,6 +152,7 @@ A simple logback configuration to log to console can be configured as follows:
 ```
 
 To configure logging to a file which is rolled over after each hour and archived in gzip format:
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
