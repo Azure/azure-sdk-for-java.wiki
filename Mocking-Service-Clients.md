@@ -42,7 +42,7 @@ public class TelemetryEventsTest {
         EventHubConsumerAsyncClient consumerClient = mock(EventHubConsumerAsyncClient.class);
 
         TestPublisher<EventData> eventsPublisher = TestPublisher.createCold();
-        eventsPublisher.next(new EventData("Foo"), new EventData("Bar"));
+        eventsPublisher.emit(new EventData("Foo"), new EventData("Bar"));
         when(consumerClient.receiveFromPartition(eq("1"), eq(EventPosition.latest())).thenReturn(eventsPublisher.flux());
 
         TelemetryEvents telemetryEvents = new TelemetryEvents(consumerClient);
