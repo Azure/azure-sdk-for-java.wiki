@@ -29,7 +29,11 @@ mvn revapi:check -f pom.client.xml
 
 ### Skipping analysis for local build
 
-By default mvn build/install commands execute the code quality tools that runs analysis, this add extra time. For intermediate build/install during development, these analysis can be skipped by adding following mvn options
+The default mvn build/install command execute the code quality tools that runs analysis for check-style violations, breaking changes etc.. This step add more time. For intermediate build/install during development, these analysis can be skipped by adding following mvn options
+
+```
+-Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true -Drevapi.skip=true
+```
 
 ```shell
 -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true -Drevapi.skip=true
