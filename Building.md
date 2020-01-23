@@ -29,11 +29,13 @@ mvn revapi:check -f pom.client.xml
 
 ### Skipping analysis for local build
 
-The default mvn build/install command execute the code quality tools that runs analysis for check-style violations, breaking changes etc.. This step add more time. For intermediate build/install during development, these analysis can be skipped by adding following mvn options
+The default mvn build/install command execute the code quality tools that runs analysis for check-style violations, bugs and breaking changes. Build take more time to complete with these analysis enabled. For intermediate build/install during local development, they can be skipped by adding following mvn options:
 
 ```
 -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true -Drevapi.skip=true
 ```
+
+Note: It is strongly recommended to run the analysis locally before submitting a pull request.
 
 ### Generating HTML reports
 To generate HTML reports for 'Maven Site', as well as aggregate CheckStyle, SpotBugs, Jacoco, Revapi, and JavaDoc reports, you need to run the following commands:
