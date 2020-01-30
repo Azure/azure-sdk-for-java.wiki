@@ -13,6 +13,7 @@
 * [[Long-running operations]]
 * [[Performance Tuning]]
 * [[Android Support]]
+* [[Unit Testing]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Tracing plugins]]
