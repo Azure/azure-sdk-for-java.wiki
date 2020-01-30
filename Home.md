@@ -22,7 +22,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Long-running operations]]
 * [[Performance Tuning]]
 * [[Android Support]]
-* [[Mocking Service Clients]]
+* [[Unit Testing]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Custom HTTP pipeline policies]]
