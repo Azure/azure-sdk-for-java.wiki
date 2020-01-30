@@ -11,6 +11,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 This section contains guidance for people *using* the Azure Java SDK:
 
 * [[Frequently Asked Questions]]
+* [[Migration Guides]]
 * [[Creating Service Clients]]
 * [[Logging|Logging-with-Azure-SDK]]
 * [[Exceptions]]
