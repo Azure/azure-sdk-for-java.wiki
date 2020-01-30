@@ -37,6 +37,8 @@ This section contains guidance for people *building* the Azure Java SDK:
 * [[Building|Building]]
 * [[Deprecation|Deprecation]]
 * [[Supporting long running operations in a client library]]
+* [[Performance benchmarks]]
+* [[BOM guidelines]]
 
 ## Management Library
 
