@@ -2,11 +2,11 @@
 
 A "bill of materials" (BOM) is a customer-focused POM that contains a set of modules that are known to share a common set of dependencies. This reduces the need for consumers to handle dependency management for the Azure SDKs included in the BOM and allows more focus on the bigger picture.
 
-azure-sdk-bom may contain modules that haven't reached generally availability (GA), unlike in generally available modules this is allowed as the modules are contained in the `dependencyManagement` section. Artifacts listed in the management section aren't included as a `dependency` until listed in the `dependencies` section of the POM that is including azure-sdk-bom.
+`azure-sdk-bom` may contain modules that haven't reached generally availability (GA), unlike in generally available modules this is allowed as the modules are contained in the `dependencyManagement` section. Artifacts listed in the management section aren't included as a `dependency` until listed in the `dependencies` section of the POM that is including azure-sdk-bom.
 
 ### Using the BOM
 
-To consume the BOM add it as an artifact in the dependency management section of the POM consuming it.
+To consume the BOM, add it as an artifact in the dependency management section of the POM consuming it.
 
 ```xml
 <dependencyManagement>
@@ -22,10 +22,10 @@ To consume the BOM add it as an artifact in the dependency management section of
 </dependencyManagement>
 ```
 
-After including the BOM all artifacts included in the BOM are now able to be added as a dependency without listing the version.
+After including the BOM, all artifacts included in the BOM are now able to be added as a dependency without listing the version.
 
 ```xml
-<depdencies>
+<dependencies>
   <dependency>
     <groupId>com.azure</groupId>
     <artifactId>azure-storage-blob</artifactId>
