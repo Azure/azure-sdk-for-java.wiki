@@ -39,10 +39,11 @@ The dependency on the Netty implementation is removable if another implementatio
 ## Configuring HTTP Clients
 When building a service client it will default to using `HttpClient.createDefault()`, this returns a basic `HttpClient` based on the implementation loaded by the SPI. If a more complex `HttpClient` is required, such as requiring a proxy, each implementation offers a builder that allows for a configured `HttpClient` to be constructed, these are `NettyAsyncHttpClientBuilder` and `OkHttpAsyncHttpClientBuilder`. These builders will share a common set of configurations such as proxying and communication port but will contain configurations that are specific to each implementation.
 
-**_Example_**
+### Example
+
 The following examples show how to build an `HttpClient` that proxies through `http://localhost:3128` and authenticates with user `example` whose password is `weakPassword`.
 
-### Netty
+#### Netty
 
 ```java
 HttpClient httpClient = new NettyAsyncHttpClientBuilder()
@@ -51,7 +52,7 @@ HttpClient httpClient = new NettyAsyncHttpClientBuilder()
     .build();
 ```
 
-### OkHttp
+#### OkHttp
 
 ```java
 HttpClient httpClient = new OkHttpAsyncHttpClientBuilder()
