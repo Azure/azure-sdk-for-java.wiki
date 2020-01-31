@@ -1,5 +1,13 @@
-## Replacing the Default HTTP Client
-All client libraries, by default, use the Netty HTTP client, and there is no additional dependencies required to include this client. If, instead of Netty it is preferable to use OkHTTP, there is a HTTP client available for that too. To use this, exclude the default Netty HTTP client, and include OkHTTP client in your pom.xml. For example, if you are using `azure-security-keyvault-secrets`, your Maven pom would be updated to the following:
+## Introduction
+Azure Core offers the `HttpClient` interface as a standard way to send and receive HTTP requests and responses. There is no implementation built into Azure Core, instead a service provider interface (SPI) is used to retrieve an available implementation from the classpath. The SPI allows for the networking layer to be plug-able and removes a dependency on a given implementation.
+
+### Implementations
+Two `HttpClient` implementations are released and maintained by the SDK team, these are based on the commonly used Netty and OkHttp libraries.
+
+By default all HTTP based SDKs add the Netty implementation as a dependency, this removes the requirement for an additional dependency to be listed in projects consuming these SDKs.
+
+### Replacing the Default HTTP Client
+The dependency on the Netty implementation is removable if another implementation is preferred, such as the OkHttp implementation. This is done by excluding the Netty dependency in your pom.xml and including the other implementation as a dependency, the following is an example using `azure-security-keyvault-secrets`.
 
 [//]: # ({x-version-update-start;com.azure:azure-security-keyvault-secrets;current})
 ```xml
@@ -26,32 +34,37 @@ All client libraries, by default, use the Netty HTTP client, and there is no add
 ```
 [//]: # ({x-version-update-end})
 
-## Configuring HTTP Clients
-When an HTTP client is included on the classpath, as shown above, it is not necessary to specify it in the client library [builders](Creating-Service-Clients), unless you want to customize the HTTP client in some fashion. If this is desired, the `httpClient` builder method is often available to achieve just this, by allowing users to provide a custom (or customized) `com.azure.core.http.HttpClient` instances.
+**NOTE**: If the Netty dependency is removed but no implementation is given in its place the application will fail to start. An `HttpClient` implementation must exist on the classpath.
 
-For starters, by having the Netty or OkHTTP dependencies on your classpath, as shown above, you can create new instances of these `HttpClient` types using their builder APIs. For example, here is how you would create a Netty HttpClient instance:
+## Configuring HTTP Clients
+When building a service client it will default to using `HttpClient.createDefault()`, this returns a basic `HttpClient` based on the implementation loaded by the SPI. If a more complex `HttpClient` is required, such as requiring a proxy, each implementation offers a builder that allows for a configured `HttpClient` to be constructed, these are `NettyAsyncHttpClientBuilder` and `OkHttpAsyncHttpClientBuilder`. These builders will share a common set of configurations such as proxying and communication port but will contain configurations that are specific to each implementation.
+
+**_Example_**
+The following examples show how to build an `HttpClient` that proxies through `http://localhost:3128` and authenticates with user `example` whose password is `weakPassword`.
+
+### Netty
 
 ```java
 HttpClient client = new NettyAsyncHttpClientBuilder()
-    .port(8080)
-    .wiretap(true)
+    .proxy(new ProxyOptions(ProxyOptions.Type.HTTP, new InetSocketAddress("localhost", 3128))
+        .setCredentials("example", "weakPassword"))
     .build();
 ```
 
-Creating an instance like this is not useful on its own. It is best to fluently build this alongside the appropriate service client. For example, this could be combined into the [Azure App Configuration](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/appconfiguration/azure-data-appconfiguration) client builder in a fluent manner, as such:
+### OkHttp
 
 ```java
-ConfigurationClient configurationClient = new ConfigurationClientBuilder()
-    .httpClient(new NettyAsyncHttpClientBuilder()
-        .port(8080)
-        .wiretap(true)
-        .build())
-    .endpoint("https://myconfig.azure.net/")
-    .credential(new ConfigurationClientCredentials(connectionString))
-    .buildClient();
+HttpClient client = new OkHttpAsyncHttpClientBuilder()
+    .proxy(new ProxyOptions(ProxyOptions.Type.HTTP, new InetSocketAddress("localhost", 3128))
+        .setCredentials("example", "weakPassword"))
+    .build();
 ```
 
-The API that is offered on the `NettyAsyncHttpClientBuilder` is Netty-specific, and similarly, the `OkHttpAsyncHttpClientBuilder` has OkHttp-specific APIs.
+The constructed `HttpClient` can now be passed into a service client builder to be used as the client it uses to communicate to the service.
+
+```java
+
+```
 
 ## Writing a Custom HTTP Client Plugin
 There is also support for writing a custom HTTP client plugin, and then using this throughout the Azure Java client libraries. This is explained in more detail in the [HTTP clients extension points](Custom-HTTP-clients) documentation.
