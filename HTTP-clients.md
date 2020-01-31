@@ -45,7 +45,7 @@ The following examples show how to build an `HttpClient` that proxies through `h
 ### Netty
 
 ```java
-HttpClient client = new NettyAsyncHttpClientBuilder()
+HttpClient httpClient = new NettyAsyncHttpClientBuilder()
     .proxy(new ProxyOptions(ProxyOptions.Type.HTTP, new InetSocketAddress("localhost", 3128))
         .setCredentials("example", "weakPassword"))
     .build();
@@ -54,16 +54,21 @@ HttpClient client = new NettyAsyncHttpClientBuilder()
 ### OkHttp
 
 ```java
-HttpClient client = new OkHttpAsyncHttpClientBuilder()
+HttpClient httpClient = new OkHttpAsyncHttpClientBuilder()
     .proxy(new ProxyOptions(ProxyOptions.Type.HTTP, new InetSocketAddress("localhost", 3128))
         .setCredentials("example", "weakPassword"))
     .build();
 ```
 
-The constructed `HttpClient` can now be passed into a service client builder to be used as the client it uses to communicate to the service.
+The constructed `HttpClient` can now be passed into a service client builder to be used as the client it uses to communicate to the service. The following example is using it to build a Azure Storage Blob client.
 
 ```java
-
+BlobClient blobClient = new BlobClientBuilder()
+    .connectionString(<connection string>)
+    .containerName("container")
+    .blobName("blob")
+    .httpClient(httpClient)
+    .build();
 ```
 
 ## Writing a Custom HTTP Client Plugin
