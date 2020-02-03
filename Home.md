@@ -19,6 +19,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Tracing]]
 * [[HTTP clients]]
 * [[HTTP pipelines]]
+* [[Proxying]]
 * [[Pagination and Iteration]]
 * [[Long-running operations]]
 * [[Performance Tuning]]
