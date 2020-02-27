@@ -33,7 +33,7 @@ src
          +--com.azure.core.http.HttpClientProvider
 ```
 
-The only contents of `com.azure.core.http.HttpClientProvider` file should be the fully qualified name of the class that implements `HttpClientProvider`. For example if this class is `custom.http.MyHttpClientProvider` the file would only contain `custom.http.MyHttpClientProvider`.
+The only contents of `com.azure.core.http.HttpClientProvider` file should be the fully qualified name of the class that implements `HttpClientProvider`. For example, in the Netty implementation that is offered the implementing class is `com.azure.core.http.netty.implementation.ReactorNettyClientProvider`, so the only value in this file is `com.azure.core.http.netty.implementation.ReactorNettyClientProvider`.
 
 ## Example
 
