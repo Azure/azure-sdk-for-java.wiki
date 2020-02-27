@@ -73,4 +73,4 @@ BlobClient blobClient = new BlobClientBuilder()
 ```
 
 ## Writing a Custom HTTP Client Plugin
-There is also support for writing a custom HTTP client plugin, and then using this throughout the Azure Java client libraries. This is explained in more detail in the [HTTP clients extension points](Custom-HTTP-clients) documentation.
+There is also support for writing a custom HTTP client plugin, [this article](Custom-HTTP-clients) explains in more details the process to create one.
