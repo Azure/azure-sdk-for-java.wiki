@@ -69,15 +69,7 @@ The validation process for azure-sdk-bom is different from other artifacts where
 
 **_Dependency Checker_**
 
-A BOM must ensure that the artifacts it contains share a common set of dependencies, this is determined by running a dependency checker and validating that no artifacts have conflicting dependencies. The dependency checker is a custom tool, below are the steps to run the tool.
-
-1. Clone the repository: `git clone https://github.com/JonathanGiles/DependencyChecker.git`
-2. Create an `input` directory in the root directory of the repository.
-3. Copy `dependencies.json` for azure-sdk-bom into the input folder.
-4. Run the checker: `mvn -f pom.xml clean package exec:java -Dexex.args="-showall -analysebom"`
-5. Verify the output from the dependency checker run.
-
-The dependency checker output has three output levels:
+A BOM must ensure that the artifacts it contains share a common set of dependencies, this is determined by running a dependency checker and validating that no artifacts have conflicting dependencies. The `azure-sdk-bom` has a plugin that will generate a dependency report during the `package` phase, the following table is the output levels it uses in the report:
 
 | Output Level | Color  | Explanation |
 | ------------ | ------ | ----------- |
