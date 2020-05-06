@@ -9,7 +9,7 @@ Before triggering the release pipeline a PR **must** be submitted to update the 
 tag needs to be updated to match the releasing library version and the date it is being released. The README's `Include the package` section needs to be updated to
 list the version of the library being released, in addition to that this is a good time to do a quick review of the README for typos and other grammatical mistakes.
 
-After the PR has been merged you'll need to validate that all upstream releases are complete., refer to the [release order](#release-order) to view the release
+After the PR has been merged you'll need to validate that all upstream releases are complete, refer to the [release order](#release-order) to view the release
 hierarchy.
 
 ## Releasing
