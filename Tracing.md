@@ -31,7 +31,7 @@ Each client call results in two spans, convenience layer span and outgoing HTTP 
 #### Tracer Span Attributes:
 In addition to OpenTelemetry's required standard attributes mentioned [here](https://github.com/open-telemetry/opentelemetry-specification/blob/e9340d74f1ba0b651b3581d6bd5df6a92b772e18/semantic-conventions.md), client libraries annotates the spans with below mentioned attributes:
 
-* `az.namespace`: Microsoft resource provider namespaces mapped to Azure services.
+* `az.namespace`: Microsoft resource provider [namespaces](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/azure-services-resource-providers) mapped to Azure services.
 * `x-ms-request-id`: The unique identifier for the request.
 * `span.kind`: Describes the relationship between the Span, its parents, and its children in a Trace.
 * `span.status.message`: Represents the status of a finished Span.
