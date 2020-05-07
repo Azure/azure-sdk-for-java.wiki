@@ -3,9 +3,6 @@ This document currently details Maven commands for building Azure SDK For Java.
 ### JDK 8 vs JDK 11
 The build system is configured to support JDK, as well as the current long-term support version of the JDK (currently JDK 11). The commands presented below will work on both JDKs.
 
-### pom.client.xml vs pom.data.xml
-This repository contains two pom files for client libraries. `pom.client.xml` is the pom file for the newer, more modern client libraries, whereas `pom.data.xml` is the pom file for the previous generation of client libraries. The commands below all use `pom.client.xml`, as this document focuses on these client libraries. For client libraries that are from the previous generation, please refer to the relevant documentation for them.
-
 ### Installing the build tools
 A lot of the commands that follow will depend on the availability of the build tooling. This can be installed by running the following:
 
@@ -13,23 +10,28 @@ A lot of the commands that follow will depend on the availability of the build t
 mvn install -f eng/code-quality-reports/pom.xml 
 ```
 
+### Building and Testing
+
+Instructions for how to build and tests the client libraries or a specific client library is found here.
+https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#developer-guide
+
 ### Testing for SpotBugs and CheckStyle issues
-SpotBugs and CheckStyle are configured to break the build if there is any issues discovered by them. It is therefore strongly recommended to run the following maven goals locally before submitting a pull request:
+SpotBugs and CheckStyle are configured to break the build if there are any issues discovered by them. It is therefore strongly recommended to run the following maven goals locally before submitting a pull request:
 
 ```shell
-mvn spotbugs:check checkstyle:checkstyle-aggregate -f pom.client.xml -DskipTests -Dgpg.skip
+mvn spotbugs:check checkstyle:checkstyle-aggregate -DskipTests -Dgpg.skip -pl "package-id:artifact-id" -am
 ```
 
 ### Testing for breaking API changes
-The build is configured with [Revapi](http://revapi.org) to check builds against the latest GA release in Maven. At present the build is not configured to fail, but very soon it will be configured to fail the build when a breaking change is detected. To check for breaking changes, run the following:
+The build is configured with [Revapi](https://revapi.org) to check builds against the latest GA release in Maven. At present, the build is not configured to fail, but very soon it will be configured to fail the build when a breaking change is detected. To check for breaking changes, run the following:
 
 ```shell
-mvn revapi:check -f pom.client.xml
+mvn revapi:check
 ```
 
 ### Skipping analysis for local build
 
-The default mvn build/install command execute the code quality tools that runs analysis for check-style violations, bugs and breaking changes. Build take more time to complete with these analysis enabled. For intermediate build/install during local development, they can be skipped by adding following mvn options:
+The default mvn build/install command executes the code quality tools that run analysis for check-style violations, bugs and breaking changes. The build takes more time to complete with these analyses enabled. For intermediate build/install during local development, they can be skipped by adding the following mvn options:
 
 ```
 -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true -Drevapi.skip=true
@@ -42,12 +44,12 @@ To generate HTML reports for 'Maven Site', as well as aggregate CheckStyle, Spot
 
 ##### Spotbugs, checkstyles, Revapi, and Javadocs
 ```shell
-mvn install site:site site:stage -f pom.client.xml -Dgpg.skip 
+mvn install site:site site:stage -Dgpg.skip 
 ```
 
 ##### JaCoCo test coverage
 ```shell
-mvn test -f pom.client.xml -Dgpg.skip -Dinclude-non-shipping-modules
+mvn test -Dgpg.skip -Dinclude-non-shipping-modules
 ```
 
 Once this completes, the generated reports are available in the following locations:
