@@ -14,7 +14,7 @@
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Unit Testing]]
-  * [[Parameterized test for live test]]
+  * [[Parameterized test for SDK live test]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Tracing plugins]]
