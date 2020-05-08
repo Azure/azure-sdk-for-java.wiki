@@ -17,9 +17,9 @@ For tests enable parameterized test, here is what current pipeline is working.
 
 If any client libraries want to test some other values other than the table, we can setup a separate pipeline on running specific case. 
 
-Here lists the variables can be set on new pipeline.
+### Here lists the variables can be set on new pipeline:
 
-### HTTP clients environment variable
+* **HTTP clients environment variable**
 ```
 AZURE_TEST_HTTP_CLIENTS
 ```
@@ -29,7 +29,8 @@ Allowed values (case insensitive):
 `netty`(NettyAsyncHttpClien) or `okhttp` (OkHttpAsyncHttpClient)
 1. Enable a list, client names separated by comma: `netty, okhttp`
 
-### Service version environment variable
+* **Service version environment variable**
+
 The allowed values for environment variable is what `getValue` returned from ServiceVersion of each clients.
 E.g. App configuration.
 ```
@@ -42,7 +43,7 @@ set AZURE_APPCONFIG_TEST_SERVICE_VERSIONS = "1.0"
 | KeyVault Keys  | `AZURE_KEYVAULT_TEST_KEYS_SERVICE_VERSIONS`| 
 | KeyVault Cryptography | `AZURE_KEYVAULT_TEST_CRYPTOGRAPHY_SERVICE_VERSIONS`|
 | KeyValue Certificates  | `AZURE_KEYVAULT_TEST_CERTIFICATE_SERVICE_VERSIONS` |
-| KeyVault Secrets | Netty  | `AZURE_KEYVAULT_TEST_SECRETS_SERVICE_VERSIONS`| 
+| KeyVault Secrets | `AZURE_KEYVAULT_TEST_SECRETS_SERVICE_VERSIONS`| 
 | To be continued..  | | 
 
 ## Steps to enable to parameterzied test
