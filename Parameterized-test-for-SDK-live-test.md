@@ -26,7 +26,7 @@ AZURE_TEST_HTTP_CLIENTS
 Allowed values (case insensitive):
 1. Enable all clients: `all`
 1. Enable one client only (Use partial identifier on client class name): 
-`netty`(NettyAsyncHttpClien) or `okhttp` (OkHttpAsyncHttpClient)
+`netty`(NettyAsyncHttpClient) or `okhttp` (OkHttpAsyncHttpClient)
 1. Enable a list, client names separated by comma: `netty, okhttp`
 
 * **Service version environment variable**
