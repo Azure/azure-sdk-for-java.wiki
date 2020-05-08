@@ -6,7 +6,7 @@ Azure SDK uses SPI for Http clients which allows user to choose the library to u
 
 For tests enable parameterized test, here is what current pipeline is working.
 
-|   | HTTP client  | Service Version Env Name  |  
+|   | HTTP client  | Service Version |  
 |---|---|---|
 | Linux (8)  | Netty  | Latest  | 
 | MacOS(8)  | Okhttp| Latest  | 
@@ -37,7 +37,7 @@ E.g. App configuration.
 set AZURE_APPCONFIG_TEST_SERVICE_VERSIONS = "1.0"
 ```
 
-|   | Service Version  |  
+|   | Service Version Env name  |  
 |---|---|
 | AppConfig  | `AZURE_APPCONFIG_TEST_SERVICE_VERSIONS` | 
 | KeyVault Keys  | `AZURE_KEYVAULT_TEST_KEYS_SERVICE_VERSIONS`| 
@@ -95,7 +95,9 @@ e.g. [Code example](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/
     }
 
 ```
+
 1. Change the test annotations
+
 Change the annotation and test method signature.
 e.g. [Code example](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/appconfiguration/azure-data-appconfiguration/src/test/java/com/azure/data/appconfiguration/ConfigurationClientTest.java#L85)
 ```
@@ -103,7 +105,9 @@ e.g. [Code example](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/
     @MethodSource("{classpath}#getTestParameters")
     public void testYourAPI(HttpClient httpClient, ConfigurationServiceVersion serviceVersion)
 ```
-1. Build your client in every test method using the `httpClient` and `serviceVersion` returned from `getTestParamters`.
+
+1. Build your client in every test method using the `httpClient` and `serviceVersion` returned from `getTestParamters`
+
 e.g. [Code example](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/appconfiguration/azure-data-appconfiguration/src/test/java/com/azure/data/appconfiguration/ConfigurationClientTest.java#L88)
 ```
     private {SomeClient} getSomeClient(HttpClient httpClient, {ClientServiceVersion} serviceVersion) {
