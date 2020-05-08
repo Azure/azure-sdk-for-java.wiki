@@ -6,7 +6,7 @@ Azure SDK uses SPI for Http clients which allows user to choose the library to u
 
 For tests enable parameterized test, here is what current pipeline is working.
 
-|   | HTTP client  | Service Version  |  
+|   | HTTP client  | Service Version Env Name  |  
 |---|---|---|
 | Linux (8)  | Netty  | Latest  | 
 | MacOS(8)  | Okhttp| Latest  | 
