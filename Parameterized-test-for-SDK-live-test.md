@@ -15,7 +15,9 @@ For tests enable parameterized test, here is what current pipeline is working.
 | MacOS(11)  | Netty  | Latest  | 
 | Windows(11)  | Okhttp| Latest  | 
 
-If individual test want to test some other values other than the table. here lists the variable you can set.
+If any client libraries want to test some other values other than the table, we can setup a separate pipeline on running specific case. 
+
+Here lists the variables can be set on new pipeline.
 
 ### HTTP clients environment variable
 ```
