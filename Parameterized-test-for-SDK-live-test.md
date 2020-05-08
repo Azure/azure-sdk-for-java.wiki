@@ -80,7 +80,8 @@ e.g. [Code example](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/
             });
         return argumentsList.stream();
     }
-    // Service version filter class
+
+    // Helper method to filter service version
 `   private static boolean shouldServiceVersionBeTested({ClientServiceVersion} serviceVersion) {
         if (CoreUtils.isNullOrEmpty(SERVICE_VERSION_FROM_ENV)) {
             return {ClientServiceVersion}.getLatest().equals(serviceVersion);
