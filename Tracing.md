@@ -8,13 +8,13 @@ To enable tracing for the client libraries, the user will have to add `azure-cor
 <dependency>
   <groupId>com.azure</groupId>
   <artifactId>azure-core-tracing-opentelemetry</artifactId>
-  <version>1.0.0-beta.2</version>
+  <version>1.0.0-beta.4</version>
 </dependency>
 
 <dependency>
   <groupId>io.opentelemetry</groupId>
   <artifactId>opentelemetry-sdk</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 ### Customizing Tracer spans:
