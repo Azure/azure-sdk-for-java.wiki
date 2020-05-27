@@ -25,11 +25,11 @@ For more information related to log4j, please refer [here](http://logging.apache
 **Adding maven dependencies**
 
 ```
-<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl -->
+<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
 <dependency>
-    <groupId>org.apache.logging.log4j</groupId>
-    <artifactId>log4j-slf4j-impl</artifactId>
-    <version>[2.0,)</version>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-log4j12</artifactId>
+    <version>[1.0,)</version>
 </dependency>
 ```
 
@@ -83,14 +83,12 @@ For more information related to log4j2, please refer [here](https://logging.apac
 **Adding maven dependencies**
 
 ```
-
-<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
+<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl -->
 <dependency>
-    <groupId>org.slf4j</groupId>
-    <artifactId>slf4j-log4j12</artifactId>
-    <version>[1.0,)</version>
+    <groupId>org.apache.logging.log4j</groupId>
+    <artifactId>log4j-slf4j-impl</artifactId>
+    <version>[2.0,)</version>
 </dependency>
-
 ```
 
 **Using property file**
