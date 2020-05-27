@@ -29,7 +29,7 @@ For more information related to log4j, please refer [here](http://logging.apache
 <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-log4j12</artifactId>
-    <version>[1.0,)</version>
+    <version>[1.0,)</version> <!-- Version number 1.0 and above -->
 </dependency>
 ```
 
@@ -87,7 +87,7 @@ For more information related to log4j2, please refer [here](https://logging.apac
 <dependency>
     <groupId>org.apache.logging.log4j</groupId>
     <artifactId>log4j-slf4j-impl</artifactId>
-    <version>[2.0,)</version>
+    <version>[2.0,)</version> <!-- Version number 2.0 and above -->
 </dependency>
 ```
 
@@ -140,14 +140,14 @@ To enable logback logging in config file, create a file called `logback.xml` und
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-core</artifactId>
-    <version>[0.2.5)</version>
+    <version>[0.2.5,)</version> <!-- Version number 0.2.5 and above -->
 </dependency>
 
 <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
 <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-api</artifactId>
-    <version>[1.1.0,)</version>
+    <version>[1.1.0,)</version> <!-- Version number 1.1.0 and above -->
 </dependency>
 
 ```
