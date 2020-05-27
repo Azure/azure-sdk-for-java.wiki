@@ -18,9 +18,9 @@ Logging, as already stated, uses SLF4J, but there is a fall-back, default logger
 
 ## Configuration Examples
 
-### Configuring log4j/log4j2 in a config file
+### Configuring log4j in a config file
 
-For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
+For more information related to log4j, please refer [here](http://logging.apache.org/log4j/1.2/).
 
 **Adding maven dependencies**
 
@@ -31,19 +31,11 @@ For more information related to log4j/log4j2, please refer [here](https://loggin
     <artifactId>log4j-slf4j-impl</artifactId>
     <version>[2.0,)</version>
 </dependency>
-
-<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
-<dependency>
-    <groupId>org.slf4j</groupId>
-    <artifactId>slf4j-log4j12</artifactId>
-    <version>[1.0,)</version>
-</dependency>
-
 ```
 
 **Using property file**
 
-Usually, to enable log4j/log4j2 in property file, you can create `log4j.properties`/`log4j2.properties` under `./src/main/resource` directory of your project.
+Usually, to enable log4j in property file, you can create `log4j.properties` under `./src/main/resource` directory of your project.
 
 Log4j example:
 
@@ -55,20 +47,9 @@ log4j.appender.A1.layout.ConversionPattern=%m%n
 log4j.logger.com.azure.core=ERROR
 ```
 
-Log4j2 example:
-
-```properties
-appender.console.type = Console
-appender.console.name = LogToConsole
-appender.console.layout.type = PatternLayout
-appender.console.layout.pattern = %msg%n
-logger.app.name=com.azure.core
-logger.app.level=ERROR
-```
-
 **Using xml**
 
-Usually, to enable log4j/log4j2 in property file, you can create `log4j.xml`/`log4j2.xml` under `./src/main/resource` directory of your project.
+Usually, to enable log4j in property file, you can create `log4j.xml` under `./src/main/resource` directory of your project.
 
 log4j example:
 
@@ -95,7 +76,41 @@ log4j example:
 </log4j:configuration>
 ```
 
-log4j2 example:
+### Configuring log4j2 in a config file
+
+For more information related to log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
+
+**Adding maven dependencies**
+
+```
+
+<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-log4j12</artifactId>
+    <version>[1.0,)</version>
+</dependency>
+
+```
+
+**Using property file**
+
+Usually, to enable log4j2 in property file, you can create `log4j2.properties` under `./src/main/resource` directory of your project.
+
+Log4j2 example:
+
+```properties
+appender.console.type = Console
+appender.console.name = LogToConsole
+appender.console.layout.type = PatternLayout
+appender.console.layout.pattern = %msg%n
+logger.app.name=com.azure.core
+logger.app.level=ERROR
+```
+
+**Using xml**
+
+Usually, to enable log4j2 in property file, you can create `log4j2.xml` under `./src/main/resource` directory of your project.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
