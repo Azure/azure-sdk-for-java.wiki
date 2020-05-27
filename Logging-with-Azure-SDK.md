@@ -22,6 +22,25 @@ Logging, as already stated, uses SLF4J, but there is a fall-back, default logger
 
 For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
 
+**Maven dependencies**
+
+```
+<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl -->
+<dependency>
+    <groupId>org.apache.logging.log4j</groupId>
+    <artifactId>log4j-slf4j-impl</artifactId>
+    <version>[2.0,)</version>
+</dependency>
+
+<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12 -->
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-log4j12</artifactId>
+    <version>[1.0,)</version>
+</dependency>
+
+```
+
 **Using property file**
 
 Usually, to enable log4j/log4j2 in property file, you can create `log4j.properties`/`log4j2.properties` under `./src/main/resource` directory of your project.
@@ -100,6 +119,25 @@ log4j2 example:
 
 ### Configuring logback in a config file
 To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project. For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
+
+**Maven dependencies**
+
+```
+<!-- https://mvnrepository.com/artifact/ch.qos.logback/logback-core -->
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-core</artifactId>
+    <version>[0.2.5)</version>
+</dependency>
+
+<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-api</artifactId>
+    <version>[1.1.0,)</version>
+</dependency>
+
+```
 
 ```xml
 <configuration>
