@@ -18,7 +18,7 @@ Logging, as already stated, uses SLF4J, but there is a fall-back, default logger
 
 ## Configuration Examples
 
-### Configuring log4j in a config file
+### Use log4j logging framework
 
 For more information related to log4j, please refer [here](http://logging.apache.org/log4j/1.2/).
 
@@ -76,7 +76,7 @@ log4j example:
 </log4j:configuration>
 ```
 
-### Configuring log4j2 in a config file
+### Use log4j2 logging framework
 
 For more information related to log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
 
@@ -132,7 +132,7 @@ Usually, to enable log4j2 in property file, you can create `log4j2.xml` under `.
 </Configuration>
 ```
 
-### Configuring logback in a config file
+### Use logback logging framework
 To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project. For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
 
 **Adding maven dependencies**
@@ -170,7 +170,7 @@ To enable logback logging in config file, create a file called `logback.xml` und
 </configuration>
 ```
 
-### Configuring logback in a Spring Boot application
+### Use logback loggin framework in a Spring Boot application
 
 [Logback](https://logback.qos.ch/manual/introduction.html) is one of the popular logging frameworks.
  To enable logback logging, create a file called `logback.xml` under `./src/main/resources` directory of your project.
