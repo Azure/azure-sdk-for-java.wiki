@@ -22,7 +22,7 @@ Logging, as already stated, uses SLF4J, but there is a fall-back, default logger
 
 For more information related to log4j/log4j2, please refer [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
 
-**Maven dependencies**
+**Adding maven dependencies**
 
 ```
 <!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl -->
@@ -120,7 +120,7 @@ log4j2 example:
 ### Configuring logback in a config file
 To enable logback logging in config file, create a file called `logback.xml` under `./src/main/resources` directory of your project. For more information relate to logback, please refer [here](http://logback.qos.ch/manual/configuration.html)
 
-**Maven dependencies**
+**Adding maven dependencies**
 
 ```
 <!-- https://mvnrepository.com/artifact/ch.qos.logback/logback-core -->
