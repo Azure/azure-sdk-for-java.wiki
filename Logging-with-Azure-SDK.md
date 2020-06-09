@@ -164,19 +164,12 @@ To enable logback logging in config file, create a file called `logback.xml` und
 </configuration>
 ```
 
-### Use logback loggin framework in a Spring Boot application
+### Use logback logging framework in a Spring Boot application
 
 [Logback](https://logback.qos.ch/manual/introduction.html) is one of the popular logging frameworks.
- To enable logback logging, create a file called `logback.xml` under `./src/main/resources` directory of your project.
- This file will contain the logging configurations to customize your logging needs. More information 
- on configuring `logback.xml` can be found [here](https://logback.qos.ch/manual/configuration.html). 
- Create another file called `application.properties` under the same directory `./src/main/resources`.
- Spring looks at this file for various configurations including logging. You can configure your application to read logback configurations from any file. So, this is where you will link your `logback.xml` to 
- your spring application. Add the following line to do so:
-
-```properties
-logging.config=classpath:logback.xml
-```
+To enable logback logging, create a file called `logback.xml` under `./src/main/resources` directory of your project.
+This file will contain the logging configurations to customize your logging needs. More information 
+on configuring `logback.xml` can be found [here](https://logback.qos.ch/manual/configuration.html). 
 
 A simple logback configuration to log to console can be configured as follows:
 
@@ -196,6 +189,13 @@ A simple logback configuration to log to console can be configured as follows:
     <appender-ref ref="Console" />
   </root>
 </configuration>
+```
+
+Spring looks at this file for various configurations including logging. You can configure your application to read logback configurations from any file. So, this is where you will link your `logback.xml` to your spring application. Add the following line to do so:
+
+Create another file called `application.properties` under the same directory `./src/main/resources`.
+```properties
+logging.config=classpath:logback.xml
 ```
 
 To configure logging to a file which is rolled over after each hour and archived in gzip format:
