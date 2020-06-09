@@ -16,6 +16,14 @@ Logging, as already stated, uses SLF4J, but there is a fall-back, default logger
 | WARNING                | "warn", "warning"                       |  
 | ERROR                  | "err", "error"                          |
 
+## Use `ClientLogger` for logging information.
+
+Here is the code to use `ClientLogger`
+```
+   ClientLogger logger = new ClientLogger("$ClassName"); // Use the string of class name or the class type.
+   logger.info("I am info");
+```
+
 ## Configuration Examples
 
 ### Use log4j logging framework
