@@ -12,8 +12,27 @@ mvn install -f eng/code-quality-reports/pom.xml
 
 ### Building and Testing
 
-Instructions for how to build and tests the client libraries or a specific client library is found here.
-https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#developer-guide
+To build all the libraries, run the following command
+
+```shell
+mvn install -f pom.xml -Dgpg.skip -Drevapi.skip -DskipTests
+```
+
+To build the new wave of track 2 libraries only, run the following command
+
+```shell
+mvn install -f pom.xml -Dgpg.skip -Drevapi.skip -DskipTests -pl com.azure:jacoco-test-coverage -am
+```
+
+To build the libraries for a specific service, run the following command
+```shell
+mvn install -f sdk/<servicename>/pom.xml  -Dgpg.skip -Drevapi.skip -DskipTests
+```
+
+For example, to build `appconfiguration` client library run the following command
+```shell
+mvn install -f sdk/appconfiguration/pom.xml -Dgpg.skip -Drevapi.skip -DskipTests
+```
 
 ### Testing for SpotBugs and CheckStyle issues
 SpotBugs and CheckStyle are configured to break the build if there are any issues discovered by them. It is therefore strongly recommended to run the following maven goals locally before submitting a pull request:
