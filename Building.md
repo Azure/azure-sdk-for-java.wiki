@@ -34,6 +34,8 @@ For example, to build `appconfiguration` client library run the following comman
 mvn install -f sdk/appconfiguration/pom.xml -Dgpg.skip -Drevapi.skip -DskipTests
 ```
 
+To run unit tests, simply remove `-DskipTests` option from above commands.
+
 ### Testing for SpotBugs and CheckStyle issues
 SpotBugs and CheckStyle are configured to break the build if there are any issues discovered by them. It is therefore strongly recommended to run the following maven goals locally before submitting a pull request:
 
