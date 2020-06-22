@@ -38,6 +38,7 @@ This section contains guidance for people *building* the Azure Java SDK:
 * [[Adding a Module]]
 * [[Building|Building]]
 * [[Writing Performance Tests]]
+* [[Working with AutoRest]]
 * [[Deprecation|Deprecation]]
 * [[Supporting long running operations in a client library]]
 * [[Performance benchmarks]]
