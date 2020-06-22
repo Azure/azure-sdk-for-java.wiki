@@ -1,3 +1,4 @@
+## Performance Test Setup Instructions
 Follow the steps below to set up a performance test harness for your library:
 
 1. Create a maven module under `sdk/<service>/azure-<service>-perf/` (if one doesn't exist)
@@ -162,6 +163,6 @@ For Reference, look at Storage Performance Tests setup structure [here](https://
 
 
 ### Specifying Custom Options
-The `PerfStressOptions` comes with default options bundle applicable to any generic performance test. If there is a need to provide custom options to the performance test then a custom options class needs to be created extending `PerfStressOptions` and then should be referenced in the performance test class setup above.
+The `PerfStressOptions` class in the performance framework comes with default options bundle applicable to any generic performance test. If there is a need to provide custom options to the performance test then a custom options class needs to be created extending `PerfStressOptions` and then it should be referenced in the performance test class setup above.
 
 ![](https://github.com/g2vinay/KVSpec/blob/master/PerfOptions.png)
