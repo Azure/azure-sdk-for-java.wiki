@@ -35,6 +35,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 
 This section contains guidance for people *building* the Azure Java SDK:
 
+* [[Getting Started Guidance]]
 * [[Adding a Module]]
 * [[Building|Building]]
 * [[Writing Performance Tests]]
