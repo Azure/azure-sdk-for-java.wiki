@@ -1,4 +1,4 @@
-This document provides recommendations and guidance to accelerate the development of Aure client libraries for Java. On top of this document, there is considerably more guidancce available at the following three places:
+This document provides recommendations and guidance to accelerate the development of Aure client libraries for Java. On top of this document, there is considerably more guidance available at the following three places:
 
 * [Java Guidelines](https://azure.github.io/azure-sdk/java_introduction.html)
 * [Azure SDK for Java Wiki](https://github.com/Azure/azure-sdk-for-java/wiki)
