@@ -54,7 +54,7 @@ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http:/
             <archive>
               <manifest>
                 <mainClass>
-                  com.azure.<service>.<sub-service>.<your-main-class-from-step-3>
+                  com.azure.<service>.<sub-service>.<your-main-class-from-step-1-below>
                 </mainClass>
               </manifest>
             </archive>
@@ -70,7 +70,7 @@ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http:/
 </project>
 ```
 
-1. **Main Class**: The project's main class should follow the following structure:
+3. **Main Class**: The project's main class should follow the following structure:
 
 ```xml
 /**
@@ -100,7 +100,7 @@ public class App {
 }
 ```
 
-3. Performance Test Class Structure:
+4. Performance Test Class Structure:
 Create your performance Test classes under the `com.azure.<service>.<sub-package>.perf` package.
 
 Create abstract test classes for doing client setup and clean up that is shared across all performance test classes.
@@ -124,6 +124,9 @@ public abstract class ServiceTest<TOptions extends PerfStressOptions> extends Pe
 Here is the sample structure of Performance Test class:
 
 ```java
+// The Options class specifies the options bundle which can be passed via command-line arguments. 
+// The default options class PerfStressOptions is available in the framework. 
+// To provide any custom options bundle. Create your options class extending from PerfStressOptions and specify it // below.
 public class <API-NAME>Test extends ServiceTest<{OptionsClass}> {
     public <API-NAME>Test({OptionsClass} options) {
         super(options);
@@ -156,3 +159,9 @@ public class <API-NAME>Test extends ServiceTest<{OptionsClass}> {
 ```
 
 For Reference, look at Storage Performance Tests setup structure [here](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/storage/azure-storage-perf).
+
+
+### Specifying Custom Options
+The `PerfStressOptions` comes with default options bundle applicable to any generic performance test. If there is a need to provide custom options to the performance test then a custom options class needs to be created extending `PerfStressOptions` and then should be referenced in the performance test class setup above.
+
+![](https://github.com/g2vinay/KVSpec/blob/master/PerfOptions.png)
