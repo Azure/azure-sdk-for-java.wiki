@@ -15,8 +15,15 @@ mvn clean package -Dlocal
 4. Run `npm install -g autorest`.
 5. Run AutoRest commands like this:
 
+To generate code from a local README file:
 ```sh
 autorest --java --use=C:\work\autorest.java\ C:\swagger\updated\Blob\readme.md --output-folder=C:\work\azure-sdk-for-java\storage\client\ --namespace=com.azure.storage.blob --sync-methods=none --generate-client-interfaces=false --enable-xml --required-parameter-client-methods
+```
+
+To generate code from a json swagger spec accessed from a URL:
+
+```sh
+autorest --java --use:./ --input-file=https://raw.githubusercontent.com/Azure/azure-rest-api-specs/master/specification/search/data-plane/Azure.Search/preview/2019-05-06-preview/searchservice.json --namespace=com.azure.search.service --output-folder=generated-code --sync-methods=all --client-side-validations=true --add-context-parameter=true --context-client-method-parameter=true 
 ```
 
 Notes:
