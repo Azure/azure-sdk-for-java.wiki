@@ -2,8 +2,15 @@ AutoRest is the name of the tool we use to generate the communication layer that
 
 Getting started with AutoRest is as simple as following these steps:
 
-1. Fork and clone [this GitHub repo]( https://github.com/Azure/autorest.java) and switch to the "v4" branch.
-2. Run `git submodule update --init --recursive` to get azure-common.
+1. Fork and clone [this GitHub repo](https://github.com/Azure/autorest.java) and switch to the "v4" branch.
+```sh
+git clone https://github.com/Azure/autorest.java.git
+git checkout v4
+```
+2. Build the package using Maven
+```sh
+mvn clean package -Dlocal
+```
 3. Run `npm install`. You need v10 version of Node.JS installed.
 4. Run `npm install -g autorest`.
 5. Run AutoRest commands like this:
