@@ -67,5 +67,5 @@ Example: Eventhubs - Needs storage packages to be released first
 For such releases, make sure to follow the branching strategy mentioned [here](https://teams.microsoft.com/l/message/19:5e673e41085f4a7eaaf20823b85b2b53@thread.skype/1594361927924?tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47&groupId=3e17dcb0-4257-4a30-b843-77f47f1d4121&parentMessageId=1594361927924&teamName=Azure%20SDK&channelName=Language%20-%20Java&createdTime=1594361927924) for easier release.
 
 These are the libraries that have GA and feature/beta releases happening in the same release cycle. In these cases, the release for GA libraries should still follow the above 1-4 release ordering strategy and should be released first. 
-And the beta releases should take place after all the other releases have completed with the latest master dependencies correctly pulled in. All such beta releases will still have to follow the release ordering of 1-4 for resolving library dependencies.
+And the beta releases should take place after all the other monthly releases have completed. These beta/feature branches should have the latest master dependencies correctly pulled in. All such beta releases will still have to follow the release ordering of 1-4 for resolving library dependencies.
 
