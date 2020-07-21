@@ -13,7 +13,7 @@ Being by adding a new directory in the directory group for the module, such as `
 After the directory has been added there are a few required files that must be added, they are the following:
 
 - `CHANGELOG.md` that follows the [changelog guideline](https://github.com/Azure/azure-sdk/blob/master/docs/policies/releases.md#changelog-guidance).
-- `pom.xml` that uses `pom.client.xml` as its parent POM.
+- `pom.xml` that uses `sdk/parents/azure-client-sdk-parent/pom.xml` as its parent POM.
 - `README.md` that uses the [README template](https://github.com/Azure/azure-sdk/blob/master/docs/policies/README-TEMPLATE.md).
 - `src` directory containing the Java code for the module.
 
