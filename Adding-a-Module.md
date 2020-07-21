@@ -23,11 +23,11 @@ Failing to follow the `CHANGELOG` or `README` specifications may result in PR va
 
 ### Parent POM Changes
 
-[pom.client.xml](https://github.com/Azure/azure-sdk-for-java/blob/master/pom.client.xml) serves as a parent POM to all client modules in the repository. Changes made to this file will be the same when adding a new module to an existing group or creating a new group.
+Parent pom in [`sdk/parents/azure-client-sdk-parent`](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/parents/azure-client-sdk-parent/pom.xml) serves as a parent POM to all client modules in the repository. Changes made to this file will be the same when adding a new module to an existing group or creating a new group.
 
 #### Adding to modules configuration
 
-Begin by adding your new modules into the `modules` configuration section, this should be added based on the alphabetical sorting of your new module. This will ensure that your module is loaded when the `pom.client.xml` project is opened in IDEs such as IntelliJ and that is it built during aggregate Maven lifecycle steps.
+Begin by adding your new modules into the `modules` configuration section of the `pom.xml` found in the root of the repository, this should be added based on the alphabetical sorting of your new module. This will ensure that your module is loaded when the `pom.xml` project is opened in IDEs such as IntelliJ and that is it built during aggregate Maven lifecycle steps.
 
 ```xml
 <modules>
