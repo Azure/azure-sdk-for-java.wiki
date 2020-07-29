@@ -4,6 +4,7 @@
 * [I'm getting a NoSuchMethodError or NoClassDefFoundError](#dependency-conflict)
 * [Creating shaded Jars to avoid dependency conflicts](#shaded-jars)
 * [How to manage dependencies of my application running on Azure Data Bricks?](#application-dependencies-adb)
+* [My app uses Java's Security Manager and I have granted it all Permissions, yet it tells me it doesn't have the permission to do something](#security-manager-conflicts)
 
 ### <a name="async-block"></a>My app uses the async client libraries, but it never seems to get any results?
 
@@ -86,3 +87,64 @@ Follow the steps below to upload these libraries into Azure Data Bricks:
 
 Jackson is the known conflict at the time of writing this. If you run into more conflicts (`NoSuchMethodError`/`NoClassDefFoundError` exceptions) then follow the sample relocation approach outlined above for other conflicting dependencies.
 
+***
+
+### <a name="security-manager-conflicts"></a>My app uses Java's Security Manager and I have granted it all Permissions, yet it tells me it doesn't have the permission to do something
+
+This is probably related to how **Java’s common thread pool** (`ForkJoinPool`) and **Security Manager** interact. In short, the library the Azure SDKs use for authentication ([MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java)) requests for an access token asynchronously using the `CompletableFuture` class, which in turn uses a thread provided by the common pool. Threads from this pool by default have no `Permissions` enabled and errors will be raised when using them to run tasks that require any `Permission`. You can find more on this [here](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html) and [here](https://stackoverflow.com/a/31052486).
+
+There are a few workarounds for this problem:
+
+1. Probably the simplest one is to use a different thread pool and providing it to the `CredentialBuilder`. This is currently only possible on version `1.1.0` of `azure-identity` and onwards. Here is some sample code demonstrating this approach:
+
+    ```java
+    ExecutorService executorService = Executors.newCachedThreadPool(); // Get a non-default thread pool.  
+
+    try {  
+        final ClientSecretCredential clientSecretCredential = new ClientSecretCredentialBuilder()  
+            .clientId("<client-ID>")  
+            .clientSecret("<client-secret>")  
+            .tenantId("<tenant-ID>")  
+            .executorService(executorService) // ExecutorService explicitly given to CredentialBuilder.  
+            .build();  
+
+        // Build a client(s) that uses the Credential object created above.  
+        final SecretClient secretClient = new SecretClientBuilder()  
+            .vaultUrl("<your-kay-vault-URI>")  
+            .credential(clientSecretCredential)  
+            .buildClient();  
+
+        // Execute all desired operations.  
+        final KeyVaultSecret secret = secretClient.getSecret("<secret-name>");  
+
+        System.out.printf("Retrieved secret with name \"%s\" and value \"%s\"\n", secret.getName(),  
+            secret.getValue());  
+    } finally {  
+        // This block will be reached after the above code is executed or if an uncaught exception is raised.  
+
+        // It is important to shut down the ExecutorService after it is no longer required (i.e. once the client(s)  
+        // using the Credential object with the ExecutorService will not be used any longer).  
+
+        // Use the following if it is possible there are still operations that require authentication running  
+        // asynchronously. Otherwise, it is safe to use the alternative "executorService.shutdownNow();"  
+        executorService.shutdown();  
+    }
+	```
+
+2. A different approach is to use a custom Fork/Join thread factory:
+
+    ```java
+    public static class MyForkJoinWorkerThreadFactory implements ForkJoinPool.ForkJoinWorkerThreadFactory {
+        public final ForkJoinWorkerThread newThread(ForkJoinPool pool) {
+            return new ForkJoinWorkerThread(pool) {};
+        }
+    }
+    ```
+
+    and have the Fork/Join framework use it for the common pool by adding the following program argument:
+
+    ```shell
+    -Djava.util.concurrent.ForkJoinPool.common.threadFactory=MyForkJoinWorkerThreadFactory
+    ```
+
+    The behavior of `MyForkJoinWorkerThreadFactory` is equivalent to that of [`ForkJoinPool.defaultForkJoinWorkerThreadFactory`](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html#defaultForkJoinWorkerThreadFactory) and it can be further customized.
