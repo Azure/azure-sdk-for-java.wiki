@@ -166,3 +166,10 @@ For Reference, look at Storage Performance Tests setup structure [here](https://
 The `PerfStressOptions` class in the performance framework comes with default options bundle applicable to any generic performance test. If there is a need to provide custom options to the performance test then a custom options class needs to be created extending `PerfStressOptions` and then it should be referenced in the performance test class setup above.
 
 ![](https://github.com/g2vinay/KVSpec/blob/master/PerfOptions.png)
+
+
+## Executing the performance test.
+1. Compile the performance project into a standalone jar.
+   `mvn clean package -f <path-to-perf-project-pom>`
+
+2. Execute the perf test: `java -jar <path-to-packaged-jar-with-dependencies-from-step-1> <options-for-the-test>`
