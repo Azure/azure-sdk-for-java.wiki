@@ -1,13 +1,35 @@
-This repo supports both Spring Boot 2.1.x and 2.2.x. We put them under different folders now. 
-
-## Version mapping between Azure Spring Boot and Spring Boot
-
-| Folder           | Azure Spring Boot Release Version| Azure Spring Boot Snapshot Version| Spring Boot Version    | 
-| :--------------: | :------------------------------: | :-------------------------------: | :--------------------: | 
-| sdk/spring       | 2.2.x                            | 2.2.x-beta.x                      | 2.2.x.RELEASE          | 
-| sdk/spring-2.1.x | 2.1.x                            | 2.1.x-beta.x                      | 2.1.x.RELEASE          | 
+Azure Spring Boot now actively supports both Spring Boot 2.2.x and 2.3.x. 
 
 ## Dependency BOM
-We're trying a new version schema which makes our starters to support both Spring Boot version 2.1.x and 2.2.x. Instead, we use Azure Spring Boot BOM to manage the dependency of starters.
+The recommended way to include Azure Spring Boot dependencies into your project is using the BOM. Adding this section into your project pom file:
 
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.microsoft.azure</groupId>
+            <artifactId>azure-spring-boot-bom</artifactId>
+            <version>${azure-spring-boot-bom-version}/version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+
+## Version schema in [azure-spring-boot](https://github.com/microsoft/azure-spring-boot) repo
+Before we migrated to this repo, we use branches to separate the Spring Boot version for the Azure Spring Boot starters. 
+
+| Azure Spring Boot Release Version| Azure Spring Boot Snapshot Version| Spring Boot Version    | GitHub branch
+| :------------------------------: | :-------------------------------: | :--------------------: |:--------------------: 
+| 2.1.x                            | 2.1.x-SNAPSHOT                    | 2.1.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.1.x)
+| 2.2.x                            | 2.2.x-SNAPSHO                     | 2.2.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.2.x)
+| 2.3.x                            | 2.3.x-SNAPSHOT                    | 2.3.x.RELEASE          | [2.3.x](https://github.com/microsoft/azure-spring-boot/tree/2.3.x)
+
+You could find all of our releases before our migration here https://github.com/microsoft/azure-spring-boot/releases.
+
+## New version schema (TODO)
+
+Each starter follows such naming convention: azure-spring-boot-2-**_N_**-stater-xxx. 
 
