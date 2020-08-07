@@ -34,11 +34,11 @@ Use the [Azure CLI][azure_cli] snippet below to create/get client secret credent
 ## Enable applications for device code flow
 In order to authenticate a user through device code flow, you need to go to Azure Active Directory on Azure Portal and find you app registration and enable the following 2 configurations:
 
-![device code enable](./images/devicecode-enable.png)
+![device code enable](./media/devicecode-enable.png)
 
 This will let the application authenticate, but the application still doesn't have permission to log you into Active Directory, or access resources on your behalf. Open API Permissions, and enable Microsoft Graph, and the resources you want to access, e.g., Azure Service Management, Key Vault, etc:
 
-![device code permissions](./images/devicecode-permissions.png)
+![device code permissions](./media/devicecode-permissions.png)
 
 Note that you also need to be the admin of your tenant to grant consent to your application when you login for the first time. Also note after 2018 your Active Directory may require your application to be multi-tenant. Select "Accounts in any organizational directory" under Authentication panel (where you enabled Device Code) to make your application a multi-tenant app.
 
@@ -47,7 +47,7 @@ You need to register an application in Azure Active Directory with permissions t
 
 You may notice in `InteractiveBrowserCredentialBuilder`, a port number is required, and you need to add the redirect URL on this page too:
 
-![interactive redirect uri](./images/interactive-redirecturi.png)
+![interactive redirect uri](./media/interactive-redirecturi.png)
 
 In this case, the port number is 8765.
 
@@ -59,7 +59,7 @@ You will need to have Visual Studio 2019 installed. Login to Visual Studio with 
 
 Open your Visual Studio account settings and you can see the list of accounts with cached tokens in the red rectangle below. Note the Personalization Account is not related to this token cache. You can delete all info and tokens of this account in the token cache by removing the account here and closing the Visual Studio window.
 
-![vs2019 account settings](./images/vs2019-account-settings.png)
+![vs2019 account settings](./media/vs2019-account-settings.png)
 
 If you have multiple accounts listed here, you must specify the `AZURE_USERNAME` environment variable to the email of the account you'd like to use for all the authentications.
 
@@ -102,20 +102,20 @@ In your IntelliJ window, open File -> Settings -> Plugins. Search “Azure Toolk
 
 Now you should be able to find a new menu item Tools -> Azure -> Azure Sign In…
 
-![intellij sign in](./images/intellij-sign-in.png)
+![intellij sign in](./media/intellij-sign-in.png)
 
 Device Login will help you login as a user account. Follow the instructions to login on the login.microsoftonline.com website with the device code. IntelliJ will prompt you to select your subscriptions. Please select the 
 
 On Windows, you will also need the KeePass database path to read IntelliJ credentials. You can find the path in IntelliJ settings under File -> Settings -> Appearance & Behavior -> System Settings -> Passwords:
 
-![intellij keepass](./images/intellij-keepass.png)
+![intellij keepass](./media/intellij-keepass.png)
 
 ## Sign in Visual Studio Code Azure Extension for VisualStudioCodeCredential
 
 The Visual Studio Code authentication is handled by an integration with the Azure Account extension. To use, install the Azure Account extension, then use View->Command Palette to execute the “Azure: Sign In” command:
 
-![vscode sign in](./images/vscode-sign-in.png)
+![vscode sign in](./media/vscode-sign-in.png)
 
 This will open a browser that allows you to sign in to Azure. Once you have completed the login process, you can close the browser as directed. Running your application (either in the debugger or anywhere on the development machine) will use the credential from your sign-in.
 
-![vscode logged in](./images/vscode-logged-in.png)
+![vscode logged in](./media/vscode-logged-in.png)
