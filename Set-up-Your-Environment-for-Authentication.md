@@ -1,3 +1,14 @@
+## Table of contents
+ - [Configure `DefaultAzureCredential`](#configure--defaultazurecredential-)
+ - [Creating a Service Principal with the Azure CLI](#creating-a-service-principal-with-the-azure-cli)
+ - [Enable applications for device code flow](#enable-applications-for-device-code-flow)
+ - [Enable applications for interactive browser oauth 2 flow](#enable-applications-for-interactive-browser-oauth-2-flow)
+ - [Enable applications for oauth 2 auth code flow](#enable-applications-for-oauth-2-auth-code-flow)
+ - [Enable applications for shared token cache credential](#enable-applications-for-shared-token-cache-credential)
+ - [Sign in Azure CLI for AzureCliCredential](#sign-in-azure-cli-for-azureclicredential)
+ - [Sign in Azure Toolkit for IntelliJ for IntelliJCredential](#sign-in-azure-toolkit-for-intellij-for-intellijcredential)
+ - [Sign in Visual Studio Code Azure Extension for VisualStudioCodeCredential](#sign-in-visual-studio-code-azure-extension-for-visualstudiocodecredential)
+
 ## Configure `DefaultAzureCredential`
 
 `DefaultAzureCredential` supports a set of configurations through setters on the `DefaultAzureCredentialBuilder` or environment variables.
