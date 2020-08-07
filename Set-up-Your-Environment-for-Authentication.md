@@ -7,7 +7,7 @@
  - [Enable applications for shared token cache credential](#enable-applications-for-shared-token-cache-credential)
  - [Sign in Azure CLI for AzureCliCredential](#sign-in-azure-cli-for-azureclicredential)
  - [Sign in Azure Toolkit for IntelliJ for IntelliJCredential](#sign-in-azure-toolkit-for-intellij-for-intellijcredential)
- - [Sign in Visual Studio Code Azure Extension for VisualStudioCodeCredential](#sign-in-visual-studio-code-azure-extension-for-visualstudiocodecredential)
+ - [Sign in Visual Studio Code Azure Account Extension for VisualStudioCodeCredential](#sign-in-visual-studio-code-azure-account-extension-for-visualstudiocodecredential)
 
 ## Configure `DefaultAzureCredential`
 
@@ -121,9 +121,9 @@ On Windows, you will also need the KeePass database path to read IntelliJ creden
 
 ![intellij keepass](./media/intellij-keepass.png)
 
-## Sign in Visual Studio Code Azure Extension for VisualStudioCodeCredential
+## Sign in Visual Studio Code Azure Account Extension for VisualStudioCodeCredential
 
-The Visual Studio Code authentication is handled by an integration with the Azure Account extension. To use, install the Azure Account extension, then use View->Command Palette to execute the “Azure: Sign In” command:
+The Visual Studio Code authentication is handled by an integration with the [Azure Account extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.azure-account). To use, install the Azure Account extension, then use View->Command Palette to execute the “Azure: Sign In” command:
 
 ![vscode sign in](./media/vscode-sign-in.png)
 
