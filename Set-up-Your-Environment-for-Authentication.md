@@ -130,3 +130,15 @@ The Visual Studio Code authentication is handled by an integration with the [Azu
 This will open a browser that allows you to sign in to Azure. Once you have completed the login process, you can close the browser as directed. Running your application (either in the debugger or anywhere on the development machine) will use the credential from your sign-in.
 
 ![vscode logged in](./media/vscode-logged-in.png)
+
+<!-- LINKS -->
+[azure_cli]: https://docs.microsoft.com/cli/azure
+[azure_sub]: https://azure.microsoft.com/free/
+[source]: ./
+[aad_doc]: https://docs.microsoft.com/azure/active-directory/
+[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/
+[keys_client_library]: ../../keyvault/azure-security-keyvault-keys
+[secrets_client_library]: ../../keyvault/azure-security-keyvault-secrets
+[eventhubs_client_library]: ../../eventhubs/azure-messaging-eventhubs
+[azure_core_library]: ../../core
+[javadoc]: http://azure.github.io/azure-sdk-for-java

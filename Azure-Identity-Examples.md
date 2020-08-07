@@ -257,3 +257,15 @@ public void createChainedCredential() {
         .buildClient();
 }
 ```
+
+<!-- LINKS -->
+[azure_cli]: https://docs.microsoft.com/cli/azure
+[azure_sub]: https://azure.microsoft.com/free/
+[source]: ./
+[aad_doc]: https://docs.microsoft.com/azure/active-directory/
+[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/
+[keys_client_library]: ../../keyvault/azure-security-keyvault-keys
+[secrets_client_library]: ../../keyvault/azure-security-keyvault-secrets
+[eventhubs_client_library]: ../../eventhubs/azure-messaging-eventhubs
+[azure_core_library]: ../../core
+[javadoc]: http://azure.github.io/azure-sdk-for-java
