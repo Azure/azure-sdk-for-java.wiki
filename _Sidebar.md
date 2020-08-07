@@ -7,6 +7,8 @@
 * [[Logging|Logging-with-Azure-SDK]]
 * [[Exceptions]]
 * [[Identity and Authentication]]
+  * [[Set up Your Environment for Authentication]]
+  * [[Azure Identity Examples]]
 * [[Tracing]]
 * [[HTTP clients]]
 * [[Pagination and Iteration]]

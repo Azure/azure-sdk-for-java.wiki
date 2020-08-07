@@ -1,0 +1,259 @@
+## Table of contents
+  - [Authenticating with `DefaultAzureCredential`](#authenticating-with-defaultazurecredential)
+  - [Authenticating a service principal with a client secret](#authenticating-a-service-principal-with-a-client-secret)
+  - [Authenticating a user account with device code flow](#authenticating-a-user-account-with-device-code-flow)
+  - [Authenticating a user account with username and password](#authenticating-a-user-account-with-username-and-password)
+  - [Authenticating a user account interactively in the browser](#authenticating-a-user-account-interactively-in-the-browser)
+  - [Authenticating a user account with auth code flow](#authenticating-a-user-account-with-auth-code-flow)
+  - [Authenticating a user account with Azure CLI](#authenticating-a-user-account-with-azure-cli)
+  - [Authenticating a user account with IntelliJ IDEA](#authenticating-a-user-account-with-intellij-idea)
+  - [Authenticating a user account with Visual Studio Code](#authenticating-a-user-account-with-visual-studio-code)
+  - [Chaining credentials](#chaining-credentials)
+
+## Authenticating with `DefaultAzureCredential`
+This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `DefaultAzureCredential`. There's also [a compilable sample](../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste.
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L38-L50 -->
+```java
+/**
+ * The default credential first checks environment variables for configuration.
+ * If environment configuration is incomplete, it will try managed identity.
+ */
+public void createDefaultAzureCredential() {
+    DefaultAzureCredential defaultCredential = new DefaultAzureCredentialBuilder().build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(defaultCredential)
+        .buildClient();
+}
+```
+
+See more how to configure the `DefaultAzureCredential` on your workstation or Azure in [Configure DefaultAzureCredential](#configure-defaultazurecredential).
+
+## Authenticating a service principal with a client secret
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `ClientSecretCredential`. There's also [a compilable sample](../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste.
+
+See more about how to create a service principal and get these values in [Creating a Service Principal with the Azure CL](#creating-a-service-principal-with-the-azure-cli).
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L52-L67 -->
+```java
+/**
+ *  Authenticate with client secret.
+ */
+public void createClientSecretCredential() {
+    ClientSecretCredential clientSecretCredential = new ClientSecretCredentialBuilder()
+        .clientId("<YOUR_CLIENT_ID>")
+        .clientSecret("<YOUR_CLIENT_SECRET>")
+        .tenantId("<YOUR_TENANT_ID>")
+        .build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(clientSecretCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with device code flow
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `DeviceCodeCredential` on an IoT device. There's also [a compilable sample](../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste. 
+
+See more about how to configure an AAD application for device code flow in [Enable applications for device code flow](#enable-applications-for-device-code-flow)
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L69-L85 -->
+```java
+/**
+ * Authenticate with device code credential.
+ */
+public void createDeviceCodeCredential() {
+    DeviceCodeCredential deviceCodeCredential = new DeviceCodeCredentialBuilder()
+        .challengeConsumer(challenge -> {
+            // lets user know of the challenge
+            System.out.println(challenge.getMessage());
+        })
+        .build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(deviceCodeCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with username and password
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `UsernamePasswordCredential`. The user must **not** have Multi-factor auth turned on. There's also [a compilable sample](../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste. 
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L87-L102 -->
+```java
+/**
+ * Authenticate with username, password.
+ */
+public void createUserNamePasswordCredential() {
+    UsernamePasswordCredential usernamePasswordCredential = new UsernamePasswordCredentialBuilder()
+        .clientId("<YOUR_CLIENT_ID>")
+        .username("<YOUR_USERNAME>")
+        .password("<YOUR_PASSWORD>")
+        .build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(usernamePasswordCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account interactively in the browser
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `InteractiveBrowserCredential`. There's also [a compilable sample](../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste. 
+
+See more about how to configure an AAD application for interactive browser authentication and listen on a port locally in [Enable applications for interactive browser oauth 2 flow](#enable-applications-for-interactive-browser-oauth-2-flow)
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L190-L204 -->
+```java
+/**
+ * Authenticate interactively in the browser.
+ */
+public void createInteractiveBrowserCredential() {
+    InteractiveBrowserCredential interactiveBrowserCredential = new InteractiveBrowserCredentialBuilder()
+        .clientId("<YOUR CLIENT ID>")
+        .port(8765)
+        .build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(interactiveBrowserCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with auth code flow
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `AuthorizationCodeCredential` on a web application.
+
+First, prompt the user to login at the URL documented at [Microsoft identity platform and OAuth 2.0 authorization code flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#request-an-authorization-code). You will need the client id, tenant id, redirect URL, and the scopes your application plans to access.
+
+Then create an API at the redirect URL with the following code to access the Key Vault service.
+
+See more about how to configure an AAD application for oauth 2 auth code flow in [Enable applications for oauth 2 auth code flow](#enable-applications-for-oauth-2-auth-code-flow).
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L104-L118 -->
+```java
+/**
+ * Authenticate with authorization code.
+ */
+public void createAuthCodeCredential() {
+    AuthorizationCodeCredential authCodeCredential = new AuthorizationCodeCredentialBuilder()
+        .clientId("<YOUR CLIENT ID>")
+        .authorizationCode("<AUTH CODE FROM QUERY PARAMETERS")
+        .redirectUrl("<THE REDIRECT URL>")
+        .build();
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(authCodeCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with Azure CLI
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `AzureCliCredential` on a workstation with Azure CLI installed and signed in.
+
+See more about how to configure Azure CLI in [Sign in Azure CLI for AzureCliCredential](#sign-in-azure-cli-for-azureclicredential).
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L148-L159 -->
+```java
+/**
+ * Authenticate with Azure CLI.
+ */
+public void createAzureCliCredential() {
+    AzureCliCredential cliCredential = new AzureCliCredentialBuilder().build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(cliCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with IntelliJ IDEA
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `IntelliJCredential` on a workstation with IntelliJ IDEA installed, and the user has signed in with an Azure account.
+
+See more about how to configure your IntelliJ IDEA in [Sign in Azure Toolkit for IntelliJ for IntelliJCredential](#sign-in-azure-toolkit-for-intellij-for-intellijcredential).
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L174-L188 -->
+```java
+/**
+ * Authenticate with IntelliJ IDEA.
+ */
+public void createIntelliJCredential() {
+    IntelliJCredential intelliJCredential = new IntelliJCredentialBuilder()
+        // KeePass configuration required only for Windows. No configuration needed for Linux / Mac
+        .keePassDatabasePath("C:\\Users\\user\\AppData\\Roaming\\JetBrains\\IdeaIC2020.1\\c.kdbx")
+        .build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(intelliJCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with Visual Studio Code
+This example demonstrates authenticating the `KeyClient` from the [azure-security-keyvault-keys][keys_client_library] client library using the `VisualStudioCodeCredential` on a workstation with Visual Studio Code installed, and the user has signed in with an Azure account.
+
+See more about how to configure your Visual Studio Code in [Sign in Visual Studio Code Azure Extension for VisualStudioCodeCredential](#sign-in-visual-studio-code-azure-extension-for-visualstudiocodecredential)
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L161-L172 -->
+```java
+/**
+ * Authenticate with Visual Studio Code.
+ */
+public void createVisualStudioCodeCredential() {
+    VisualStudioCodeCredential visualStudioCodeCredential = new VisualStudioCodeCredentialBuilder().build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(visualStudioCodeCredential)
+        .buildClient();
+}
+```
+
+## Chaining credentials
+The `ChainedTokenCredential` class provides the ability to link together multiple credential instances to be tried sequentially when authenticating. The following example demonstrates creating a credential which will attempt to authenticate using managed identity, and fall back to certificate authentication if a managed identity is unavailable in the current environment. This example authenticates an `EventHubClient` from the [azure-eventhubs][eventhubs_client_library] client library using the `ChainedTokenCredential`. There's also [a compilable sample](../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste. 
+
+<!-- embedme ../../keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L120-L146 -->
+```java
+/**
+ * Authenticate with chained credentials.
+ */
+public void createChainedCredential() {
+    ManagedIdentityCredential managedIdentityCredential = new ManagedIdentityCredentialBuilder()
+        .clientId("<YOUR_CLIENT_ID>")
+        .build();
+
+    ClientSecretCredential secondServicePrincipal = new ClientSecretCredentialBuilder()
+        .clientId("<YOUR_CLIENT_ID>")
+        .clientSecret("<YOUR_CLIENT_SECRET>")
+        .tenantId("<YOUR_TENANT_ID>")
+        .build();
+
+    // when an access token is requested, the chain will try each
+    // credential in order, stopping when one provides a token
+    ChainedTokenCredential credentialChain = new ChainedTokenCredentialBuilder()
+        .addLast(managedIdentityCredential)
+        .addLast(secondServicePrincipal)
+        .build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(credentialChain)
+        .buildClient();
+}
+```
