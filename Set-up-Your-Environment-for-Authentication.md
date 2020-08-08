@@ -8,6 +8,7 @@
  - [Sign in Azure CLI for AzureCliCredential](#sign-in-azure-cli-for-azureclicredential)
  - [Sign in Azure Toolkit for IntelliJ for IntelliJCredential](#sign-in-azure-toolkit-for-intellij-for-intellijcredential)
  - [Sign in Visual Studio Code Azure Account Extension for VisualStudioCodeCredential](#sign-in-visual-studio-code-azure-account-extension-for-visualstudiocodecredential)
+ - [Enable managed identity for Azure resources](#enable-managed-identity-for-azure-resources)
 
 ## Configure `DefaultAzureCredential`
 
@@ -132,6 +133,22 @@ The Visual Studio Code authentication is handled by an integration with the [Azu
 This will open a browser that allows you to sign in to Azure. Once you have completed the login process, you can close the browser as directed. Running your application (either in the debugger or anywhere on the development machine) will use the credential from your sign-in.
 
 ![vscode logged in](./media/vscode-logged-in.png)
+
+## Enable managed identity for Azure resources
+
+### Cloud shell
+A system assigned managed identity is enabled by default in [Azure Cloud Shell](https://shell.azure.com).
+
+### Virtual machines, App Services, Function Apps
+Go to [Azure Portal](https://portal.azure.com) and navigate to your resource. You should see an "Identity" tab:
+
+![azure portal managed identity](./media/azure-portal-managed-identity.png)
+
+You will be able to configure either system assigned or user assigned identities. For user assigned identities, the client ID of the managed identity must be used to create the `ManagedIdentityCredential` or `DefaultAzureCredential`.
+
+### Kubernetes Services (AKS)
+
+Only user assigned identities are currently supported in AKS with the [AAD Pod Identity](https://github.com/Azure/aad-pod-identity) plugin. Please follow the instructions in the repo as it may change between versions.
 
 <!-- LINKS -->
 [azure_cli]: https://docs.microsoft.com/cli/azure
