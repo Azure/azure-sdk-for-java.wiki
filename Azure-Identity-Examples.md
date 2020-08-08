@@ -1,6 +1,7 @@
 ## Table of contents
   - [Authenticating with `DefaultAzureCredential`](#authenticating-with-defaultazurecredential)
   - [Authenticating a service principal with a client secret](#authenticating-a-service-principal-with-a-client-secret)
+  - [Authenticating a service principal with a client certificate](#authenticating-a-service-principal-with-a-client-certificate)
   - [Authenticating a user account with device code flow](#authenticating-a-user-account-with-device-code-flow)
   - [Authenticating a user account with username and password](#authenticating-a-user-account-with-username-and-password)
   - [Authenticating a user account interactively in the browser](#authenticating-a-user-account-interactively-in-the-browser)
@@ -252,7 +253,7 @@ public void createVisualStudioCodeCredential() {
 }
 ```
 
-## Authenticating in Azure with managed identities
+## Authenticating in Azure with managed identity
 This examples demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `ManagedIdentityCredential` in a virtual machine, app service, function app, cloud shell, or AKS environment on Azure, with system assigned, or user assigned managed identity enabled.
 
 see more about how to configure your Azure resource for managed identity in [Enable managed identity for Azure resources](https://github.com/Azure/azure-sdk-for-java/wiki/Set-up-Your-Environment-for-Authentication#enable-managed-identity-for-azure-resources)
