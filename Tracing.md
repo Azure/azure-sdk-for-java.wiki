@@ -56,3 +56,9 @@ JaegerGrpcSpanExporter exporter = JaegerGrpcSpanExporter.newBuilder()
 TracerSdkFactory tracerSdkFactory = (TracerSdkFactory) OpenTelemetry.getTracerFactory();
 tracerSdkFactory.addSpanProcessor(SimpleSpansProcessor.newBuilder(exporter).build());
 ```
+
+## Configure Application insights
+User applications can export traces to [Application Insights](https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview) dashboard by adding the Java [in-process agent](https://github.com/microsoft/ApplicationInsights-Java/releases/download/3.0.0-PREVIEW.5/applicationinsights-agent-3.0.0-PREVIEW.5.jar) and the [azure-core-tracing-opentelemetry](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/core/azure-core-tracing-opentelemetry#azure-tracing-opentelemetry-client-library-for-java) package to their project.
+
+More information about attaching the Java codeless in-process agent and Application Insights can be found [here](https://docs.microsoft.com/en-us/azure/azure-monitor/app/java-in-process-agent).
+
