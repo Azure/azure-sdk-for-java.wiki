@@ -3,20 +3,21 @@
 This document outlines the Azure SDK for Java team's release process. It's a general guideline and the ordering of steps taken during a release cycle.
 
 ## Prepare for release
-1. Change the version listed in [version_client.txt](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/version_client.txt).
+### Update the current-version of the package being released
+1. Change the `current-version` listed in [version_client.txt](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/version_client.txt).
 2. Run the [update_versions.py](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/update_versions.py) script.
-   - [Here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#what-does-the-process-look-like) you can find more detailed information on this process. 
-   - An [example](https://github.com/Azure/azure-sdk-for-java/pull/13888) of how the "prepare for release" looks like for `azure-core`. 
-   - Look [here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#versions-and-versioning), for more info on versions and versioning.
 
->**NOTE**: This is only needed if the `current-version` in the `version_client.txt` file is different from the one you want to release.
+> NOTE: This is only needed if the current-version in version_client.txt file differs from the version being released.
 
-3. A PR **must** be submitted to update the CHANGELOG and README for each module being released. The CHANGELOG's latest release
-tag needs to be updated to match the releasing library version and the date it is being released. The README's `Include the package` section needs to be updated to
-list the version of the library being released.
-Make sure to follow the changelog highlighting policies for including key changes as mentioned [here](https://azure.github.io/azure-sdk/policies_releasenotes.html#whats-a-developer-impacting-change).
+For further details about this, you can find more information [here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#what-does-the-process-look-like) and [here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#versions-and-versioning). [This](https://github.com/Azure/azure-sdk-for-java/pull/13888) azure-core PR is an example of preparing for release.
 
-4. After the PR has been merged, validate that all upstream releases are complete, refer to the [release order](#release-order) to view the release hierarchy. Look out for a "GO" email sent by the release manager indicating the specific release ordering for packages. You should be on the `azure-sdk-for-java GitHub Repo Area Owners <adpjavarepo_owners@microsoft.com>` mailing group to receive these emails. Do reach out to the release manager in charge for any curious dependency issues that need to be sorted ahead of time. 
+### Update the CHANGELOG and README
+1. Change the CHANGELOG's unreleased tag to match the version being released and the date being released.
+2. Add highlights for the release in the CHANGELOG section using this [guideline](https://azure.github.io/azure-sdk/policies_releasenotes.html#whats-a-developer-impacting-change).
+3. Update the README's Include the package section to list the version of the library being released.
+
+### Await release GO email
+Once version, CHANGELOG, and README updates have been merged you'll need to wait until all upstream releases are completed. A release hierarchy is used to ensure that versions align, refer to the release order to view the release hierarchy. If you have dependency issues/questions reach out to the release manager ahead of time. As releases complete the release manager will send out "GO" emails updating the status of release and which packages can begin releasing at the time of email. You should be on the azure-sdk-for-java GitHub Repo Area Owners <adpjavarepo_owners@microsoft.com> mailing group to receive these emails.
 
 ### Release tracking Devops
 Following is the list of updates that are required to be done by the package owners to indicate the release status of their respective libraries being released.
