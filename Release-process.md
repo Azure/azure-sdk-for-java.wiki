@@ -3,17 +3,19 @@
 This document outlines the Azure SDK for Java team's release process. It's a general guideline and the ordering of steps taken during a release cycle.
 
 ## Prepare for release
-1. Create a PR to update the `current-version` of the package to be released on the [version_client.txt](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/version_client.txt) file and run the [update_versions.py](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/update_versions.py) script. This is only needed if the `current-version` in the `version_client.txt` file is different from the one you want to release. 
+1. Change the version listed in [version_client.txt](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/version_client.txt).
+2. Run the [update_versions.py](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/update_versions.py) script.
+**NOTE**: This is only needed if the `current-version` in the `version_client.txt` file is different from the one you want to release.
    - [Here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#what-does-the-process-look-like) you can find more detailed information on this process. 
    - An [example](https://github.com/Azure/azure-sdk-for-java/pull/13888) of how the "prepare for release" looks like for `azure-core`. 
    - Look [here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#versions-and-versioning), for more info on versions and versioning.
 
-2. A PR **must** be submitted to update the CHANGELOG and README for each module being released. The CHANGELOG's latest release
+3. A PR **must** be submitted to update the CHANGELOG and README for each module being released. The CHANGELOG's latest release
 tag needs to be updated to match the releasing library version and the date it is being released. The README's `Include the package` section needs to be updated to
 list the version of the library being released, in addition to that this is a good time to do a quick review of the README for typos and other grammatical mistakes.
 Make sure to follow the highlighting policies for including key changes as mentioned [here](https://azure.github.io/azure-sdk/policies_releasenotes.html#whats-a-developer-impacting-change).
 
-After the PR has been merged you'll need to validate that all upstream releases are complete, refer to the [release order](#release-order) to view the release hierarchy. Do reach out to the release manager in charge for any curious dependency issues that need to be sorted ahead of time. Look out for a "GO" email sent by the release manager indicating the specific release ordering for packages.
+4. After the PR has been merged, validate that all upstream releases are complete, refer to the [release order](#release-order) to view the release hierarchy. Look out for a "GO" email sent by the release manager indicating the specific release ordering for packages. You should be on the `azure-sdk-for-java GitHub Repo Area Owners <adpjavarepo_owners@microsoft.com>` mailing group to receive these emails. Do reach out to the release manager in charge for any curious dependency issues that need to be sorted ahead of time. 
 
 ### Release tracking Devops
 Following is the list of updates that are required to be done by the package owners to indicate the release status of their respective libraries being released.
@@ -29,7 +31,8 @@ Navigate to the `SDK Release` tab on the right to update the following:
 
 ## Releasing via pipelines
 
-Once all the above release prerequisites are met you need to manually trigger the release for your respective package pipeline. Look for a pipeline named `java - <packagename>` [here](https://dev.azure.com/azure-sdk/internal/_build). This pipeline then generates the package artifacts and requests for validation approval. Once the generated artifacts are validated, the release is approved to publish the artifacts on Maven.
+Once all the above release prerequisites are met you need to manually trigger the release for your respective package pipeline. 
+1. Look for a pipeline named `java - <packagename>` [here](https://dev.azure.com/azure-sdk/internal/_build). This pipeline then generates the package artifacts and requests for validation approval. Once the generated artifacts are validated, the release is approved to publish the artifacts on Maven.
 
 ## Post-release
 
