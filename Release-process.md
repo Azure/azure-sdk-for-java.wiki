@@ -17,7 +17,10 @@ For further details about this, you can find more information [here](https://git
 3. Update the README's Include the package section to list the version of the library being released.
 
 ### Await release GO email
-Once version, CHANGELOG, and README updates have been merged you'll need to wait until all upstream releases are completed. A release hierarchy is used to ensure that versions align, refer to the release order to view the release hierarchy. If you have dependency issues/questions reach out to the release manager ahead of time. As releases complete the release manager will send out "GO" emails updating the status of release and which packages can begin releasing at the time of email. You should be on the azure-sdk-for-java GitHub Repo Area Owners <adpjavarepo_owners@microsoft.com> mailing group to receive these emails.
+Once version, CHANGELOG, and README updates have been merged you'll need to wait until all upstream releases are completed. 
+A release hierarchy is used to ensure that versions align, refer to the [release order]() to view the release hierarchy. 
+
+If you have dependency issues/questions reach out to the release manager ahead of time. As releases complete the release manager will send out "GO" emails updating the status of release and which packages can begin releasing at the time of email. You should be on the azure-sdk-for-java GitHub Repo Area Owners <adpjavarepo_owners@microsoft.com> mailing group to receive these emails.
 
 ### Release tracking Devops
 Following is the list of updates that are required to be done by the package owners to indicate the release status of their respective libraries being released.
