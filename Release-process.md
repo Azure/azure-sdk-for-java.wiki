@@ -32,7 +32,7 @@ Navigate to the `SDK Release` tab on the right to update the following:
 
 ## Releasing via pipelines
 
-Once all the above release prerequisites are met you need to manually trigger the release for your respective package pipeline. 
+Once all the above release prerequisites are met you need to **manually trigger** the release for your respective package pipeline. 
 1. Look for a pipeline named `java - <packagename>` [here](https://dev.azure.com/azure-sdk/internal/_build). This pipeline then generates the package artifacts and requests for validation approval. Once the generated artifacts are validated, the release is approved to publish the artifacts on Maven.
 
 ## Post-release
