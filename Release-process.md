@@ -12,8 +12,8 @@ This document outlines the Azure SDK for Java team's release process. It's a gen
 
 3. A PR **must** be submitted to update the CHANGELOG and README for each module being released. The CHANGELOG's latest release
 tag needs to be updated to match the releasing library version and the date it is being released. The README's `Include the package` section needs to be updated to
-list the version of the library being released, in addition to that this is a good time to do a quick review of the README for typos and other grammatical mistakes.
-Make sure to follow the highlighting policies for including key changes as mentioned [here](https://azure.github.io/azure-sdk/policies_releasenotes.html#whats-a-developer-impacting-change).
+list the version of the library being released.
+Make sure to follow the changelog highlighting policies for including key changes as mentioned [here](https://azure.github.io/azure-sdk/policies_releasenotes.html#whats-a-developer-impacting-change).
 
 4. After the PR has been merged, validate that all upstream releases are complete, refer to the [release order](#release-order) to view the release hierarchy. Look out for a "GO" email sent by the release manager indicating the specific release ordering for packages. You should be on the `azure-sdk-for-java GitHub Repo Area Owners <adpjavarepo_owners@microsoft.com>` mailing group to receive these emails. Do reach out to the release manager in charge for any curious dependency issues that need to be sorted ahead of time. 
 
