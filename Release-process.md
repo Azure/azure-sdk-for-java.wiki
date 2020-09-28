@@ -5,10 +5,11 @@ This document outlines the Azure SDK for Java team's release process. It's a gen
 ## Prepare for release
 1. Change the version listed in [version_client.txt](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/version_client.txt).
 2. Run the [update_versions.py](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/update_versions.py) script.
-**NOTE**: This is only needed if the `current-version` in the `version_client.txt` file is different from the one you want to release.
    - [Here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#what-does-the-process-look-like) you can find more detailed information on this process. 
    - An [example](https://github.com/Azure/azure-sdk-for-java/pull/13888) of how the "prepare for release" looks like for `azure-core`. 
    - Look [here](https://github.com/Azure/azure-sdk-for-java/blob/master/CONTRIBUTING.md#versions-and-versioning), for more info on versions and versioning.
+
+>**NOTE**: This is only needed if the `current-version` in the `version_client.txt` file is different from the one you want to release.
 
 3. A PR **must** be submitted to update the CHANGELOG and README for each module being released. The CHANGELOG's latest release
 tag needs to be updated to match the releasing library version and the date it is being released. The README's `Include the package` section needs to be updated to
