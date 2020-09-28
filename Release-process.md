@@ -1,7 +1,6 @@
 # Azure SDK for Java release process
 
-The goal of this document is to create an outline of the release process for the Azure SDK for Java team. It is meant to act as general guidelines and ordering
-of steps needed to be taking during a release cycle.
+This document outlines the Azure SDK for Java team's release process. It's a general guideline and the ordering of steps taken during a release cycle.
 
 ## Prepare for release
 1. Create a PR to update the `current-version` of the package to be released on the [version_client.txt](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/version_client.txt) file and run the [update_versions.py](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/versioning/update_versions.py) script. This is only needed if the `current-version` in the `version_client.txt` file is different from the one you want to release. 
