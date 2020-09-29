@@ -41,7 +41,7 @@ Once all the above release prerequisites are met you need to **manually trigger*
 
 ## Post-release
 
-1. The package owner should approve and merge the generated increment PR, [example](https://github.com/Azure/azure-sdk-for-java/pull/15754).
+1. The package owner should approve and merge the generated increment version PR, [example](https://github.com/Azure/azure-sdk-for-java/pull/15754).
 2. The package owner should approve and merge the generated docs PR [here](https://github.com/Azure/azure-docs-sdk-java/pulls) for their respective packages.
 
 Please refer to [Release Process policies](https://azure.github.io/azure-sdk/policies_releases.html) for more information on the release guidelines or reach to the [Release channel](https://teams.microsoft.com/l/channel/19%3adc2e34377e494a9292d89fbc34125eae%40thread.skype/Release?groupId=3e17dcb0-4257-4a30-b843-77f47f1d4121&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47) on teams for any further questions.
