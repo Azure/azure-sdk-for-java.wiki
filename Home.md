@@ -21,7 +21,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[HTTP pipelines]]
 * [[Proxying]]
 * [[Pagination and Iteration]]
-* [[Long-running operations]]
+* [Long-running operations](https://github.com/Azure/azure-sdk-for-java/wiki/Supporting-long-running-operations-in-a-client-library)
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Unit Testing]]
