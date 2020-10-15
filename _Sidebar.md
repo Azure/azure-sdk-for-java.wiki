@@ -17,6 +17,7 @@
 * [[Android Support]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
+* [[JavaDoc with CodeSnippet]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Tracing plugins]]
