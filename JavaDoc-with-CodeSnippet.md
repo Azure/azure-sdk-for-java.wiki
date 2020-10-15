@@ -36,7 +36,7 @@ In `sdk/parents/azure-client-sdk-parent/pom.xml`, we added the following [line](
 ```
 
 #### Created Java file to host the code samples:
-In `sdk/appconfig/azure-data-appconfiguration/src/samples/java` we created a compilable source file called [`ConfigurationClientJavaDocCodeSnippets.java](https://github.com/Azure/azure-sdk-for-java/blob/8b823f7b90958e6f000282dc5ee6b6e083cee494/sdk/appconfiguration/azure-data-appconfiguration/src/samples/java/com/azure/data/appconfiguration/ConfigurationClientJavaDocCodeSnippets.java)
+In `sdk/appconfig/azure-data-appconfiguration/src/samples/java` we created a compilable source file called [`ConfigurationClientJavaDocCodeSnippets.java`](https://github.com/Azure/azure-sdk-for-java/blob/8b823f7b90958e6f000282dc5ee6b6e083cee494/sdk/appconfiguration/azure-data-appconfiguration/src/samples/java/com/azure/data/appconfiguration/ConfigurationClientJavaDocCodeSnippets.java)
 
 #### Added code samples 
 
