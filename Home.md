@@ -25,6 +25,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Unit Testing]]
+* [[JavaDoc with CodeSnippet]]
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Custom HTTP pipeline policies]]
