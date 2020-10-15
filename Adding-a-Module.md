@@ -43,6 +43,9 @@ Begin by adding your new modules into the `modules` configuration section of the
 
 #### Adding to codesnippets generation
 
+Refer to [[JavaDoc with codesnippet]] wiki.
+
+
 ### Aggregate POM Changes
 
 Azure SDKs for Java contains a few POM files which are used as aggregators for running linting and code coverage tools such as SpotBugs and Jacoco code coverage.
