@@ -29,6 +29,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * Extension Points:
   * [[Custom HTTP clients]]
   * [[Custom HTTP pipeline policies]]
+  * [[Custom JSON serializer]]
   * [[Tracing plugins]]
   * [[PartitionManagers for Event Processor]]
  
