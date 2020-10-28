@@ -95,12 +95,12 @@ Resource models that allow you to make updates will have an `update()` method:
 
 ```java
 windowsVM = windowsVM.update()
-        .withNewDataDisk(10)
+    .withNewDataDisk(10)
         .defineNewDataDisk(dataDiskName)
-            .withSizeInGB(20)
-            .withCaching(CachingTypes.READ_WRITE)
-            .attach()
-        .apply();
+        .withSizeInGB(20)
+        .withCaching(CachingTypes.READ_WRITE)
+        .attach()
+    .apply();
 ```
 
 All the updatable properties of the model will be available after `update()`.
