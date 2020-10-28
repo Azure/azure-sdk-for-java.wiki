@@ -51,7 +51,7 @@ This section contains guidance for people *building* the Azure Java SDK:
 
 ## Management Library
 
-This section contains guidance for people *managing* services through the Azure Java management SDK:
+This section contains guidance for people *managing* services through the Azure Management Libraries for Java:
 
 ### User Guides
 
@@ -60,6 +60,4 @@ This section contains guidance for people *managing* services through the Azure 
 * [[Synchronous calls|Management:-Synchronous-calls]]
 * [[Asynchronous calls|Management:-Asynchronous-calls]]
 
-### Contributor Guides
-
-* [[Generate code from OpenAPI Specs | Management:-OpenAPI-specs]]
+For more documentation on how to use the Azure Management Libraries for Java, please see [Azure Management Libraries for Java](https://aka.ms/azsdk/java/mgmt).
