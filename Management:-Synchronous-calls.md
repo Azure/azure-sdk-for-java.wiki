@@ -103,7 +103,8 @@ windowsVM = windowsVM.update()
         .apply();
 ```
 
-All the updatable properties of the model will be available after `update()`. `.apply()` will block, and return you a resource model upon completion.
+All the updatable properties of the model will be available after `update()`.
+`apply()` will block, and return you a resource model upon completion.
 
 ## Refresh
 
@@ -112,7 +113,7 @@ Resource models that allow you to sync with latest state on Azure cloud will hav
 windowsVM = windowsVM.refresh();
 ```
 
-`.refresh()` will block, and return you a resource model upon completion.
+`refresh()` will block, and return you a resource model upon completion.
 
 ## Resource actions
 
