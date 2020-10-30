@@ -27,12 +27,18 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Unit Testing]]
 * [[JavaDoc with CodeSnippet]]
 * [[Serialization]]
-* Extension Points:
-  * [[Custom HTTP clients]]
-  * [[Custom HTTP pipeline policies]]
-  * [[Custom JSON serializer]]
-  * [[Tracing plugins]]
-  * [[PartitionManagers for Event Processor]]
+
+#### Extension Points
+
+* [[Custom HTTP clients]]
+* [[Custom HTTP pipeline policies]]
+* [[Custom JSON serializer]]
+* [[Tracing plugins]]
+* [[PartitionManagers for Event Processor]]
+
+#### Troubleshooting
+
+
  
 ### Contributor Guides
 
