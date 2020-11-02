@@ -38,7 +38,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 
 #### Troubleshooting
 
-
+* [[Diagnosing Networking Issues]]
  
 ### Contributor Guides
 
