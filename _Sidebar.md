@@ -18,10 +18,18 @@
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
 * [[JavaDoc with CodeSnippet]]
-* Extension Points:
-  * [[Custom HTTP clients]]
-  * [[Tracing plugins]]
-  * [[PartitionManagers for Event Processor]]
+
+#### Extension Points
+
+* [[Custom HTTP clients]]
+* [[Custom HTTP pipeline policies]]
+* [[Custom JSON serializer]]
+* [[Tracing plugins]]
+* [[PartitionManagers for Event Processor]]
+
+#### Troubleshooting
+
+*[[Diagnosing Networking Issues]]
  
 ### Contributor Guides
 
