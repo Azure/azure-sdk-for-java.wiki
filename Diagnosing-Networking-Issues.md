@@ -89,11 +89,11 @@ HttpClient okHttpHttpClient = new OkHttpAsyncHttpClientBuilder()
 
 ### Enable HTTPS decryption
 
-By default Fiddler is only able to capture HTTP traffic. If your application is using HTTPS additional step must be taken to trust Fiddler's certificate to allow it
+By default Fiddler is only able to capture HTTP traffic. If your application is using HTTPS additional steps must be taken to trust Fiddler's certificate to allow it
 to capture HTTPS traffic.
 
-This is a [high-level guide](https://docs.telerik.com/fiddler-everywhere/user-guide/settings/https) on trusting Fiddler's certificate. Below will discuss having you're
-JRE trust the certificate. Without trusting the certificate HTTPS request through Fiddler may fail with securiy warnings.
+This is a [high-level guide](https://docs.telerik.com/fiddler-everywhere/user-guide/settings/https) on trusting Fiddler's certificate. Below will discuss having your
+JRE trust the certificate. Without trusting the certificate HTTPS request through Fiddler may fail with security warnings.
 
 #### Linux/macOS
 
@@ -117,7 +117,7 @@ JRE trust the certificate. Without trusting the certificate HTTPS request throug
 
 [Wireshark](https://www.wireshark.org/) is a network protocol analyzer that is able to capture traffic going through a network interface without requiring
 changes to application code. Wireshark is highly configurable and is able to capture very broad to very specific low level network traffic which allows it to aid
-in troubleshooting scenarios such as a remote host closing a connection or having connections closed during operation. The Wireshark GUI differentiatea captures
+in troubleshooting scenarios such as a remote host closing a connection or having connections closed during operation. The Wireshark GUI differentiates captures
 using a color scheme to easily identify unique capture cases such as a TCP retransmission, rst, etc. Captures can also be filtered either at capture time or during
 analysis.
 
