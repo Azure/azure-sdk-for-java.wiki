@@ -16,6 +16,7 @@ This section contains guidance for people *using* the Azure Java SDK:
 * [[Logging|Logging-with-Azure-SDK]]
 * [[Exceptions]]
 * [[Identity and Authentication]]
+* [[Configuration]]
 * [[Tracing]]
 * [[HTTP clients]]
 * [[HTTP pipelines]]
