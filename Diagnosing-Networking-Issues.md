@@ -9,7 +9,7 @@ closed exception.
 ## Fiddler
 
 [Fiddler](https://docs.telerik.com/fiddler-everywhere/introduction) is an HTTP debugging proxy that allows for requests and responses passed through it to be logged
-as-is. Capturing the raw requests ans responses helps aid in troubleshooting scenarios where the service gets an unexpected request or the client receives an
+as-is. Capturing the raw requests and responses helps aid in troubleshooting scenarios where the service gets an unexpected request or the client receives an
 unexpected response. To use Fiddler the client library will need to be configured with an HTTP proxy. If HTTPS is being used additional configuration will be needed if
 the decrypted request and response bodies need to be inspected.
 
