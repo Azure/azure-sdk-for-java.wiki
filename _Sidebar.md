@@ -9,6 +9,7 @@
 * [[Identity and Authentication]]
   * [[Set up Your Environment for Authentication]]
   * [[Azure Identity Examples]]
+* [[Configuration]]
 * [[Tracing]]
 * [[HTTP clients]]
 * [[Pagination and Iteration]]
