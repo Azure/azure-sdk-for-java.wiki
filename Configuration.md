@@ -26,7 +26,7 @@ String serverEndpoint = configuration.load("SERVER_ENDPOINT", "<default value>")
 
 __Load SERVER_ENDPOINT and transform to URL__
 
-``java
+```java
 URL serverEndpoint = configuration.load("SERVER_ENDPOINT", endpoint -> {
     try {
         return new URL(endpoint);
