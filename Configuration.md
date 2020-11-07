@@ -21,7 +21,7 @@ String serverEndpoint = configuration.load("SERVER_ENDPOINT");
 __Load SERVER_ENDPOINT with default value__
 
 ```java
-String serverEndpoint = configuration.load("SERVER_ENDPOINT", "<default value>");
+String serverEndpoint = configuration.load("SERVER_ENDPOINT", "localhost");
 ```
 
 __Load SERVER_ENDPOINT and transform to URL__
