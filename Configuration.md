@@ -12,22 +12,22 @@ Azure Core offers the `Configuration` class as a standard way to load, store, an
 
 **_Examples_**
 
-__Load SERVER_ENDPOINT__
+__Load HTTP proxy__
 
 ```java
-String serverEndpoint = configuration.load("SERVER_ENDPOINT");
+String proxy = configuration.load("HTTP_PROXY");
 ```
 
-__Load SERVER_ENDPOINT with default value__
+__Load HTTP proxy with default value__
 
 ```java
-String serverEndpoint = configuration.load("SERVER_ENDPOINT", "localhost");
+String proxy = configuration.load("HTTP_PROXY", "localhost:8888");
 ```
 
-__Load SERVER_ENDPOINT and transform to URL__
+__Load HTTP proxy and transform to URL__
 
 ```java
-URL serverEndpoint = configuration.load("SERVER_ENDPOINT", endpoint -> {
+URL proxy = configuration.load("HTTP_PROXY", endpoint -> {
     try {
         return new URL(endpoint);
     } catch (MalformedURLException ex) {
@@ -38,11 +38,45 @@ URL serverEndpoint = configuration.load("SERVER_ENDPOINT", endpoint -> {
 
 ### Check existence
 
+`Configuration` offers a single existence check API to determine if it contains a value for a given key. This provides the ability to check and put a key instead of it loading from the environment when get is used and the configuration doesn't contain the key.
+
+**_Example_**
+
+__Check for HTTP proxy then get or put__
+
+```java
+String proxy;
+if (configuration.contains("HTTP_PROXY")) {
+    proxy = configuration.get("HTTP_PROXY");
+} else {
+    configuration.put("HTTP_PROXY", "<default proxy>");
+    proxy = "<default proxy>";
+}
+```
+
 ### Put
 
 `Configuration` offers a single put API to directly set a key-value property without doing an environment look-up. This provides the ability to insert runtime properties into the configuration without having to update the environment.
 
+**_Example_**
+
+__Put HTTP proxy__
+
+```java
+configuration.put("HTTP_PROXY", "localhost:8888");
+```
+
 ### Remove
+
+`Configuration` offers a single remove API to purge a key from its local cache. This provides the ability to have configuration load the key-value from the environment again if it is updated during runtime of the application. Additionally, it also provides the ability to remove specific configurations from a cloned configuration to modify the behavior of code that accepts configuration as a parameter.
+
+**_Example_**
+
+__Remove SERVER_ENDPOINT__
+
+```java
+String purgedProxy = configuration.remove("HTTP_PROXY");
+```
 
 ## Configuration scoping
 
@@ -61,3 +95,11 @@ Constructing a `Configuration` instance will create a scoped configuration that 
 In some situation you may not want `Configuration` to attempt to load from the environment or affect execution of an application, for this reason a special `Configuration.NONE` is available. This special configuration no-ops all operations and will always return null when get is used. This will prevent APIs that accept configuration from using it to modify their behavior/execution.
 
 **_Example_**
+
+__Use the no-op/empty configuration when building an HttpClient__
+
+```java
+HttpClient httpClient = new NettyAsyncHttpClientBuilder()
+    .configuration(Configuration.NONE)
+    .build();
+```
