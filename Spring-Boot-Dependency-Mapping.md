@@ -1,4 +1,4 @@
-Azure Spring Boot now actively supports both Spring Boot 2.3.x and 2.4.x. 
+Azure Spring Boot now actively supports both Spring Boot 2.2.x and 2.3.x. 
 
 ## Dependency BOM
 The recommended way to include Azure Spring Boot dependencies into your project is using the [BOM](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot-bom). Adding this section into your project pom file:
@@ -34,7 +34,7 @@ You could find all of our releases before our migration here https://github.com/
 
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
-| 3.x.x                            | 2.3.x.RELEASE & 2.4.0
+| 3.x.x                            | 2.2.x.RELEASE & 2.3.0.RELEASE
 
 ## New version schema
 
