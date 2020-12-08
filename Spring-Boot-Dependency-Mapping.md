@@ -34,7 +34,7 @@ You could find all of our releases before our migration here https://github.com/
 
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
-| 3.x.x                            | 2.2.x.RELEASE & 2.3.0.RELEASE
+| 3.x.x                            | 2.2.x.RELEASE & 2.3.x.RELEASE
 
 ## New version schema
 
