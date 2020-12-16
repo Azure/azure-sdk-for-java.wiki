@@ -197,7 +197,7 @@ See more about how to configure an AAD application for interactive browser authe
 public void createInteractiveBrowserCredential() {
     InteractiveBrowserCredential interactiveBrowserCredential = new InteractiveBrowserCredentialBuilder()
         .clientId("<YOUR CLIENT ID>")
-        .port(8765)
+        .redirectUrl("http://localhost:8765"). //The registered redirect URL of the public client application 
         .build();
 
     // Azure SDK client builders accept the credential as a parameter
