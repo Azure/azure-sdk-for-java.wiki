@@ -15,7 +15,7 @@ mvn install -f eng/code-quality-reports/pom.xml
 To build all the libraries, run the following command
 
 ```shell
-mvn install -f pom.xml -Dcheckstyle.skip -Dgpg.skip -Dmaven.javadoc.skip -Drevapi.skip -DskipSpringITs -DskipTests -Dspotbugs.skip
+mvn install -f pom.xml -Dcheckstyle.skip -Dgpg.skip -Dmaven.javadoc.skip -Drevapi.skip -DskipSpringITs -DskipTests -Dspotbugs.skip -Djacoco.skip
 ```
 
 To build the new wave of track 2 libraries only, run the following command
