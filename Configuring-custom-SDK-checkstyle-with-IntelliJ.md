@@ -1,4 +1,3 @@
-# SDK Checkstyle with IntelliJ 
 
 This [Checkstyle Plugin](https://plugins.jetbrains.com/plugin/1065-checkstyle-idea) enables on-demand scanning of Java files so that they conform to our CheckStyle rules, from within IntelliJ IDEA. 
 
