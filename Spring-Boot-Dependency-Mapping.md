@@ -32,6 +32,8 @@ You could find all of our releases before our migration here https://github.com/
 
 ## Version schema in [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repo
 
+**Note**: The min spring-boot version we supported is **2.2.11.RELEASE**.
+
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
 | 3.0.x                            | 2.2.x.RELEASE & 2.3.x.RELEASE
