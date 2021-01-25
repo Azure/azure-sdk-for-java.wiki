@@ -30,7 +30,7 @@
 
 #### Troubleshooting
 
-*[[Diagnosing Networking Issues]]
+* [[Diagnosing Networking Issues]]
  
 ### Contributor Guides
 
