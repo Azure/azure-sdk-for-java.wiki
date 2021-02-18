@@ -43,7 +43,7 @@ You could find all of our releases before our migration here https://github.com/
 | Azure Spring Cloud Release Version| Spring Boot Version          | Spring Cloud Version
 | :-------------------------------: | :---------------------------:| :--------------------:       
 | 2.0.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8     
-| 2.`.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8
+| 2.1.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8
 
 ## New version schema
 
