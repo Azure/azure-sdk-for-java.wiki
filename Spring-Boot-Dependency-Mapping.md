@@ -21,7 +21,8 @@ The recommended way to include Azure Spring Boot dependencies into your project 
 
 ## Version schema in [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repo
 
-**Note**: The minimum spring-boot version we supported is **2.2.11.RELEASE**. Each starter starts with the prefix of azure-spring-boot-stater. 
+**Note**: The minimum spring-boot version we supported is **2.2.11.RELEASE**. 
+Each starter starts with the prefix of azure-spring-boot-stater. 
 
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
