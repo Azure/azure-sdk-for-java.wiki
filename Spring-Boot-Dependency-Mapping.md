@@ -18,21 +18,10 @@ The recommended way to include Azure Spring Boot dependencies into your project 
 ```
 
 
-## Version schema in [azure-spring-boot](https://github.com/microsoft/azure-spring-boot) repo
-Before we migrated to this repo, we use branches to separate the Spring Boot version for the Azure Spring Boot starters. 
-
-| Azure Spring Boot Release Version| Azure Spring Boot Snapshot Version| Spring Boot Version    | GitHub branch
-| :------------------------------: | :-------------------------------: | :--------------------: |:--------------------: 
-| 2.1.x                            | 2.1.x-SNAPSHOT                    | 2.1.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.1.x)
-| 2.2.x                            | 2.2.x-SNAPSHOT                     | 2.2.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.2.x)
-| 2.3.x                            | 2.3.x-SNAPSHOT                    | 2.3.x.RELEASE          | [2.3.x](https://github.com/microsoft/azure-spring-boot/tree/2.3.x)
-
-
-You could find all of our releases before our migration here https://github.com/microsoft/azure-spring-boot/releases.
 
 ## Version schema in [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repo
 
-**Note**: The min spring-boot version we supported is **2.2.11.RELEASE**.
+**Note**: The minimum spring-boot version we supported is **2.2.11.RELEASE**. Each starter starts with the prefix of azure-spring-boot-stater. 
 
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
@@ -45,7 +34,20 @@ You could find all of our releases before our migration here https://github.com/
 | 2.0.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8     
 | 2.1.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8
 
-## New version schema
 
-Each starter follows such naming convention: azure-spring-boot-stater-xxx. 
+
+
+
+
+## Version schema in [azure-spring-boot](https://github.com/microsoft/azure-spring-boot) repo
+This repo is being deprecated and we have migrated starters to the azure-sdk-for-java repo.
+
+| Azure Spring Boot Release Version| Azure Spring Boot Snapshot Version| Spring Boot Version    | GitHub branch
+| :------------------------------: | :-------------------------------: | :--------------------: |:--------------------: 
+| 2.1.x                            | 2.1.x-SNAPSHOT                    | 2.1.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.1.x)
+| 2.2.x                            | 2.2.x-SNAPSHOT                     | 2.2.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.2.x)
+| 2.3.x                            | 2.3.x-SNAPSHOT                    | 2.3.x.RELEASE          | [2.3.x](https://github.com/microsoft/azure-spring-boot/tree/2.3.x)
+
+
+You can find all of our releases before the migration here https://github.com/microsoft/azure-spring-boot/releases.
 
