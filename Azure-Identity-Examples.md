@@ -13,6 +13,7 @@
   - [Authenticating a user account with Visual Studio Code](#authenticating-a-user-account-with-visual-studio-code)'
   - [Authenticating in Azure with managed identity](#authenticating-in-azure-with-managed-identity)
   - [Chaining credentials](#chaining-credentials)
+  - [Authenticating with Azure Stack using Azure Idenity](#authenticating-with-azure-stack-using-azure-identity)
 
 ## Authenticating with `DefaultAzureCredential`
 This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `DefaultAzureCredential`. There's also [a compilable sample](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste.
@@ -356,6 +357,59 @@ public void createChainedCredential() {
         .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
         .credential(credentialChain)
         .buildClient();
+}
+```
+
+## Authenticating With Azure Stack using Azure Identity
+
+#### Determine the Azure Authority Host for Azure Stack
+If you don't know the Azure Authority Host of your Azure Stack, follow the instructions here:
+
+In powershell run this command or have your Azure Stack Administrator run this command:
+```powershell
+Get-AzEnvironment -Name <Name-of-Azure-Stack-Instance>
+```
+
+The output will be in the following format:
+```
+Name Resource-Manager-Url ActiveDirectory-Authority
+---- -------------------- ------------------------- 
+<Name> <Resource-Manager-Url> <ActiveDirectory-Authority>
+```
+
+The ActiveDirectory Authority in the output will be your Azure Authoirty Host
+
+### Determine the Tenant Id for Azure Stack
+If the Identity provider of your Azure Stack is Azure Active Directory (Azure AD) then contact your Azure Stack Administrator to find out your tenant Id.
+else, if the Identity provider of your Azure Stack is Active Directory Federation Services (AD FS) then your tenant id is `adfs`.
+
+#### Authentication example
+
+**Code Setup**
+
+In the Code Setup below, we use the Azure Identity client library to connect to the Azure Key Vault hosted in Azure Stack and then create a secret in the Key Vault.
+```java
+public static void main(String[] args) {
+
+    String vaultUrl = "<Vault-URL-Of-KeyVault-Instance-In-AzureStack";
+   
+    ClientSecretCredential credential = new ClientSecretCredentialBuilder()
+                                        .authorityHost("Azure Stack Authority Host From Previous Step")
+                                        .tenantId("Tenant Id from previous step")
+                                        .clientSecret("Your-Service-Principal-Client-Secret")
+                                        .clientId("Your-Service-Principal-Client-Id")
+                                        .build();
+
+    SecretClient secretClient = new SecretClientBuilder()
+                                        .vaultUrl(vaultUrl)
+                                        .credential(credential)
+                                        .buildClient();
+
+    KeyVaultSecret secret = secretClient.setSecret("DummySecret", "DummyValue");
+
+    System.out.println(String.format("Successfully created the secret with name %s and value %s",
+            secret.getName(), secret.getValue()));
+
 }
 ```
 
