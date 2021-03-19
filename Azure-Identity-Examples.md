@@ -13,7 +13,7 @@
   - [Authenticating a user account with Visual Studio Code](#authenticating-a-user-account-with-visual-studio-code)'
   - [Authenticating in Azure with managed identity](#authenticating-in-azure-with-managed-identity)
   - [Chaining credentials](#chaining-credentials)
-  - [Authenticating with Azure Stack using Azure Idenity](#authenticating-with-azure-stack-using-azure-identity)
+  - [Authenticating with Azure Stack using Azure Identity](#authenticating-with-azure-stack-using-azure-identity)
 
 ## Authenticating with `DefaultAzureCredential`
 This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `DefaultAzureCredential`. There's also [a compilable sample](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste.
