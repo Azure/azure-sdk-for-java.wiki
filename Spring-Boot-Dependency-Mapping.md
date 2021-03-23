@@ -26,14 +26,14 @@ Each starter starts with the prefix of azure-spring-boot-stater.
 
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
-| 3.0.x                            | 2.2.x.RELEASE & 2.3.x.RELEASE
-| 3.1.x                            | 2.2.x.RELEASE & 2.3.x.RELEASE
+| 3.0.x - 3.2.x                    | 2.2.x & 2.3.x
+| 3.3.x                            | 2.4.x
 
 
 | Azure Spring Cloud Release Version| Spring Boot Version          | Spring Cloud Version
 | :-------------------------------: | :---------------------------:| :--------------------:       
-| 2.0.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8     
-| 2.1.x                             | 2.2.x.RELEASE & 2.3.x.RELEASE| Hoxton.SR8
+| 2.0.x - 2.2x                      | 2.2.x  & 2.3.x               | Hoxton.SR5+     
+| 2.3.x                             | 2.4.x                        | 2020.x
 
 
 
@@ -46,7 +46,7 @@ This repo is being deprecated and we have migrated starters to the azure-sdk-for
 | Azure Spring Boot Release Version| Azure Spring Boot Snapshot Version| Spring Boot Version    | GitHub branch
 | :------------------------------: | :-------------------------------: | :--------------------: |:--------------------: 
 | 2.1.x                            | 2.1.x-SNAPSHOT                    | 2.1.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.1.x)
-| 2.2.x                            | 2.2.x-SNAPSHOT                     | 2.2.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.2.x)
+| 2.2.x                            | 2.2.x-SNAPSHOT                    | 2.2.x.RELEASE          | [2.2.x](https://github.com/microsoft/azure-spring-boot/tree/2.2.x)
 | 2.3.x                            | 2.3.x-SNAPSHOT                    | 2.3.x.RELEASE          | [2.3.x](https://github.com/microsoft/azure-spring-boot/tree/2.3.x)
 
 
