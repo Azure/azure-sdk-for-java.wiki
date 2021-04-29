@@ -17,7 +17,6 @@
 * [[Android Support]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
-* [[JavaDoc with CodeSnippet]]
 
 #### Extension Points
 
@@ -38,6 +37,7 @@
 * [[Deprecation|Deprecation]]
 * [[Supporting long running operations in a client library]]
 * [[Configuring custom SDK checkstyle with IntelliJ]]
+* [[JavaDoc with CodeSnippet]]
 
 ## Management Library
 
