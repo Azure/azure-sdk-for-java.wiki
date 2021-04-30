@@ -27,7 +27,7 @@ Each starter starts with the prefix of azure-spring-boot-stater.
 | Azure Spring Boot Release Version| Spring Boot Version
 | :------------------------------: | :--------------------:
 | 3.0.x - 3.2.x                    | 2.2.x & 2.3.x
-| 3.3.x                            | 2.4.x
+| 3.3.x - current                            | 2.4.x
 
 
 | Azure Spring Cloud Release Version| Spring Boot Version          | Spring Cloud Version
