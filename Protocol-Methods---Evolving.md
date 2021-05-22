@@ -62,10 +62,10 @@ The convenience methods call the protocol methods underneath, assemble the `Requ
 
 When developers add hand-written convenience code to the files, generation becomes difficult in order not to erase the hand written code. To re-generate the protocol methods, the current flag to use is `--low-level-client`. The files specified in the `--output-folder` will be analyzed to identity which methods were auto-generated and which were not - and only overwrite the ones that were auto-generated.
 
-The specific details of how this works is still pending codegen design. In the short term, if existing code is detected, AutoRest-Java will only overwrite the methods starting from an agreed comment message:
+The specific details of how this works is still pending codegen design. In the short term, if existing code is detected, AutoRest-Java will only overwrite the methods starting from a warning comment message:
 
 ```java
-// GENERATED CODE BELOW - MODIFICATIONS WILL BE LOST
+// WARNING: GENERATED CODE BELOW - MODIFICATIONS WILL BE LOST
 ```
 
 If such comment is not detected, AutoRest-Java will add all the protocol methods to the bottom of the class after all the existing methods.
