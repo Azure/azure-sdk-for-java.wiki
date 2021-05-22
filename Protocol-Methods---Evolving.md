@@ -65,7 +65,7 @@ When developers add hand-written convenience code to the files, generation becom
 The specific details of how this works is still pending codegen design. In the short term, if existing code is detected, AutoRest-Java will only overwrite the methods starting from a warning comment message:
 
 ```java
-// WARNING: GENERATED CODE BELOW - MODIFICATIONS WILL BE LOST
+// WARNING: GENERATED CODE BELOW - CHANGES WILL BE LOST
 ```
 
 If such comment is not detected, AutoRest-Java will add all the protocol methods to the bottom of the class after all the existing methods.
