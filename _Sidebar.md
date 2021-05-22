@@ -17,8 +17,8 @@
 * [[Android Support]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
-* [[Protocol methods]]
-  * [[Protocol methods - Evolving]]
+* [[Protocol Methods]]
+  * [[Protocol Methods - Evolving]]
 
 #### Extension Points
 
