@@ -101,7 +101,7 @@ Performance test instructions are documented [on the wiki](https://github.com/Az
 
 ### Before GA
 
-* Validate JavaDoc completeness by generating HTML and reviewing all documentation. Ensure samples are included in all relevant placed.
+* Validate JavaDoc completeness by generating HTML and reviewing all documentation. Ensure samples are included in all relevant places (client builders and client service methods).
 * Validate that all CheckStyle, SpotBugs, Revapi, etc checks pass with only allowed suppressions / exclusions. All suppressions / exclusions must be identified and discussed prior to GA.
 * Validate Maven pom file again (as per before beta 1).
 * Ensure test coverage is sufficiently high and that any overrides that prevent build failure (due to test coverage being too low) are communicated and reviewed.
