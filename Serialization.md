@@ -31,11 +31,11 @@
 
 ## Customizable serialization
 
-Azure Core offers the `ObjectSerializer` and `JsonSerializer` interfaces as a standard way to handle serialization and deserialization of specific serialization formats. There is a default implementation of these interfaces built into Azure Core, but users and Azure SDKs can specify their own through service provider interface (SPI). The SPI allows for the serialization layer to be plug-able and removes dependencies on given implementations.
+Azure Core offers the `ObjectSerializer` and `JsonSerializer` interfaces as a standard way to handle serialization and deserialization of specific serialization formats. There is a default implementation of these interfaces built into Azure Core, but users and Azure SDKs can specify their own through service provider interface (SPI). The SPI allows for the serialization layer to be plug-able and removes dependencies on given implementations. Here are the [Azure Core models that support serializer customization](#serializable-models-included-in-azure-core)
 
 If you're a user looking to provide your serializer implementation, please refer to [Custom JSON serializer](https://github.com/Azure/azure-sdk-for-java/wiki/Custom-JSON-serializer).
 
-If you're Azure Core developer and want users to provide their serializer for [some Azure Core models](#serializable-models-included-in-azure-core), use `ObjectSerializer` abstraction and resolve instance with [JsonSerializerProviders.createInstance](https://docs.microsoft.com//java/api/com.azure.core.util.serializer.jsonserializerproviders?view=azure-java-stable) (or [AvroSerializerProviders](https://docs.microsoft.com/en-us/java/api/com.azure.core.experimental.serializer.avroserializerproviders?view=azure-java-preview))
+If you're Azure Core developer and want to support customer serializers, use `ObjectSerializer` abstraction and resolve instance with [JsonSerializerProviders.createInstance](https://docs.microsoft.com//java/api/com.azure.core.util.serializer.jsonserializerproviders?view=azure-java-stable) (or [AvroSerializerProviders](https://docs.microsoft.com/en-us/java/api/com.azure.core.experimental.serializer.avroserializerproviders?view=azure-java-preview))
 
 1. `com.azure.core.util.serializer.ObjectSerializer` - Generic interface for (de)serializing objects. Abstracts format-specific serializers.
 2. `com.azure.core.util.serializer.JsonSerializer` -  Generic interface covering basic JSON (de)serialization methods. 
