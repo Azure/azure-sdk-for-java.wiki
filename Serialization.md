@@ -5,7 +5,6 @@
   - [Example](#example)
     - [Using customizable serializer instance](#using-customizable-serializer-instance)
     - [Using JacksonJsonSerializerBuilder](#using-jacksonjsonserializerbuilder)
-- [Writing a custom serializer plugin](#writing-a-custom-serializer-plugin)
 - [Default serialization](#default-serialization)
   - [JacksonAdapter usage](#jacksonadapter-usage)
 - [Default configuration settings](#default-configuration-settings)
@@ -34,7 +33,9 @@
 
 Azure Core offers the `ObjectSerializer` and `JsonSerializer` interfaces as a standard way to handle serialization and deserialization of specific serialization formats. There is a default implementation of these interfaces built into Azure Core, but users and Azure SDKs can specify their own through service provider interface (SPI). The SPI allows for the serialization layer to be plug-able and removes dependencies on given implementations.
 
-If you're Azure Core developer and want customers to provide their serializer for [some Azure Core models](#serializable-models-included-in-azure-core), use `ObjectSerializer` abstraction and resolve instance with [JsonSerializerProviders.createInstance](https://docs.microsoft.com//java/api/com.azure.core.util.serializer.jsonserializerproviders?view=azure-java-stable).
+If you're a user looking to provide your serializer implementation, please refer to [Custom JSON serializer](https://github.com/Azure/azure-sdk-for-java/wiki/Custom-JSON-serializer).
+
+If you're Azure Core developer and want users to provide their serializer for [some Azure Core models](#serializable-models-included-in-azure-core), use `ObjectSerializer` abstraction and resolve instance with [JsonSerializerProviders.createInstance](https://docs.microsoft.com//java/api/com.azure.core.util.serializer.jsonserializerproviders?view=azure-java-stable) (or [AvroSerializerProviders](https://docs.microsoft.com/en-us/java/api/com.azure.core.experimental.serializer.avroserializerproviders?view=azure-java-preview))
 
 1. `com.azure.core.util.serializer.ObjectSerializer` - Generic interface for (de)serializing objects. Abstracts format-specific serializers.
 2. `com.azure.core.util.serializer.JsonSerializer` -  Generic interface covering basic JSON (de)serialization methods. 
@@ -118,37 +119,6 @@ public final class User {
     public String toString() {
         return new String(SERIALIZER.serializeToBytes(this), StandardCharsets.UTF_8);
     }
-}
-```
-
-## Writing a custom serializer plugin
-
-You'd need to implement `JsonSerializer` as well as `JsonSerializerProvider` interfaces. Make sure to [provider configuration](https://www.baeldung.com/java-spi) to let Azure Core discover your implementation.
-
-This serializer will be used for some of the Azure Code (`CloudEvent`, `BinaryData`, `RequestContent`) and SDK models.
-
-```java
-public final class MySerializerProvider implements JsonSerializerProvider {
-    @Override
-    public JsonSerializer createInstance() {
-        return new MySerializer();
-    }
-}
-
-public final class MySerializer implements JsonSerializer {
-    MySerializer() {}
-
-    @Override
-    public <T> T deserialize(InputStream stream, TypeReference<T> typeReference) { // TODO }
-
-    @Override
-    public <T> Mono<T> deserializeAsync(InputStream stream, TypeReference<T> typeReference) { // TODO }
-
-    @Override
-    public void serialize(OutputStream stream, Object value) { // TODO }
-
-    @Override
-    public Mono<Void> serializeAsync(OutputStream stream, Object value) { // TODO }
 }
 ```
 
@@ -477,3 +447,4 @@ Consumers and Azure SDKs are encouraged to bring their own serializers to custom
 - If multiple (de)serializers are registered for the type, the last one to be set wins.
 - `additionalProperties` and `JsonFlatten` should not be used in performance-sensitive cases. They have overhead on each (de)serialization call. Please consider adjusting models for data-plane scenarios.
 We assume they are used in management SDKs and management SDKs are less sensitive to perf.
+
