@@ -67,7 +67,7 @@ Please refer to [the reference docs](https://docs.microsoft.com/java/api/com.azu
 
 ### Example
 
-#### Using customizable serializer instance
+#### Supporting user-provided serializer instance
 
 ```java
 public final class User {
