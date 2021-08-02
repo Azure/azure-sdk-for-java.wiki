@@ -14,6 +14,7 @@
   - [Authenticating in Azure with managed identity](#authenticating-in-azure-with-managed-identity)
   - [Chaining credentials](#chaining-credentials)
   - [Authenticating with Azure Stack using Azure Identity](#authenticating-with-azure-stack-using-azure-identity)
+  - [Authenticating with MSAL as a TokenCrednetial](#authenticating-with-msal-as-token-credential)
 
 ## Authenticating with `DefaultAzureCredential`
 This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `DefaultAzureCredential`. There's also [a compilable sample](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste.
@@ -412,6 +413,8 @@ public static void main(String[] args) {
 
 }
 ```
+
+## Authenticating With Msa As Token Credential
 
 <!-- LINKS -->
 [azure_cli]: https://docs.microsoft.com/cli/azure
