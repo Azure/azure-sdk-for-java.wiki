@@ -414,7 +414,7 @@ public static void main(String[] args) {
 }
 ```
 
-## Authenticating With Msa As Token Credential
+## Authenticating With MSAL As Token Credential
 
 <!-- LINKS -->
 [azure_cli]: https://docs.microsoft.com/cli/azure
