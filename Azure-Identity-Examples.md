@@ -415,6 +415,36 @@ public static void main(String[] args) {
 ```
 
 ## Authenticating With MSAL As Token Credential
+As an end-user, it is possible for you to create your custom TokenCredential implementation that directly utilizes the MSAL clients and returns an `AccessToken`.
+This can be useful if you're looking to bypass the Identity library and utilize MSAL directly for Authentication in Azure SDKs as `TokenCredential`.
+
+**Code Setup**
+
+In the Code Setup below, we use the Msal4j library to retrieve an AccessToken as a TokenCredential.
+
+```java
+
+        TokenCredential credential = tokenRequestContext -> {
+            return Mono.defer(() -> {
+                String authorityUrl = AzureAuthorityHosts.AZURE_PUBLIC_CLOUD + "/" + "<YOUR-TENANT>";
+                PublicClientApplication.Builder publicClientApplicationBuilder = PublicClientApplication.builder("YOUR-CLIENT-ID");
+
+                try {
+                    publicClientApplicationBuilder = publicClientApplicationBuilder.authority(authorityUrl);
+                } catch (MalformedURLException e) {
+                    return Mono.error(e);
+                }
+
+                PublicClientApplication application = publicClientApplicationBuilder.build();
+                UserNamePasswordParameters.UserNamePasswordParametersBuilder userNamePasswordParametersBuilder =
+                        UserNamePasswordParameters.builder(new HashSet<>(tokenRequestContext.getScopes()),
+                                "Your-Username", "Your-Password".toCharArray());
+
+                return Mono.fromFuture(application.acquireToken(userNamePasswordParametersBuilder.build()));
+            }).map(result -> new AccessToken(result.accessToken(),
+                    OffsetDateTime.ofInstant(result.expiresOnDate().toInstant(), ZoneOffset.UTC)));
+        AccessToken accessToken = credential.getToken(new TokenRequestContext().addScopes("Your-Azure-Service-Scope")).block();
+```
 
 <!-- LINKS -->
 [azure_cli]: https://docs.microsoft.com/cli/azure
