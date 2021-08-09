@@ -424,26 +424,26 @@ In the Code Setup below, we use the Msal4j library to retrieve an AccessToken as
 
 ```java
 
-        TokenCredential credential = tokenRequestContext -> {
-            return Mono.defer(() -> {
-                String authorityUrl = AzureAuthorityHosts.AZURE_PUBLIC_CLOUD + "/" + "<YOUR-TENANT>";
-                PublicClientApplication.Builder publicClientApplicationBuilder = PublicClientApplication.builder("YOUR-CLIENT-ID");
+    TokenCredential credential = tokenRequestContext -> {
+        return Mono.defer(() -> {
+            String authorityUrl = AzureAuthorityHosts.AZURE_PUBLIC_CLOUD + "/" + "<YOUR-TENANT>";
+            PublicClientApplication.Builder publicClientApplicationBuilder = PublicClientApplication.builder("YOUR-CLIENT-ID");
 
-                try {
-                    publicClientApplicationBuilder = publicClientApplicationBuilder.authority(authorityUrl);
-                } catch (MalformedURLException e) {
-                    return Mono.error(e);
-                }
+            try {
+                publicClientApplicationBuilder = publicClientApplicationBuilder.authority(authorityUrl);
+            } catch (MalformedURLException e) {
+                return Mono.error(e);
+            }
 
-                PublicClientApplication application = publicClientApplicationBuilder.build();
-                UserNamePasswordParameters.UserNamePasswordParametersBuilder userNamePasswordParametersBuilder =
-                        UserNamePasswordParameters.builder(new HashSet<>(tokenRequestContext.getScopes()),
-                                "Your-Username", "Your-Password".toCharArray());
+            PublicClientApplication application = publicClientApplicationBuilder.build();
+            UserNamePasswordParameters.UserNamePasswordParametersBuilder userNamePasswordParametersBuilder =
+                    UserNamePasswordParameters.builder(new HashSet<>(tokenRequestContext.getScopes()),
+                            "Your-Username", "Your-Password".toCharArray());
 
-                return Mono.fromFuture(application.acquireToken(userNamePasswordParametersBuilder.build()));
-            }).map(result -> new AccessToken(result.accessToken(),
-                    OffsetDateTime.ofInstant(result.expiresOnDate().toInstant(), ZoneOffset.UTC)));
-        AccessToken accessToken = credential.getToken(new TokenRequestContext().addScopes("Your-Azure-Service-Scope")).block();
+            return Mono.fromFuture(application.acquireToken(userNamePasswordParametersBuilder.build()));
+        }).map(result -> new AccessToken(result.accessToken(),
+                OffsetDateTime.ofInstant(result.expiresOnDate().toInstant(), ZoneOffset.UTC)));
+    AccessToken accessToken = credential.getToken(new TokenRequestContext().addScopes("Your-Azure-Service-Scope")).block();
 ```
 
 <!-- LINKS -->
