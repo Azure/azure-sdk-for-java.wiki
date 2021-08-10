@@ -1,4 +1,4 @@
-Azure Spring Boot now actively supports both Spring Boot 2.2.x and 2.3.x. 
+Azure Spring Boot now actively supports both Spring Boot 2.5.x, 2.4.x and 2.3.x. 
 
 ## Dependency BOM
 The recommended way to include Azure Spring Boot dependencies into your project is using the [BOM](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot-bom). Adding this section into your project pom file:
@@ -16,24 +16,42 @@ The recommended way to include Azure Spring Boot dependencies into your project 
     </dependencies>
 </dependencyManagement>
 ```
-
+```xml
+<!-- For Azure Spring Cloud components -->
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.azure.spring</groupId>
+            <artifactId>azure-spring-cloud-dependencies</artifactId>
+            <version>${azure-spring-cloud-bom-version}/version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+### Change logs
+[Azure Spring Boot BOM / CHNAGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-boot-bom/CHANGELOG.md).  
+[Azure Spring Cloud Dependency BOM / CHNAGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-cloud-dependencies/CHANGELOG.md).
 
 
 ## Version schema in [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repo
 
-**Note**: The minimum spring-boot version we supported is **2.2.11.RELEASE**. 
-Each starter starts with the prefix of azure-spring-boot-stater. 
+**Note**: The minimum Spring Boot version we supported is **2.2.11.RELEASE**. Each starter starts with the prefix of azure-spring-boot-stater. 
 
 | Azure Spring Boot Release Version| Spring Boot Version
-| :------------------------------: | :--------------------:
-| 3.0.x - 3.2.x                    | 2.2.x & 2.3.x
-| 3.3.x - current                            | 2.4.x
+| :------------------------------: | :--------------------:|
+| 3.0.x - 3.2.x                    | 2.2.x & 2.3.x|
+| 3.3.x - 3.5.x                    | 2.4.x|
+| 3.6.0 - current                  | 2.5.x|
+
 
 
 | Azure Spring Cloud Release Version| Spring Boot Version          | Spring Cloud Version
 | :-------------------------------: | :---------------------------:| :--------------------:       
-| 2.0.x - 2.2x                      | 2.2.x  & 2.3.x               | Hoxton.SR5+     
-| 2.3.x                             | 2.4.x                        | 2020.x
+| 2.0.x - 2.2x                      | 2.2.x  & 2.3.x               | Hoxton.SR5+     |
+| 2.3.x - 2.6.x                     | 2.4.x                        | 2020.x       |
+| 2.7.x - current                   | 2.5.x                        | 2020.0.3+       |
 
 
 
