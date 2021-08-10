@@ -35,3 +35,21 @@ Check here to see the [full list](https://github.com/spring-projects/spring-boot
 
 Check here to see the [full list](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions#releases) of Spring Cloud released versions.
 
+## Azure Spring Support Policy
+### Principal
+Align with the Spring community as much as possible.
+
+### Goal
+Keep Azure Spring Cloud starters' releases within 1 month from new Spring community releases.
+
+### Version Mapping
+The version mapping between Azure Spring and Spring Boot could be found here: [[Spring:-Spring-Boot-Dependency-Mapping]].
+
+### Support Multiple Spring Boot versions 
+In the **main** branch we only develop targeting the latest Spring Boot version, which is now Spring Boot 2.5.x. There're mainly two approaches to support other actively maintained Spring Boot versions at the same time:
+1. When upgrading the main branch to Spring Boot 2.5 from Spring Boot 2.4.x, we create a branch called spring-boot/2.4.x, and any changes or releases targeting Spring Boot 2.4.x will happen on that branch. 
+2. Instead of maintaining an active developing branch, we create a branch from the latest release tag of Spring Boot 2.4.x if we want to release a hotfix or ship a new feature targeting Spring Boot 2.4.x.
+
+
+
+
