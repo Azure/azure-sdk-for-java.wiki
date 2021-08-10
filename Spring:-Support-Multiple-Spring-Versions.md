@@ -24,9 +24,9 @@ The following releases are actively maintained:
 
 |Version  | Released | OSS Support Until | Expected EoL |
 |--|--|--|--|
+|2.5.x|20 May 2021|20 May 2022|20 February 2023|
 |2.4.x  |Nov 2020  |  Nov 2021| Aug 2022 |
 |2.3.x | May 2020 |  May 2021|  Feb 2022 |
-|2.2.x  | Oct 2019 |Oct 2020  | Jul 2021 |
 
 Check here to see the [full list](https://github.com/spring-projects/spring-boot/wiki/Supported-Versions#released-versions) of Spring Boot released versions.
 
