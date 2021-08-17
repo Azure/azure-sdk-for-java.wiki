@@ -1,5 +1,11 @@
-# Spring Cloud for Azure 4.0 Design
+# Overview
 
-## Problems and Scopes
+The vision of **Spring Cloud for Azure** is offering a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers.
 
-## Goals
+# Problems and Scopes
+
+** difficult to use
+** difficult to learn
+** difficult to contribute
+
+# Goals
