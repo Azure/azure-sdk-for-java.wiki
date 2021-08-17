@@ -15,3 +15,9 @@ The vision of **Spring Cloud for Azure** is offering a convenient way to interac
 * Spring Integration for Azure
 * Spring Data for Azure
 * Spring Cloud Stream for Azure
+
+# Design
+
+It's all about **programming model**!
+
+### Spring for Azure Eventhub and Spring for Azure ServiceBus
