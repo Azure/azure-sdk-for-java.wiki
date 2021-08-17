@@ -4,8 +4,14 @@ The vision of **Spring Cloud for Azure** is offering a convenient way to interac
 
 # Problems and Scopes
 
-** difficult to use
-** difficult to learn
-** difficult to contribute
+* difficult to use
+* difficult to learn
+* difficult to contribute
 
 # Goals
+
+
+* Spring Security for Azure
+* Spring Integration for Azure
+* Spring Data for Azure
+* Spring Cloud Stream for Azure
