@@ -1,0 +1,116 @@
+# REF
+- [all azure-spring-boot-starters architecture redesign.](https://github.com/Azure/azure-sdk-for-java/issues/23402)
+
+---
+Placeholder interpretation
+ - [service]: means Azure Service name, for example: [keyvault].
+ - [module]: means module name of a Azure Service, for example: [certificates]. [module] is optional, it can be skipped when there is no module, or all module can put in one starter. 
+
+# Dependency relationship
+
+## Typical dependency relationship (0): 
+If a starter only depends on spring-boot and spring-framework, it's dependency relationship should be like this:
+
+<figure class="image">
+  <img src="https://user-images.githubusercontent.com/13167207/129681737-c3107a98-735e-4e6a-b864-26673f2637e1.png" alt="The dependency relationship (0)">
+  <figcaption align = "center">Image 1: Dependency relationship (0)</figcaption>
+</figure>
+
+[Link to dependency relationship (0) source file]
+
+
+### Explanation of line type.
+ - **Solid lines**: [transitive-dependencies].
+ - **Dashed lines**: [optional-dependencies].
+
+
+### Explanation of artifacts' color.
+ - **Red**: artifacts come from [spring-projects].
+ - **Green**: artifacts should be created if we want to develop azure-spring-cloud-starter-[service]-[module] 
+ - **Yellow**: azure-sdk libraries, used to call web-api of all kinds of Azure Resources.
+
+### Explanation of each artifact's responsibility.
+
+#### spring-cloud-starter-azure-[service]-[module]
+ - In normal case, customer should use it. Just like [spring-boot-starter-data-redis]. Example: `spring-cloud-starter-azure-keyvault-secrets`. 
+ - It should only contains a `pom.xml`. 
+ - It should only depends on spring-cloud-starter-azure and azure-sdk-[service]-[module].
+
+#### spring-cloud-starter-azure
+ - Just like `spring-boot-starter`,  this module should only contains a `pom.xml`, too.
+
+#### spring-cloud-azure-autoconfigure
+Just like `spring-boot-autoconfigure`,  this module should contain a lot of `optional` dependencies. It's main responsibility is to provide `XxxProperties` and `XxxAutoConfiguration`. 
+
+#### spring-cloud-azure-[service]-[module]
+This module should bridge `azure-sdk-[service]-[module]` and `org.springframework.xxx:yyy`, let our customer easier to use `[service]-[module]` in `springframework.xxx`.
+
+#### spring-cloud-azure-core
+This should put common codes which may used in `spring-cloud-azure-[service]-[module]`s
+
+## Typical dependency relationship (1): 
+If a starter depends on other spring modules except spring-boot and spring-framework (such as spring-integration / spring-security, etc..), and it needs extra logic to bridge `azure-sdk-[service]-[module]` and `org.springframework.xxx:yyy`, then it's dependency relationship should be like this:
+
+<figure class="image">
+  <img src="https://user-images.githubusercontent.com/13167207/129681141-e70704f5-39ec-4629-abd6-117b3f0ef50f.png" alt="The dependency relationship (1)p">
+  <figcaption align = "center">Image 2: Dependency relationship (1)</figcaption>
+</figure>
+
+[Link to dependency relationship (1) source file]
+
+### Explanation of each artifact's responsibility.
+
+#### spring-cloud-azure-[service]-[module]
+This module should bridge `azure-sdk-[service]-[module]` and `org.springframework.xxx:yyy`, let our customer easier to use `[service]-[module]` in `springframework.xxx`.
+
+
+# Naming conventions
+## group-id
+All group-id should be `com.azure.spring`.
+## artifact-id
+We should contain these artifacts:
+ - `spring-cloud-azure-core`
+ - `spring-cloud-azure-[service]-[module]`
+ - `spring-cloud-azure-autoconfigure`
+ - `spring-cloud-starter-azure`
+ - `spring-cloud-starter-azure-[service]-[module]`
+## package name
+In current design, only 2 modules can contain java code:
+ - spring-cloud-azure-autoconfigure
+    - package name: `com.azure.spring.cloud.autoconfigure.[service].[module]` not allow breaking change
+    - package name: `com.azure.spring.cloud.autoconfigure.[service].[module].implementation` allow breaking change
+ - spring-cloud-azure-[service]-[module]
+    - package name: `com.azure.spring.cloud.[service].[module]` not allow breaking change
+    - package name: `com.azure.spring.cloud.[service].[module].implementation` allow breaking change
+
+# Basic functions each starter should contains
+
+### Health indicator
+Hi, @saragluna , could you please enrich this?
+
+### Metrics
+Hi, @saragluna , could you please enrich this?
+
+### Properties
+Hi, @yiliuTo , could you please enrich this?
+ - Property name: 
+ - Legacy property support:
+ - Java class name: 
+ - Variables in Property class should be boxed. The default value of `Integer` is `null`, and the default value of `int` is 0. We should use `Integer` to know that user is not configured instead of user configured to `0`. @stliu Is this what you means?
+
+### Auto Configure
+Necessary beans:
+ - SyncClient
+ - AsyncClient
+
+
+[keyvault]: https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts
+[certificates]: https://docs.microsoft.com/en-us/azure/key-vault/certificates/about-certificates
+[Link to dependency relationship (1) source file]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZmxvd2NoYXJ0IFREIFxuXG4lJT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuYXp1cmUtc2RrLXNlcnZpY2UtbW9kdWxlW1wiYXp1cmUtc2RrLVtzZXJ2aWNlXS1bbW9kdWxlXVwiXVxuc3ByaW5nLWNsb3VkLWF6dXJlLXNlcnZpY2UtbW9kdWxlW1wic3ByaW5nLWNsb3VkLWF6dXJlLVtzZXJ2aWNlXS1bbW9kdWxlXVwiXVxuc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmUtc2VydmljZS1tb2R1bGVbXCJzcHJpbmctY2xvdWQtc3RhcnRlci1henVyZS1bc2VydmljZV0tW21vZHVsZV1cIl1cblxuXG4lJT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuc3ByaW5nLWNsb3VkLWF6dXJlLWNvcmUgLS0-IGF6dXJlLWNvcmVcbnNwcmluZy1jbG91ZC1henVyZS1jb3JlIC0tPiBhenVyZS1pZGVudGl0eVxuc3ByaW5nLWNsb3VkLWF6dXJlLWNvcmUgLS0-IGF6dXJlLXJlc291cmNlbWFuYWdlclxuc3ByaW5nLWNsb3VkLWF6dXJlLXNlcnZpY2UtbW9kdWxlIC0tPiBzcHJpbmctY2xvdWQtYXp1cmUtY29yZVxuc3ByaW5nLWNsb3VkLWF6dXJlLXNlcnZpY2UtbW9kdWxlIC0tPiBhenVyZS1zZGstc2VydmljZS1tb2R1bGVcbnNwcmluZy1jbG91ZC1henVyZS1zZXJ2aWNlLW1vZHVsZSAtLT4gb3JnLnNwcmluZ2ZyYW1ld29yay54eHg6eXl5XG5zcHJpbmctY2xvdWQtYXp1cmUtYXV0b2NvbmZpZ3VyZSAtLi0-IG9yZy5zcHJpbmdmcmFtZXdvcmsuYm9vdDp4eHhcbnNwcmluZy1jbG91ZC1henVyZS1hdXRvY29uZmlndXJlIC0uLT4gb3JnLnNwcmluZ2ZyYW1ld29yazp4eHhcbnNwcmluZy1jbG91ZC1henVyZS1hdXRvY29uZmlndXJlIC0tPiBzcHJpbmctY2xvdWQtYXp1cmUtY29yZVxuc3ByaW5nLWNsb3VkLWF6dXJlLWF1dG9jb25maWd1cmUgLS4tPiBzcHJpbmctY2xvdWQtYXp1cmUtc2VydmljZS1tb2R1bGVcbnNwcmluZy1jbG91ZC1zdGFydGVyLWF6dXJlIC0tPiBzcHJpbmctYm9vdC1zdGFydGVyXG5zcHJpbmctY2xvdWQtc3RhcnRlci1henVyZSAtLT4gc3ByaW5nLWNsb3VkLWF6dXJlLWF1dG9jb25maWd1cmVcbnNwcmluZy1jbG91ZC1zdGFydGVyLWF6dXJlLXNlcnZpY2UtbW9kdWxlIC0tPiBzcHJpbmctY2xvdWQtc3RhcnRlci1henVyZVxuc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmUtc2VydmljZS1tb2R1bGUgLS0-IHNwcmluZy1jbG91ZC1henVyZS1zZXJ2aWNlLW1vZHVsZVxuXG4lJT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuY2xhc3NEZWYgZ3JlZW4gIGZpbGw6IzlmNlxuY2xhc3NEZWYgcGluayAgIGZpbGw6I0ZGNjlCNFxuY2xhc3NEZWYgeWVsbG93IGZpbGw6I2ZmMFxuXG5jbGFzcyBhenVyZS1zZGstc2VydmljZS1tb2R1bGUsYXp1cmUtY29yZSxhenVyZS1pZGVudGl0eSxhenVyZS1yZXNvdXJjZW1hbmFnZXIgeWVsbG93XG5jbGFzcyBzcHJpbmctY2xvdWQtYXp1cmUtY29yZSxzcHJpbmctY2xvdWQtYXp1cmUtc2VydmljZS1tb2R1bGUsc3ByaW5nLWNsb3VkLWF6dXJlLWF1dG9jb25maWd1cmUsc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmUsc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmUtc2VydmljZS1tb2R1bGUgZ3JlZW5cbmNsYXNzIG9yZy5zcHJpbmdmcmFtZXdvcms6eHh4LHNwcmluZy1ib290LXN0YXJ0ZXIsb3JnLnNwcmluZ2ZyYW1ld29yay5ib290Onh4eCxvcmcuc3ByaW5nZnJhbWV3b3JrLnh4eDp5eXkgcGluayIsIm1lcm1haWQiOiJ7XG4gIFwidGhlbWVcIjogXCJkZWZhdWx0XCJcbn0iLCJ1cGRhdGVFZGl0b3IiOmZhbHNlLCJhdXRvU3luYyI6dHJ1ZSwidXBkYXRlRGlhZ3JhbSI6ZmFsc2V9
+
+[Link to dependency relationship (0) source file]:https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZmxvd2NoYXJ0IFREIFxuXG4lJT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuYXp1cmUtc2RrLXNlcnZpY2UtbW9kdWxlW1wiYXp1cmUtc2RrLVtzZXJ2aWNlXS1bbW9kdWxlXVwiXVxuc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmUtc2VydmljZS1tb2R1bGVbXCJzcHJpbmctY2xvdWQtc3RhcnRlci1henVyZS1bc2VydmljZV0tW21vZHVsZV1cIl1cblxuXG4lJT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuc3ByaW5nLWNsb3VkLWF6dXJlLWNvcmUgLS0-IGF6dXJlLWNvcmVcbnNwcmluZy1jbG91ZC1henVyZS1jb3JlIC0tPiBhenVyZS1pZGVudGl0eVxuc3ByaW5nLWNsb3VkLWF6dXJlLWNvcmUgLS0-IGF6dXJlLXJlc291cmNlbWFuYWdlclxuc3ByaW5nLWNsb3VkLWF6dXJlLWF1dG9jb25maWd1cmUgLS4tPiBvcmcuc3ByaW5nZnJhbWV3b3JrLmJvb3Q6eHh4XG5zcHJpbmctY2xvdWQtYXp1cmUtYXV0b2NvbmZpZ3VyZSAtLi0-IG9yZy5zcHJpbmdmcmFtZXdvcms6eHh4XG5zcHJpbmctY2xvdWQtYXp1cmUtYXV0b2NvbmZpZ3VyZSAtLT4gc3ByaW5nLWNsb3VkLWF6dXJlLWNvcmVcbnNwcmluZy1jbG91ZC1henVyZS1hdXRvY29uZmlndXJlIC0uLT4gYXp1cmUtc2RrLXNlcnZpY2UtbW9kdWxlXG5zcHJpbmctY2xvdWQtc3RhcnRlci1henVyZSAtLT4gc3ByaW5nLWJvb3Qtc3RhcnRlclxuc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmUgLS0-IHNwcmluZy1jbG91ZC1henVyZS1hdXRvY29uZmlndXJlXG5zcHJpbmctY2xvdWQtc3RhcnRlci1henVyZS1zZXJ2aWNlLW1vZHVsZSAtLT4gc3ByaW5nLWNsb3VkLXN0YXJ0ZXItYXp1cmVcbnNwcmluZy1jbG91ZC1zdGFydGVyLWF6dXJlLXNlcnZpY2UtbW9kdWxlIC0tPiBhenVyZS1zZGstc2VydmljZS1tb2R1bGVcblxuJSU9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiM5ZjZcbmNsYXNzRGVmIHBpbmsgICBmaWxsOiNGRjY5QjRcbmNsYXNzRGVmIHllbGxvdyBmaWxsOiNmZjBcblxuY2xhc3MgYXp1cmUtc2RrLXNlcnZpY2UtbW9kdWxlLGF6dXJlLWNvcmUsYXp1cmUtaWRlbnRpdHksYXp1cmUtcmVzb3VyY2VtYW5hZ2VyIHllbGxvd1xuY2xhc3Mgc3ByaW5nLWNsb3VkLWF6dXJlLWNvcmUsc3ByaW5nLWNsb3VkLWF6dXJlLXNlcnZpY2UtbW9kdWxlLHNwcmluZy1jbG91ZC1henVyZS1hdXRvY29uZmlndXJlLHNwcmluZy1jbG91ZC1zdGFydGVyLWF6dXJlLHNwcmluZy1jbG91ZC1zdGFydGVyLWF6dXJlLXNlcnZpY2UtbW9kdWxlIGdyZWVuXG5jbGFzcyBvcmcuc3ByaW5nZnJhbWV3b3JrOnh4eCxzcHJpbmctYm9vdC1zdGFydGVyLG9yZy5zcHJpbmdmcmFtZXdvcmsuYm9vdDp4eHgsb3JnLnNwcmluZ2ZyYW1ld29yay54eHg6eXl5IHBpbmsiLCJtZXJtYWlkIjoie1xuICBcInRoZW1lXCI6IFwiZGVmYXVsdFwiXG59IiwidXBkYXRlRWRpdG9yIjpmYWxzZSwiYXV0b1N5bmMiOnRydWUsInVwZGF0ZURpYWdyYW0iOmZhbHNlfQ
+
+[spring-projects]: https://spring.io/projects
+[transitive-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#transitive-dependencies
+[optional-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html#optional-dependencies
+[spring-boot-starter-data-redis]: https://github.com/spring-projects/spring-boot/blob/v2.5.3/spring-boot-project/spring-boot-starters/spring-boot-starter-data-redis/build.gradle
