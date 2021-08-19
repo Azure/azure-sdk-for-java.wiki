@@ -39,9 +39,14 @@ An [example](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&
 ![image](https://user-images.githubusercontent.com/4465723/130024426-323d5c2f-5986-48ad-8f34-10167770685c.png)
 
 We should enable users to program with a consistent programming model provided by spring rather than Azure SDK, in order to do that:
-1. We need to provide our implementation for each of the different spring modules;
+1. We need to provide our implementation for each of the different spring programming model;
 2. We need to follow the dependency conventions between the different existing spring modules;
 
+**Current Status about this goal**: Most of our modules are dependent on spring-boot, which limit the scenarios for users.
+[link](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R7Vtdc5s4FP01nmkf7AGE%2BHiMk%2B52ZjcznfHDJo8CZMwGgyvk2M6vXwmEQRKO3dZgb%2Bo8JNKVENI5hyvdCxmB%2B%2BX2T4JWi8c8wunIMqLtCDyMLMuEts%2F%2BcMuusnjArAwxSSLRqTHMkjcsjIawrpMIF1JHmucpTVayMcyzDIdUsiFC8o3cbZ6n8l1XKMaaYRaiVLf%2Bk0R0IVZhuY39K07iRX1n0xELXqK6s1hJsUBRvmmZwJcRuCd5TqvScnuPUw5ejUt13R8HWvcTIzijp1wAvv7793zxGiwf4%2Bdv3tsWzx69selVw7yidC1WLGZLdzUEJF9nEeajGCMw3SwSimcrFPLWDSOd2RZ0mbKayYpiOEwo3h6cqLlfPtMNzpeYkh3rIi4AhkBMSMayRX3TEGC7wrZogW87wogE6fF%2B7AYXVhDQ%2FAhM7vXB5FnHYYJgWJg0lIoVSbKY2QKuc%2FZU5NE6Zc%2FzpcGzZexsQ8fOtDqw6w066zB0YZqvoyvGzrk0dnbHw%2Bmk7K7TgBViXqjAHJdQjtHbmuBxmBNc92O33Xf9NXznSZre52lOymsBNiOIXT4BSvIX3GrxHRcg50yMKJRAD%2BqU1LY2JRD2RAk8SEmxQpmEr%2FN9zbfAaVhhc8caSRx8gmzJbFXs9oZU%2FMzLHDW2l2d0PEfLJN1Vl7Gx0HJVNgJgs7%2BU4GAdLnDpeQqteT%2Bq1sLYiFCGfuAKRBKUdvZv5lqUpxs%2BUxOutvu2AIUvcSmysYJByY%2B4o1L%2B3AD3jsZH7rTA5DVhYnUfWmKvSDiH3s%2Bx31u2pF7g6Q7FMhxdvaAvh%2BLc1HsN6i1wuCYJ3fUiXMVRz%2BdzKwy7HHXkBA48k6OGqqO2Li31roPtTeqDSz1CFA0jc%2BwckLnrB4ZxLo9%2BbTL3bzK%2FBpknGcUxQTTJs0HU7oW4W%2B2BB23Yk9r5wJra63zWIGo39UD8QETEpUDQEm9y8vJBgiHfVZzPycFQb3Towf3N%2BwzjfVjzB9tbPUeRd1fqyhlybzXBTd4XlPfHi5JMQw2TujTe9QagP43fUgKX1XhR9HVm7EOwXUfAgQV7i3guKVhOz0eMddTTR6fQBz191MFXx5szEfGQGu%2FqHeQZMQ%2FMKJobXZibhgt8fCbvYikRjeXrEQ3sci5%2Bb6CfEGDOahaqBzILiuq5PCHIZFhRGXgZ4CzPsMKGMKE0iTNWDRm2mFR%2BhCYhSu9EwzKJIn6bTqZlLZxlY1Cel30eoP0tQwd1Vm%2FMHY5F93zc8VwN68Mdl3GjkTHkOUdZNOu3WMPQqMdcJWvj2cNfZ3VxGISe0enipoYPyxa%2Bs7bsRvlzHuCBcq5yOxLJA3%2Bn0RUIKHjjLLrjn55xAaeInVxDGWK8TehTq%2FzMmZlAUXvYCqLKyk5SMY60r9UUKNlE8jUJ8TtLEDqliMSYvtPPPMDNkV2nthGcssPPqzzfLj7EHb7l7MTUUA8dKFHvGQql1TrFVQ2r2kCeJQ%2FkAGcCXdO2vOq3LQ9bwaINW4plD8Iv6OeED%2B6O6idjc3hqRMOrz7VoeKWRUFnbtQT1JGntuaXC3nVXp0GvXHi%2B%2BvLK%2B0nhaYlo9Qzct9S6QsDfQ2ruiUqzLyo0CGR92D8pNBZsWBPZyUFf%2BbKrZ60BPQobTGsX2Bqr49fFtkbFQ7lqnHeqcKDioVxVgX2rpiuMVFRTLNCKF%2Bcp3gr5TI8p6VRFXIpA05dx177IPpVANTOgDdQ3gYejSR4VjPj%2FZdSBQZMsA9VP22TMUSgnI9XM4X0VS1RJQV6p831KDu5olnPATx8CRMPFweTf3lxBdSW5bC3Dd%2FF3L%2BDw%2B8XfWmSTyeR%2Fpi39PUmP4mLV5p%2BrKofX%2FIsa%2BPIf)
+![image](https://user-images.githubusercontent.com/4465723/130025450-1cbda573-8e06-4b57-bfa2-4c5a0d1d12f0.png)
+
+What we need to do to reach our goals?
 
 
 # Design
@@ -49,3 +54,6 @@ We should enable users to program with a consistent programming model provided b
 It's all about **programming model**!
 
 ### Spring for Azure Eventhub and Spring for Azure ServiceBus
+
+### design for azure-spring-security
+### design for azure-spring-integration
