@@ -92,10 +92,30 @@ Hi, @saragluna , could you please enrich this?
 Hi, @saragluna , could you please enrich this?
 
 ### Properties
-Hi, @yiliuTo , could you please enrich this?
- - Property name: 
- - Legacy property support:
- - Java class name: 
+Configuration options of Azure Spring Cloud starters should contain two sources of configuration: One is the unified configuration which apply for all Azure Spring Cloud starters, that is, each starter can use the unified properties for its own features. And the other is each starter's specific configuration which only work on one starter. For the auto-configuration of each starter, two configuration properties should be enabled.
+
+#### Unified configuration
+Unified configuration aims to provide all fundamental and common configuration of all Azure SDK clients for each starter, which includes credential, environment, http client, retry options and so on.
+
+The template of unified configuration is: `spring.cloud.azure.<configuration-type>.<configuration-name>`
+- Configuration-type is to classify the configuration according to its function, the value should be like `credential`, `environment`, `httpclient` and `retry`.
+- Configuration-name is to describe each configuration option, like `client-id` and `authority-host`.
+
+Unified configuration property class is **com.azure.spring.autoconfigure.unity.AzureProperties**.
+
+#### Service configuration
+For service configuration, it should contain all configurable options of that service's client. We divide service configuration into two parts: one is the fundamental configuration inherited from unified configuration, which allows users to configure them using the service configuration options instead of the unified. And the other is specific configurations for that service's own features.
+
+The template of unified configuration is: `spring.cloud.azure.<service-name>.<configuration-type>.<configuration-name>`
+- Service-name is the name of an Azure service, e.g., `sericebus`, `storage`...
+- Configuration-type is to classify the unified configuration according to its function if needed, the value should be like `credential`, `environment`, `httpclient` and `retry`. For some services' properties, this is unnecessary, e.g., **spring.cloud.azure.servicebus.connection-string**
+- Configuration-name is to describe each configuration option, like `client-id` and `authority-host`.
+
+Service configuration property class should be under each service's configuration package.
+
+#### Legacy property support
+For legacy properties like **azure.<service-name>.<configuration-name>**, we use `EnvironmentPostProcessor` to convert them to the active ones, and then put them into the application environment. When Key Vault secret starter is used, the predeing processor will be executed again after KeyVaultEnvironmentPostProcessor to convert legacy properties load from Key Vault if exist.
+
  - Variables in Property class should be boxed. The default value of `Integer` is `null`, and the default value of `int` is 0. We should use `Integer` to know that user is not configured instead of user configured to `0`. @stliu Is this what you means?
 
 ### Auto Configure
