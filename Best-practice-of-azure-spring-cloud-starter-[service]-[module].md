@@ -114,7 +114,7 @@ The template of unified configuration is: `spring.cloud.azure.<service-name>.<co
 Service configuration property class should be under each service's configuration package.
 
 #### Legacy property support
-For legacy properties like **azure.<service-name>.<configuration-name>**, we use `EnvironmentPostProcessor` to convert them to the active ones, and then put them into the application environment. When Key Vault secret starter is used, the predeing processor will be executed again after KeyVaultEnvironmentPostProcessor to convert legacy properties load from Key Vault if exist.
+For legacy properties like `azure.<service-name>.<configuration-name>`, we use `EnvironmentPostProcessor` to convert them to the active ones, and then put them into the application environment. When Key Vault secret starter is used, the predeing processor will be executed again after KeyVaultEnvironmentPostProcessor to convert legacy properties load from Key Vault if exist.
 
  - Variables in Property class should be boxed. The default value of `Integer` is `null`, and the default value of `int` is 0. We should use `Integer` to know that user is not configured instead of user configured to `0`. @stliu Is this what you means?
 
