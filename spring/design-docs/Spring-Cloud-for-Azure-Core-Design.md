@@ -84,7 +84,7 @@ public interface AuthenticationDescriptor<T extends AzureCredentialProvider<?>> 
     Consumer<T> consumer();
 }
 ```
-Each builder factory provide a list of `AuthenticationDescriptor` so the builder factory will try to resolve the first authentication credential and set it to the builder.
+Each builder factory provide a list of `AuthenticationDescriptor` so the builder factory will try to resolve the first available authentication credential and set it to the builder.
 ```java
 protected void configureCredential(T builder) {
         List<AuthenticationDescriptor<?>> descriptors = getAuthenticationDescriptors(builder);
