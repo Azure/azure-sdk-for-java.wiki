@@ -2,15 +2,15 @@
 
 ### Home
 
-- [[[Spring] Azure Spring]]
+- [[ [Spring] Azure Spring all wiki pages ]]
 
 ### Design Docs
 
-* [[[Spring] Spring Credential]]
+* [[ [Spring] Spring Credential ]]
 
 ### Versions
 
-- [[[Spring] Spring Support Multiple Versions]]
+- [[ [Spring] Spring Support Multiple Versions ]]
 
-- [[[Spring] Spring Versions Mapping]]
+- [[ [Spring] Spring Versions Mapping ]]
 
