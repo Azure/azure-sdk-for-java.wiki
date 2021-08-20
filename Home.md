@@ -62,9 +62,9 @@ This section contains guidance for people *managing* services through the Azure 
 
 ### User Guides
 
-* [[Authentication| [Management] -Authentication]]
-* [[Client configuration| [Management] -Configuration]]
-* [[Synchronous calls| [Management] -Synchronous-calls]]
-* [[Asynchronous calls| [Management] -Asynchronous-calls]]
+* [[ Authentication | [Management]-Authentication ]]
+* [[ Client configuration | [Management]-Configuration ]]
+* [[ Synchronous calls | [Management]-Synchronous-calls ]]
+* [[ Asynchronous calls | [Management]-Asynchronous-calls ]]
 
 For more documentation on how to use the Azure Management Libraries for Java, please see [Azure Management Libraries for Java](https://aka.ms/azsdk/java/mgmt).
