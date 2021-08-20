@@ -40,7 +40,7 @@ Check here to see the [full list](https://github.com/spring-cloud/spring-cloud-r
 Align with the Spring community as much as possible. Keep Azure Spring Cloud starters' releases within 1 month from new Spring community releases.
 
 ### Version Mapping
-The version mapping between Azure Spring and Spring Boot could be found here: [[Spring:-Spring-Boot-Dependency-Mapping]].
+The version mapping between Azure Spring and Spring Boot could be found here: [[Spring Versions Mapping]].
 
 ### Support Multiple Spring Boot versions 
 In the **main** branch, we only develop targeting the latest Spring Boot version, which is now Spring Boot 2.5.x. There're mainly two approaches to support other actively maintained Spring Boot versions at the same time:
