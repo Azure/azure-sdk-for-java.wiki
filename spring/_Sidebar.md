@@ -1,19 +1,16 @@
-## Spring
+## Spring related wiki pages
 
 ### Home
 
-- [[ [Spring] Home ]]
+- [[ Spring Home ]]
 
 ### Design Docs
 
-* [[ [Spring] [Design] Spring Cloud for Azure 4.0 ]]
-
-* [[ [Spring] [Design] Spring Cloud Starter ]]
-
-* [[ [Spring] [Design] Spring Credential ]]
+- [[ Spring Cloud for Azure 4.0 ]]
+- [[ Spring Cloud Starter Design ]]
+- [[ Spring Credential ]]
 
 ### Versions
 
-- [[ [Spring] Spring Support Multiple Versions ]]
-
-- [[ [Spring] Spring Versions Mapping ]]
+- [[ Spring Support Multiple Versions ]]
+- [[ Spring Versions Mapping ]]
