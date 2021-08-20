@@ -1,4 +1,4 @@
-## Spring
+## Spring Cloud for Azure
 
 ### Home
 
