@@ -2,7 +2,7 @@
 
 ### Home
 
-- [[ [Spring] Azure Spring all wiki pages ]]
+- [[ [Spring] Home ]]
 
 ### Design Docs
 
