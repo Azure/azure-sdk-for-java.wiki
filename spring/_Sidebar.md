@@ -2,12 +2,11 @@
 
 ### Design Docs
 
-* [[Spring-Credential]]
+* [[Spring Credential]]
 
 ### Versions
 
-- [[Spring-Support-Multiple-Versions]]
+- [[Spring Support Multiple Versions]]
 
-- [[Spring-Versions-Mapping]]
-
+- [[Spring Versions Mapping]]
 
