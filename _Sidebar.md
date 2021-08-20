@@ -45,11 +45,11 @@
 
 ### User Guides
 
-* [[Authentication|Management:-Authentication]]
-* [[Client configuration|Management:-Configuration]]
-* [[Synchronous calls|Management:-Synchronous-calls]]
-* [[Asynchronous calls|Management:-Asynchronous-calls]]
+* [[Authentication| [Management] -Authentication]]
+* [[Client configuration| [Management] -Configuration]]
+* [[Synchronous calls| [Management] -Synchronous-calls]]
+* [[Asynchronous calls| [Management] -Asynchronous-calls]]
 
 ### Contributor Guides
 
-* [[Generate code from OpenAPI Specs | Management:-OpenAPI-specs]]
+* [[Generate code from OpenAPI Specs |  [Management] -OpenAPI-specs]]
