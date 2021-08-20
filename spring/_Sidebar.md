@@ -6,7 +6,7 @@
 
 ### Design Docs
 
-- [[ Spring Cloud for Azure 4.0 ]]
+- [[ Spring Cloud for Azure 4.0 Design ]]
 - [[ Spring Cloud Starter Design ]]
 - [[ Spring Credential ]]
 
