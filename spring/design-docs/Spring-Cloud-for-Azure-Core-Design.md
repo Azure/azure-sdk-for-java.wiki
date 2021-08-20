@@ -30,7 +30,8 @@ For each specific client define a `service properties class` extends the `AzureP
 
 ### Properties Apply to Some SDKs
 Define a couple of `Aware` interfaces, when a specific `service properties class` implements these interfaces it indicates this service has such ability. For example the Storage Blob could configure SAS token and connection string, the `StorageBlobProperties` could implement `SasTokenAware` and `ConnectionStringAware`.
-![[/spring/design-docs/resources/Aware.png]]
+
+[[/spring/design-docs/resources/Aware.png]]
 
 ### Builder Factory
 Since the Azure SDKs use a builder pattern to build all clients, so it's natural for us to provide a template to configure the builders. So we define the top interface:
