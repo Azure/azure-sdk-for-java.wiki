@@ -24,13 +24,13 @@ The project will take dependency on `spring-core`, `spring-context`, `azure-core
 
 ### Common Properties Apply to All SDKs
 Define an `AzureProperties` class which contains all the common properties Azure SDK clients use.
-![](./resources/AzureProperties.png)
+![](/spring/design-docs/resources/AzureProperties.png)
 
 For each specific client define a `service properties class` extends the `AzureProperties`, such as `StorageBlobProperties`.
 
 ### Properties Apply to Some SDKs
 Define a couple of `Aware` interfaces, when a specific `service properties class` implements these interfaces it indicates this service has such ability. For example the Storage Blob could configure SAS token and connection string, the `StorageBlobProperties` could implement `SasTokenAware` and `ConnectionStringAware`.
-![](./resources/Aware.png)
+![](/spring/design-docs/resources/Aware.png)
 
 ### Builder Factory
 Since the Azure SDKs use a builder pattern to build all clients, so it's natural for us to provide a template to configure the builders. So we define the top interface:
@@ -67,7 +67,7 @@ public abstract class AbstractAzureServiceClientBuilderFactory<T> implements Azu
 }
 ```
 
-![](./resources/BuilderFactory.png)
+![](/spring/design-docs/resources/BuilderFactory.png)
 
 ### Authentication
 Each Service/SDK supports a bunch of authentication methods, such as use `TokenCredential` as a bearer token, `SasCredential` as a shared access signature, and etc. We need to provide a way to let each builder factory define the supported authentication methods, the way to resolve such credential from `AzureProperties` and at last how to set the credential to the builder.
