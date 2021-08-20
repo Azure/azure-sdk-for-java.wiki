@@ -6,9 +6,11 @@
 
 ### Design Docs
 
-* [[ [Spring] Spring Credential ]]
+* [[ [Spring] [Design] Spring Cloud for Azure 4.0 ]]
 
-* [[ [Spring] Spring Cloud Starter ]]
+* [[ [Spring] [Design] Spring Cloud Starter ]]
+
+* [[ [Spring] [Design] Spring Credential ]]
 
 ### Versions
 
