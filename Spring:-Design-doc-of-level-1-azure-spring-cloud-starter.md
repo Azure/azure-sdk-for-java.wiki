@@ -1,7 +1,3 @@
-# REF
-- [all azure-spring-boot-starters architecture redesign.](https://github.com/Azure/azure-sdk-for-java/issues/23402)
-
----
 Placeholder interpretation
  - [service]: means Azure Service name, for example: [keyvault].
  - [module]: means module name of a Azure Service, for example: [certificates]. [module] is optional, it can be skipped when there is no module, or all module can put in one starter. 
