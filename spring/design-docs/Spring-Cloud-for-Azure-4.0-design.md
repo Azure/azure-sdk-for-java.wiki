@@ -63,7 +63,6 @@ The main goal is to make it more easy and more convenient for users to use azure
 
 
 # Design and TaskList
-- A diagram to demonstrate the relation between spring and spring cloud for Azure
 - Design module dependency to meet the goal(integrate azure service with spring's programing model )
     - [Spring-Cloud-Starter-design](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Starter-design)
 - [Design for spring-cloud-azure-core](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Core-design) 
