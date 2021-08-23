@@ -36,8 +36,6 @@ The main goal is to make it more easy and more convenient for users to use azure
 
 # Analysis
 
-Increase the usage of users.
-
 ## Provide a consistent programming model
  * spring provides different layers and abstractions, and we should enable users to be able to integrate our Azure services with different layers of the spring module.
 
