@@ -20,15 +20,18 @@ The vision of **Spring Cloud for Azure** is offering a convenient way to interac
 
 
 # Goals
+The main goal is to make it more easy and more convenient for users to use azure service with spring. Which means:
+* Make our modules more spring native, reduce our customer's learning effort.
+* Make the dependency structure between azure spring modules clearer, each project has clear responsibilities.
+* Make it easier for users to configure azure service.
+* Support all credentials supported by SDK(services).
+* Users are not blocked to use azure SDK features.
+* Make our users have a consistent programming model based on the spring ecosystem.
+* Enable users with different Spring abstractions such as spring data, spring integration to integrate azure service easily.
+* Prepare for supporting all data plane SDK.
 
-* Users are not blocked to use our sdk feature.
-* Make our user have a consistent programming model based on spring eco-system
-* Prepare for supporting all data plane sdk.
 
-* Spring Security for Azure
-* Spring Integration for Azure
-* Spring Data for Azure
-* Spring Cloud Stream for Azure
+
 
 
 # Analysis
