@@ -7,11 +7,12 @@ The vision of **Spring Cloud for Azure** is offering a convenient way to interac
 * difficult to use
   * our modules don't support all sdk's configurations, in some special  scenario, user will fall back to sdk.
   * our modules don't support some credentials supported by sdk, user will fall back to sdk.
+  * our modules are all based on spring boot, which limits user's scenario to use spring libaries.
 * difficult to learn
   * our modules don't follow spring's well-known convention, which leads our users easy to go wrong and a high learning cost.
-  * our modules are all based on spring boot, and our dependency structure doesn't have a clear layer structure.
+  * our dependency structure doesn't have a clear layer structure compare with spring.
 * difficult to contribute
-  * our modules are divided in to spring boot  group and spring cloud group
+  * our modules are divided in to spring boot group and spring cloud group
     * there is no much value to do this
     * increase user's learning cost
     * duplicated codes 
