@@ -2,15 +2,15 @@
 
 ### Home
 
-- [[ Spring Home ]]
+- [[ Spring Cloud for Azure ]]
 
 ### Design Docs
 
 - [[ Spring Credential ]]
 
-- [[ Spring Cloud for Azure 4.0 Design ]]
-  - [[ Spring Cloud Starter Design ]]
-  - [[ Spring Cloud for Azure Core Design]] 
+- [[ Spring Cloud for Azure 4.0 design ]]
+- [[ Spring Cloud Starter design ]]
+- [[ Spring Cloud for Azure Core design]]
 
 ### Versions
 
