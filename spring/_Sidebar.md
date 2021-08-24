@@ -10,7 +10,7 @@
 - [[ Spring Cloud for Azure 4.0 design ]]
 - [[ Spring Cloud Starter design ]]
 - [[ Spring Cloud for Azure Core design]]
-- [[ Spring Security OAuth 2 for Azure design]]
+- [[ Spring Security for Azure design]]
 
 ### Versions
 
