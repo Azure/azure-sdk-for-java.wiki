@@ -1,6 +1,6 @@
 ## Overview
 
-Spring Cloud for Azure 4.0 will organize our projects by different Spring abstractions, such as Spring Boot, Spring Data, Spring Security and etc. But all these different abstractions will sit on top of different kinds of Azure SDKs and if they talk directly to the SDKs it will bring us challenges of dealing with heterogeneous SDKs. This urges us to bring in a `Azure Spring Core` project which to provide an abstraction layer between upper Azure Spring projects and Azure SDKs. Since all Azure SDKs build on top of `Azure Core` project, and `Spring` projects on top of `Spring Framework` project, so our `Azure Spring Core` project will take dependency on these two projects.
+Spring Cloud for Azure 4.0 will organize our projects by different Spring abstractions, such as Spring Boot, Spring Data, Spring Security and etc. But all these different abstractions will sit on top of different kinds of Azure SDKs and if they talk directly to the SDKs it will bring us challenges of dealing with heterogeneous SDKs. This urges us to bring in an `Azure Spring Core` project which to provide an abstraction layer between upper Azure Spring projects and Azure SDKs. Since all Azure SDKs build on top of the `Azure Core` project, and `Spring` projects on top of the `Spring Framework` project, so our `Azure Spring Core` project will take dependency on these two projects.
 
 ## Goal  
 The goals of this project are:  
@@ -10,9 +10,13 @@ The goals of this project are:
   * Proxy configurations.
   * Retry configurations.
   * Logging configurations.
-  * Underlying client configurations, for example HttpClient.
+  * Underlying client configurations, for example, HttpClient.
   * Other sdk configurations.
 - Provide an extensible way for replacing Azure SDK provided implementations with Spring common implementations, such as using WebClient as HttpClient and configuring loggings with Spring properties.
+- Provide abstraction support for upper-layer functions, such as:
+  * `spring-retry` support
+  * micrometer
+  * tracing
 
 ## Dependency
 
@@ -23,7 +27,7 @@ The project will take dependency on `spring-core`, `spring-context`, `azure-core
 ## Implementation
 
 ### Common Properties Apply to All SDKs
-Define an `AzureProperties` class which contains all the common properties Azure SDK clients use.
+Define an `AzureProperties` class that contains all the common properties Azure SDK clients use.
 [[/spring/design-docs/resources/AzureProperties.png]]
 
 For each specific client define a `service properties class` extends the `AzureProperties`, such as `StorageBlobProperties`.
@@ -71,7 +75,7 @@ public abstract class AbstractAzureServiceClientBuilderFactory<T> implements Azu
 ![[/spring/design-docs/resources/BuilderFactory.png]]
 
 ### Authentication
-Each Service/SDK supports a bunch of authentication methods, such as use `TokenCredential` as a bearer token, `SasCredential` as a shared access signature, and etc. We need to provide a way to let each builder factory define the supported authentication methods, the way to resolve such credential from `AzureProperties` and at last how to set the credential to the builder.
+Each Service/SDK supports a bunch of authentication methods, such as use `TokenCredential` as a bearer token, `SasCredential` as a shared access signature, and etc. We need to provide a way to let each builder factory define the supported authentication methods, the way to resolve such credentials from `AzureProperties`, and at last how to set the credential to the builder.
 
 To achieve this, we define an interface called `AuthenticationDescriptor` describing the three elements mentioned above.
 ```java
@@ -84,7 +88,7 @@ public interface AuthenticationDescriptor<T extends AzureCredentialProvider<?>> 
     Consumer<T> consumer();
 }
 ```
-Each builder factory provide a list of `AuthenticationDescriptor` so the builder factory will try to resolve the first available authentication credential and set it to the builder.
+Each builder factory provides a list of `AuthenticationDescriptor` so the builder factory will try to resolve the first available authentication credential and set it to the builder.
 ```java
 protected void configureCredential(T builder) {
         List<AuthenticationDescriptor<?>> descriptors = getAuthenticationDescriptors(builder);
