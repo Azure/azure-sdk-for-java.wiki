@@ -70,16 +70,23 @@ We should contain these artifacts:
  - `spring-cloud-azure-autoconfigure`
  - `spring-cloud-starter-azure`
  - `spring-cloud-starter-azure-[service]-[module]`
-## package name
-In current design, only 2 modules can contain java code:
- - spring-cloud-azure-autoconfigure
-    - package name: `com.azure.spring.cloud.autoconfigure.[service].[module]` not allow breaking change
-    - package name: `com.azure.spring.cloud.autoconfigure.[service].[module].implementation` allow breaking change
- - spring-cloud-azure-[service]-[module]
-    - package name: `com.azure.spring.cloud.[service].[module]` not allow breaking change
-    - package name: `com.azure.spring.cloud.[service].[module].implementation` allow breaking change
 
-# Basic functions each starter should contains
+## Package name
+### About `implementation` package
+| Package name             | Should export in `module-info.java` | Allow breaking change when upgrade minor / patch version |
+|--------------------------|-------------------------------------|---------------------------------------------------------|
+| `xxx.implementation.xxx` | No                                  | Yes                                                     |
+| Others                   | Yes                                 | No                                                      |
+
+### Package name for each module
+ - spring-cloud-azure-autoconfigure
+    - package name: `com.azure.spring.cloud.autoconfigure.[service].[module]`.
+    - package name: `com.azure.spring.cloud.autoconfigure.[service].[module].implementation`.
+ - spring-cloud-azure-[service]-[module]
+    - package name: `com.azure.spring.cloud.[service].[module]`.
+    - package name: `com.azure.spring.cloud.[service].[module].implementation`.
+
+# Basic functions each starter should contain
 
 ### Health indicator
 Hi, @saragluna , could you please enrich this?
