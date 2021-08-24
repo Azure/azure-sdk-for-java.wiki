@@ -31,8 +31,8 @@ The recommended way to include Azure Spring Boot dependencies into your project 
 </dependencyManagement>
 ```
 ### Change logs
-[Azure Spring Boot BOM / CHNAGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-boot-bom/CHANGELOG.md).  
-[Azure Spring Cloud Dependency BOM / CHNAGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-cloud-dependencies/CHANGELOG.md).
+[Azure Spring Boot BOM / CHANGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-boot-bom/CHANGELOG.md).  
+[Azure Spring Cloud Dependency BOM / CHANGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-cloud-dependencies/CHANGELOG.md).
 
 
 ## Version schema in [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repo
