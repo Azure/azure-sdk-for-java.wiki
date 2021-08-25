@@ -1,3 +1,5 @@
+<link rel="stylesheet" type="text/css" href="../auto-number-title.css" />
+
 - [Spring Security for Azure](#spring-security-for-azure)
     * [OAuth 2](#oauth-2)
         + [Features and modules](#features-and-modules)
