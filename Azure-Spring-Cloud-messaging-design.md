@@ -1,7 +1,7 @@
 # Design rules
 
 When design Azure Spring Cloud messaging modules, we should follow Spring projects' convention. 
-For example: Support different type of usage: Use Spring Security directly or use spring-boot-starter-xxx only.
+For example: Support different type of usage: Use Spring Cloud Stream / Spring Integraion / Spring Messaging directly or use spring-boot-starter-xxx only.
 
 # Dependency relationship maps in this doc.
 1. Explanation of line type.
