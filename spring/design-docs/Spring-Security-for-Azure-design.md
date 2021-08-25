@@ -14,7 +14,7 @@
 
 [Spring Security] is a framework that provides authentication, authorization, and protection against common attacks.
 
-Spring Security for Azure is aimed to make [Azure Active Directory] (AAD) easier to use in Spring Security.
+Spring Security for Azure is aimed to provide [Azure Active Directory] (AAD)'s extra features that Spring Security not support natively.
 
 ## OAuth 2
 
