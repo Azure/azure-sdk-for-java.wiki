@@ -11,7 +11,7 @@ For example: Support different type of usage: Use Spring Cloud Stream / Spring I
    it‘s OK to add new dependencies when develop related module.
    The new added dependency should follow the design rule.
 
-# Spring Cloud Stream
+# Structure of dependency relationship
 
 ## Spring Cloud Stream Kafka dependencies
 ![image](https://user-images.githubusercontent.com/63028776/130583843-f6ea87e7-4780-4145-979c-1544a4b6b859.png)
@@ -24,6 +24,7 @@ For example: Support different type of usage: Use Spring Cloud Stream / Spring I
 [Edit: Azure Spring Cloud Stream dependencies]
 
 # Classes that should move into new artifact.
+Currently, Azure Spring Cloud Messaging contains modules of azure-spring-integraion-xxx and azure-spring-cloud-stream-binder-xxx. To follow the above dependency relationships, we need to adjust our project structure by moving classes to modules that apply with Spring convention.
 
 ## azure-spring-cloud-stream-binder-xxx
 - xxxHealthIndicator
