@@ -8,7 +8,7 @@
 
 - [[ Spring Credential ]]
 - [[ Spring Cloud for Azure 4.0 design ]]
-- [[ Spring Cloud Starter design ]]
+- [[ Spring Cloud Starter for Azure design ]]
 - [[ Spring Cloud for Azure Core design]]
 - [[ Spring Security for Azure design]]
 
