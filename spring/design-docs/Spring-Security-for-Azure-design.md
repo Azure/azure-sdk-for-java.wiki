@@ -38,17 +38,17 @@ Spring Security for Azure is aimed to make [Azure Active Directory] (AAD) easier
   To cover these features, we provide these artifacts:
  - azure-spring-security-web.jar 
    + [AADHandleConditionalAccessFilter.java] is used to implement Conditional Access.
- - azure-spring-security-oauth2-core is used to put some common logics used in azure-spring-security-oauth2-xxx.
- - azure-spring-security-oauth2-client
+ - azure-spring-security-oauth2-core.jar is used to put some common logics used in azure-spring-security-oauth2-xxx.
+ - azure-spring-security-oauth2-client.jar
    + [AADOBOOAuth2AuthorizedClientProvider.java] is used to implement On-Behalf-Of flow. 
    + [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] and [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java] are used to support [AAD's auth code grant] support different scope when request for authorization_code and access_eoken.
    + [AADOAuth2AuthorizationRequestResolver.java] is used to implement Conditional Access.
    + [AADOAuth2UserService.java] is used to support role based control.
- - azure-spring-security-oauth2-resource-server is used to support more features for resource server. Now we have an issue ([#23546]) to investigate whether it can be deprecated.
+ - azure-spring-security-oauth2-resource-server.jar is used to support more features for resource server. Now we have an issue ([#23546]) to investigate whether it can be deprecated.
 
   Here is the dependency relationship of these artifacts.
 
-  <img src="https://user-images.githubusercontent.com/13167207/130375060-acb80675-fb84-4f70-8ab4-5c8a6e8b333e.png" alt="Azure Spring Security OAuth 2 dependency relationship" width="700"/>
+  <img src="https://user-images.githubusercontent.com/13167207/130375060-acb80675-fb84-4f70-8ab4-5c8a6e8b333e.png" alt="Azure Spring Security OAuth 2 dependency relationship" width="1000"/>
 
   [Edit image: Azure Spring Security OAuth 2 dependency relationship]
 
@@ -58,14 +58,14 @@ Spring Security for Azure is aimed to make [Azure Active Directory] (AAD) easier
   To make Spring Security easier to use, Spring Boot provide 2 starters: spring-boot-starter-oauth2-client and spring-boot-starter-oauth2-resource-server.
   Here is the dependency relationship of the 2 starters:
 
-  <img src="https://user-images.githubusercontent.com/13167207/130375528-b77d1472-b776-404e-a44b-44c2e2835a91.png" alt="Spring Security OAuth 2 Starter dependency relationship" width="700"/>
+  <img src="https://user-images.githubusercontent.com/13167207/130375528-b77d1472-b776-404e-a44b-44c2e2835a91.png" alt="Spring Security OAuth 2 Starter dependency relationship" width="1000"/>
 
   [Edit image: Spring Security OAuth 2 Starter dependency relationship]
 
 #### Azure Spring Security OAuth 2 auto-configuration
   Similar to Spring Boot, we should provide 2 starters, too:
 
-  <img src="https://user-images.githubusercontent.com/13167207/130378810-9deb8f93-cd2e-474a-bacf-c8042a979b2c.png" alt="Azure Spring Security OAuth 2 Starter dependency relationship" width="700"/>
+  <img src="https://user-images.githubusercontent.com/13167207/130378810-9deb8f93-cd2e-474a-bacf-c8042a979b2c.png" alt="Azure Spring Security OAuth 2 Starter dependency relationship" width="1000"/>
 
   [Edit image: Azure Spring Security OAuth 2 Starter dependency relationship]
 
