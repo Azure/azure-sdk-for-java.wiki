@@ -1,66 +1,102 @@
-# Design rules
+# Spring Security for Azure
 
-When design Spring Security OAuth 2 for Azure, we should follow Spring projects' convention. 
-For example: Support different type of usage: Use Spring Security directly or use spring-boot-starter-xxx only.
+[Spring Security] is a framework that provides authentication, authorization, and protection against common attacks.
+
+**Spring Security for Azure** is aimed to make [Azure Active Directory] (AAD) easier to use in Spring Security.
+
+## Azure Spring Security OAuth 2
+
+The [OAuth 2.0 authorization framework] enables a third-party application to obtain limited access to an HTTP service.
+
+**Spring Security OAuth 2** is the OAuth 2.0 related content in Spring Security framework.
+  There are 4 related artifacts: 
+ - **spring-security-oauth2-core.jar** contains core classes and interfaces that provide support for the OAuth 2.0 Authorization Framework and for OpenID Connect Core 1.0.
+ - **spring-security-oauth2-client.jar** contains Spring Security’s client support for OAuth 2.0 Authorization Framework and OpenID Connect Core 1.0.
+ - **spring-security-oauth2-jose.jar** contains Spring Security’s support for the JOSE (Javascript Object Signing and Encryption) framework. The JOSE framework is intended to provide a method to securely transfer claims between parties. It is built from a collection of specifications:
+   - JSON Web Token (JWT)
+   - JSON Web Signature (JWS)
+   - JSON Web Encryption (JWE)
+   - JSON Web Key (JWK)
+ - **spring-security-oauth2-resource-server.jar** contains Spring Security’s support for OAuth 2.0 Resource Servers. It is used to protect APIs via OAuth 2.0 Bearer Tokens.
+
+  Here is the dependency relationship of these artifacts. Solid line means [transitive-dependencies] and dashed line means [optional-dependencies]. 
+
+  <img src="https://user-images.githubusercontent.com/13167207/130209263-e633086b-9a13-4ea9-9dff-11b30c7c57ae.png" alt="Spring Security OAuth 2 dependency relationship" width="700"/>
+
+  [Edit image: Spring Security OAuth 2 dependency relationship]
+
+**Azure Spring Security OAuth 2** is build on top of **Spring Security OAuth 2**. It provides these extra features:
+ - [AAD's OAuth 2.0 On-Behalf-Of flow]
+ - [AAD's role-based access control]
+ - [In AAD's auth code grant, authorization code's scope can cover multiple resources, but access token must all be from a single resource]
+ - [Conditional Access]
+
+  To cover these features, we provide these artifacts:
+ - **azure-spring-security-web.jar** 
+   + [AADHandleConditionalAccessFilter.java] is used to implement Conditional Access.
+ - **azure-spring-security-oauth2-core** is used to put some common logics used in azure-spring-security-oauth2-xxx.
+ - **azure-spring-security-oauth2-client**
+   + [AADOBOOAuth2AuthorizedClientProvider.java] is used to implement On-Behalf-Of flow. 
+   + [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] and [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java] are used to support [In AAD's auth code grant, authorization code's scope can cover multiple resources, but access token must all be from a single resource].
+   + [AADOAuth2AuthorizationRequestResolver.java] is used to implement Conditional Access.
+   + [AADOAuth2UserService.java] is used to support role based control.
+ - **azure-spring-security-oauth2-resource-server** is used to support more features for resource server. Now we have an issue ([#23546]) to investigate whether it can be deprecated.
+
+  Here is the dependency relationship of these artifacts.
+
+  <img src="https://user-images.githubusercontent.com/13167207/130375060-acb80675-fb84-4f70-8ab4-5c8a6e8b333e.png" alt="Azure Spring Security OAuth 2 dependency relationship" width="700"/>
+
+  [Edit image: Azure Spring Security OAuth 2 dependency relationship]
+
+  To make Spring Security easier to use, Spring Boot provide 2 starters: `spring-boot-starter-oauth2-client` and `spring-boot-starter-oauth2-resource-server`.
+  Here is the dependency relationship of the 2 starters:
+
+  <img src="https://user-images.githubusercontent.com/13167207/130375528-b77d1472-b776-404e-a44b-44c2e2835a91.png" alt="Spring Security OAuth 2 Starter dependency relationship" width="700"/>
+
+  [Edit image: Spring Security OAuth 2 Starter dependency relationship]
+
+  Similar to Spring Boot, we should provide 2 starters, too:
+
+  <img src="https://user-images.githubusercontent.com/13167207/130378810-9deb8f93-cd2e-474a-bacf-c8042a979b2c.png" alt="Azure Spring Security OAuth 2 Starter dependency relationship" width="700"/>
+
+  [Edit image: Azure Spring Security OAuth 2 Starter dependency relationship]
+
+## Azure Spring Security ldap
+
+  It needs more investigation. Related issue: [#23669]
+
+## Azure Spring Security saml2
+
+  It needs more investigation. Related issue: [#23667]
+
+## Azure Spring Security MFA
+
+It needs more investigation. Related issue: [#23668]
 
 
-# Dependency relationship maps in this doc.
-1. Explanation of line type.
-   - **Solid lines**: [transitive-dependencies].
-   - **Dashed lines**: [optional-dependencies].
-2. The dependency is not fixed all the time, 
-   it‘s OK to add new dependencies when develop related module.
-   The new added dependency should follow the design rule.
 
 
-# Spring Security OAuth 2
-
-## Spring Security OAuth 2 dependencies
-![image](https://user-images.githubusercontent.com/13167207/130209263-e633086b-9a13-4ea9-9dff-11b30c7c57ae.png)
-[Edit image: Spring Security OAuth 2 dependencies]
-
-## Azure Spring Security OAuth 2 dependencies
-![image](https://user-images.githubusercontent.com/13167207/130375060-acb80675-fb84-4f70-8ab4-5c8a6e8b333e.png)
-[Edit image: Azure Spring Security OAuth 2 dependencies]
-
-
-# Spring Security OAuth 2 Starter
-
-## Spring Security OAuth 2 Starter dependencies
-![image](https://user-images.githubusercontent.com/13167207/130375528-b77d1472-b776-404e-a44b-44c2e2835a91.png)
-[Edit image: Spring Security OAuth 2 Starter dependencies]
-
-## Azure Spring Security OAuth 2 Starter dependencies
-![image](https://user-images.githubusercontent.com/13167207/130378810-9deb8f93-cd2e-474a-bacf-c8042a979b2c.png)
-[Edit image: Azure Spring Security OAuth 2 Starter dependencies]
-
-
-# Classes that should move into new artifact.
-
-## azure-spring-security-web
-- AADHandleConditionalAccessFilter
-
-## azure-spring-security-oauth2-core
-- OAuth2AuthenticatedPrincipal
-
-## azure-spring-security-oauth2-client
-- AADOBOOAuth2AuthorizedClientProvider
-- AADAzureDelegatedOAuth2AuthorizedClientProvider (Consider move to spring-security)
-- AADOAuth2AuthorizationCodeGrantRequestEntityConverter
-- AADOAuth2AuthorizationRequestResolver
-- AADOAuth2UserService (Can be deleted)
-- AzureClientRegistration (Consider move to spring-boot)
-
-## azure-spring-security-oauth2-resource-server
-- JwtGrantedAuthoritiesConverter  (Consider move to spring-boot)
-- AADJwtGrantedAuthoritiesConverter (Consider move to spring-boot)
-- AADJwtBearerTokenAuthenticationConverter (Consider move to spring-boot)
-
-
+[Spring Security]: https://docs.spring.io/spring-security/site/docs/current/reference/html5/
+[Azure Active Directory]:https://azure.microsoft.com/en-us/services/active-directory/#features
+[OAuth 2.0 authorization framework]: https://datatracker.ietf.org/doc/html/rfc6749
+[AAD's OAuth 2.0 On-Behalf-Of flow]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow
+[AAD's role-based access control]: https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-add-app-roles-in-azure-ad-apps
+[In AAD's auth code grant, authorization code's scope can cover multiple resources, but access token must all be from a single resource]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#request-an-access-token-with-a-client_secret
+[Conditional Access]: https://docs.microsoft.com/en-us/azure/active-directory/conditional-access/overview
+[AADHandleConditionalAccessFilter.java]: https://github.com/Azure/azure-sdk-for-java/blob/2279742b4d307573f369fb35c8eb936301b6b4a9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADHandleConditionalAccessFilter.java#L53
+[AADOBOOAuth2AuthorizedClientProvider.java]: https://github.com/Azure/azure-sdk-for-java/blob/2279742b4d307573f369fb35c8eb936301b6b4a9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapi/AADOBOOAuth2AuthorizedClientProvider.java
+[AADAzureDelegatedOAuth2AuthorizedClientProvider.java]: https://github.com/Azure/azure-sdk-for-java/blob/a3507ca530dbeea8e654ed82e313b018b0ec00d9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADAzureDelegatedOAuth2AuthorizedClientProvider.java
+[AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java]: https://github.com/Azure/azure-sdk-for-java/blob/a3507ca530dbeea8e654ed82e313b018b0ec00d9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java
+[AADOAuth2AuthorizationRequestResolver.java]: https://github.com/Azure/azure-sdk-for-java/blob/a3507ca530dbeea8e654ed82e313b018b0ec00d9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADOAuth2AuthorizationRequestResolver.java
+[AADOAuth2UserService.java]:https://github.com/Azure/azure-sdk-for-java/blob/190462f8c86b8d13cfb11206222d27d1191dd220/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADOAuth2UserService.java
+[#23546]: https://github.com/Azure/azure-sdk-for-java/issues/23546
+[#23669]: https://github.com/Azure/azure-sdk-for-java/issues/23669
+[#23668]: https://github.com/Azure/azure-sdk-for-java/issues/23668
+[#23667]: https://github.com/Azure/azure-sdk-for-java/issues/23667
 [transitive-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#transitive-dependencies
 [optional-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html#optional-dependencies
-[Edit image: Spring Security OAuth 2 dependencies]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ByaW5nLXNlY3VyaXR5LWNvcmUgLS0-IHNwcmluZy1zZWN1cml0eS1jcnlwdG9cbnNwcmluZy1zZWN1cml0eS13ZWIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmUgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2UgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2UgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQgLS4tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2VcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctc2VjdXJpdHktd2ViXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG4iLCJtZXJtYWlkIjoie1xuICBcInRoZW1lXCI6IFwiZGVmYXVsdFwiXG59IiwidXBkYXRlRWRpdG9yIjpmYWxzZSwiYXV0b1N5bmMiOnRydWUsInVwZGF0ZURpYWdyYW0iOmZhbHNlfQ
-[Edit image: Azure Spring Security OAuth 2 dependencies]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuYXp1cmUtc3ByaW5nLXNlY3VyaXR5LXdlYiAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlIC0tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbmF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnRcbmF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbmF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktd2ViXG5henVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5henVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5henVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LXdlYlxuXG5jbGFzc0RlZiBncmVlbiAgZmlsbDojOWY2XG5jbGFzcyBhenVyZS1zcHJpbmctc2VjdXJpdHktd2ViLGF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSxhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCxhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciBncmVlblxuIiwibWVybWFpZCI6IntcbiAgXCJ0aGVtZVwiOiBcImRlZmF1bHRcIlxufSIsInVwZGF0ZUVkaXRvciI6ZmFsc2UsImF1dG9TeW5jIjp0cnVlLCJ1cGRhdGVEaWFncmFtIjpmYWxzZX0
-[Edit image: Spring Security OAuth 2 Starter dependencies]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ByaW5nLWJvb3QtYXV0b2NvbmZpZ3VyZSAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50XG5zcHJpbmctYm9vdC1hdXRvY29uZmlndXJlIC0uLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctYm9vdC1hdXRvY29uZmlndXJlIC0uLT4gc3ByaW5nLXNlY3VyaXR5LWNvbmZpZ1xuc3ByaW5nLWJvb3QtYXV0b2NvbmZpZ3VyZSAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5zcHJpbmctYm9vdC1zdGFydGVyIC0tPiBzcHJpbmctYm9vdC1hdXRvY29uZmlndXJlXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0tLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50XG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1jb25maWdcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLWJvb3Qtc3RhcnRlclxuc3ByaW5nLWJvb3Qtc3RhcnRlci1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctYm9vdC1zdGFydGVyXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb25maWdcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXJcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5cbmNsYXNzRGVmIHBpbmsgICBmaWxsOiNGRjY5QjRcbmNsYXNzIHNwcmluZy1ib290LWF1dG9jb25maWd1cmUsc3ByaW5nLWJvb3Qtc3RhcnRlcixzcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQsc3ByaW5nLWJvb3Qtc3RhcnRlci1vYXV0aDItcmVzb3VyY2Utc2VydmVyIHBpbmtcbiIsIm1lcm1haWQiOiJ7XG4gIFwidGhlbWVcIjogXCJkZWZhdWx0XCJcbn0iLCJ1cGRhdGVFZGl0b3IiOmZhbHNlLCJhdXRvU3luYyI6dHJ1ZSwidXBkYXRlRGlhZ3JhbSI6ZmFsc2V9
-[Edit image: Azure Spring Security OAuth 2 Starter dependencies]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuYXp1cmUtc3ByaW5nLWNsb3VkLWF1dG9jb25maWd1cmUgLS4tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudFxuYXp1cmUtc3ByaW5nLWNsb3VkLWF1dG9jb25maWd1cmUgLS4tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbmF6dXJlLXNwcmluZy1jbG91ZC1hdXRvY29uZmlndXJlIC0uLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXJcbmF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyIC0tPiBhenVyZS1zcHJpbmctY2xvdWQtYXV0b2NvbmZpZ3VyZVxuYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXItb2F1dGgyLWNsaWVudCAtLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnRcbmF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0tLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5henVyZS1zcHJpbmctY2xvdWQtc3RhcnRlci1vYXV0aDItY2xpZW50IC0tPiBhenVyZS1zcHJpbmctY2xvdWQtc3RhcnRlclxuYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXJcbmF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0tLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5henVyZS1zcHJpbmctY2xvdWQtc3RhcnRlci1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tLS0-IGF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiM5ZjZcbmNsYXNzIGF6dXJlLXNwcmluZy1jbG91ZC1hdXRvY29uZmlndXJlLGF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLGF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLW9hdXRoMi1jbGllbnQsYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciBncmVlblxuIiwibWVybWFpZCI6IntcbiAgXCJ0aGVtZVwiOiBcImRlZmF1bHRcIlxufSIsInVwZGF0ZUVkaXRvciI6ZmFsc2UsImF1dG9TeW5jIjp0cnVlLCJ1cGRhdGVEaWFncmFtIjpmYWxzZX0
+[Edit image: Spring Security OAuth 2 dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ByaW5nLXNlY3VyaXR5LWNvcmUgLS0-IHNwcmluZy1zZWN1cml0eS1jcnlwdG9cbnNwcmluZy1zZWN1cml0eS13ZWIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmUgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2UgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2UgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQgLS4tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2VcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctc2VjdXJpdHktd2ViXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG4iLCJtZXJtYWlkIjoie1xuICBcInRoZW1lXCI6IFwiZGVmYXVsdFwiXG59IiwidXBkYXRlRWRpdG9yIjpmYWxzZSwiYXV0b1N5bmMiOnRydWUsInVwZGF0ZURpYWdyYW0iOmZhbHNlfQ
+[Edit image: Azure Spring Security OAuth 2 dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuYXp1cmUtc3ByaW5nLXNlY3VyaXR5LXdlYiAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlIC0tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbmF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnRcbmF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbmF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktd2ViXG5henVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5henVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5henVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LXdlYlxuXG5jbGFzc0RlZiBncmVlbiAgZmlsbDojOWY2XG5jbGFzcyBhenVyZS1zcHJpbmctc2VjdXJpdHktd2ViLGF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSxhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCxhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciBncmVlblxuIiwibWVybWFpZCI6IntcbiAgXCJ0aGVtZVwiOiBcImRlZmF1bHRcIlxufSIsInVwZGF0ZUVkaXRvciI6ZmFsc2UsImF1dG9TeW5jIjp0cnVlLCJ1cGRhdGVEaWFncmFtIjpmYWxzZX0
+[Edit image: Spring Security OAuth 2 Starter dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ByaW5nLWJvb3QtYXV0b2NvbmZpZ3VyZSAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50XG5zcHJpbmctYm9vdC1hdXRvY29uZmlndXJlIC0uLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctYm9vdC1hdXRvY29uZmlndXJlIC0uLT4gc3ByaW5nLXNlY3VyaXR5LWNvbmZpZ1xuc3ByaW5nLWJvb3QtYXV0b2NvbmZpZ3VyZSAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5zcHJpbmctYm9vdC1zdGFydGVyIC0tPiBzcHJpbmctYm9vdC1hdXRvY29uZmlndXJlXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0tLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50XG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1jb25maWdcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLWJvb3Qtc3RhcnRlclxuc3ByaW5nLWJvb3Qtc3RhcnRlci1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctYm9vdC1zdGFydGVyXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb25maWdcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXJcbnNwcmluZy1ib290LXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5cbmNsYXNzRGVmIHBpbmsgICBmaWxsOiNGRjY5QjRcbmNsYXNzIHNwcmluZy1ib290LWF1dG9jb25maWd1cmUsc3ByaW5nLWJvb3Qtc3RhcnRlcixzcHJpbmctYm9vdC1zdGFydGVyLW9hdXRoMi1jbGllbnQsc3ByaW5nLWJvb3Qtc3RhcnRlci1vYXV0aDItcmVzb3VyY2Utc2VydmVyIHBpbmtcbiIsIm1lcm1haWQiOiJ7XG4gIFwidGhlbWVcIjogXCJkZWZhdWx0XCJcbn0iLCJ1cGRhdGVFZGl0b3IiOmZhbHNlLCJhdXRvU3luYyI6dHJ1ZSwidXBkYXRlRGlhZ3JhbSI6ZmFsc2V9
+[Edit image: Azure Spring Security OAuth 2 Starter dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuYXp1cmUtc3ByaW5nLWNsb3VkLWF1dG9jb25maWd1cmUgLS4tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudFxuYXp1cmUtc3ByaW5nLWNsb3VkLWF1dG9jb25maWd1cmUgLS4tPiBhenVyZS1zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbmF6dXJlLXNwcmluZy1jbG91ZC1hdXRvY29uZmlndXJlIC0uLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXJcbmF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyIC0tPiBhenVyZS1zcHJpbmctY2xvdWQtYXV0b2NvbmZpZ3VyZVxuYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXItb2F1dGgyLWNsaWVudCAtLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnRcbmF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLW9hdXRoMi1jbGllbnQgLS0tLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5henVyZS1zcHJpbmctY2xvdWQtc3RhcnRlci1vYXV0aDItY2xpZW50IC0tPiBhenVyZS1zcHJpbmctY2xvdWQtc3RhcnRlclxuYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXJcbmF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0tLT4gYXp1cmUtc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5henVyZS1zcHJpbmctY2xvdWQtc3RhcnRlci1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tLS0-IGF6dXJlLXNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiM5ZjZcbmNsYXNzIGF6dXJlLXNwcmluZy1jbG91ZC1hdXRvY29uZmlndXJlLGF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLGF6dXJlLXNwcmluZy1jbG91ZC1zdGFydGVyLW9hdXRoMi1jbGllbnQsYXp1cmUtc3ByaW5nLWNsb3VkLXN0YXJ0ZXItb2F1dGgyLXJlc291cmNlLXNlcnZlciBncmVlblxuIiwibWVybWFpZCI6IntcbiAgXCJ0aGVtZVwiOiBcImRlZmF1bHRcIlxufSIsInVwZGF0ZUVkaXRvciI6ZmFsc2UsImF1dG9TeW5jIjp0cnVlLCJ1cGRhdGVEaWFncmFtIjpmYWxzZX0
 
