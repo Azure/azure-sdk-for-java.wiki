@@ -1,3 +1,15 @@
+- [Spring Security for Azure](#spring-security-for-azure)
+    * [OAuth 2](#oauth-2)
+        + [Features and modules](#features-and-modules)
+            - [Spring Security OAuth 2 features and modules](#spring-security-oauth-2-features-and-modules)
+            - [Azure Spring Security OAuth 2 features and modules](#azure-spring-security-oauth-2-features-and-modules)
+        + [Auto configuration](#auto-configuration)
+            - [Spring Security OAuth 2 auto-configuration](#spring-security-oauth-2-auto-configuration)
+            - [Azure Spring Security OAuth 2 auto-configuration](#azure-spring-security-oauth-2-auto-configuration)
+    * [LDAP](#ldap)
+    * [SAML2](#saml2)
+    * [MFA](#mfa)
+
 # Spring Security for Azure
 
 [Spring Security] is a framework that provides authentication, authorization, and protection against common attacks.
@@ -28,7 +40,7 @@ Spring Security for Azure is aimed to make [Azure Active Directory] (AAD) easier
 
   [Edit image: Spring Security OAuth 2 dependency relationship]
 
-### Azure Spring Security OAuth 2 features and modules
+#### Azure Spring Security OAuth 2 features and modules
   Azure Spring Security OAuth 2 is build on top of Spring Security OAuth 2. It provides these extra features:
  - [AAD's OAuth 2.0 On-Behalf-Of flow]
  - [AAD's role-based access control]
