@@ -2,22 +2,25 @@
 
 [Spring Security] is a framework that provides authentication, authorization, and protection against common attacks.
 
-**Spring Security for Azure** is aimed to make [Azure Active Directory] (AAD) easier to use in Spring Security.
+Spring Security for Azure is aimed to make [Azure Active Directory] (AAD) easier to use in Spring Security.
 
-## Azure Spring Security OAuth 2
+## OAuth 2
 
-The [OAuth 2.0 authorization framework] enables a third-party application to obtain limited access to an HTTP service.
+### Features and modules
 
-**Spring Security OAuth 2** is the OAuth 2.0 related content in Spring Security framework.
+#### Spring Security OAuth 2 features and modules
+
+  The [OAuth 2.0 authorization framework] enables a third-party application to obtain limited access to an HTTP service.
+  Spring Security OAuth 2 is the OAuth 2.0 related content in Spring Security framework.
   There are 4 related artifacts: 
- - **spring-security-oauth2-core.jar** contains core classes and interfaces that provide support for the OAuth 2.0 Authorization Framework and for OpenID Connect Core 1.0.
- - **spring-security-oauth2-client.jar** contains Spring Security’s client support for OAuth 2.0 Authorization Framework and OpenID Connect Core 1.0.
- - **spring-security-oauth2-jose.jar** contains Spring Security’s support for the JOSE (Javascript Object Signing and Encryption) framework. The JOSE framework is intended to provide a method to securely transfer claims between parties. It is built from a collection of specifications:
+ - spring-security-oauth2-core.jar contains core classes and interfaces that provide support for the OAuth 2.0 Authorization Framework and for OpenID Connect Core 1.0.
+ - spring-security-oauth2-client.jar contains Spring Security’s client support for OAuth 2.0 Authorization Framework and OpenID Connect Core 1.0.
+ - spring-security-oauth2-jose.jar contains Spring Security’s support for the JOSE (Javascript Object Signing and Encryption) framework. The JOSE framework is intended to provide a method to securely transfer claims between parties. It is built from a collection of specifications:
    - JSON Web Token (JWT)
    - JSON Web Signature (JWS)
    - JSON Web Encryption (JWE)
    - JSON Web Key (JWK)
- - **spring-security-oauth2-resource-server.jar** contains Spring Security’s support for OAuth 2.0 Resource Servers. It is used to protect APIs via OAuth 2.0 Bearer Tokens.
+ - spring-security-oauth2-resource-server.jar contains Spring Security’s support for OAuth 2.0 Resource Servers. It is used to protect APIs via OAuth 2.0 Bearer Tokens.
 
   Here is the dependency relationship of these artifacts. Solid line means [transitive-dependencies] and dashed line means [optional-dependencies]. 
 
@@ -25,22 +28,23 @@ The [OAuth 2.0 authorization framework] enables a third-party application to obt
 
   [Edit image: Spring Security OAuth 2 dependency relationship]
 
-**Azure Spring Security OAuth 2** is build on top of **Spring Security OAuth 2**. It provides these extra features:
+### Azure Spring Security OAuth 2 features and modules
+  Azure Spring Security OAuth 2 is build on top of Spring Security OAuth 2. It provides these extra features:
  - [AAD's OAuth 2.0 On-Behalf-Of flow]
  - [AAD's role-based access control]
- - [In AAD's auth code grant, authorization code's scope can cover multiple resources, but access token must all be from a single resource]
+ - In [AAD's auth code grant], authorization_code's scope can cover multiple resources, but access_token's scopes must all be from a single resource, it's not supported in Spring Security OAuth 2.
  - [Conditional Access]
 
   To cover these features, we provide these artifacts:
- - **azure-spring-security-web.jar** 
+ - azure-spring-security-web.jar 
    + [AADHandleConditionalAccessFilter.java] is used to implement Conditional Access.
- - **azure-spring-security-oauth2-core** is used to put some common logics used in azure-spring-security-oauth2-xxx.
- - **azure-spring-security-oauth2-client**
+ - azure-spring-security-oauth2-core is used to put some common logics used in azure-spring-security-oauth2-xxx.
+ - azure-spring-security-oauth2-client
    + [AADOBOOAuth2AuthorizedClientProvider.java] is used to implement On-Behalf-Of flow. 
-   + [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] and [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java] are used to support [In AAD's auth code grant, authorization code's scope can cover multiple resources, but access token must all be from a single resource].
+   + [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] and [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java] are used to support [AAD's auth code grant] support different scope when request for authorization_code and access_eoken.
    + [AADOAuth2AuthorizationRequestResolver.java] is used to implement Conditional Access.
    + [AADOAuth2UserService.java] is used to support role based control.
- - **azure-spring-security-oauth2-resource-server** is used to support more features for resource server. Now we have an issue ([#23546]) to investigate whether it can be deprecated.
+ - azure-spring-security-oauth2-resource-server is used to support more features for resource server. Now we have an issue ([#23546]) to investigate whether it can be deprecated.
 
   Here is the dependency relationship of these artifacts.
 
@@ -48,28 +52,32 @@ The [OAuth 2.0 authorization framework] enables a third-party application to obt
 
   [Edit image: Azure Spring Security OAuth 2 dependency relationship]
 
-  To make Spring Security easier to use, Spring Boot provide 2 starters: `spring-boot-starter-oauth2-client` and `spring-boot-starter-oauth2-resource-server`.
+### Auto configuration
+
+#### Spring Security OAuth 2 auto-configuration
+  To make Spring Security easier to use, Spring Boot provide 2 starters: spring-boot-starter-oauth2-client and spring-boot-starter-oauth2-resource-server.
   Here is the dependency relationship of the 2 starters:
 
   <img src="https://user-images.githubusercontent.com/13167207/130375528-b77d1472-b776-404e-a44b-44c2e2835a91.png" alt="Spring Security OAuth 2 Starter dependency relationship" width="700"/>
 
   [Edit image: Spring Security OAuth 2 Starter dependency relationship]
 
+#### Azure Spring Security OAuth 2 auto-configuration
   Similar to Spring Boot, we should provide 2 starters, too:
 
   <img src="https://user-images.githubusercontent.com/13167207/130378810-9deb8f93-cd2e-474a-bacf-c8042a979b2c.png" alt="Azure Spring Security OAuth 2 Starter dependency relationship" width="700"/>
 
   [Edit image: Azure Spring Security OAuth 2 Starter dependency relationship]
 
-## Azure Spring Security ldap
+## LDAP
 
   It needs more investigation. Related issue: [#23669]
 
-## Azure Spring Security saml2
+## SAML2
 
   It needs more investigation. Related issue: [#23667]
 
-## Azure Spring Security MFA
+## MFA
 
 It needs more investigation. Related issue: [#23668]
 
@@ -81,7 +89,7 @@ It needs more investigation. Related issue: [#23668]
 [OAuth 2.0 authorization framework]: https://datatracker.ietf.org/doc/html/rfc6749
 [AAD's OAuth 2.0 On-Behalf-Of flow]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow
 [AAD's role-based access control]: https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-add-app-roles-in-azure-ad-apps
-[In AAD's auth code grant, authorization code's scope can cover multiple resources, but access token must all be from a single resource]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#request-an-access-token-with-a-client_secret
+[AAD's auth code grant]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#request-an-access-token-with-a-client_secret
 [Conditional Access]: https://docs.microsoft.com/en-us/azure/active-directory/conditional-access/overview
 [AADHandleConditionalAccessFilter.java]: https://github.com/Azure/azure-sdk-for-java/blob/2279742b4d307573f369fb35c8eb936301b6b4a9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADHandleConditionalAccessFilter.java#L53
 [AADOBOOAuth2AuthorizedClientProvider.java]: https://github.com/Azure/azure-sdk-for-java/blob/2279742b4d307573f369fb35c8eb936301b6b4a9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapi/AADOBOOAuth2AuthorizedClientProvider.java
