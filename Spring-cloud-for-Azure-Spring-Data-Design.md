@@ -1,0 +1,1 @@
+Spring cloud for Azure Spring Data Design
