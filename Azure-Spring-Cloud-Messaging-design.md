@@ -1,7 +1,15 @@
-# Design rules
 
-When design Azure Spring Cloud messaging modules, we should follow Spring projects' convention. 
-For example: Support different type of usage: Use Spring Cloud Stream / Spring Integraion / Spring Messaging directly or use spring-boot-starter-xxx only.
+# Problems
+1. Flat and over-aggregated project structure.
+   - All fundamental classes are placed in azure-spring-ingetraion-core neglating their internal hierarchical relationships.
+2. Unreasonable dependency relationships violating Spring conventions.
+   - Customers cannot follow Spring frameworks to use associated APIs from current Azure Spring Cloud Messaging modules.
+
+# Goals
+Make the structure of Azure Spring Cloud Messaging projects follow Spring conventions, to be specific:
+1. Azure Spring Cloud Messaging projects should have similar sub-modules aligned Spring, including Spring Messaging, Spring Integraion and Spring Cloud Stream.
+2. The dependency relationships of Azure Spring Cloud Messaging projects shoule be aligned with Spring convention.
+3. The way curent Java classes being organized should follow associated Spring projects.
 
 # Dependency relationship maps in this doc.
 1. Explanation of line type.
