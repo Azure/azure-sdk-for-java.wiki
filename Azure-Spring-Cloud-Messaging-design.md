@@ -1,4 +1,5 @@
 # Overview
+In Spring Cloud for Azure 4.0 we are going to reorganize Azure Spring Cloud Messaging projects to follow Spring abstraction of messaging projects, in order to make our projects easy to be integrated with more features of Spring abstraction.
 
 # Problems
 1. Flat and over-aggregated project structure.
