@@ -1,9 +1,11 @@
+# Overview
 
 # Problems
 1. Flat and over-aggregated project structure.
    - All fundamental classes are placed in azure-spring-ingetraion-core neglating their internal hierarchical relationships.
+   - Customers cannot follow Spring abstraction to use associated APIs from current Azure Spring Cloud Messaging modules.
 2. Unreasonable dependency relationships violating Spring conventions.
-   - Customers cannot follow Spring frameworks to use associated APIs from current Azure Spring Cloud Messaging modules.
+   - azure-spring-cloud-messaging depends on azure-spring-integration-core, which is incorrect and is confusing to users.
 
 # Goals
 Make the structure of Azure Spring Cloud Messaging projects follow Spring conventions, to be specific:
