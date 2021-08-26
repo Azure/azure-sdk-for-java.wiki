@@ -1,3 +1,31 @@
+## Authenticate/Authorize Methods
+### Authenticate with Azure Active Directory
+This method leverages the Azure Active Directory as the Authorization Server and performs an OAuth 2.0 request to acquire an access token. The access token could be issued to: 
+- Users
+- Service principals
+- Managed identities for Azure resources
+
+#### Authorize with access tokens in HTTP requests
+Pass the access token in the Authorization header using the Bearer scheme:
+```
+Request:
+GET /container/file.txt
+Authorization: Bearer eyJ0eXAiO...V09ccgQ
+Host: sampleoautheast2.blob.core.windows.net
+```
+#### Authorize with access tokens in AMQP
+The [AMQP Claims-Based-Authorization (CBS)](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide#claims-based-authorization) specification draft builds on the management specification request/response pattern, and describes a generalized model for how to use federated security tokens with AMQP. CBS defines a virtual management node, named $cbs, to be provided by the messaging infrastructure. The management node accepts tokens on behalf of any other nodes in the messaging infrastructure. The token type could be either `jwt` or `servicebus.windows.net:sastoken`. 
+
+### Authorize with Shared Access Signature
+#### Storage
+A shared access signature (SAS) is a URI that grants restricted access rights to Azure Storage resources.
+![SAS URI](https://docs.microsoft.com/en-us/azure/storage/common/media/storage-sas-overview/sas-storage-uri.png)
+
+ 
+
+
+
+
 
 ### Azure SDK supported authentication methods
 |Azure SDK|[TokenCredential]|[AzureKeyCredential] / Key|[AzureNamedKeyCredential]|[AzureSasCredential]|Connection String|*SharedKeyCredential|
