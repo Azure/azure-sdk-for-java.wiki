@@ -22,7 +22,7 @@ Make the structure of Azure Spring Cloud Messaging projects follow Spring conven
    it‘s OK to add new dependencies when develop related module.
    The new added dependency should follow the design rule.
 
-# Structure of dependency relationship
+# Structure of dependency relationships
 
 ## Spring Cloud Stream Kafka dependencies
 ![image](https://user-images.githubusercontent.com/63028776/130583843-f6ea87e7-4780-4145-979c-1544a4b6b859.png)
@@ -34,51 +34,61 @@ Make the structure of Azure Spring Cloud Messaging projects follow Spring conven
 
 [Edit: Azure Spring Cloud Stream dependencies]
 
-# Classes that should move into new artifact.
-Currently, Azure Spring Cloud Messaging contains modules of azure-spring-integraion-xxx and azure-spring-cloud-stream-binder-xxx. To follow the above dependency relationships, we need to adjust our project structure by moving classes to modules that apply with Spring convention.
+# Module introduction
+With reference of Spring support for Apache Kafka, we reorganize the structure of Azure Spring Cloud Messaging modules to meet the goal of 4.0. Modules include azure spring messaging, azure spirng integration and azure spring cloud stream binder.
+## Azure support for Spring Messaging
+This project covers three Azure services: Azure Event Hubs, Azure Service Bus and Azure Storage Queue. For each service, the Azure support for Spring Messaging should contain two modules: a core module implements Spring Messaging abstraction and common utils applied with all Azure Messaging services, the other module implements customization with each service and client factories.
+### Azure Spring Messaging
+The module is based on spring-messaging and should provide the following components:
+- Message Converter to transfer between Spring message and service message
+- Message header
+- Exception of message handling
+- Checkpointer to abstract the check point behavior of different Azure services
 
-## azure-spring-cloud-stream-binder-xxx
-- xxxHealthIndicator
-- xxxMessageChannelBinder
-- xxxBinderConfiguration/xxxBinderHealthIndicatorConfiguration
+### Azure Spring Messaging for services
+We should have three sub modules as 
+- azure-spring-messaging-eventhubs
+- azure-spring-messaging-servicebus
+- azure-spring-messaging-storage-queue
 
-## azure-spring-cloud-stream-binder-xxx-core
-- xxxBindingProperties/xxxConsumerProperties/xxxProducerProperties/xxxExtendedBindingProperties
-- xxxChannelProvisioner and subclasses
-- xxxConsumerDestination/xxxProducerDestination
+On the top of components of azure-spring-messaging, the above modules should also contains the following components:
+- Client Factory to build clients
+- Operation to perform different message publishing and receiving operation
 
-## azure-spring-integration-xxx
-- EventHubInboundChannelAdapter/ServiceBusQueueInboundChannelAdapter/ServiceBusTopicInboundChannelAdapter
-- StorageQueueMessageSource
+## Azure support for Spring Integration
+This project covers three Azure services: Azure Event Hubs, Azure Service Bus and Azure Storage Queue. For each service, the Azure support for Spring Integration should contain two modules: a core module implements basic Spring Integration abstraction and the other module implements customization with each service.
+### Azure Spring Integration Core
+The module is based on spring-integration-core and should provide the following components:
+- Inbound Channel Adapter to receive messages from the broker
+- Message Handler to publish messages from the broker
 
-## azure-spring-integration-core
-- AbstractInboundChannelAdapter
-- DefaultMessageHandler
+### Azure Spring Integration for services
+We should have three sub modules as 
+- azure-spring-integration-eventhubs
+- azure-spring-integration-servicebus
+- azure-spring-integration-storage-queue
 
-## azure-spring-messaging-xxx
-- xxxMessageConverter
-- EventHubHeaders/ServiceBusMessageHeaders
-- xxxClientFactory
-- xxxConnectionStringProvider
-- xxxOperation/xxxTemplate
-- xxxRuntimeException
-- StartPosition (should be in azure-spring-messaging-eventhubs)
-- CheckpointManager and subclasses (should be in azure-spring-messaging-eventhubs)
-- EventHubProcessor/EventHubProcessorSupport
-- EventDataHelper
-- InstrumentationManager/Instrumentation (should be in azure-spring-messaging-servicebus)
-- ServiceBusMessageProcessor/DefaultServiceBusMessageProcessor
-- ServiceBusClientConfig
-- StorageQueueHelper
+## Azure support for Spring Cloud Stream Binder 
+This project covers two Azure services: Azure Event Hubs and Azure Service Bus. For each service, the Azure support for Spring Cloud Stream(SCS) should contain two modules: a core module containing configuration properties and a binder module for SCS abstraction, health indicator and autoconfiguration.
+### Azure Spring Cloud Stream Binder Core
+We should have two modules as 
+- azure-spring-cloud-stream-binder-eventhubs-core
+- azure-spring-cloud-stream-binder-servicebus-core
 
-## azure-spring-messaging
-- AbstractAzureMessageConverter/AzureMessageConverter/ConversionException
-- Checkpointer/AzureCheckpointer/Checkpointable/CheckpointConfig/CheckpointMode
-- ListenerMode
-- AzureHeaders
-- AzureSendFailureException
-- BatchSendOperation/ReceiveOperation/SendOperation/SubscribeByGroupOperation/SubscribeOperation
-- PartitionSupplier
+The core module should provide the following components:
+- Binding properties, which is to describe extended consumer/producer properties for Azure services
+- Provisioner that allow users to provision destinations
+- Destination that describe the broker destination
+
+### Azure Spring Cloud Stream Binder
+We should have two modules as 
+- azure-spring-cloud-stream-binder-eventhub
+- azure-spring-cloud-stream-binder-servicebus
+
+The binder module should provide the following components:
+- Message Channel Binder that integrate with SCS binder abstraction
+- Autoconfiguration and customizer to provide binder configuration and enable to customize each clients
+- Health Indicator
 
 
 [transitive-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#transitive-dependencies
