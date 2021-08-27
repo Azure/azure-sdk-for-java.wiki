@@ -12,7 +12,7 @@
 - [[ Spring Cloud for Azure Core design]]
 - [[ Spring Security for Azure design]]
 - [[ Spring cloud for Azure Spring Data Design]]
-- [[ Azure Spring Cloud Messaging design ]]
+- [[ Spring Cloud for Azure Messaging design ]]
 
 ### Versions
 
