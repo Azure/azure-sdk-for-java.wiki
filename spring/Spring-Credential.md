@@ -21,6 +21,18 @@ The [AMQP Claims-Based-Authorization (CBS)](https://docs.microsoft.com/en-us/azu
 A shared access signature (SAS) is a URI that grants restricted access rights to Azure Storage resources.
 ![SAS URI](https://docs.microsoft.com/en-us/azure/storage/common/media/storage-sas-overview/sas-storage-uri.png)
 
+### Authorize with Shared Key Credentials
+#### Storage
+A client using Shared Key passes a header with every request that is signed using the storage account access key. For more information, see [Authorize with Shared Key](https://docs.microsoft.com/en-us/rest/api/storageservices/authorize-with-shared-key).
+
+A request using Shared Key authorization would be like:
+```
+PUT http://myaccount/mycontainer?restype=container&timeout=30 HTTP/1.1  
+x-ms-version: 2014-02-14  
+x-ms-date: Fri, 26 Jun 2015 23:39:12 GMT  
+Authorization: SharedKey myaccount:ctzMq410TV3wS7upTBcunJTDLEJwMAZuFPfr0mrrA08=  
+```
+
  
 
 
@@ -35,8 +47,8 @@ A shared access signature (SAS) is a URI that grants restricted access rights to
 |[Storage Blob][blobservice-client-builder]|✅|❌|❌|✅|✅ [StorageSharedKeyCredential]|
 |[Storage File Share][shareservice-client-builder]|❌|❌|❌|✅|✅ [StorageSharedKeyCredential]|
 |[Storage Queue][queue-client-builder]|✅|❌|❌|✅|✅ [StorageSharedKeyCredential]|
-|[Event Hubs][eventhubs-client-builder]|✅|❌|✅|✅ ✔️ [EventHubSharedKeyCredential] (not exposed on its builder)|❌| 
-|[Service Bus][shareservice-client-builder]|✅|❌|✅|✅ ✔️ [ServiceBusSharedKeyCredential] (not exposed on its builder)|❌| 
+|[Event Hubs][eventhubs-client-builder]|✅|❌|✅|✅ ✔️ [EventHubSharedKeyCredential] (the name is SharedKeyCredential, but it generated a SAS token)|❌| 
+|[Service Bus][shareservice-client-builder]|✅|❌|✅|✅ ✔️ [ServiceBusSharedKeyCredential] (the name is SharedKeyCredential, but it generated a SAS token)|❌| 
 
 
 
