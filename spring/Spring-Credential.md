@@ -16,11 +16,6 @@ Host: sampleoautheast2.blob.core.windows.net
 #### Authorize with access tokens in AMQP
 The [AMQP Claims-Based-Authorization (CBS)](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide#claims-based-authorization) specification draft builds on the management specification request/response pattern, and describes a generalized model for how to use federated security tokens with AMQP. CBS defines a virtual management node, named $cbs, to be provided by the messaging infrastructure. The management node accepts tokens on behalf of any other nodes in the messaging infrastructure. The token type could be either `jwt` or `servicebus.windows.net:sastoken`. 
 
-### Authorize with Shared Access Signature
-#### Storage
-A shared access signature (SAS) is a URI that grants restricted access rights to Azure Storage resources.
-![SAS URI](https://docs.microsoft.com/en-us/azure/storage/common/media/storage-sas-overview/sas-storage-uri.png)
-
 ### Authorize with Shared Key Credentials
 #### Storage
 A client using Shared Key passes a header with every request that is signed using the storage account access key. For more information, see [Authorize with Shared Key](https://docs.microsoft.com/en-us/rest/api/storageservices/authorize-with-shared-key).
@@ -31,7 +26,13 @@ PUT http://myaccount/mycontainer?restype=container&timeout=30 HTTP/1.1
 x-ms-version: 2014-02-14  
 x-ms-date: Fri, 26 Jun 2015 23:39:12 GMT  
 Authorization: SharedKey myaccount:ctzMq410TV3wS7upTBcunJTDLEJwMAZuFPfr0mrrA08=  
-```
+``` 
+
+
+### Authorize with Shared Access Signature
+#### Storage
+A shared access signature (SAS) is a URI that grants restricted access rights to Azure Storage resources.
+![SAS URI](https://docs.microsoft.com/en-us/azure/storage/common/media/storage-sas-overview/sas-storage-uri.png)
 
  
 
