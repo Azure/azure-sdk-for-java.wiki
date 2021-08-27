@@ -43,7 +43,7 @@ You can sign a SAS token with a user delegation key or with a storage account ke
 
 
 
-### Azure SDK supported authentication methods
+### Authentication methods supported in Azure SDKs
 |Azure SDK|[TokenCredential]|[AzureKeyCredential] / Key|[AzureNamedKeyCredential]|[AzureSasCredential]|SharedKeyCredential|  
 |:-:|:-:|:-:|:-:|:-:|:-:|
 |[Key Vault Secret][secret-client-builder]|✅|❌|❌|❌|❌|
