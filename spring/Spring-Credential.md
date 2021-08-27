@@ -28,15 +28,15 @@ A shared access signature (SAS) is a URI that grants restricted access rights to
 
 
 ### Azure SDK supported authentication methods
-|Azure SDK|[TokenCredential]|[AzureKeyCredential] / Key|[AzureNamedKeyCredential]|[AzureSasCredential]|Connection String|*SharedKeyCredential|
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|[Key Vault Secret][secret-client-builder]|✅|❌|❌|❌|❌|❌|
-|[Cosmos][cosmos-client-builder]|✅|✅|❌|❌|❌|❌|
-|[Storage Blob][blobservice-client-builder]|✅|❌|❌|✅|✅|✅ [StorageSharedKeyCredential]|
-|[Storage File Share][shareservice-client-builder]|❌|❌|❌|✅|✅|✅ [StorageSharedKeyCredential]|
-|[Storage Queue][queue-client-builder]|✅|❌|❌|✅|✅|✅ [StorageSharedKeyCredential]|
-|[Event Hubs][eventhubs-client-builder]|✅|❌|✅|✅|✅|✔️ [EventHubSharedKeyCredential] (not exposed on its builder)|
-|[Service Bus][shareservice-client-builder]|✅|❌|✅|✅|✅|✔️ [ServiceBusSharedKeyCredential] (not exposed on its builder)|
+|Azure SDK|[TokenCredential]|[AzureKeyCredential] / Key|[AzureNamedKeyCredential]|[AzureSasCredential]|SharedKeyCredential|  
+|:-:|:-:|:-:|:-:|:-:|:-:|
+|[Key Vault Secret][secret-client-builder]|✅|❌|❌|❌|❌|
+|[Cosmos][cosmos-client-builder]|✅|✅|❌|❌|❌|
+|[Storage Blob][blobservice-client-builder]|✅|❌|❌|✅|✅ [StorageSharedKeyCredential]|
+|[Storage File Share][shareservice-client-builder]|❌|❌|❌|✅|✅ [StorageSharedKeyCredential]|
+|[Storage Queue][queue-client-builder]|✅|❌|❌|✅|✅ [StorageSharedKeyCredential]|
+|[Event Hubs][eventhubs-client-builder]|✅|❌|✅|✅ ✔️ [EventHubSharedKeyCredential] (not exposed on its builder)|❌| 
+|[Service Bus][shareservice-client-builder]|✅|❌|✅|✅ ✔️ [ServiceBusSharedKeyCredential] (not exposed on its builder)|❌| 
 
 
 
