@@ -47,8 +47,8 @@ Authorization: SharedKey myaccount:ctzMq410TV3wS7upTBcunJTDLEJwMAZuFPfr0mrrA08=
 |[Storage Blob][blobservice-client-builder]|✅|❌|❌|✅|✅ [StorageSharedKeyCredential]|
 |[Storage File Share][shareservice-client-builder]|❌|❌|❌|✅|✅ [StorageSharedKeyCredential]|
 |[Storage Queue][queue-client-builder]|✅|❌|❌|✅|✅ [StorageSharedKeyCredential]|
-|[Event Hubs][eventhubs-client-builder]|✅|❌|✅|✅ ✔️ [EventHubSharedKeyCredential] (the name is SharedKeyCredential, but it generated a SAS token)|❌| 
-|[Service Bus][shareservice-client-builder]|✅|❌|✅|✅ ✔️ [ServiceBusSharedKeyCredential] (the name is SharedKeyCredential, but it generated a SAS token)|❌| 
+|[Event Hubs][eventhubs-client-builder]|✅|❌|✅|✅ ✔️ [EventHubSharedKeyCredential] </br>(the name is SharedKeyCredential, but it generated a SAS token)|❌| 
+|[Service Bus][shareservice-client-builder]|✅|❌|✅|✅ ✔️ [ServiceBusSharedKeyCredential] </br> (the name is SharedKeyCredential, but it generated a SAS token)|❌| 
 
 
 
