@@ -14,13 +14,13 @@ Authorization: Bearer eyJ0eXAiO...V09ccgQ
 Host: sampleoautheast2.blob.core.windows.net
 ```
 #### Authorize with access tokens in AMQP
-The [AMQP Claims-Based-Authorization (CBS)](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide#claims-based-authorization) specification draft builds on the management specification request/response pattern, and describes a generalized model for how to use federated security tokens with AMQP. CBS defines a virtual management node, named `$cbs`, to be provided by the messaging infrastructure. The management node accepts tokens on behalf of any other nodes in the messaging infrastructure. The token type could be either `jwt` or `servicebus.windows.net:sastoken`. 
+The [AMQP Claims-Based-Authorization (CBS)][amqp-cbs] specification draft builds on the management specification request/response pattern, and describes a generalized model for how to use federated security tokens with AMQP. CBS defines a virtual management node, named `$cbs`, to be provided by the messaging infrastructure. The management node accepts tokens on behalf of any other nodes in the messaging infrastructure. The token type could be either `jwt` or `servicebus.windows.net:sastoken`. 
 
 ### Authorize with Shared Key Credentials
 #### Storage
 A client using Shared Key passes a header with every request that is signed using the storage account access key. For more information, see [Authorize with Shared Key](https://docs.microsoft.com/en-us/rest/api/storageservices/authorize-with-shared-key).
 
-A request using Shared Key authorization would be like:
+A request using Shared Key authorization would be like this:
 ```
 PUT http://myaccount/mycontainer?restype=container&timeout=30 HTTP/1.1  
 x-ms-version: 2014-02-14  
@@ -30,10 +30,13 @@ Authorization: SharedKey myaccount:ctzMq410TV3wS7upTBcunJTDLEJwMAZuFPfr0mrrA08=
 
 
 ### Authorize with Shared Access Signature
-#### Storage
-A shared access signature (SAS) is a URI that grants restricted access rights to Azure Storage resources.
-![SAS URI](https://docs.microsoft.com/en-us/azure/storage/common/media/storage-sas-overview/sas-storage-uri.png)
+#### [How a shared access signature works][sas-101]
+A shared access signature is a signed URI that points to one or more storage resources. The URI includes a token that contains a special set of query parameters. The token indicates how the resources may be accessed by the client. One of the query parameters, the signature, is constructed from the SAS parameters and signed with the key that was used to create the SAS. This signature is used by Azure Storage to authorize access to the storage resource.
 
+![SAS URI][sas-uri-png]
+ 
+#### Storage
+You can sign a SAS token with a user delegation key or with a storage account key (Shared Key). By any chance, if these SAS keys are compromised, we can only stop further access by regenerating our storage account keys, which is an expensive thing to do. `Stored access policies` give you the option to revoke permissions for a service SAS without having to regenerate the storage account keys. [Here][sas-best-practices] are the best practices when using SAS. 
  
 
 
@@ -67,3 +70,8 @@ A shared access signature (SAS) is a URI that grants restricted access rights to
 [queue-client-builder]: https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/storage/azure-storage-queue/src/main/java/com/azure/storage/queue/QueueClientBuilder.java
 [eventhubs-client-builder]: https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/eventhubs/azure-messaging-eventhubs/src/main/java/com/azure/messaging/eventhubs/EventHubClientBuilder.java
 [servicebus-client-builder]: https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/servicebus/azure-messaging-servicebus/src/main/java/com/azure/messaging/servicebus/ServiceBusClientBuilder.java
+
+[sas-best-practices]: https://docs.microsoft.com/en-us/azure/storage/common/storage-sas-overview?toc=/azure/storage/blobs/toc.json#best-practices-when-using-sas
+[sas-uri-png]: https://docs.microsoft.com/en-us/azure/storage/common/media/storage-sas-overview/sas-storage-uri.png
+[sas-101]: https://docs.microsoft.com/en-us/azure/storage/common/storage-sas-overview#how-a-shared-access-signature-works
+[amqp-cbs]: https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide#claims-based-authorization
