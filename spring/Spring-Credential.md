@@ -14,7 +14,7 @@ Authorization: Bearer eyJ0eXAiO...V09ccgQ
 Host: sampleoautheast2.blob.core.windows.net
 ```
 #### Authorize with access tokens in AMQP
-The [AMQP Claims-Based-Authorization (CBS)](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide#claims-based-authorization) specification draft builds on the management specification request/response pattern, and describes a generalized model for how to use federated security tokens with AMQP. CBS defines a virtual management node, named $cbs, to be provided by the messaging infrastructure. The management node accepts tokens on behalf of any other nodes in the messaging infrastructure. The token type could be either `jwt` or `servicebus.windows.net:sastoken`. 
+The [AMQP Claims-Based-Authorization (CBS)](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide#claims-based-authorization) specification draft builds on the management specification request/response pattern, and describes a generalized model for how to use federated security tokens with AMQP. CBS defines a virtual management node, named `$cbs`, to be provided by the messaging infrastructure. The management node accepts tokens on behalf of any other nodes in the messaging infrastructure. The token type could be either `jwt` or `servicebus.windows.net:sastoken`. 
 
 ### Authorize with Shared Key Credentials
 #### Storage
