@@ -1,1 +1,4 @@
-steps on how to add a new sdk.
+- [] list all unsupported sdks, investigate to support or not
+- [] steps on how to add a new sdk. 
+   - there should be a tempalte to follow 
+- [] create artifact to support sdks one by one 
