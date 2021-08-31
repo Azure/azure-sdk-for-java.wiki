@@ -1,0 +1,173 @@
+- [1. Goal](#1-goal)
+- [2. Modules](#2-modules)
+    * [2.1. Brief introduction of modules](#21-brief-introduction-of-modules)
+    * [2.2. Modules' relationship](#22-modules--relationship)
+        + [2.2.1 Spring Boot modules' relationship](#221-spring-boot-modules--relationship)
+        + [2.2.2 Azure Spring Boot modules' relationship](#222-azure-spring-boot-modules--relationship)
+    * [3. Naming conventions](#3-naming-conventions)
+        + [3.1. Group id](#31-group-id)
+        + [3.2. Artifact id](#32-artifact-id)
+        + [3.3. Package name](#33-package-name)
+            - [3.3.1. Example package names](#331-example-package-names)
+            - [3.3.2. About **implementation** package](#332-about---implementation---package)
+- [4. Implementation detail of azure-spring-boot-autoconfigure](#4-implementation-detail-of-azure-spring-boot-autoconfigure)
+    * [4.1. Properties](#41-properties)
+        + [4.1.1. Unified configuration](#411-unified-configuration)
+        + [4.1.2. Service configuration](#412-service-configuration)
+        + [4.1.3. Legacy property support](#413-legacy-property-support)
+    * [4.2. Configure beans](#42-configure-beans)
+
+
+
+
+# 1. Goal
+
+[Spring Boot] helps you to create Spring-powered, production-grade applications and services with
+absolute minimum fuss. When you use [Azure Resources] in your spring boot project, you may
+need to use **Azure Spring Boot**, which help you to use Azure Resources much easier.
+
+Our primary goals are:
+ - Provide uniform configuration of Azure SDKs. Auto-configure kinds of Azure SDK client.
+ - Provide Health Indicator / Metrics for each Azure Resource.
+ - Simplify dependency management.
+
+# 2. Modules
+
+## 2.1. Brief introduction of modules
+Here is a quick overview of modules in Azure Spring Boot:
+
+ - **azure-spring-boot-autoconfigure**
+
+  azure-spring-boot-autoconfigure attempts to deduce which beans a user might need. 
+  For example, if azure-security-keyvault-secrets is on the classpath, then they probably want an SecretClient to be defined.
+  Auto-configuration will always back away as the user starts to define their own beans.
+
+ - **azure-spring-boot-starters**
+
+  Starters are a set of convenient dependency descriptors that you can include in your application. 
+  You get a one-stop-shop for all the Azure Spring and related technology you need without having to
+  hunt through sample code and copy(paste) loads of dependency descriptors. 
+  For example, if you want to get started using Spring and [Azure Key Vault secrets], include the azure-spring-boot-starter-keyvault-secrets dependency in your project, and you are good to go.
+
+ - **azure-spring-boot-actuator**
+
+  Actuator endpoints let you monitor and interact with your application. Azure Spring Boot Actuator
+  provides HealthEndpoint and MetricsEndpoint of all kinds of Azure Resources,
+
+ - **azure-spring-boot-actuator-autoconfigure**
+
+  This provides auto-configuration for actuator endpoints based on the content of classpath and a 
+  set of properties. Just like Azure Spring Boot AutoConfigure, this will back away as the user
+  starts to define their own beans
+
+## 2.2. Modules' relationship
+
+### 2.2.1 Spring Boot modules' relationship
+
+  <img src="https://user-images.githubusercontent.com/13167207/131450981-d55474bb-acc6-4c20-b6b7-28e09fdbce98.png" alt="Spring Boot modules' relationship">
+
+  [Click this link to edit Spring Boot modules' relationship]
+
+### 2.2.2 Azure Spring Boot modules' relationship
+
+  Azure Spring Boot modules' relationship is just like Spring Boot, but we do not have azure-spring-boot.
+
+  <img src="https://user-images.githubusercontent.com/13167207/131450686-6b2a01a6-c773-4f86-ac68-c35fa38f4d4d.png" alt="Azure Spring Boot modules' relationship">
+
+[Click this link to edit Azure Spring Boot modules' relationship]
+
+
+## 3. Naming conventions
+
+### 3.1. Group id
+  All group-id should be **com.azure.spring**.
+
+### 3.2. Artifact id
+  We should contain these artifacts:
+  + **azure-spring-boot-autoconfigure**
+  + **azure-spring-boot-starter**
+  + **azure-spring-boot-starter-[service]-[module]**, Example: azure-spring-boot-starter-keyvault-secrets
+  + **azure-spring-boot-actuator**
+  + **azure-spring-boot-actuator-autoconfigure**
+  + **azure-spring-boot-starter-actuator**
+
+### 3.3. Package name
+
+#### 3.3.1. Example package names
+ - **com.azure.spring.boot.autoconfigure.[service].[module].implementation**.
+   Example: com.azure.spring.boot.autoconfigure.keyvault.secrets.implementation
+ - **com.azure.spring.boot.actuator.implementation**.
+ - **com.azure.spring.boot.actuator.autoconfigure.[service].[module].implementation**.
+   Example: com.azure.spring.boot.actuator.autoconfigure.keyvault.secrets.implementation
+
+####  3.3.2. About **implementation** package
+  **xxx.implementation.xxx** should not export in **module-info.java**. Classes in this package allow breaking change when upgrade minor / patch version
+
+
+# 4. Implementation detail of azure-spring-boot-autoconfigure
+
+## 4.1. Properties
+Configuration options of Azure Spring Boot for Azures should contain two sources of configuration:
+One is the unified configuration which apply for all Azure Spring Boot for Azures, that is, 
+each starter can use the unified properties for its own features. The other is each starter's
+specific configuration which only work on one starter. For the auto-configuration of each starter,
+two configuration properties should be enabled.
+
+### 4.1.1. Unified configuration
+Unified configuration aims to provide all fundamental and common configuration of all Azure SDK
+clients for each starter, which includes credential, environment, http client, retry options and
+so on.
+
+The template of unified configuration is: **spring.cloud.azure.<configuration-type>.<configuration-name>**
+- Configuration-type is to classify the configuration according to its function, the value should 
+  be like **credential**, **environment**, **httpclient** and **retry**.
+- Configuration-name is to describe each configuration option, like **client-id** and
+  **authority-host**.
+
+Unified configuration property class is com.azure.spring.autoconfigure.unity.AzureProperties.
+
+### 4.1.2. Service configuration
+For service configuration, it should contain all configurable options of that service's client.
+We divide service configuration into two parts: one is the fundamental configuration inherited from
+unified configuration, which allows users to configure them using the service configuration options
+instead of the unified. The other is specific configurations for that service's own features.
+The template of unified configuration is:
+
+**spring.cloud.azure.<service-name>.<configuration-type>.<configuration-name>**
+
+- **<service-name>** is the name of an Azure service, e.g., **sericebus**, **storage**...
+- **<configuration-type>** is to classify the unified configuration according to its function if needed, the value should be like **credential**, **environment**, **httpclient** and **retry**. For some services' properties, this is unnecessary, e.g., spring.cloud.azure.servicebus.connection-string
+- **<configuration-name>** is to describe each configuration option, like **client-id** and **authority-host**.
+
+Service configuration property class should be under each service's configuration package: **com.azure.spring.boot.autoconfigure.[service].[module]**
+
+### 4.1.3. Legacy property support
+For legacy properties like **azure.<service-name>.<configuration-name>**, we use
+**EnvironmentPostProcessor** to convert them to the active ones, and then put them into the
+application environment. When Key Vault secret starter is used, the preceding processor will be
+executed again after KeyVaultEnvironmentPostProcessor to convert legacy properties load from
+Key Vault if it exists.
+
+
+## 4.2. Configure beans
+
+We will provide necessary beans for each Azure Service.
+
+ - SyncClient
+ - AsyncClient
+
+
+
+
+[Spring Boot]: https://github.com/spring-projects/spring-boot
+[Azure Resources]: https://azure.microsoft.com/resources/
+[Azure Active Directory]: https://azure.microsoft.com/services/active-directory/
+[Azure Key Vault secrets]: https://docs.microsoft.com/en-us/azure/key-vault/secrets/about-secrets
+[keyvault]: https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts
+[certificates]: https://docs.microsoft.com/en-us/azure/key-vault/certificates/about-certificates
+[Click this link to edit Spring Boot modules' relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZmxvd2NoYXJ0IFREIFxuXG5zcHJpbmctYm9vdC1hY3R1YXRvciAtLT4gc3ByaW5nLWJvb3Rcblxuc3ByaW5nLWJvb3QtYXV0b2NvbmZpZ3VyZSAtLT4gc3ByaW5nLWJvb3Rcblxuc3ByaW5nLWJvb3Qtc3RhcnRlciAtLT4gc3ByaW5nLWJvb3RcbnNwcmluZy1ib290LXN0YXJ0ZXIgLS0-IHNwcmluZy1ib290LWF1dG9jb25maWd1cmVcblxuc3ByaW5nLWJvb3Qtc3RhcnRlci14eHggLS0-IHNwcmluZy1ib290LXN0YXJ0ZXJcblxuc3ByaW5nLWJvb3QtYWN0dWF0b3ItYXV0b2NvbmZpZ3VyZSAtLT4gc3ByaW5nLWJvb3QtYXV0b2NvbmZpZ3VyZVxuc3ByaW5nLWJvb3QtYWN0dWF0b3ItYXV0b2NvbmZpZ3VyZSAtLT4gc3ByaW5nLWJvb3RcbnNwcmluZy1ib290LWFjdHVhdG9yLWF1dG9jb25maWd1cmUgLS0-IHNwcmluZy1ib290LWFjdHVhdG9yXG5cbnNwcmluZy1ib290LXN0YXJ0ZXItYWN0dWF0b3IgLS0-IHNwcmluZy1ib290LXN0YXJ0ZXJcbnNwcmluZy1ib290LXN0YXJ0ZXItYWN0dWF0b3IgLS0-IHNwcmluZy1ib290LWFjdHVhdG9yLWF1dG9jb25maWd1cmVcblxuJSU9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuY2xhc3NEZWYgZ3JlZW4gIGZpbGw6IzBGMFxuY2xhc3NEZWYgYmx1ZSAgIGZpbGw6IzBGRlxuY2xhc3NEZWYgeWVsbG93IGZpbGw6I0ZGMFxuXG5jbGFzcyBzcHJpbmctYm9vdCxzcHJpbmctYm9vdC1hY3R1YXRvcixzcHJpbmctYm9vdC1hY3R1YXRvci1hdXRvY29uZmlndXJlLHNwcmluZy1ib290LWF1dG9jb25maWd1cmUsc3ByaW5nLWJvb3Qtc3RhcnRlcixzcHJpbmctYm9vdC1zdGFydGVyLWFjdHVhdG9yLHNwcmluZy1ib290LXN0YXJ0ZXIteHh4IGdyZWVuXG5cblxuIiwibWVybWFpZCI6IntcbiAgXCJ0aGVtZVwiOiBcImRlZmF1bHRcIlxufSIsInVwZGF0ZUVkaXRvciI6ZmFsc2UsImF1dG9TeW5jIjp0cnVlLCJ1cGRhdGVEaWFncmFtIjpmYWxzZX0
+[Click this link to edit Azure Spring Boot modules' relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZmxvd2NoYXJ0IFREIFxuXG5cbmF6dXJlLXNwcmluZy1ib290LXN0YXJ0ZXIgLS0-IGF6dXJlLXNwcmluZy1ib290LWF1dG9jb25maWd1cmVcbmF6dXJlLXNwcmluZy1ib290LXN0YXJ0ZXIteHh4IC0tPiBhenVyZS1zcHJpbmctYm9vdC1zdGFydGVyXG5cbmF6dXJlLXNwcmluZy1ib290LWFjdHVhdG9yLWF1dG9jb25maWd1cmUgLS0-IGF6dXJlLXNwcmluZy1ib290LWFjdHVhdG9yXG5henVyZS1zcHJpbmctYm9vdC1hY3R1YXRvci1hdXRvY29uZmlndXJlIC0tPiBhenVyZS1zcHJpbmctYm9vdC1hdXRvY29uZmlndXJlXG5cbmF6dXJlLXNwcmluZy1ib290LXN0YXJ0ZXItYWN0dWF0b3IgLS0-IGF6dXJlLXNwcmluZy1ib290LXN0YXJ0ZXJcbmF6dXJlLXNwcmluZy1ib290LXN0YXJ0ZXItYWN0dWF0b3IgLS0-IGF6dXJlLXNwcmluZy1ib290LWFjdHVhdG9yLWF1dG9jb25maWd1cmVcblxuXG5cbiUlPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiMwRjBcbmNsYXNzRGVmIGJsdWUgICBmaWxsOiMwRkZcbmNsYXNzRGVmIHllbGxvdyBmaWxsOiNGRjBcblxuY2xhc3MgYXp1cmUtc3ByaW5nLWJvb3QtYWN0dWF0b3IsYXp1cmUtc3ByaW5nLWJvb3QtYWN0dWF0b3ItYXV0b2NvbmZpZ3VyZSxhenVyZS1zcHJpbmctYm9vdC1hdXRvY29uZmlndXJlLGF6dXJlLXNwcmluZy1ib290LXN0YXJ0ZXIsYXp1cmUtc3ByaW5nLWJvb3Qtc3RhcnRlci1hY3R1YXRvcixhenVyZS1zcHJpbmctYm9vdC1zdGFydGVyLXh4eCBibHVlXG5cblxuIiwibWVybWFpZCI6IntcbiAgXCJ0aGVtZVwiOiBcImRlZmF1bHRcIlxufSIsInVwZGF0ZUVkaXRvciI6ZmFsc2UsImF1dG9TeW5jIjp0cnVlLCJ1cGRhdGVEaWFncmFtIjpmYWxzZX0
+[spring-projects]: https://spring.io/projects
+[transitive-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#transitive-dependencies
+[optional-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html#optional-dependencies
+[spring-boot-starter-data-redis]: https://github.com/spring-projects/spring-boot/blob/v2.5.3/spring-boot-project/spring-boot-starters/spring-boot-starter-data-redis/build.gradle
