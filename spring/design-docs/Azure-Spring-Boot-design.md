@@ -4,18 +4,19 @@
     * [2.2. Modules' relationship](#22-modules-relationship)
         + [2.2.1 Spring Boot modules' relationship](#221-spring-boot-modules-relationship)
         + [2.2.2 Azure Spring Boot modules' relationship](#222-azure-spring-boot-modules-relationship)
-    * [3. Naming conventions](#3-naming-conventions)
-        + [3.1. Group id](#31-group-id)
-        + [3.2. Artifact id](#32-artifact-id)
-        + [3.3. Package name](#33-package-name)
-            - [3.3.1. Example package names](#331-example-package-names)
-            - [3.3.2. About **implementation** package](#332-about-implementation-package)
-- [4. Implementation detail of azure-spring-boot-autoconfigure](#4-implementation-detail-of-azure-spring-boot-autoconfigure)
-    * [4.1. Properties](#41-properties)
-        + [4.1.1. Unified configuration](#411-unified-configuration)
-        + [4.1.2. Service configuration](#412-service-configuration)
-        + [4.1.3. Legacy property support](#413-legacy-property-support)
-    * [4.2. Configure beans](#42-configure-beans)
+- [3. Developing guide](#3-developing-guide)
+    + [3.1. Naming conventions](#31-naming-conventions)
+        - [3.1.1. Group id](#311-group-id)
+        - [3.1.2. Artifact id](#312-artifact-id)
+    + [3.1.3. Package name](#313-package-name)
+        - [3.1.3.1. Example package names](#3131-example-package-names)
+        - [3.1.3.2. About **implementation** package](#3132-about-implementation-package)
+    * [3.2. Developing guide of azure-spring-boot-autoconfigure](#32-developing-guide-of-azure-spring-boot-autoconfigure)
+        + [3.2.1. Properties](#321-properties)
+            - [3.2.1.1. Unified configuration](#3211-unified-configuration)
+            - [3.2.1.2. Service configuration](#3212-service-configuration)
+            - [3.2.1.3. Legacy property support](#3213-legacy-property-support)
+        + [3.2.2. Configure beans](#322-configure-beans)
 
 
 
@@ -77,12 +78,14 @@ Here is a quick overview of modules in Azure Spring Boot:
 [Click this link to edit Azure Spring Boot modules' relationship]
 
 
-## 3. Naming conventions
+# 3. Developing guide
 
-### 3.1. Group id
+### 3.1. Naming conventions
+
+#### 3.1.1. Group id
   All group-id should be **com.azure.spring**.
 
-### 3.2. Artifact id
+#### 3.1.2. Artifact id
   We should contain these artifacts:
   + **azure-spring-boot-autoconfigure**
   + **azure-spring-boot-starter**
@@ -91,29 +94,29 @@ Here is a quick overview of modules in Azure Spring Boot:
   + **azure-spring-boot-actuator-autoconfigure**
   + **azure-spring-boot-starter-actuator**
 
-### 3.3. Package name
+### 3.1.3. Package name
 
-#### 3.3.1. Example package names
+#### 3.1.3.1. Example package names
  - **com.azure.spring.boot.autoconfigure.[service].[module].implementation**.
    Example: com.azure.spring.boot.autoconfigure.keyvault.secrets.implementation
  - **com.azure.spring.boot.actuator.implementation**.
  - **com.azure.spring.boot.actuator.autoconfigure.[service].[module].implementation**.
    Example: com.azure.spring.boot.actuator.autoconfigure.keyvault.secrets.implementation
 
-####  3.3.2. About **implementation** package
+####  3.1.3.2. About **implementation** package
   **xxx.implementation.xxx** should not export in **module-info.java**. Classes in this package allow breaking change when upgrade minor / patch version
 
 
-# 4. Implementation detail of azure-spring-boot-autoconfigure
+## 3.2. Developing guide of azure-spring-boot-autoconfigure
 
-## 4.1. Properties
+### 3.2.1. Properties
 Configuration options of Azure Spring Boot for Azures should contain two sources of configuration:
 One is the unified configuration which apply for all Azure Spring Boot for Azures, that is, 
 each starter can use the unified properties for its own features. The other is each starter's
 specific configuration which only work on one starter. For the auto-configuration of each starter,
 two configuration properties should be enabled.
 
-### 4.1.1. Unified configuration
+#### 3.2.1.1. Unified configuration
 Unified configuration aims to provide all fundamental and common configuration of all Azure SDK
 clients for each starter, which includes credential, environment, http client, retry options and
 so on.
@@ -126,7 +129,7 @@ The template of unified configuration is: **spring.cloud.azure.<configuration-ty
 
 Unified configuration property class is com.azure.spring.autoconfigure.unity.AzureProperties.
 
-### 4.1.2. Service configuration
+#### 3.2.1.2. Service configuration
 For service configuration, it should contain all configurable options of that service's client.
 We divide service configuration into two parts: one is the fundamental configuration inherited from
 unified configuration, which allows users to configure them using the service configuration options
@@ -141,7 +144,7 @@ The template of unified configuration is:
 
 Service configuration property class should be under each service's configuration package: **com.azure.spring.boot.autoconfigure.[service].[module]**
 
-### 4.1.3. Legacy property support
+#### 3.2.1.3. Legacy property support
 For legacy properties like **azure.<service-name>.<configuration-name>**, we use
 **EnvironmentPostProcessor** to convert them to the active ones, and then put them into the
 application environment. When Key Vault secret starter is used, the preceding processor will be
@@ -149,7 +152,7 @@ executed again after KeyVaultEnvironmentPostProcessor to convert legacy properti
 Key Vault if it exists.
 
 
-## 4.2. Configure beans
+### 3.2.2. Configure beans
 
 We will provide necessary beans for each Azure Service.
 
