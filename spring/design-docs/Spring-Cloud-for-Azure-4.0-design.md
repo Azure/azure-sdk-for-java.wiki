@@ -86,3 +86,10 @@ The main goal is to make it more easy and more convenient for users to use azure
   - doc: Steps on how to add a data plane sdk
 - Spring Cloud for Azure 4.0 Migration 
 - Terminology to demonstrate basic concepts
+
+# Post 4.0 GA
+
+Couple issues should be applied after 4.0 GA since I don't think these should block the GA
+
+* Merge dedicated test module back into the real functional modules
+* Starter module should be as simple as possible, ideally pom file only
