@@ -18,6 +18,7 @@
             - [3.2.1.3. Legacy property support](#3213-legacy-property-support)
         + [3.2.2. Configure beans](#322-configure-beans)
     * [3.3. Developing guide of azure-spring-boot-starter(-xxx)](#33-developing-guide-of-azure-spring-boot-starter-xxx)
+    * [3.4. Developing guide of azure-spring-boot-dependencies](#34-developing-guide-of-azure-spring-boot-dependencies)
 
 
 
@@ -160,8 +161,14 @@ We will provide necessary beans for each Azure Service.
  - AsyncClient
 
 ## 3.3. Developing guide of azure-spring-boot-starter(-xxx)
-  These artifacts should only contain a pom file,
-  should not contain other files change readme or changelog.
+These artifacts should only contain a pom file,
+should not contain other files change readme or changelog.
+Just like [spring-cloud-aws] and [spring-cloud-gcp].
+
+## 3.4. Developing guide of azure-spring-boot-dependencies
+These artifacts should only contain a pom file,
+should not contain other files change readme or changelog.
+Just like [spring-cloud-aws] and [spring-cloud-gcp].
 
 
 [Spring Boot]: https://github.com/spring-projects/spring-boot
@@ -176,3 +183,5 @@ We will provide necessary beans for each Azure Service.
 [transitive-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#transitive-dependencies
 [optional-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html#optional-dependencies
 [spring-boot-starter-data-redis]: https://github.com/spring-projects/spring-boot/blob/v2.5.3/spring-boot-project/spring-boot-starters/spring-boot-starter-data-redis/build.gradle
+[spring-cloud-aws]: https://github.com/awspring/spring-cloud-aws
+[spring-cloud-gcp]: https://github.com/spring-cloud/spring-cloud-gcp
