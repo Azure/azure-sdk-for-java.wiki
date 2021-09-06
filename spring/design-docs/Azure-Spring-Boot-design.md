@@ -17,6 +17,7 @@
             - [3.2.1.2. Service configuration](#3212-service-configuration)
             - [3.2.1.3. Legacy property support](#3213-legacy-property-support)
         + [3.2.2. Configure beans](#322-configure-beans)
+    * [3.3. Developing guide of azure-spring-boot-starter(-xxx)](#33-developing-guide-of-azure-spring-boot-starter-xxx)
 
 
 
@@ -151,7 +152,6 @@ application environment. When Key Vault secret starter is used, the preceding pr
 executed again after KeyVaultEnvironmentPostProcessor to convert legacy properties load from
 Key Vault if it exists.
 
-
 ### 3.2.2. Configure beans
 
 We will provide necessary beans for each Azure Service.
@@ -159,7 +159,9 @@ We will provide necessary beans for each Azure Service.
  - SyncClient
  - AsyncClient
 
-
+## 3.3. Developing guide of azure-spring-boot-starter(-xxx)
+  These artifacts should only contain a pom file,
+  should not contain other files change readme or changelog.
 
 
 [Spring Boot]: https://github.com/spring-projects/spring-boot
