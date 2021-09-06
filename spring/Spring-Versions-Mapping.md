@@ -35,7 +35,7 @@ The recommended way to include Azure Spring Boot dependencies into your project 
 [Azure Spring Cloud Dependency BOM / CHANGELOG](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/boms/azure-spring-cloud-dependencies/CHANGELOG.md).
 
 
-## Version schema in [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repo
+## Version schema
 
 **Note**: The minimum Spring Boot version we supported is **2.2.11.RELEASE**. Each starter starts with the prefix of azure-spring-boot-stater. 
 
@@ -58,15 +58,4 @@ The recommended way to include Azure Spring Boot dependencies into your project 
 
 
 
-## Version schema in [azure-spring-boot](https://github.com/microsoft/azure-spring-boot) repo
-This repo is being deprecated and we have migrated starters to the azure-sdk-for-java repo.
-
-| Azure Spring Boot Release Version| Azure Spring Boot Snapshot Version| Spring Boot Version    | GitHub branch
-| :------------------------------: | :-------------------------------: | :--------------------: |:--------------------: 
-| 2.1.x                            | 2.1.x-SNAPSHOT                    | 2.1.x.RELEASE          | [2.1.x](https://github.com/microsoft/azure-spring-boot/tree/2.1.x)
-| 2.2.x                            | 2.2.x-SNAPSHOT                    | 2.2.x.RELEASE          | [2.2.x](https://github.com/microsoft/azure-spring-boot/tree/2.2.x)
-| 2.3.x                            | 2.3.x-SNAPSHOT                    | 2.3.x.RELEASE          | [2.3.x](https://github.com/microsoft/azure-spring-boot/tree/2.3.x)
-
-
-You can find all of our releases before the migration here https://github.com/microsoft/azure-spring-boot/releases.
 
