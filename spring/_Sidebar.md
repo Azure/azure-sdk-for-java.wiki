@@ -14,6 +14,7 @@
 - [[ Spring Security for Azure design]]
 - [[ Spring cloud for Azure Spring Data Design]]
 - [[ Spring Cloud for Azure Messaging design ]]
+- [[ Design for directory, module name and package path for Spring Cloud for Azure messaging ]]
 
 ### Versions
 
