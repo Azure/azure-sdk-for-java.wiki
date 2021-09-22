@@ -11,16 +11,16 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
       - For example: **CosmosClientBuilder** support `permissions` and `gatewayMode` in sdk, but azure-spring-boot-starter-cosmos doesn't support user configure, if users want to configure these properties, they have to build azure sdk client by themselves instead of leverage our auto-configuration's support.
   * Our modules don't support some credentials supported by sdk.
      - For example: **azure-spring-boot-starter-cosmos** only support AzureKeyCredential but **azure-cosmos** also support TokenCredential.
-  * Our modules are all based on spring boot, which limits the user's scenarios to use our libaries. 
+
+
+* Our modules are all based on spring boot, which limits the user's scenarios to use our libaries. 
      - For example: If user only use spring-integration with eventhubs through **azure-spring-integration-eventhubs** library, it should not import spring boot libraries, but **azure-spring-integration-eventhubs** dependends on Spring boot.
 
 
-
-* Difficult to use
-  - As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention.
+- As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention.
     - Naming of modules.
     - Starters should have pom only.
-  - Our dependency structure doesn't have a clear and layered structure compare with Spring.  
+- Our dependency structure doesn't have a clear and layered structure compare with Spring.  
     - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and is confusing to users.
     
 
