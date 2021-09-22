@@ -96,8 +96,8 @@ The goal include:
 ## Design each module based on Spring framework
 
 
-| Design Doc | Developer |  
-|--|--|--|--|
+| Design Doc   | Developer   |  
+|--|--|
 | [Design for spring-cloud-azure-core] | xiaolu | 
 | [Spring Cloud Starter design]| rujun |
 | [Design for azure-spring-security]| rujun |   
