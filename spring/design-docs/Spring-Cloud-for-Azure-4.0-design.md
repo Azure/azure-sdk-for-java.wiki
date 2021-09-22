@@ -17,9 +17,9 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
      - For example: If user only use spring-integration with eventhubs through **azure-spring-integration-eventhubs** library, it should not import spring boot libraries, but **azure-spring-integration-eventhubs** dependends on Spring boot.
 
 
-- As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention.
-    - Naming of modules.
-    - Starters should have pom only.
+- As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention, which will increase the learning cost for user who is familiar with Spring.
+    - Naming of modules. @example
+    - Starters should have pom only. @example
 - Our dependency structure doesn't have a clear and layered structure compare with Spring.  
     - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and is confusing to users.
     
