@@ -17,6 +17,7 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
 
 - As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention, which will increase the learning cost for users who are familiar with Spring.
     - Naming of modules. 
+      For starters, we have modules named `azure-spring-cloud-stream-binder-servicebus-queue`,`azure-spring-boot-starter-cosmos`,`azure-spring-cloud-starter-eventhubs`.
     - Starters should have pom only. 
       ![image](https://user-images.githubusercontent.com/4465723/134610787-31bf78fb-e1a5-41d4-96ca-3a809e618df9.png)
       The spring boot starter convention is that it is responsible for dependency management only. If we look at the code for [spring cloud aws](https://github.com/awspring/spring-cloud-aws), we will see that their starter is very simple, which allows the user to see very visually what dependencies are introduced by the starter. We should follow this convention too.
