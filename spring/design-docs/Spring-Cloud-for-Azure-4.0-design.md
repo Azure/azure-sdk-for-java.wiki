@@ -1,12 +1,10 @@
-
-
 # Overview
 
 The vision of **Spring Cloud Azure** is offering a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers.
 
 # Problems 
 
-* Users are willing to use spring integration libraries, but some features are not supported with our libraries, which will result our user fall back to sdk.
+* One of the main features in Spring Cloud Azure is to autoconfigure the SDK clients, but some autoconfigurations are not supported with our libraries, which will result our user fall back to sdk.
   * Our modules don't support all SDK's configurations.
       - For example: **CosmosClientBuilder** support `permissions` and `gatewayMode` in sdk, but azure-spring-boot-starter-cosmos doesn't support user configure, if users want to configure these properties, they have to build azure sdk client by themselves instead of leverage our auto-configuration's support.
   * Our modules don't support some credentials supported by sdk.
@@ -17,17 +15,22 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
      - For example: If user only use spring-integration with eventhubs through **azure-spring-integration-eventhubs** library, it should not import spring boot libraries, but **azure-spring-integration-eventhubs** dependends on Spring boot.
 
 
-- As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention, which will increase the learning cost for user who is familiar with Spring.
+- As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention, which will increase the learning cost for users who are familiar with Spring.
     - Naming of modules. @example
-    - Starters should have pom only. @example
+    - Starters should have pom only. 
+      ![image.png](/.attachments/image-d82bf017-74e6-411e-a22f-8c902d1b13df.png)
+      The spring boot starter convention is that it is responsible for dependency management only. If we look at the code for [spring cloud aws](https://github.com/awspring/spring-cloud-aws), we will see that their starter is very simple, which allows the user to see very visually what dependencies are introduced by the starter. We should follow this convention too.
+
+
+
+
 - Our dependency structure doesn't have a clear and layered structure compare with Spring.  
-    - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and is confusing to users.
+    - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and is confusing to users. If we look at how Spring organizes these modules, we will find spring has a spring-messaging module and a spring-integration-kafka module, `spring-integration-kafka` is dependent on `spring-messaging`. 
     
 
-* Difficult to contribute
-   * Our modules are divided into **azure-spring-boot-xxx** and **azure-spring-cloud-xxx**
-     * This increases user's learning cost, users may not know the difference between the two and don't how to choose.
-     * This increase maintenance costs, some codes need to be maintained in two modules that can't be shared very well.
+*For historical reasons, our modules are divided into **azure-spring-boot-xxx** and **azure-spring-cloud-xxx**
+   * This increases user's learning cost, users may not know the difference between the two and don't how to choose.
+   * This increase maintenance costs, some codes need to be maintained in two modules that can't be shared very well.
 
 
 
@@ -124,5 +127,3 @@ The goal include:
 [comment]: <> (Docs for Spring Cloud for Azure 4.0 Migration )
 [comment]: <> (Design for Unify doc and wiki)
 [comment]: <> (| [Design for Azure-spring-data]| zhihao | )
-
-
