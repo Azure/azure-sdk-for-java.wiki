@@ -102,10 +102,10 @@ The goal include:
 
 | Design Doc   | Developer   |  
 |--|--|
-| [Design for spring-cloud-azure-core] | xiaolu | 
-| [Spring Cloud Starter design]| rujun |
-| [Design for azure-spring-security]| rujun |   
-| [Design for azure-spring-messaging]|yiliu|
+| [Design for spring-cloud-azure-core] | [saragluna](https://github.com/saragluna) | 
+| [Spring Cloud Starter design]| [chenrujun](https://github.com/chenrujun) |
+| [Design for azure-spring-security]| [chenrujun](https://github.com/chenrujun) |   
+| [Design for azure-spring-messaging]|[yiliuTo](https://github.com/yiliuTo)|
 
 
 
