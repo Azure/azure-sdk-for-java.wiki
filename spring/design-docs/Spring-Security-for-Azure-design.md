@@ -1,4 +1,11 @@
 - [1. Background](#1-background)
+    * [1.1. Current Problems](#11-current-problems)
+        + [1.1.1 Current implementation not follow Single responsibility principle](#111-current-implementation-not-follow-single-responsibility-principle)
+        + [1.1.2 Provided some features that Azure AD does not suggest to use.](#112-provided-some-features-that-azure-ad-does-not-suggest-to-use)
+        + [1.1.3 Implement functions that already implemented by open-source libraries.](#113-implement-functions-that-already-implemented-by-open-source-libraries)
+        + [1.1.4 Can not work together with other OAuth 2 authorization server.](#114-can-not-work-together-with-other-oauth-2-authorization-server)
+        + [1.1.5 Provide many configuration items that is not Azure AD specific.](#115-provide-many-configuration-items-that-is-not-azure-ad-specific)
+        + [1.1.6 Define some concept that is not necessary but may make customer confused.](#116-define-some-concept-that-is-not-necessary-but-may-make-customer-confused)
 - [2. Goal](#2-goal)
 - [3. Supported authentication protocols](#3-supported-authentication-protocols)
     * [3.1. OAuth 2](#31-oauth-2)
@@ -9,6 +16,7 @@
     * [3.3. SAML2](#33-saml2)
 - [4. Other features](#4-other-features)
     * [4.1. MFA](#41-mfa)
+
 
 # 1. Background
 
@@ -44,8 +52,9 @@ For the features provided by azure-spring-boot-starter-active-directory and
 azure-spring-boot-starter-active-directory-b2c, most of them is not Azure AD specific, customer
 can achieve these feature by spring-security related module directly.
 
-1. azure-spring-boot-starter-active-directory-directory-b2c features can be achieved by 
-spring-security-oauth2-client and spring-security-oauth2-resource-server. Here is all the features:
+1. All **azure-spring-boot-starter-active-directory-directory-b2c** features can be achieved by
+**spring-security-oauth2-client** and **spring-security-oauth2-resource-server**. Here are all the
+features:
 
  - Resource server
    + Validate JWT signature.
@@ -59,11 +68,11 @@ spring-security-oauth2-client and spring-security-oauth2-resource-server. Here i
    + Authorize by scopes
    + Add additional parameter in authorization code flow. 
    
-If we delete these features, azure-spring-boot-starter-active-directory-directory-b2c 
-will not provide other features, azure-spring-boot-starter-active-directory-directory
--b2c can be deprecated.
+If we delete these features, **azure-spring-boot-starter-active-directory-directory-b2c** 
+will not provide other features, **azure-spring-boot-starter-active-directory-directory-b2c** can 
+be deprecated.
 
-2. Most features of azure-spring-boot-starter-active-directory can be achieved by Spring Security
+2. Most features of **azure-spring-boot-starter-active-directory** can be achieved by Spring Security
 framework natively, too. Here is the feature list:
   - Resource server
     + Validate JWT signature.
@@ -78,10 +87,10 @@ framework natively, too. Here is the feature list:
     + Authorize by scopes
     + Add additional parameter in authorization code flow.
 
-If we delete these features, azure-spring-boot-starter-active-directory-directory will only 
-provide a few features (we will discuss later),azure-spring-boot-starter-active-directory-directory
-can be deprecated. Those few features can put into a new artifact: spring-security-azure-oauth2-client
-(we will discuss later).
+If we delete these features, **azure-spring-boot-starter-active-directory-directory** will only 
+provide a few features (we will discuss later),
+**azure-spring-boot-starter-active-directory-directory** can be deprecated. Those few features can 
+put into a new artifact: **spring-security-azure-oauth2-client**(we will discuss later).
 
 ### 1.1.6 Define some concept that is not necessary but may make customer confused.
 Here are related configuration items:
