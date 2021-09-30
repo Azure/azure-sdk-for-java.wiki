@@ -12,14 +12,74 @@
 
 # 1. Background
 
+## 1.1. Current Problems
+
+### 1.1.1 Current implementation not follow Single responsibility principle
 In current implementation([azure-spring-boot:3.8.0]), We provide some Azure AD related features
 on top of spring-security, but related code is put in azure-spring-boot. This will cause problem:
 users can not use these features when they not use spring-boot, only use spring-security. To fix
 this problem, we should create a new project: **Spring Security for Azure**. 
 
+### 1.1.2 Provided some features that Azure AD does not suggest to use.
+1. group-name based access control. Discussed with AAD developers, they think that group-name should
+   not be used to authorize, because group-name can be changed in Azure AD. We should use 
+   [Role-based access control (RBAC)] instead.
+1. group-id based access control. group-id is not human understandable when develop web-application. 
+   We should use [Role-based access control (RBAC)] instead.
+
+### 1.1.3 Implement functions that already implemented by open-source libraries.
+1. AADAuthenticationFilter and AADAppRoleStatelessAuthenticationFilter. 
+   The filter implementation was first add in [Azure AD Integration].
+   It's on 2017-08-07. At that time, there is no [spring-security-oauth2-resource-server].
+   Now spring-security-oauth2-resource-server has provided resource-server feature, we should delete our
+   resource-server implementation.
+   
+### 1.1.4 Can not work together with other OAuth 2 authorization server.
+1. AADClientRegistrationRepository. If customer use this, then customer's application can not 
+work with google. (Here is [question in stackoverflow about using Azure and Google]). If customer
+override this bean, configurations like `azure.activedirectory.xxx` will not work.
+   
+### 1.1.5 Provide many configuration items that is not Azure AD specific.
+For the features provided by azure-spring-boot-starter-active-directory and
+azure-spring-boot-starter-active-directory-b2c, most of them is not Azure AD specific, customer
+can achieve these feature by spring-security related module directly.
+
+1. azure-spring-boot-starter-active-directory-directory-b2c features can be achieved by 
+spring-security-oauth2-client and spring-security-oauth2-resource-server. Here is all the features:
+
+ - Resource server
+   + Validate JWT signature.
+   + Validate audience.
+   + Authorize by scopes.
+   + Authorize by AppRoles.
+   + Multi tenant.
+ - Web application
+   + Login / Logout
+   + Authenticate by client-credential
+   + Authorize by scopes
+   + Add additional parameter in authorization code flow. 
+   
+1. Most features of azure-spring-boot-starter-active-directory can be achieved by Spring Security
+framework natively, too. Here is the feature list:
+  - Resource server
+    + Validate JWT signature.
+    + Validate audience.
+    + Authorize by scopes.
+    + Authorize by AppRoles.
+    + Multi tenant.
+  - Web application
+    + Login / Logout
+    + Login / Logout
+    + Authenticate by client-credential
+    + Authorize by scopes
+    + Add additional parameter in authorization code flow.
+
+
 # 2. Goal
 
-This project's goal is: Make all Azure Active Directory's features can be used in Spring Security context. 
+ - Make all Azure Active Directory's features can be used in Spring Security context. 
+ - Each artifact has a single responsibility.
+ - Only provide Azure AD specific features in our artifact.
 
 # 3. Supported authentication protocols
 
@@ -49,25 +109,22 @@ This project's goal is: Make all Azure Active Directory's features can be used i
 
 #### 3.1.1.2. Spring Security Azure OAuth 2 features and modules
   Spring Security Azure OAuth 2 is build on top of Spring Security OAuth 2. It provides these extra features:
- - [AAD's OAuth 2.0 On-Behalf-Of flow]
- - [AAD's role-based access control]
- - In [AAD's auth code grant], authorization_code's scope can cover multiple resources, but access_token's scopes must all be from a single resource, it's not supported in Spring Security OAuth 2.
+ - [On-Behalf-Of flow]
+   * [AADOBOOAuth2AuthorizedClientProvider.java] (also a part of Conditional Access feature)
+ - [Role-based access control]
+   * [AADOAuth2UserService.java]
+ - Consent scopes that from multiple resource server. In [AAD's auth code grant], authorization_code's scope can cover multiple resources, but access_token's scopes must all be from a single resource, it's not supported in Spring Security OAuth 2.
+   * [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] 
+   * [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java]
  - [Conditional Access]
+   * [AADHandleConditionalAccessFilter.java]
+   * [AADOAuth2AuthorizationRequestResolver.java]
 
-  To cover these features, we provide these artifacts:
- - **spring-security-azure-web.jar**
-   + [AADHandleConditionalAccessFilter.java] is used to implement Conditional Access.
- - **spring-security-azure-oauth2-core.jar** is used to put some common logics used in spring-security-azure-oauth2-xxx.
- - **spring-security-azure-oauth2-client.jar**
-   + [AADOBOOAuth2AuthorizedClientProvider.java] is used to implement On-Behalf-Of flow. 
-   + [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] and [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java] are used to support [AAD's auth code grant] support different scope when request for authorization_code and access_eoken.
-   + [AADOAuth2AuthorizationRequestResolver.java] is used to implement Conditional Access.
-   + [AADOAuth2UserService.java] is used to support role based control.
- - **spring-security-azure-oauth2-resource-server.jar** is used to support more features for resource server. Now we have an issue ([#23546]) to investigate whether it can be deprecated.
+All these classes can put into a new artifact: **spring-security-azure-oauth2-client.jar**
 
-  Here is the dependency relationship of these artifacts.
+Here is the dependency relationship of these artifacts.
 
-  <img src="https://user-images.githubusercontent.com/13167207/132300284-d84392f0-7772-4fbe-af28-5b2770362cd5.png" alt="Spring Security Azure OAuth 2 dependency relationship" width="1000"/>
+  <img src="https://user-images.githubusercontent.com/13167207/135426911-10539a90-4a04-43a2-b9c4-e2ce7c9d22cb.png" alt="Spring Security Azure OAuth 2 dependency relationship" width="1000"/>
 
   [Edit image: Spring Security Azure OAuth 2 dependency relationship]
 
@@ -88,12 +145,16 @@ It needs more investigation. Related issue: [#23668]
 
 
 
+[question in stackoverflow about using Azure and Google]: https://stackoverflow.com/questions/68023723/how-do-i-configure-a-single-page-google-and-azure-oauth2-login-in-spring-boot-an
+[spring-security-oauth2-resource-server]: https://repo1.maven.org/maven2/org/springframework/security/spring-security-oauth2-resource-server/
+[Role-based access control (RBAC)]: https://docs.microsoft.com/en-us/azure/active-directory/develop/custom-rbac-for-developers
+[Azure AD Integration]: https://github.com/microsoft/azure-spring-boot/pull/97
 [azure-spring-boot:3.8.0]: https://github.com/Azure/azure-sdk-for-java/tree/azure-spring-boot_3.8.0/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad
 [Spring Security]: https://docs.spring.io/spring-security/site/docs/current/reference/html5/
 [Azure Active Directory]:https://azure.microsoft.com/en-us/services/active-directory/#features
 [OAuth 2.0 authorization framework]: https://datatracker.ietf.org/doc/html/rfc6749
-[AAD's OAuth 2.0 On-Behalf-Of flow]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow
-[AAD's role-based access control]: https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-add-app-roles-in-azure-ad-apps
+[On-Behalf-Of flow]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow
+[Role-based access control]: https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-add-app-roles-in-azure-ad-apps
 [AAD's auth code grant]: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow#request-an-access-token-with-a-client_secret
 [Conditional Access]: https://docs.microsoft.com/en-us/azure/active-directory/conditional-access/overview
 [AADHandleConditionalAccessFilter.java]: https://github.com/Azure/azure-sdk-for-java/blob/2279742b4d307573f369fb35c8eb936301b6b4a9/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad/webapp/AADHandleConditionalAccessFilter.java#L53
@@ -109,4 +170,5 @@ It needs more investigation. Related issue: [#23668]
 [transitive-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#transitive-dependencies
 [optional-dependencies]: https://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html#optional-dependencies
 [Edit image: Spring Security OAuth 2 dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ByaW5nLXNlY3VyaXR5LWNvcmUgLS0-IHNwcmluZy1zZWN1cml0eS1jcnlwdG9cbnNwcmluZy1zZWN1cml0eS13ZWIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmUgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2UgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2UgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQgLS4tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2VcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctc2VjdXJpdHktd2ViXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1jb3JlXG5cbiUlPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiMwRjBcbmNsYXNzRGVmIGJsdWUgICBmaWxsOiMwRkZcbmNsYXNzRGVmIHllbGxvdyBmaWxsOiNGRjBcblxuY2xhc3Mgc3ByaW5nLXNlY3VyaXR5LWNyeXB0byxzcHJpbmctc2VjdXJpdHktY29yZSxzcHJpbmctc2VjdXJpdHktd2ViLHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSxzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2Usc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQsc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgZ3JlZW5cblxuXG4iLCJtZXJtYWlkIjoie1xuICBcInRoZW1lXCI6IFwiZGVmYXVsdFwiXG59IiwidXBkYXRlRWRpdG9yIjpmYWxzZSwiYXV0b1N5bmMiOnRydWUsInVwZGF0ZURpYWdyYW0iOmZhbHNlfQ
-[Edit image: Spring Security Azure OAuth 2 dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ViZ3JhcGggc3ByaW5nLXNlY3VyaXR5XG5zcHJpbmctc2VjdXJpdHktY29yZSAtLT4gc3ByaW5nLXNlY3VyaXR5LWNyeXB0b1xuc3ByaW5nLXNlY3VyaXR5LXdlYiAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZSAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZSAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0uLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS4tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2VcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctc2VjdXJpdHktd2ViXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbmVuZFxuXG5zdWJncmFwaCBzcHJpbmctc2VjdXJpdHktYXp1cmVcbnNwcmluZy1zZWN1cml0eS1henVyZS13ZWIgLS0-IHNwcmluZy1zZWN1cml0eS13ZWJcbnNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItY29yZSAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktYXp1cmUtb2F1dGgyLWNsaWVudCAtLS0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50XG5zcHJpbmctc2VjdXJpdHktYXp1cmUtb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LWF6dXJlLW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktYXp1cmUtb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LWF6dXJlLXdlYlxuc3ByaW5nLXNlY3VyaXR5LWF6dXJlLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItY29yZVxuc3ByaW5nLXNlY3VyaXR5LWF6dXJlLW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS0-IHNwcmluZy1zZWN1cml0eS1henVyZS13ZWJcbnNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXJcbmVuZFxuXG5cbiUlPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiMwRjBcbmNsYXNzRGVmIGJsdWUgICBmaWxsOiMwRkZcbmNsYXNzRGVmIHllbGxvdyBmaWxsOiNGRjBcblxuY2xhc3Mgc3ByaW5nLXNlY3VyaXR5LWNyeXB0byxzcHJpbmctc2VjdXJpdHktY29yZSxzcHJpbmctc2VjdXJpdHktd2ViLHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSxzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2Usc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQsc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgZ3JlZW5cbmNsYXNzIHNwcmluZy1zZWN1cml0eS1henVyZS13ZWIsc3ByaW5nLXNlY3VyaXR5LWF6dXJlLW9hdXRoMi1jb3JlLHNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItY2xpZW50LHNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIGJsdWVcblxuXG4iLCJtZXJtYWlkIjoie1xuICBcInRoZW1lXCI6IFwiZGVmYXVsdFwiXG59IiwidXBkYXRlRWRpdG9yIjpmYWxzZSwiYXV0b1N5bmMiOnRydWUsInVwZGF0ZURpYWdyYW0iOmZhbHNlfQ
+[Edit image: Spring Security Azure OAuth 2 dependency relationship]: https://mermaid-js.github.io/mermaid-live-editor/edit/#eyJjb2RlIjoiZ3JhcGggVERcblxuc3ViZ3JhcGggc3ByaW5nLXNlY3VyaXR5XG5zcHJpbmctc2VjdXJpdHktY29yZSAtLT4gc3ByaW5nLXNlY3VyaXR5LWNyeXB0b1xuc3ByaW5nLXNlY3VyaXR5LXdlYiAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZSAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItam9zZSAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWNvcmVcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItY2xpZW50IC0uLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1qb3NlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLWNsaWVudCAtLT4gc3ByaW5nLXNlY3VyaXR5LXdlYlxuc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgLS4tPiBzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2VcbnNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyIC0tPiBzcHJpbmctc2VjdXJpdHktd2ViXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jb3JlXG5zcHJpbmctc2VjdXJpdHktb2F1dGgyLXJlc291cmNlLXNlcnZlciAtLT4gc3ByaW5nLXNlY3VyaXR5LWNvcmVcbmVuZFxuXG5zdWJncmFwaCBzcHJpbmctc2VjdXJpdHktYXp1cmVcbnNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItY2xpZW50IC0tLT4gc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnRcbnNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItY2xpZW50IC0uT24gQmVoYWxmIE9mLi0-IHNwcmluZy1zZWN1cml0eS1vYXV0aDItcmVzb3VyY2Utc2VydmVyXG5zcHJpbmctc2VjdXJpdHktYXp1cmUtb2F1dGgyLWNsaWVudCAtLS0-IHNwcmluZy1zZWN1cml0eS13ZWJcbmVuZFxuXG5cbiUlPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbmNsYXNzRGVmIGdyZWVuICBmaWxsOiMwRjBcbmNsYXNzRGVmIGJsdWUgICBmaWxsOiMwRkZcbmNsYXNzRGVmIHllbGxvdyBmaWxsOiNGRjBcblxuY2xhc3Mgc3ByaW5nLXNlY3VyaXR5LWNyeXB0byxzcHJpbmctc2VjdXJpdHktY29yZSxzcHJpbmctc2VjdXJpdHktd2ViLHNwcmluZy1zZWN1cml0eS1vYXV0aDItY29yZSxzcHJpbmctc2VjdXJpdHktb2F1dGgyLWpvc2Usc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1jbGllbnQsc3ByaW5nLXNlY3VyaXR5LW9hdXRoMi1yZXNvdXJjZS1zZXJ2ZXIgZ3JlZW5cbmNsYXNzIHNwcmluZy1zZWN1cml0eS1henVyZS1vYXV0aDItY2xpZW50IGJsdWVcblxuXG4iLCJtZXJtYWlkIjoie1xuICBcInRoZW1lXCI6IFwiZGVmYXVsdFwiXG59IiwidXBkYXRlRWRpdG9yIjpmYWxzZSwiYXV0b1N5bmMiOnRydWUsInVwZGF0ZURpYWdyYW0iOmZhbHNlfQ
+
