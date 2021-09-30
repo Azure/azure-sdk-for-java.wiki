@@ -59,7 +59,11 @@ spring-security-oauth2-client and spring-security-oauth2-resource-server. Here i
    + Authorize by scopes
    + Add additional parameter in authorization code flow. 
    
-1. Most features of azure-spring-boot-starter-active-directory can be achieved by Spring Security
+If we delete these features, azure-spring-boot-starter-active-directory-directory-b2c 
+will not provide other features, azure-spring-boot-starter-active-directory-directory
+-b2c can be deprecated.
+
+2. Most features of azure-spring-boot-starter-active-directory can be achieved by Spring Security
 framework natively, too. Here is the feature list:
   - Resource server
     + Validate JWT signature.
@@ -74,6 +78,17 @@ framework natively, too. Here is the feature list:
     + Authorize by scopes
     + Add additional parameter in authorization code flow.
 
+If we delete these features, azure-spring-boot-starter-active-directory-directory will only 
+provide a few features (we will discuss later),azure-spring-boot-starter-active-directory-directory
+can be deprecated. Those few features can put into a new artifact: spring-security-azure-oauth2-client
+(we will discuss later).
+
+### 1.1.6 Define some concept that is not necessary but may make customer confused.
+Here are related configuration items:
+1. azure.activedirectory.authorization-clients.{client-name}.on-demand
+2. azure.activedirectory.application-type
+
+Actually, customer can achieve same feature with much more simple way: Configure **WebSecurityConfigurerAdapter** by themselves.
 
 # 2. Goal
 
