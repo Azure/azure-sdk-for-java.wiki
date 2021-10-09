@@ -30,10 +30,10 @@ this problem, we should create a new project: **Spring Security for Azure**.
 
 ### 1.1.2 Provided some features that Azure AD does not suggest to use.
 1. group-name based access control. Discussed with AAD developers, they think that group-name should
-   not be used to authorize, because group-name can be changed in Azure AD. We should use 
-   [Role-based access control (RBAC)] instead.
+   not be used to authorize, because group-name can be changed in Azure AD. 
 1. group-id based access control. group-id is not human understandable when develop web-application. 
-   We should use [Role-based access control (RBAC)] instead.
+1. [ID tokens should not be used for authorization purposes]. Current AADOAuth2UserService use
+   ID token to create SimpleGrantedAuthority. We should use Access Token instead of ID token.
 
 ### 1.1.3 Implement functions that already implemented by open-source libraries.
 1. AADAuthenticationFilter and AADAppRoleStatelessAuthenticationFilter. 
@@ -43,9 +43,10 @@ this problem, we should create a new project: **Spring Security for Azure**.
    resource-server implementation.
    
 ### 1.1.4 Can not work together with other OAuth 2 authorization server.
-1. AADClientRegistrationRepository. If customer use this, then customer's application can not 
-work with google. (Here is [question in stackoverflow about using Azure and Google]). If customer
-override this bean, configurations like `azure.activedirectory.xxx` will not work.
+1. In some scenario, customer want to use multiple OAuth2 Provider, multiple OAuth2 Provider can not
+   be achieved because of current implementation of AADClientRegistrationRepository. (Here is 
+   [question in stackoverflow about using Azure and Google]). When we develop 
+   AADClientRegistrationRepository, we did not consider this requirement.
    
 ### 1.1.5 Provide many configuration items that is not Azure AD specific.
 For the features provided by azure-spring-boot-starter-active-directory and
@@ -104,6 +105,7 @@ Actually, customer can achieve same feature with much more simple way: Configure
  - Make all Azure Active Directory's features can be used in Spring Security context. 
  - Each artifact has a single responsibility.
  - Only provide Azure AD specific features in our artifact.
+ - Make Spring Security can work well with Azure.
 
 # 3. Supported authentication protocols
 
@@ -168,10 +170,9 @@ Here is the dependency relationship of these artifacts.
 It needs more investigation. Related issue: [#23668]
 
 
-
+[ID tokens should not be used for authorization purposes]: https://docs.microsoft.com/en-us/azure/active-directory/develop/id-tokens
 [question in stackoverflow about using Azure and Google]: https://stackoverflow.com/questions/68023723/how-do-i-configure-a-single-page-google-and-azure-oauth2-login-in-spring-boot-an
 [spring-security-oauth2-resource-server]: https://repo1.maven.org/maven2/org/springframework/security/spring-security-oauth2-resource-server/
-[Role-based access control (RBAC)]: https://docs.microsoft.com/en-us/azure/active-directory/develop/custom-rbac-for-developers
 [Azure AD Integration]: https://github.com/microsoft/azure-spring-boot/pull/97
 [azure-spring-boot:3.8.0]: https://github.com/Azure/azure-sdk-for-java/tree/azure-spring-boot_3.8.0/sdk/spring/azure-spring-boot/src/main/java/com/azure/spring/aad
 [Spring Security]: https://docs.spring.io/spring-security/site/docs/current/reference/html5/
