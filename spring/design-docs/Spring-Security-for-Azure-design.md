@@ -33,7 +33,7 @@ this problem, we should create a new project: **Spring Security for Azure**.
    not be used to authorize, because group-name can be changed in Azure AD. 
 1. group-id based access control. group-id is not human understandable when develop web-application. 
 1. [ID tokens should not be used for authorization purposes]. Current AADOAuth2UserService use
-   ID token to create SimpleGrantedAuthority. We should use Access Token instead of ID token.
+   ID token to create SimpleGrantedAuthority. We should use access token instead of ID token.
 
 ### 1.1.3 Implement functions that already implemented by open-source libraries.
 1. AADAuthenticationFilter and AADAppRoleStatelessAuthenticationFilter. 
