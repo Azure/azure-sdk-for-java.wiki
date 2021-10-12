@@ -129,4 +129,3 @@ The goal include:
 [comment]: <> (Design for releasing Spring Cloud Azure 4.0 libraries .)
 [comment]: <> (Docs for Spring Cloud Azure 4.0 Migration )
 [comment]: <> (Design for Unify doc and wiki)
-[comment]: <> (| [Design for Azure-spring-data]| zhihao | )
