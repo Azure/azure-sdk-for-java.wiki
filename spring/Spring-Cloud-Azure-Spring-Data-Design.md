@@ -1,4 +1,4 @@
-Spring cloud for Azure Spring Data Design
+Spring Cloud Azure Spring Data Design
 
 ## Current Overview
 Now we have only `azure-spring-data-cosmos` depends on `spring-data-commons`

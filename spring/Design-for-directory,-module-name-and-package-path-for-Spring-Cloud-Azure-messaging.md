@@ -1,4 +1,4 @@
-This article is to design the repository directory, module name and package path for Spring Cloud for Azure messaging support.
+This article is to design the repository directory, module name and package path for Spring Cloud Azure messaging support.
 
 ## Repository Directory
 To horizontally extend the curent Azure Spring projects in azure-sdk-for-java repository, we plan to use multiple secodary directories instead of putting all modules under **sdk/spring/**. For our messaging modules, we plan to support 3 main Spring frameworks: Spring Framework, Spring Integration and Spring Cloud Stream. Thus following Spring's convertion, we can have the below 5 directories:

@@ -1,6 +1,6 @@
 ## Overview
 
-Spring Cloud for Azure 4.0 will organize our projects by different Spring abstractions, such as Spring Boot, Spring Data, Spring Security and etc. But all these different abstractions will sit on top of different kinds of Azure SDKs and if they talk directly to the SDKs it will bring us challenges of dealing with heterogeneous SDKs. This urges us to bring in an `Azure Spring Core` project which to provide an abstraction layer between upper Azure Spring projects and Azure SDKs. Since all Azure SDKs build on top of the `Azure Core` project, and `Spring` projects on top of the `Spring Framework` project, so our `Azure Spring Core` project will take dependency on these two projects.
+Spring Cloud Azure 4.0 will organize our projects by different Spring abstractions, such as Spring Boot, Spring Data, Spring Security and etc. But all these different abstractions will sit on top of different kinds of Azure SDKs and if they talk directly to the SDKs it will bring us challenges of dealing with heterogeneous SDKs. This urges us to bring in an `Azure Spring Core` project which to provide an abstraction layer between upper Azure Spring projects and Azure SDKs. Since all Azure SDKs build on top of the `Azure Core` project, and `Spring` projects on top of the `Spring Framework` project, so our `Azure Spring Core` project will take dependency on these two projects.
 
 ## Goal  
 The goals of this project are:  

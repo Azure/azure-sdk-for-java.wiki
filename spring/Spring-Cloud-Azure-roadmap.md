@@ -1,6 +1,6 @@
 # Roadmap 
 
-This page list our (spring cloud for azure) team's roadmap, things are expected to change :)
+This page list our (spring cloud azure) team's roadmap, things are expected to change :)
 
 ## 2021
 

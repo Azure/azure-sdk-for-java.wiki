@@ -63,15 +63,15 @@ The main goal is to make it easier and more convenient for users to use azure se
   1. Redesign modules' dependency structure, provide a layered structure.
   1. Spring has different Spring abstractions, like Spring Security, Spring Messaging, Spring Data, we should provide implementations based on these programming modles and Azure.
   
-  Here is the graph about the expected relation between spring native and spring cloud for azure.
+  Here is the graph about the expected relation between spring native and spring cloud azure.
   
   * ![image](https://user-images.githubusercontent.com/4465723/130408501-3df54b1a-2624-4721-8839-355b355da7dd.png)
 
 From the picture above, we can see the design of Azure Spring Core is fundamental, it provides the necessary support for the upper layers.
-Check [Spring Cloud for Azure Core design](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Core-design) for more infomation about the design.
+Check [Spring Cloud Azure Core design](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design) for more infomation about the design.
 
 
-## Spring Cloud for Azure dependency 
+## Spring Cloud Azure dependency 
 Spring Cloud Azure has many different libraries, their dependencies structure is an important reflection of project's complexity and maintainability. 
 The goal include: 
 1. All libraries, such as Azure SDKs, Spring starters, autoconfigure, poms, etc, they are placed in a unidirectional hierarchical dependency structure.
@@ -87,13 +87,13 @@ The goal include:
 
 
 ### Expected structure for Azure EventHubs.
-- This is the expected structure for Azure EventHubs. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Messaging-design#spring-support-for-azure-event-hubs) for more info.
+- This is the expected structure for Azure EventHubs. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design#spring-support-for-azure-event-hubs) for more info.
 <IMG  src="https://user-images.githubusercontent.com/63028776/131219636-b82d5353-763f-4866-a6e9-c4723a90224d.png"  alt="image"/>
 
 
 
 ### Expected structure for Service Bus
-- This is the expected structure for Service Bus. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Messaging-design#spring-support-for-azure-service-bus) for more info.
+- This is the expected structure for Service Bus. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design#spring-support-for-azure-service-bus) for more info.
 <IMG  src="https://user-images.githubusercontent.com/63028776/131219618-6ac96208-f8f2-4fe4-8100-968a19c2ea54.png"  alt="image"/>
 
 
@@ -126,7 +126,7 @@ The goal include:
 [Spring Cloud Azure Messaging design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
 [Design for directory, module name and package path for Spring Cloud Azure messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
-[comment]: <> (Design for releasing Spring Cloud for Azure 4.0 libraries .)
-[comment]: <> (Docs for Spring Cloud for Azure 4.0 Migration )
+[comment]: <> (Design for releasing Spring Cloud Azure 4.0 libraries .)
+[comment]: <> (Docs for Spring Cloud Azure 4.0 Migration )
 [comment]: <> (Design for Unify doc and wiki)
 [comment]: <> (| [Design for Azure-spring-data]| zhihao | )

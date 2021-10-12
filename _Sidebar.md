@@ -54,4 +54,4 @@
 
 * [[Generate code from OpenAPI Specs |  [Management] -OpenAPI-specs]]
 
-## [[Spring Cloud for Azure]]
+## [[Spring Cloud Azure]]
