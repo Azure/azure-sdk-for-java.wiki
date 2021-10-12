@@ -114,12 +114,11 @@ The goal include:
 - All tests(IT/UT) pass with test Coverage > 90%
 
 
-[Design for spring-cloud-azure-core]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Core-design
-[Design for azure-spring-security]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-for-Azure-design
-[Design for Azure-spring-data]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-cloud-for-Azure-Spring-Data-Design
-[Design for azure-spring-integration]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Messaging-design
-[Design for azure-spring-messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Messaging-design
-[Design for azure-spring-cloud stream]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-for-Azure-Messaging-design
+[Design for spring-cloud-azure-core]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design
+[Design for azure-spring-security]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-Azure-design
+[Design for azure-spring-integration]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
+[Design for azure-spring-messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
+[Design for azure-spring-cloud stream]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
 [Spring Cloud Starter design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-design
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
 
