@@ -102,10 +102,16 @@ The goal include:
 
 | Design Doc   | Developer   |  
 |--|--|
-| [Design for spring-cloud-azure-core] | [saragluna](https://github.com/saragluna) | 
-| [Spring Cloud Starter design]| [chenrujun](https://github.com/chenrujun) |
-| [Design for azure-spring-security]| [chenrujun](https://github.com/chenrujun) |   
-| [Design for azure-spring-messaging]|[yiliuTo](https://github.com/yiliuTo)|
+| [Spring Cloud Azure Core design] | [saragluna](https://github.com/saragluna) | 
+| [Spring Cloud Azure auto configure design]| [chenrujun](https://github.com/chenrujun) |
+| [Spring Security for Azure design]| [chenrujun](https://github.com/chenrujun) |   
+| [Spring Cloud Azure Messaging design]|[yiliuTo](https://github.com/yiliuTo)|
+| [Design for directory, module name and package path for Spring Cloud Azure messaging]|[yiliuTo](https://github.com/yiliuTo)|
+
+
+
+
+
 
 
 
@@ -114,15 +120,12 @@ The goal include:
 - All tests(IT/UT) pass with test Coverage > 90%
 
 
-[Design for spring-cloud-azure-core]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design
-[Design for azure-spring-security]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-Azure-design
-[Design for azure-spring-integration]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
-[Design for azure-spring-messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
-[Design for azure-spring-cloud stream]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
-[Spring Cloud Starter design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-design
+[Spring Cloud Azure auto configure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-auto-configure-design
+[Spring Cloud Azure Core design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design
+[Spring Security for Azure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-for-Azure-design
+[Spring Cloud Azure Messaging design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
+[Design for directory, module name and package path for Spring Cloud Azure messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
-
-
 [comment]: <> (Design for releasing Spring Cloud for Azure 4.0 libraries .)
 [comment]: <> (Docs for Spring Cloud for Azure 4.0 Migration )
 [comment]: <> (Design for Unify doc and wiki)
