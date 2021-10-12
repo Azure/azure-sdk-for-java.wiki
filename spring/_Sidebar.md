@@ -2,8 +2,8 @@
 
 ### Home
 
-- [[ Spring Cloud for Azure ]]
-- [[ Spring Cloud for Azure roadmap]]
+- [[ Spring Cloud Azure ]]
+- [[ Spring Cloud Azure roadmap]]
 
 ### Design Docs
 
