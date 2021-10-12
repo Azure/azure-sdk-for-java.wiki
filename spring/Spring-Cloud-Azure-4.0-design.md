@@ -128,4 +128,3 @@ The goal include:
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
 [comment]: <> (Design for releasing Spring Cloud Azure 4.0 libraries .)
 [comment]: <> (Docs for Spring Cloud Azure 4.0 Migration )
-[comment]: <> (Design for Unify doc and wiki)
