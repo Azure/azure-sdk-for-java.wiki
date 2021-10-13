@@ -108,14 +108,10 @@ The goal include:
 | Design Doc   | Developer   |  
 |--|--|
 | [Spring Cloud Azure Core design] | [saragluna](https://github.com/saragluna) | 
+| [Design for directory, module name and package path for Spring Cloud Azure messaging]|[yiliuTo](https://github.com/yiliuTo)|
 | [Spring Cloud Azure auto configure design]| [chenrujun](https://github.com/chenrujun) |
 | [Spring Security for Azure design]| [chenrujun](https://github.com/chenrujun) |   
 | [Spring Cloud Azure Messaging design]|[yiliuTo](https://github.com/yiliuTo)|
-| [Design for directory, module name and package path for Spring Cloud Azure messaging]|[yiliuTo](https://github.com/yiliuTo)|
-
-
-
-
 
 
 
