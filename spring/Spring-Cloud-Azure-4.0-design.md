@@ -19,7 +19,7 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
     - Naming of modules. 
       For starters, we have modules named `azure-spring-boot-starter-cosmos`,`azure-spring-cloud-starter-eventhubs`.
     - Starters should have pom only.   
-      ![image](https://user-images.githubusercontent.com/4465723/134610787-31bf78fb-e1a5-41d4-96ca-3a809e618df9.png)  
+      <img width="601" alt="" src="https://user-images.githubusercontent.com/4465723/134610787-31bf78fb-e1a5-41d4-96ca-3a809e618df9.png">  
       The spring boot starter convention is that it is responsible for dependency management only. If we look at the code for [spring-cloud-gcp-starters](https://github.com/GoogleCloudPlatform/spring-cloud-gcp/tree/main/spring-cloud-gcp-starters), we will see that their starters are very simple, which allows the user to see very visually what dependencies are introduced by the starter. We should follow this convention too.
 
 
