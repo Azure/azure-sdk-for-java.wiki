@@ -55,6 +55,7 @@ In order to achive the goals:
 1. We redesigned our [core module](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design), which provides an abstraction layer between upper Azure Spring projects and Azure SDKs. 
 2. We redesigned our [modules](https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging), break our directory down from one to many, and unified the naming of our modules.
 3. To follow the Spring messaging's programming model, we reorganized [Azure Spring Cloud Messaging](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design) projects to follow Spring abstraction of messaging projects.
+4. To follow the Spring Security's programming model, we made a design for [Spring Security Azure](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-for-Azure-design).
 
 ## Support all programming models supported by Spring 
  * Spring provides different layered abstractions such as Spring integration, Spring Data, Spring Cloud Stream, etc. We should enable users to integrate our Azure services with these different abstractions.
