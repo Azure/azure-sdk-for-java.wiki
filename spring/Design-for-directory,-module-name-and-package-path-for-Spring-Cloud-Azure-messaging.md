@@ -5,9 +5,9 @@ To horizontally extend the curent Spring Azure projects in azure-sdk-for-java re
 
 1. spring: it's designed to contain core libraries providing common frameworks for all Azure Spring libraries and Spring Cloud starters for the supported Azure services.
 2. spring-security: Make Spring Security can work well with Azure.
-3. spring-messaging: to provide support for Azure Event Hubs and Azure Service Bus on the basis of spring-messaging project
-4. spring-integration: to provide support for Spring Integration which also include Spring Integration support for Event Hubs and Service Bus, because the project of spring-integration-kafka is also contained in spring-integration project
-5. spring-cloud-stream: to provide support for Spring Integration which also include Spring Integration support for Event Hubs and Service Bus
+3. spring-messaging: to provide support for Azure Event Hubs, Azure Service Bus and Azure Storage Queue on the basis of spring-messaging project
+4. spring-integration: to provide support for Spring Integration which includes Spring Integration support for Event Hubs, Service Bus and Storage Queue
+5. spring-cloud-stream: to provide support for Spring Cloud Stream which includes Spring Cloud Stream support for Event Hubs and Service Bus
 
 
 ## Overview
