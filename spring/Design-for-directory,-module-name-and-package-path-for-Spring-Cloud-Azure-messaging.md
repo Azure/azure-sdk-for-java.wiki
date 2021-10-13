@@ -1,4 +1,4 @@
-This article is to design the repository directory, module name and package path for Spring Cloud Azure messaging support.
+This article is to design the repository directory for Spring Cloud Azure project.
 
 ## Repository Directory
 To horizontally extend the curent Spring Azure projects in azure-sdk-for-java repository, we plan to use multiple secondary directories instead of putting all modules under **sdk/spring/**. The detailed secondary directories are listed as follows:
