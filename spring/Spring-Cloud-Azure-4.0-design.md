@@ -5,7 +5,7 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
 # Problems 
 
 * One of the main features in Spring Cloud Azure is to autoconfigure the SDK clients, but some autoconfigurations are not supported with our libraries, which will result our user fall back to sdk.
-  * Our modules don't support all SDK's configurations.
+  * Our modules don't cover all SDK's configurations.
       - For example: **CosmosClientBuilder** support `permissions` and `gatewayMode` in sdk, but azure-spring-boot-starter-cosmos doesn't support user configure, if users want to configure these properties, they have to build azure sdk client by themselves instead of leverage our auto-configuration's support.
   * Our modules don't support some credentials supported by sdk.
      - For example: **azure-spring-boot-starter-cosmos** only support AzureKeyCredential but **azure-cosmos** also support TokenCredential.
