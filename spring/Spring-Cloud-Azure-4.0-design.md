@@ -110,7 +110,7 @@ The goal include:
 | [Spring Cloud Azure Core design] | [saragluna](https://github.com/saragluna) | 
 | [Design for directory, module name and package path for Spring Cloud Azure messaging]|[yiliuTo](https://github.com/yiliuTo)|
 | [Spring Cloud Azure auto configure design]| [chenrujun](https://github.com/chenrujun) |
-| [Spring Security for Azure design]| [chenrujun](https://github.com/chenrujun) |   
+| [Spring Security Azure design]| [chenrujun](https://github.com/chenrujun) |   
 | [Spring Cloud Azure Messaging design]|[yiliuTo](https://github.com/yiliuTo)|
 
 
@@ -123,7 +123,7 @@ The goal include:
 
 [Spring Cloud Azure auto configure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-auto-configure-design
 [Spring Cloud Azure Core design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design
-[Spring Security for Azure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-for-Azure-design
+[Spring Security Azure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-for-Azure-design
 [Spring Cloud Azure Messaging design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
 [Design for directory, module name and package path for Spring Cloud Azure messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
