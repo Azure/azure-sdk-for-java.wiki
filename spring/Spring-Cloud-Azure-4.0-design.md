@@ -19,17 +19,17 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
     - Naming of modules. 
       For starters, we have modules named `azure-spring-boot-starter-cosmos`,`azure-spring-cloud-starter-eventhubs`.
     - Starters should have pom only.   
-      ![image](https://user-images.githubusercontent.com/4465723/134610787-31bf78fb-e1a5-41d4-96ca-3a809e618df9.png)
-      The spring boot starter convention is that it is responsible for dependency management only. If we look at the code for [spring cloud aws](https://github.com/awspring/spring-cloud-aws), we will see that their starter is very simple, which allows the user to see very visually what dependencies are introduced by the starter. We should follow this convention too.
+      ![image](https://user-images.githubusercontent.com/4465723/134610787-31bf78fb-e1a5-41d4-96ca-3a809e618df9.png)  
+      The spring boot starter convention is that it is responsible for dependency management only. If we look at the code for [spring-cloud-gcp-starters](https://github.com/GoogleCloudPlatform/spring-cloud-gcp/tree/main/spring-cloud-gcp-starters), we will see that their starters are very simple, which allows the user to see very visually what dependencies are introduced by the starter. We should follow this convention too.
 
 
 
 
 - Our dependency structure doesn't have a clear and layered structure compare with Spring.  
-    - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and is confusing to users. If we look at how Spring organizes these modules, we will find spring has a spring-messaging module and a spring-integration-kafka module, `spring-integration-kafka` is dependent on `spring-messaging`. 
+    - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and confusing to users. If we look at how Spring organizes these modules, we will find spring has a spring-messaging module and a spring-integration-kafka module, `spring-integration-kafka` is dependent on `spring-messaging`. 
     
 
-*For historical reasons, our modules are divided into **azure-spring-boot-xxx** and **azure-spring-cloud-xxx**
+* For historical reasons, our modules are divided into **azure-spring-boot-xxx** and **azure-spring-cloud-xxx**
    * This increases user's learning cost, users may not know the difference between the two and don't how to choose.
    * This increase maintenance costs, some codes need to be maintained in two modules that can't be shared very well.
 
@@ -37,13 +37,13 @@ The vision of **Spring Cloud Azure** is offering a convenient way to interact wi
 
 
 # Goals
-The main goal is to make it easier and more convenient for users to use azure service with Spring. 
-* Simplify users' configuration, make it easier for users to configure azure service.
-* Users are not blocked to use azure SDK features.
-* Support all programming models supported by Spring which can be integrated with our azure service.
-* Make the dependency structure between azure Spring modules clearer, each project has clear responsibilities.
+The main goal is to make it easier and more convenient for users to use Azure service with Spring. 
+* Simplify users' configuration, make it easier for users to configure Azure service.
+* Users are not blocked to use Azure SDK features.
+* Support all programming models supported by Spring which can be integrated with our Azure service.
+* Make the dependency structure between azure Spring modules clearer, each project has clear responsibility.
 * Make our modules more Spring native, follow Spring's convention, reduce our customer's learning effort.
-* Enable users with different Spring abstractions such as Spring Data, Spring Integration, Spring Security to integrate azure service easily.
+* Enable users with different Spring abstractions such as Spring Data, Spring Integration, Spring Security to integrate Azure service easily.
 * Support all credentials supported by SDK(services).
 * Make it easy to support a new azure sdk.
 
