@@ -51,6 +51,10 @@ The main goal is to make it easier and more convenient for users to use Azure se
 
 
 # Analysis
+In order to achive the goals:
+1. We redesigned our [core module](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design), which provides an abstraction layer between upper Azure Spring projects and Azure SDKs. 
+2. We redesigned our [modules](https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging), break our directory down from one to many, and unified the naming of our modules.
+3. 
 
 ## Support all programming models supported by Spring 
  * Spring provides different layered abstractions such as Spring integration, Spring Data, Spring Cloud Stream, etc. We should enable users to integrate our Azure services with these different abstractions.
