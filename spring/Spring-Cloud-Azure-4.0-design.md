@@ -86,8 +86,8 @@ The goal include:
 
 
 
-### Expected structure for Spring Cloud Azure Starter.
-- This is the expected structure about Spring Cloud Azure Starters. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-auto-configure-design) for more info.
+### Expected structure for Spring Cloud Azure.
+- This is the expected structure about Spring Cloud Azure contains starters. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-auto-configure-design) for more info.
 - ![image](https://user-images.githubusercontent.com/4465723/134799538-20e0c960-291d-4eaf-a08c-9c47423ad3db.png)
 
 
