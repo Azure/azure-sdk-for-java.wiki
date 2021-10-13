@@ -23,4 +23,4 @@ For modules to support Azure services on Spring, we refer to Kafka projects: cha
 ## Overview
 The overview of the above design is shown here:
 
-<img width="1000" alt="Drawing2 - Copy" src="https://user-images.githubusercontent.com/63028776/133756532-1804bf6a-0a7c-47a9-8f40-3f28c2ff35f7.png">
+<img width="601" alt="spring-directory-4 0" src="https://user-images.githubusercontent.com/63028776/137053714-5ac00f36-1c32-4fbe-b0d7-f2a5a7b1eccc.png">
