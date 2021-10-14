@@ -31,9 +31,10 @@ this problem, we should create a new project: **Spring Security for Azure**.
 ### 1.1.2 Provided some features that Azure AD does not suggest to use.
 1. group-name based access control. Discussed with AAD developers, they think that group-name should
    not be used to authorize, because group-name can be changed in Azure AD. 
-1. group-id based access control. group-id is not human understandable when develop web-application. 
-1. [ID tokens should not be used for authorization purposes]. Current AADOAuth2UserService use
+2. group-id based access control. group-id is not human understandable when develop web-application. 
+3. [ID tokens should not be used for authorization purposes]. Current AADOAuth2UserService use
    ID token to create SimpleGrantedAuthority. We should use access token instead of ID token.
+4. Role based access control should only exist in resource server, not exist in web application.
 
 ### 1.1.3 Implement functions that already implemented by open-source libraries.
 1. AADAuthenticationFilter and AADAppRoleStatelessAuthenticationFilter. 
@@ -137,8 +138,6 @@ Actually, customer can achieve same feature with much more simple way: Configure
   Spring Security Azure OAuth 2 is build on top of Spring Security OAuth 2. It provides these extra features:
  - [On-Behalf-Of flow]
    * [AADOBOOAuth2AuthorizedClientProvider.java] (also a part of Conditional Access feature)
- - [Role-based access control]
-   * [AADOAuth2UserService.java]
  - Consent scopes that from multiple resource server. In [AAD's auth code grant], authorization_code's scope can cover multiple resources, but access_token's scopes must all be from a single resource, it's not supported in Spring Security OAuth 2.
    * [AADAzureDelegatedOAuth2AuthorizedClientProvider.java] 
    * [AADOAuth2AuthorizationCodeGrantRequestEntityConverter.java]
