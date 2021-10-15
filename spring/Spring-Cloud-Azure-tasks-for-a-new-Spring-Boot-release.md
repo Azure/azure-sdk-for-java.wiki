@@ -11,7 +11,7 @@ And assign the issue to the developer who is responsible for release.
 - After azure-sdk-for-java in band release.
   - [ ] Update version and screenshot in MS docs. [MS docs about spring framework]
   - [ ] Update version in azure-spring-boot-samples. Sample PR: [azure-spring-boot-samples#62].
-  - [ ] Update wiki page: `Spring-Support-Multiple-Versions.md`
+  - [ ] Update related wiki pages: `Spring-Support-Multiple-Versions.md`, `Spring-Versions-Mapping.md`.
 
 
 
