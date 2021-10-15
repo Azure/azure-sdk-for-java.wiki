@@ -13,5 +13,7 @@ To horizontally extend the curent Spring Azure projects in azure-sdk-for-java re
 ## Overview
 The overview of the above design is shown here:
 
+<img width="601" alt="spring-directory-4 0" src="https://user-images.githubusercontent.com/4465723/137453509-893fe507-b74f-4e79-aa49-7b9fee2f2f3b.png">
 
-![MicrosoftTeams-image](https://user-images.githubusercontent.com/63028776/137076512-94016b94-6f50-4122-a980-1a034b0484c5.png)
+
+
