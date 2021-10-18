@@ -98,15 +98,15 @@ The spring cloud azure core module is the key component to achive goals 1~4, to 
 
 We have only one folder called `spring` before, we placed all our modules into this folder, there are more than 50 modules in the folder. We created several more folders to categorize our modules, below is the overall structure.
 
-<img width="301" align="left" alt="spring-directory-4 0" src="https://user-images.githubusercontent.com/4465723/137646152-8c0581b4-90a0-4b4e-ab70-531a044162b0.png">
 
-####   ![image](https://user-images.githubusercontent.com/4465723/130408501-3df54b1a-2624-4721-8839-355b355da7dd.png)
+![image](https://user-images.githubusercontent.com/4465723/137646152-8c0581b4-90a0-4b4e-ab70-531a044162b0.png)    
+
+![image](https://user-images.githubusercontent.com/4465723/130408501-3df54b1a-2624-4721-8839-355b355da7dd.png)
 
 ###  2.2 Unified the naming of our modules.
 
 We unified our module names to follow the same convention: `spring-[cloud|messaging|integration|security]-azure-xxx`, below is the detailed list.
-
-<img width="600" align="left" alt="spring-directory-4 0" src="https://user-images.githubusercontent.com/4465723/137646542-6cdb5d40-8c4a-415f-bf49-eec8389314da.png">
+![image](https://user-images.githubusercontent.com/4465723/137646542-6cdb5d40-8c4a-415f-bf49-eec8389314da.png)
 
 ### 2.3 Change the structure of modules' dependencies.
 
