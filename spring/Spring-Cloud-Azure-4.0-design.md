@@ -101,7 +101,7 @@ We have only one folder called `spring` before, we placed all our modules into t
 
 ![image](https://user-images.githubusercontent.com/4465723/137646152-8c0581b4-90a0-4b4e-ab70-531a044162b0.png)    
 
-![image](https://user-images.githubusercontent.com/4465723/130408501-3df54b1a-2624-4721-8839-355b355da7dd.png)
+![image](https://user-images.githubusercontent.com/4465723/137681109-ec83b220-e94d-44e0-bdef-a87a6d2e6fa9.png)
 
 ###  2.2 Unified the naming of our modules.
 
