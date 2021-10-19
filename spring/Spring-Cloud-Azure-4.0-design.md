@@ -1,6 +1,6 @@
 # Overview
 
-The vision of **Spring Cloud Azure** is offering a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers.
+The vision of **Spring Cloud Azure** is offering a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers. With this vision, we can confidently tell experienced Spring developers, "you already know how to create value with Azure."
 
 # Problems 
 
