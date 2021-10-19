@@ -3,32 +3,32 @@ In Spring Cloud Azure 4.0 we are going to reorganize Spring Cloud Azure Messagin
 
 # Problems
 1. Flat and over-aggregated project structure.
-   - All fundamental classes are placed in azure-spring-ingetraion-core neglating their internal hierarchical relationships.
+   - All fundamental classes are placed in azure-spring-integration-core neglecting their internal hierarchical relationships.
    - Customers cannot follow Spring abstraction to use associated APIs from current Spring Cloud Azure Messaging modules.
 2. Unreasonable dependency relationships violating Spring conventions.
    - azure-spring-cloud-messaging depends on azure-spring-integration-core, which is incorrect and is confusing to users.
 
 # Goals
 Make the structure of Spring Cloud Azure Messaging projects follow Spring conventions, to be specific:
-1. Spring Cloud Azure Messaging projects should have similar sub-modules aligned Spring, including Spring Messaging, Spring Integraion and Spring Cloud Stream.
-2. The dependency relationships of Spring Cloud Azure Messaging projects shoule be aligned with Spring convention.
-3. The way curent classes being organized should follow associated Spring projects.
+1. Spring Cloud Azure Messaging projects should have similar sub-modules aligned to Spring, including Spring Messaging, Spring Integration and Spring Cloud Stream.
+2. The dependency relationships of Spring Cloud Azure Messaging projects should be aligned with Spring convention.
+3. The way current classes being organized should follow associated Spring projects.
 
 # Dependency relationship maps in this doc.
 1. Explanation of line type.
    - **Solid lines**: [transitive-dependencies].
    - **Dashed lines**: [optional-dependencies].
 2. The dependency is not fixed all the time, 
-   it's OK to add new dependencies when develop related module.
+   it's OK to add new dependencies when developing related module.
    The new added dependency should follow the design rule.
 
 # Project Structure analysis
-The current project structure of Spring Cloud Azure Messaging is not ideal and needs reorganization. To achieve the above goals, we analyse the projects of Spring Kafka, Spring Integraion support of Apache Kafka and Spring Cloud Stream support of Apache Kafka, and thus design the structure for Spring Cloud Azure Messaging of Event Hubs, Service Bus and Storage Queue.
+The current project structure of Spring Cloud Azure Messaging is not ideal and needs reorganization. To achieve the above goals, we analyze the projects of Spring Kafka, Spring Integration support of Apache Kafka and Spring Cloud Stream support of Apache Kafka, and thus design the structure for Spring Cloud Azure Messaging of Event Hubs, Service Bus and Storage Queue.
  
 ## Spring support for Apache Kafka
-The following picture shows the dependency relationships between Spring projects for Apache Kafka, which includes Spring Messaging, Spirng Integration for Kafka, Spring Cloud Stream for Kafka.
+The following picture shows the dependency relationships between Spring projects for Apache Kafka, which includes Spring Messaging, Spring Integration for Kafka, Spring Cloud Stream for Kafka.
 
-As is shown in the picture, `spring-kafka` is the basic and core project as Spring support for Kafka, which is based on Spring messaging and Kafka client library. It provides core Spring messaging APIs like `KafkaTemplate` and `KafkaListener` to integrate with Kafka broker. On the basis of that, `spirng-integration-kafka` privodes implementation of Spring Integraion abstraction to serve developers familiar with Spring Integraion framework. `spring-cloud-stream-binder-kafka-core` and `spring-cloud-steam-binder-kafka` based on Spring Integraion Kafka provides the Spring Cloud Stream(SCS) implemention for SCS APIs.
+As is shown in the picture, `spring-kafka` is the basic and core project as Spring support for Kafka, which is based on Spring messaging and Kafka client library. It provides core Spring messaging APIs like `KafkaTemplate` and `KafkaListener` to integrate with Kafka broker. On the basis of that, `spring-integration-kafka` provides implementation of Spring Integration abstraction to serve developers familiar with Spring Integration framework. `spring-cloud-stream-binder-kafka-core` and `spring-cloud-steam-binder-kafka` based on Spring Integraion Kafka provides the Spring Cloud Stream(SCS) implemention for SCS APIs.
 
 ![image](https://user-images.githubusercontent.com/63028776/130583843-f6ea87e7-4780-4145-979c-1544a4b6b859.png)
 
