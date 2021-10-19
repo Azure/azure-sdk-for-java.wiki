@@ -2,36 +2,32 @@
 
 The vision of **Spring Cloud Azure** is offering a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers. With this vision, we can confidently tell experienced Spring developers, "you already know how to create value with Azure."
 
-# Problems 
+# Where we fall short of delivering this vision
 
-* One of the main features in Spring Cloud Azure is to autoconfigure the SDK clients, but some autoconfigurations are not supported with our libraries, which will result our user fall back to sdk.
+* **We do not enable the complete set of Azure configurations using only Spring configuration mechanism.** One of the main features in Spring Cloud Azure is to autoconfigure the SDK clients, but some autoconfigurations are not supported with our libraries, which will result our user fall back to sdk.
   * Our modules don't cover all SDK's configurations.
       - For example: **CosmosClientBuilder** support `permissions` and `gatewayMode` in sdk, but azure-spring-boot-starter-cosmos doesn't support user configure, if users want to configure these properties, they have to build azure sdk client by themselves instead of leverage our auto-configuration's support.
   * Our modules don't support some credentials supported by sdk.
      - For example: **azure-spring-boot-starter-cosmos** only support AzureKeyCredential but **azure-cosmos** also support TokenCredential.
 
 
-* Our modules are all based on spring boot, which limits the user's scenarios to use our libaries. 
+* **We limit our modules to require Spring Boot in all cases.** Our modules are all based on spring boot, which limits the user's scenarios to use our libaries. 
      - For example: If user only use spring-integration with eventhubs through **azure-spring-integration-eventhubs** library, it should not import spring boot libraries, but **azure-spring-integration-eventhubs** dependends on Spring boot.
 
 
-- As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention, which will increase the learning cost for users who are familiar with Spring.
+* **We force users to understand inconsistencies that arise from haphazard development choices.** As an open source project base on Spring eco-system, in some scenarios, our modules don't follow Spring's well-known convention, which will increase the learning cost for users who are familiar with Spring.
     - Naming of modules. 
       For starters, we have modules named `azure-spring-boot-starter-cosmos`,`azure-spring-cloud-starter-eventhubs`.
     - Starters should have pom only.   
       <img width="601" alt="" src="https://user-images.githubusercontent.com/4465723/134610787-31bf78fb-e1a5-41d4-96ca-3a809e618df9.png">  
       The spring boot starter convention is that it is responsible for dependency management only. If we look at the code for [spring-cloud-gcp-starters](https://github.com/GoogleCloudPlatform/spring-cloud-gcp/tree/main/spring-cloud-gcp-starters), we will see that their starters are very simple, which allows the user to see very visually what dependencies are introduced by the starter. We should follow this convention too.
 
-
-
-
-- Our dependency structure doesn't have a clear and layered structure compare with Spring.  
-    - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and confusing to users. If we look at how Spring organizes these modules, we will find spring has a spring-messaging module and a spring-integration-kafka module, `spring-integration-kafka` is dependent on `spring-messaging`. 
+    - Our dependency structure doesn't have a clear and layered structure compared with Spring.  
+        - **azure-spring-cloud-messaging** depends on **azure-spring-integration-core**, which is incorrect and confusing to users. If we look at how Spring organizes these modules, we will find spring has a spring-messaging module and a spring-integration-kafka module, `spring-integration-kafka` is dependent on `spring-messaging`. 
     
-
-* For historical reasons, our modules are divided into **azure-spring-boot-xxx** and **azure-spring-cloud-xxx**
-   * This increases user's learning cost, users may not know the difference between the two and don't how to choose.
-   * This increase maintenance costs, some codes need to be maintained in two modules that can't be shared very well.
+    * For historical reasons, our modules are divided into **azure-spring-boot-xxx** and **azure-spring-cloud-xxx**
+       * This increases user's learning cost, users may not know the difference between the two and don't how to choose.
+       * This increase maintenance costs, some codes need to be maintained in two modules that can't be shared very well.
 
 
 
@@ -57,13 +53,13 @@ The main goal is to make it easier and more convenient for users to use Azure se
 
 
 # Analysis
-In order to achive the goals, we are going to making the following changes:	
-1. In order to achive the goals 1~4, we redesigned our [spring cloud azure core](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design) module, which provides an abstraction layer between upper Azure Spring projects and Azure SDKs. 
-2. In order to achive the goals 5~7, we redesigned our directories, module structures, naming and dependencies.
-   1. We devided our modules from one folder into several different folders, which is aligh with spring project.
+In order to achieve the goals, we are going to making the following changes:	
+1. In order to achieve the goals 1~4, we redesigned our [spring cloud azure core](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design) module, which provides an abstraction layer between upper Azure Spring projects and Azure SDKs. 
+2. In order to achieve the goals 5~7, we redesigned our directories, module structures, naming and dependencies.
+   1. We divided our modules from one folder into several different folders, which is align with spring project.
    2. We unified the naming of our modules.
    3. We changed the structure of modules' dependencies.
-3. In order to achive the goals 8, We changed the content in our starter modules, to make the starter modules contain pom only.
+3. In order to achieve the goals 8, We changed the content in our starter modules, to make the starter modules contain pom only.
 
 
 
