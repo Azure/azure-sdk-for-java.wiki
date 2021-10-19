@@ -20,7 +20,7 @@ The goals of this project are:
 
 ## Dependency
 
-The project will take dependency on `spring-core`, `spring-context`, `azure-core`, and `azure-core-management`.
+The project will take dependency on `spring-core`, `spring-context`, `azure-core`, `azure-identity`, and `azure-core-management`.
 
 ![dependency-mermaid]
 
