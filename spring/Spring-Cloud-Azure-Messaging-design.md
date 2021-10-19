@@ -68,7 +68,7 @@ The current project of Spring Cloud Azure Messaging for Storage Queue only invol
 Note: we need further investigation on whether it can support Spring Cloud Stream.
 
 # Module introduction
-With reference of Spring support for Apache Kafka, we reorganize the structure of Spring Cloud Azure Messaging modules to meet the goal of 4.0. Modules include spring messaging azure, spirng integration azure and spring cloud azure stream binder.
+With reference of Spring support for Apache Kafka, we reorganize the structure of Spring Cloud Azure Messaging modules to meet the goal of 4.0. Modules include spring messaging azure, spring integration azure and spring cloud azure stream binder.
 ## Azure support for Spring Messaging
 This project covers three Azure services: Azure Event Hubs, Azure Service Bus and Azure Storage Queue. For each service, the Azure support for Spring Messaging should contain two modules: a core module implements Spring Messaging abstraction and common utils applied with all Azure Messaging services, the other module implements customization with each service and client factories.
 ### Spring Messaging Azure 
