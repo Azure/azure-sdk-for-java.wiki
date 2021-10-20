@@ -133,8 +133,6 @@ We unified our module names to follow the same convention: `spring-[cloud|messag
 - This is the expected structure for Service Bus. Check this [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design#spring-support-for-azure-service-bus) for more info.
   ![mermaid-diagram-20211013135242](https://user-images.githubusercontent.com/63028776/137074908-abb66807-4a51-4b99-929d-1fee3eb8baf2.png)
 
-1. To follow the Spring messaging's programming model, we reorganized [Azure Spring Cloud Messaging](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design) projects to follow Spring abstraction of messaging projects.
-2. To follow the Spring Security's programming model, we made a design for [Spring Security Azure](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-Azure-design).
 
 ## 3. Make the starter modules contain pom only
 
