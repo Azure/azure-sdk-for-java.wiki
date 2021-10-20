@@ -162,7 +162,7 @@ Remove all unrelated files in starters, to keep pom only in starters.
 
 [Spring Cloud Azure auto configure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-auto-configure-design
 [Spring Cloud Azure Core design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design
-[Spring Security Azure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-for-Azure-design
+[Spring Security Azure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-Azure-design
 [Spring Cloud Azure Messaging design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
 [Design for directory, module name and package path for Spring Cloud Azure messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
