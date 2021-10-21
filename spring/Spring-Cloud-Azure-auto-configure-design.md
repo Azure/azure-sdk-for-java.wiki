@@ -172,7 +172,7 @@ Just like [spring-cloud-aws] and [spring-cloud-gcp].
 
 
 [Spring Boot]: https://github.com/spring-projects/spring-boot
-[Azure Resources]: https://azure.microsoft.com/resources/
+[Azure Resources]: https://aka.ms/azref
 [Azure Active Directory]: https://azure.microsoft.com/services/active-directory/
 [Azure Key Vault secrets]: https://docs.microsoft.com/en-us/azure/key-vault/secrets/about-secrets
 [keyvault]: https://docs.microsoft.com/en-us/azure/key-vault/general/basic-concepts
