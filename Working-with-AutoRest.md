@@ -2,7 +2,7 @@ AutoRest is the name of the tool we use to generate the communication layer that
 
 #### Getting started with AutoRest
 
-1. Fork and clone [this GitHub repo](https://github.com/Azure/autorest.java) and switch to the "v4" branch.
+1. Fork and clone [this GitHub repo](https://github.com/Azure/autorest.java).
 
 ```sh
 git clone https://github.com/Azure/autorest.java.git
