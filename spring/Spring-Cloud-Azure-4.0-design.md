@@ -119,7 +119,8 @@ We unified our module names to follow the same convention: `spring-[cloud|messag
 ##### Expected structure for Spring Cloud Azure Starters.
 
 - This is the expected structure about Spring Cloud Azure starters. 
-- ![image](https://user-images.githubusercontent.com/4465723/137647632-e8641579-1a51-4974-9bbe-70a3f1de124e.png)
+- ![image](https://user-images.githubusercontent.com/4465723/138655493-234179de-ea50-4a69-9d23-c0aa5802a961.png)
+
 
 ##### Expected structure for Azure EventHubs.
 
