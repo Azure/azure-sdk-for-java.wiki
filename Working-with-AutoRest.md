@@ -6,7 +6,6 @@ AutoRest is the name of the tool we use to generate the communication layer that
 
 ```sh
 git clone https://github.com/Azure/autorest.java.git
-git checkout main
 ```
 
 2. Build the package using Maven
