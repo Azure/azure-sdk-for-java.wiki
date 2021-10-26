@@ -1,0 +1,19 @@
+#### Use Python script
+
+A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate.py) in Azure SDK for Java can help generate a management SDK from OpenAPI specs.
+
+Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 11 or above, and Python 3.
+
+As an example, if the spec is [resourcegraph](https://github.com/Azure/azure-rest-api-specs/tree/main/specification/resourcegraph/resource-manager), one can call below command line to generate Java management SDK for it.
+
+```
+python eng/mgmt/automation/generate.py --readme=resourcegraph
+```
+
+This will generate or update the SDK under `sdk/resourcegraph/azure-resourcemanager-resourcegraph`.
+
+`--tag` option can be used if one wish to use a specific tag in spec readme.
+
+#### Use pipeline
+
+There is an internal pipeline `java - lite generation - mgmt`, which calls the above Python script and create pull request of the generated SDK.
