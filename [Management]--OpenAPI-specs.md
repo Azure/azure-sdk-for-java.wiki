@@ -17,3 +17,5 @@ This will generate or update the SDK under `sdk/resourcegraph/azure-resourcemana
 #### Use pipeline
 
 There is an internal pipeline `java - lite generation - mgmt`, which calls the above Python script and create pull request of the generated SDK.
+
+It takes similar input parameter as the script, e.g. `README` variable for `--readme` option, `TAG` variable for `--tag` option.
