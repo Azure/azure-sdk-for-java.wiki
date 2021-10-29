@@ -167,6 +167,6 @@ Remove all unrelated files in starters, to keep pom only in starters.
 [Spring Cloud Azure Messaging design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
 [Design for directory, module name and package path for Spring Cloud Azure messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design
-[Spring Credential]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Credential>
+[Spring Credential]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Credential
 [comment]: <> "Design for releasing Spring Cloud Azure 4.0 libraries ."
 [comment]: <> "Docs for Spring Cloud Azure 4.0 Migration "
