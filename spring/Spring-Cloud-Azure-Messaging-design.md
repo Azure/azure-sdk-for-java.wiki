@@ -25,15 +25,6 @@ Make the structure of Spring Cloud Azure Messaging projects follow Spring conven
 # Project Structure analysis
 The current project structure of Spring Cloud Azure Messaging is not ideal and needs reorganization. To achieve the above goals, we analyze the projects of Spring Kafka, Spring Integration support of Apache Kafka and Spring Cloud Stream support of Apache Kafka, and thus design the structure for Spring Cloud Azure Messaging of Event Hubs, Service Bus and Storage Queue.
  
-## Spring support for Apache Kafka
-The following picture shows the dependency relationships between Spring projects for Apache Kafka, which includes Spring Messaging, Spring Integration for Kafka, Spring Cloud Stream for Kafka.
-
-As is shown in the picture, `spring-kafka` is the basic and core project as Spring support for Kafka, which is based on Spring messaging and Kafka client library. It provides core Spring messaging APIs like `KafkaTemplate` and `KafkaListener` to integrate with Kafka broker. On the basis of that, `spring-integration-kafka` provides implementation of Spring Integration abstraction to serve developers familiar with Spring Integration framework. `spring-cloud-stream-binder-kafka-core` and `spring-cloud-steam-binder-kafka` based on Spring Integraion Kafka provides the Spring Cloud Stream(SCS) implemention for SCS APIs.
-
-![image](https://user-images.githubusercontent.com/63028776/130583843-f6ea87e7-4780-4145-979c-1544a4b6b859.png)
-
-[Edit: Spring support Kafka]
-
 ## Spring support for Azure Event Hubs
 The project of Spring Cloud Azure Messaging for Event Hubs is expected to follow the convention of Spring support for Kafka. Thus the project structure is designed as below:
 
