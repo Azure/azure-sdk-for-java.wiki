@@ -7,6 +7,7 @@ This [Checkstyle Plugin](https://plugins.jetbrains.com/plugin/1065-checkstyle-id
    <img src="https://user-images.githubusercontent.com/16845631/103596404-bbfd0a80-4eb2-11eb-8a6f-9118fe059b61.png" width="750">
 
 2. Build `sdk-build-tools-1.0.0.jar`.
+
    Compile the latest `sdk-build-tools-1.0.0.jar` from [here](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/code-quality-reports/pom.xml).
  
    `mvn clean install -f C:\~\Java\azure-sdk-for-java\eng\code-quality-reports\pom.xml`
