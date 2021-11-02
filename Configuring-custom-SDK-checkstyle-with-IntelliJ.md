@@ -6,22 +6,24 @@ This [Checkstyle Plugin](https://plugins.jetbrains.com/plugin/1065-checkstyle-id
 
    <img src="https://user-images.githubusercontent.com/16845631/103596404-bbfd0a80-4eb2-11eb-8a6f-9118fe059b61.png" width="750">
 
-2. To add the third party checks jar.
+2. Build `sdk-build-tools-1.0.0.jar`.
    Compile the latest `sdk-build-tools-1.0.0.jar` from [here](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/code-quality-reports/pom.xml).
  
    `mvn clean install -f C:\~\Java\azure-sdk-for-java\eng\code-quality-reports\pom.xml`
 
-   <img src="https://user-images.githubusercontent.com/16845631/103596924-e26f7580-4eb3-11eb-8e1c-1062051b495d.png" width="750">
-
 3. Open File > Settings > Tools > CheckStyle
 
-    3.1. Click "+" to add a new custom checkstyle configuration file.
+    3.1. Add the path of `sdk-build-tools-1.0.0.jar` to the Third-Party Checks as below:
 
-    3.2. Add a description for the checkstyle configuration.
+   <img src="https://user-images.githubusercontent.com/16845631/103596924-e26f7580-4eb3-11eb-8e1c-1062051b495d.png" width="750">
 
-    3.3. Click "Browse" and add the checkstyle configuration file in your local folder under [eng/code-quality-reports/src/main/resources/checkstyle/checkstyle.xml](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/code-quality-reports/src/main/resources/checkstyle/checkstyle.xml)
+    3.2. Click "+" to add a new custom checkstyle configuration file.
 
-    3.4. Click Next 
+    3.3. Add a description for the checkstyle configuration.
+
+    3.4. Click "Browse" and add the checkstyle configuration file in your local folder under [eng/code-quality-reports/src/main/resources/checkstyle/checkstyle.xml](https://github.com/Azure/azure-sdk-for-java/blob/master/eng/code-quality-reports/src/main/resources/checkstyle/checkstyle.xml)
+
+    3.5. Click Next 
 
       <img src="https://user-images.githubusercontent.com/16845631/103596627-329a0800-4eb3-11eb-9164-5b532ada04c9.png" height="450">
 
