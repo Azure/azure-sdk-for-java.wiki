@@ -131,3 +131,4 @@ Option values:
 1. `--use=<path to your autorest.java clone>`
 2. If the input is a JSON spec, use `--input-file=<local path of URL of JSON file>`, if it's a README.md file, remove `--input-file=`
 3. `--enable-xml --required-parameter-client-methods` are not needed for services other than Storage
+4. `autorest --reset` to remove all extensions; or `autorest --version=<string>` to specify the autorest.core version
