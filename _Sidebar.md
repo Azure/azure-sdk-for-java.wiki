@@ -19,6 +19,7 @@
   * [[Parameterized test for SDK live test]]
 * [[Protocol Methods]]
   * [[Protocol Methods - Evolving]]
+  * [[Protocol Methods - Quickstart with AutoRest | Protocol Methods Quickstart with AutoRest]]
 
 #### Extension Points
 
