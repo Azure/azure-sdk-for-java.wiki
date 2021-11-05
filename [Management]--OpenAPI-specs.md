@@ -1,4 +1,4 @@
-#### Use Python script
+### Use Python script
 
 A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate.py) in Azure SDK for Java can help generate a management SDK from OpenAPI specs.
 
@@ -14,7 +14,7 @@ This will generate or update the SDK under `sdk/resourcegraph/azure-resourcemana
 
 `--tag` option can be used if one wish to use a specific tag in spec readme.
 
-#### Use pipeline
+### Use pipeline
 
 There is an internal pipeline `java - lite generation - mgmt`, which calls the above Python script and create pull request of the generated SDK.
 
