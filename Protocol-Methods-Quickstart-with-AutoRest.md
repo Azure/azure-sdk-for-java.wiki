@@ -35,6 +35,8 @@ See [[Building]] and [[Adding a Module]].
 
 The actual configuration of the maven project would likely require modifying the aggregated `sdk/<group>/pom.xml` by adding your new `sdk/<group>/<module>` to it (and even `pom.xml` at root, if this is a new group).
 
+Further, it requires modifying `eng/versioning/version_client.txt` to add your new module to it.
+
 And configuration of the CI/release pipeline would likely require modifying `sdk/<group>/ci.yml` by adding your artifact to it.
 
 # Improve SDK documentation
