@@ -46,7 +46,7 @@ The main goal is to make it easier and more convenient for users to use Azure se
 
 6. Make the dependency structure between azure Spring modules clearer, each project has clear responsibility.
 
-7. Enable users with different Spring abstractions such as Spring Data, Spring Integration, Spring Security to integrate Azure service easily.
+7. Enable users with different Spring abstractions such as Spring Data, Spring Integration to integrate Azure service easily.
 
 8. Make our modules more Spring native, follow Spring's convention, reduce our customer's learning effort.
 
@@ -150,7 +150,6 @@ Remove all unrelated files in starters, to keep pom only in starters.
 | [Spring Cloud Azure Core design] | [saragluna](https://github.com/saragluna) |
 | [Design for directory, module name and package path for Spring Cloud Azure messaging]|[yiliuTo](https://github.com/yiliuTo)|
 | [Spring Cloud Azure auto configure design]| [chenrujun](https://github.com/chenrujun) |
-| [Spring Security Azure design]| [chenrujun](https://github.com/chenrujun) |
 | [Spring Cloud Azure Messaging design]|[yiliuTo](https://github.com/yiliuTo)|
 
 
@@ -163,7 +162,6 @@ Remove all unrelated files in starters, to keep pom only in starters.
 
 [Spring Cloud Azure auto configure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-auto-configure-design
 [Spring Cloud Azure Core design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Core-design
-[Spring Security Azure design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Security-Azure-design
 [Spring Cloud Azure Messaging design]: https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Messaging-design
 [Design for directory, module name and package path for Spring Cloud Azure messaging]: https://github.com/Azure/azure-sdk-for-java/wiki/Design-for-directory%2C-module-name-and-package-path-for-Spring-Cloud-Azure-messaging
 [Support all data plane sdk]: https://github.com/Azure/azure-sdk-for-java/wiki/Azure-Spring-support-all-data-plane-sdk-design

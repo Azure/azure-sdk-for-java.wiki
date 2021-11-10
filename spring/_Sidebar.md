@@ -11,7 +11,6 @@
 - [[ Spring Cloud Azure 4.0 design ]]
 - [[ Spring Cloud Azure auto configure design ]]
 - [[ Spring Cloud Azure Core design]]
-- [[ Spring Security Azure design ]]
 - [[ Spring Cloud Azure Messaging design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 
