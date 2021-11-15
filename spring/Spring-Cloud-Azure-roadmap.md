@@ -14,3 +14,9 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 | Oct | Messaging - enable configurations supported by Azure SDK      | Xiaolu Dai             |                       |
 | Nov | Observability - Support metrics and tracing for Azure messaging and database|Xiaolu Dai|                       |
 | Dec | Reactive API support - Compatible with Spring Boot Webflux    |                        |                       |
+
+## Feature Caididates 
+
+### Security
+
+* Support [Azure Private Link](https://docs.microsoft.com/en-us/azure/private-link/private-link-overview) in all supported azure services
