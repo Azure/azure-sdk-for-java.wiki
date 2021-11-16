@@ -20,3 +20,7 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 ### Security
 
 * Support [Azure Private Link](https://docs.microsoft.com/en-us/azure/private-link/private-link-overview) in all supported azure services
+
+### Messaging
+
+* Support AsyncAPI, integrated with https://github.com/asyncapi/java-spring-cloud-stream-template
