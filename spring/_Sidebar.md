@@ -19,3 +19,7 @@
 - [[ Spring Support Multiple Versions ]]
 - [[ Spring Versions Mapping ]]
 - [[ Spring Cloud Azure tasks for a new Spring Boot release ]]
+
+### Reference Docs
+
+- [[ Spring Cloud Azure 4.0 Reference ]]

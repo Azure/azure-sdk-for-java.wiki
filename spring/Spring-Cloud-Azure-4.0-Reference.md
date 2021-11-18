@@ -1,0 +1,417 @@
+# Spring Cloud Azure 4.0 Reference
+
+
+
+[TOC]
+
+## Preface
+
+Spring Cloud Azure offers a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers.
+
+## What's New in 4.0 since 3.10.x
+
+This section covers the changes made from version 3.10 to version 4.0.0-beta.1. 
+
+### Unified Branding and Development Experience
+
+1. Unified project name will make it easier for developers or users to get started with the libaries.
+2. Artifact ids are unified and renamed according to related Spring projects, make it easier to locate the libraries you need.
+3. Properties are unified to provide a consistent development experience.
+
+### Single BOM Makes Dependency Management Easier
+
+Merged two dependency BOMs into one made dependency management much easier.
+
+### More Flexible and Secure Authentication
+
+1. Managed Identity supported for first party Azure SDKs, which enables building credential-free applications.
+2. Credential chain enabled by default, will find credentials from running environment, in the order of application properties, environment variables, managed identity, Intellij IDEA, Visual Studio Code, Azure CLI, and Azure PowerShell. It will provide better develpment experience. 
+3. All authentication methods supported for each SDK client, could configure different authentication methods for each sdk client in a flexible way.
+4. Providing authentication not only in Azure service level, but also supports configuring at finer resource leve, such as configuring authentication for a Service Bus queue or Event Hubs event hub.
+
+### All Azure SDK clients Can Be Auto-Configured in a Spring Boot Fashion
+
+1. Synchronous and asynchronous clients are both auto-configured.
+2. Users are not blocked to use Azure SDK features with raw clients.
+
+### More Production Ready Features Added
+
+1. Health indicator support will be automatically enabled for all Azure SDKs. 
+2. Spring Cloud Sleuth support is ready for all the HTTP-based Azure SDKs, all Azure SDKs' activities can be traced.
+
+### Project Structure Refactored
+
+1. Make the dependency structure between azure Spring modules clearer, each project has clear responsibility.
+2. Enable users with different Spring abstractions such as Spring Data, Spring Integration to integrate Azure services easily.
+3. Support all programming models supported by Spring which can be integrated with our Azure services.
+
+## Introduction
+
+This first part of the reference documentation is a high-level overview of Spring Cloud Azure and the underlying concepts and some code snippets that can help you get up and running as quickly as possible.
+
+
+
+This project consists of ...
+
+### Spring Boot Support
+
+Provides support for authentication and auto-configuration, provides starters for all Azure SDK, contains components:
+
+Spring Cloud Azure Starters are a set of convenient dependency descriptors to include in your application. It boosts your Spring Boot application developement with Azure services. For example, if you want to get started using Spring and Azure Cosmos DB for data persistence, include the `spring-cloud-azure-starter-cosmos` dependency in your project.
+
+#### Production Ready Support
+
+Starter for using Spring Boot’s Actuator which provides production ready features to help you monitor and manage your application
+
+Actuator endpoints let you monitor and interact with your application. `Spring Boot Actuator` provides the infrastructure required for actuator endpoints.
+
+This module extends the `Spring Boot Actuator` module and provides the actuating support for Azure servcies.
+
+// add actuator starter
+
+spring-cloud-azure-starter-actuator
+
+### Spring Data Support
+
+### Spring Security Support
+
+### Spring Integration Support
+
+Spring Integration Extension for Azure provides Spring Integration adapters for the various services provided by the [Azure SDK for Java](https://github.com/Azure/azure-sdk-for-java/). Below is a list of supported adapters:
+
+- spring-integration-azure-eventhbus
+- spring-integration-azure-servicebus
+- spring-integration-azure-storage-queue
+
+### Spring Cloud Stream Support
+
+Spring Cloud Stream is a framework for building highly scalable event-driven microservices connected with shared messaging systems.
+
+The framework provides a flexible programming model built on already established and familiar Spring idioms and best practices, including support for persistent pub/sub semantics, consumer groups, and stateful partitions.
+
+Current binder implementations include:
+
+- spring-cloud-azure-stream-binder-eventhubs
+- spring-cloud-azure-stream-binder-servicebus
+
+## Getting Started
+
+### Setting up Dependencies
+
+#### Bill of Material (BOM)
+
+#### Starter Dependencies
+
+Spring Cloud Azure Starters are a set of convenient dependency descriptors to include in your application. Each starter contains all the dependencies and transitive dependencies needed to begin using their corresponding Spring Cloud Azure module. It boosts your Spring Boot application developement with Azure services.
+
+ For example, if you want to get started using Spring and Azure Cosmos DB for data persistence, include the `spring-cloud-azure-starter-cosmos` dependency in your project.
+
+The following application starters are provided by Spring Cloud Azure under the `com.azure.spring` group:
+
+| Name                                            | Description                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| spring-cloud-azure-starter                      | Core starter, including auto-configuration support           |
+| spring-cloud-azure-starter-active-directory     | Starter for using Azure Active Directory with Spring Security |
+| spring-cloud-azure-starter-active-directory-b2c | Starter for using Azure Active Directory B2C with Spring Security |
+| spring-cloud-azure-starter-appconfiguration     | Starter for using Azure App Configuration                    |
+| spring-cloud-azure-starter-cosmos               | Starter for using Azure Cosmos DB                            |
+| spring-cloud-azure-starter-eventhubs            | Starter for using Azure Event Hubs                           |
+| spring-cloud-azure-starter-keyvault-secrets     | Starter for using Azure Key Vault Secrets                    |
+| spring-cloud-azure-starter-servicebus           | Starter for using Azure Service Bus                          |
+| spring-cloud-azure-starter-servicebus-jms       | Starter for using Azure Service Bus and JMS                  |
+| spring-cloud-azure-starter-storage-blob         | Starter for using Azure Storage Blob                         |
+| spring-cloud-azure-starter-storage-file-share   | Starter for using Azure Storage File Share                   |
+| spring-cloud-azure-starter-storage-queue        | Starter for using Azure Storage Queue                        |
+| spring-cloud-azure-starter-actuator             | Starter for using Spring Boot’s Actuator which provides production ready features |
+
+Below are starters for **Spring Data** support:
+
+| Name                                   | Description                                                 |
+| -------------------------------------- | ----------------------------------------------------------- |
+| spring-cloud-azure-starter-data-cosmos | Starter for using Azure Cosmos DB and Spring Data Cosmos DB |
+
+Below are starters for **Spring Integration** support:
+
+| Name                                                 | Description                                                  |      |
+| ---------------------------------------------------- | ------------------------------------------------------------ | ---- |
+| spring-cloud-azure-starter-integration-eventhubs     | Starter for using Azure Event Hubs and Spring Integration    |      |
+| spring-cloud-azure-starter-integration-servicebus    | Starter for using Azure Service Bus and Spring Integration   |      |
+| spring-cloud-azure-starter-integration-storage-queue | Starter for using Azure Storage Queue and Spring Integration |      |
+
+Below are starters for **Spring Cloud Stream** support:
+
+| Name                                         | Description                                                  |
+| -------------------------------------------- | ------------------------------------------------------------ |
+| spring-cloud-azure-starter-stream-eventhubs  | Starter for using Azure Event Hubs and Spring Cloud Stream Binder |
+| spring-cloud-azure-starter-stream-servicebus | Starter for using Azure Service Bus and Spring Cloud Stream Binde |
+
+### Learning Spring Cloud Azure
+
+#### Sample Applications
+
+https://github.com/Azure-Samples/azure-spring-boot-samples
+
+## Reference
+
+### Configuration
+
+Most of Azure Service SDKs could divided into two categories by transport type, HTTP-based and AMQP-based. There're properties that are common to all SDKs such as authentication principals and Azure environment settings. Or common to all HTTP-based clients, such as setting logging level to log http requests and responses. In Spring Cloud Azure 4.0 we added five common categories of configuration properties, which could be specified to each Azure service.
+
+| Prefix                                           | Description                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| spring.cloud.azure.*\<azure-service>*.client     | To configure the transport clients underneath one Azure service SDK. |
+| spring.cloud.azure.*\<azure-service>*.credential | To configure how to authenticate with Azure Active Directory for one Azure service SDK.. |
+| spring.cloud.azure.*\<azure-service>*.profile    | To configure the Azure cloud environment one Azure service SDK. |
+| spring.cloud.azure.*\<azure-service>*.proxy      | To configure the proxy options for one Azure service SDK.    |
+| spring.cloud.azure.*\<azure-service>*.retry      | To configure the retry options apply to one Azure service SDK. |
+
+There're some properties that could be shared among different Azure services, for example using the same service principal to access Azure Cosmos DB and Azure Event Hubs. Spring Cloud Azure 4.0 allows developers to define properties that apply to all Azure SDKs in the namespace `spring.cloud.azure`. 
+
+| Prefix                        | Description                                                  |
+| ----------------------------- | ------------------------------------------------------------ |
+| spring.cloud.azure.client     | To configure the transport clients apply to all Azure SDKs by default. |
+| spring.cloud.azure.credential | To configure how to authenticate with Azure Active Directory for all Azure SDKs by default. |
+| spring.cloud.azure.profile    | To configure the Azure cloud environment for all Azure SDKs by default. |
+| spring.cloud.azure.proxy      | To configure the proxy options apply to all Azure SDK clients by default. |
+| spring.cloud.azure.retry      | To configure the retry options apply to all Azure SDK clients by default. |
+
+Please note that propeties configured under each Azure service will override the global configurations.
+
+The configuration properties' prefixes have been unified to `spring.cloud.azure` namespace since Spring Cloud Azure 4.0, it will make configuration proeprties more consistent and configuring it in a more intuitive way. Here's a quick review of the prefixes of supported Azure services.
+
+| Azure Service               | Configuration Property Prefix           |
+| --------------------------- | --------------------------------------- |
+| Azure App Configuration     | spring.cloud.azure.appconfiguration     |
+| Azure Cosmos DB             | spring.cloud.azure.cosmos               |
+| Azure Event Hubs            | spring.cloud.azure.eventhubs            |
+| Azure Key Vault Certificate | spring.cloud.azure.keyvault.certificate |
+| Azure Key Vault Secret      | spring.cloud.azure.keyvault.secret      |
+| Azure Service Bus           | spring.cloud.azure.servicebus           |
+| Azure Storage Blob          | spring.cloud.azure.storage.blob         |
+| Azure Storage File Share    | spring.cloud.azure.storage.fileshare    |
+| Azure Storage Queue         | spring.cloud.azure.storage.queue        |
+
+### Authentication
+
+#### Authenticate with Azure Active Directory
+
+#### Managed Identity
+
+We encourage using manged identity ...
+
+pattern
+
+#### default token credential chain
+
+> scary error logs
+
+### Production Ready
+
+If you choose to add Spring Cloud Azure Actuator, include actuator dependencies.
+
+```xml
+<dependency>
+    <groupId>com.azure.spring</groupId>
+    <artifactId>spring-cloud-azure-starter-actuator</artifactId>
+</dependency>
+```
+
+#### Enable Health Indicator
+
+ for Cosmos DB, add `management.health.azure-cosmos.enabled=true` to application.yaml.
+
+```yml
+management.health.azure-cosmos.enabled: true
+```
+
+// TODO add table for all servcies
+
+> Warnign: Call `http://{hostname}:{port}/actuator/health/cosmos` to get the Cosmos DB health info. **Please note**: it will calculate [RUs](https://docs.microsoft.com/azure/cosmos-db/request-units).
+
+#### Enable Sleuth
+
+#### Integrate with Azure Monitor
+
+### Auto-Configure Azure SDK Clients
+
+
+
+### Resource Handling
+
+#### Dependency Setup
+
+#### Configuration
+
+for full configurations, check appendix
+
+#### Basic Usage
+
+#### Samples
+
+
+
+### Secret Management
+
+brief introduction of the project
+
+Spring Cloud Azure provides:
+
+
+
+#### Dependency Setup
+
+#### Configuration
+
+for full configurations, check appendix
+
+#### Basic Usage
+
+#### Samples
+
+### Spring Data Support
+
+#### Cosmos DB
+
+brief introduction of the project
+
+#### Dependency Setup
+
+#### Configuration
+
+for full configurations, check appendix
+
+#### Basic Usage
+
+#### Samples
+
+
+
+### Spring Security with Azure AD
+
+#### Dependency Setup
+
+#### Configuration
+
+for full configurations, check appendix
+
+#### Basic Usage
+
+#### Samples
+
+### Spring Integration Support
+
+Provide Spring Integration support for these Azure serices: eh, sb, storage q
+
+#### Spring Integration with Azure Event Hubs
+
+##### Dependency Setup
+
+##### Configuration
+
+for full configurations, check appendix
+
+##### Basic Usage
+
+##### Samples
+
+#### Spring Integration with Azure Service Bus
+
+##### Dependency Setup
+
+##### Configuration
+
+for full configurations, check appendix
+
+##### Basic Usage
+
+##### Samples
+
+### Spring Cloud Stream Support
+
+Provide Spring Integration support for these Azure serices: eh, sb
+
+#### Spring Cloud Stream Binder for Azure Event Hubs
+
+##### Dependency Setup
+
+##### Configuration
+
+for full configurations, check appendix
+
+##### Basic Usage
+
+##### Samples
+
+#### Spring Cloud Stream Binder for Azure Service Bus
+
+##### Dependency Setup
+
+##### Configuration
+
+for full configurations, check appendix
+
+##### Basic Usage
+
+##### Samples
+
+### Kafka Support
+
+Connect to Azure Event Hubs using Kafka libraries
+
+### Redis Support
+
+### Resource Manager
+
+
+
+## Known Issues
+
+1. scary Identity error log 
+
+## Appedix 
+
+
+
+### A. Configuration Properties
+
+| Name                                                         | Description                                                  | Default Value |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------- |
+| spring.cloud.azure.client.application-id                     | Represents current application and is used for telemetry/monitoring purposes. |               |
+| spring.cloud.azure.client.amqp.transport-type                | Transport type for AMQP-based client.                        |               |
+| spring.cloud.azure.client.headers                            | Comma-delimited list of headers applied to each request sent with client. |               |
+| spring.cloud.azure.client.http.connect-timeout               | Amount of time the request attempts to connect to the remote host and the connection is resolved. |               |
+| spring.cloud.azure.client.http.connection-idle-timeout       | Amount of time before an idle connection.                    |               |
+| spring.cloud.azure.client.http.logging.allowed-header-names  | Comma-delimited list of whitelisted headers that should be logged. |               |
+| spring.cloud.azure.client.http.logging.allowed-query-param-names | Comma-delimited list of whitelisted query parameters.        |               |
+| spring.cloud.azure.client.http.logging.level                 | The level of detail to log on HTTP messages.                 |               |
+| spring.cloud.azure.client.http.logging.prettyPrintBody       | Whether to pretty print the message bodies.                  |               |
+| spring.cloud.azure.client.http.maximum-connection-pool-size  | Maximum connection pool size used by the underlying HTTP client. |               |
+| spring.cloud.azure.client.http.read-timeout                  | Amount of time used when reading the server response.        |               |
+| spring.cloud.azure.client.http.write-timeout                 | Amount of time each request being sent over the w            |               |
+| spring.cloud.azure.credential.client-certificate-password    | Password of the certificate file.                            |               |
+| spring.cloud.azure.credential.client-certificate-path        | Path of a PEM certificate file to use when performing service principal authentication with Azure. |               |
+| spring.cloud.azure.credential.client-id                      | Client id to use when performing service principal authentication with Azure. |               |
+| spring.cloud.azure.credential.client-secret                  | Client secret to use when performing service principal authentication with Azure. |               |
+| spring.cloud.azure.credential.managed-identity-client-id     | Client id to use when using managed identity to authenticate with Azure. |               |
+| spring.cloud.azure.credential.username                       | Username to use when performing username/password authentication with Azure. |               |
+| spring.cloud.azure.credential.password                       | Password to use when performing username/password authentication with Azure. |               |
+| spring.cloud.azure.profile.cloud                             | Name of the Azure cloud to connect to.                       |               |
+| spring.cloud.azure.profile.environment.active-directory-endpoint |                                                              |               |
+| spring.cloud.azure.profile.subscription                      | Subscription id to use when connecting to Azure resources.   |               |
+| spring.cloud.azure.profile.tenant-id                         | Tenant id for Azure resources.                               |               |
+| spring.cloud.azure.proxy.authentication-type                 | Authentication type used against the proxy.                  |               |
+| spring.cloud.azure.proxy.hostname                            | The host of the proxy.                                       |               |
+| spring.cloud.azure.proxy.password                            | Password used to authenticate with the proxy.                |               |
+| spring.cloud.azure.proxy.port                                | The port of the proxy.                                       |               |
+| spring.cloud.azure.proxy.type                                | Type of the proxy.                                           |               |
+| spring.cloud.azure.proxy.username                            | Username used to authenticate with the proxy.                |               |
+| spring.cloud.azure.proxy.http.non-proxy-hosts                | A list of hosts or CIDR to not use proxy HTTP/HTTPS connections through. |               |
+| spring.cloud.azure.retry.backoff.delay                       | Amount of time to wait between retry attempts.               |               |
+| spring.cloud.azure.retry.backoff.max-delay                   | Maximum permissible amount of time between retry attempts.   |               |
+| spring.cloud.azure.retry.backoff.multiplier                  | Multiplier used to calculate the next backoff delay. If positive, then used as a multiplier for generating the next delay for backoff. |               |
+| spring.cloud.azure.retry.http.retry-after-header             | HTTP header, such as Retry-After or x-ms-retry-after-ms, to lookup for the retry delay. |               |
+| spring.cloud.azure.retry.http.retry-after-time-unit          | Time unit to use when applying the retry delay.              |               |
+| spring.cloud.azure.retry.max-attempts                        | The maximum number of attempts.                              |               |
+| spring.cloud.azure.retry.timeout                             | Amount of time to wait until a timeout.                      |               |
+
+### B. Migration Guide from Spring Cloud Azure 3.x to 4.x
