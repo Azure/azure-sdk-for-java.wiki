@@ -62,15 +62,12 @@ dependencyManagement of your project to benefit from the dependency management.
 
 ```xml
 
-<properties>
-    <spring.cloud.azure.version>4.0.0</spring.cloud.azure.version>
-</properties>
 <dependencyManagement>
 <dependencies>
     <dependency>
         <groupId>com.azure.spring</groupId>
         <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>${spring.cloud.azure.version}</version>
+        <version>4.0.0-beta.1</version>
         <type>pom</type>
         <scope>import</scope>
     </dependency>
