@@ -11,7 +11,7 @@ This guide will focus the side-by-side comparisons for similar configurations be
 Familiarity with `com.azure.spring:azure-spring-boot-*`, `com.azure.spring:azure-spring-cloud-*`
 or `com.azure.spring:azure-spring-integration-*` package is assumed. 
 
-For those new to the Spring Cloud Azure 4.0 libraries, please refer to the [Spring Cloud Azure 4.0 Reference Doc](Spring Cloud Azure 4.0 Reference) rather than this guide.
+For those new to the Spring Cloud Azure 4.0 libraries, please refer to the [Spring Cloud Azure 4.0 Reference Doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-4.0-Reference) rather than this guide.
 
 [TOC]
 
