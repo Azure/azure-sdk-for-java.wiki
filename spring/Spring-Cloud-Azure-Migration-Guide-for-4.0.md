@@ -617,8 +617,7 @@ Modern code:
 | com.azure.spring.integration.core.api.Checkpointer          | com.azure.spring.messaging.checkpoint.Checkpointer   |
 | com.azure.spring.integration.core.AzureHeaders.CHECKPOINTER | com.azure.spring.messaging.AzureHeaders.CHECKPOINTER |
 
-### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)` &
-`spring-cloud-azure-stream-binder-eventhubs(legacy: azure-spring-cloud-stream-binder-eventhubs)`
+### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)` & `spring-cloud-azure-stream-binder-eventhubs(legacy: azure-spring-cloud-stream-binder-eventhubs)`
 
 | Legacy class                                  | Modern class                                                  |
 | ------------------------------------------------------- | ------------------------------------------------------------ |
