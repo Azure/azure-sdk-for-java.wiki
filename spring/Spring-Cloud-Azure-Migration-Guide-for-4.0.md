@@ -2,9 +2,9 @@
 
 This guide assists in the migration to **Spring Cloud Azure 4.0** from legacy Azure Spring libraries. 
 
-We will call libraries whose group id and artifact id following pattern `com.azure.spring:spring-cloud-azure-*` the modern libraries,
+We will call libraries whose group id and artifact id following pattern `com.azure.spring:spring-cloud-azure-*` the **modern libraries**,
 and those with pattern `com.azure.spring:azure-spring-boot-*`, `com.azure.spring:azure-spring-cloud-*` ,
-or `com.azure.spring:azure-spring-integration-*` the legacy ones. 
+or `com.azure.spring:azure-spring-integration-*` the **legacy** ones. 
 
 This guide will focus the side-by-side comparisons for similar configurations between the modern and legacy libraries. 
 
