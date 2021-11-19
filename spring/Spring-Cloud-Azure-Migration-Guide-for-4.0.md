@@ -360,9 +360,7 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 #### spring-cloud-azure-stream-binder-servicebus
 > (legacy: azure-spring-cloud-stream-binder-servicebus-queue,azure-spring-cloud-stream-binder-servicebus-topic)   
 
-We have merged these two libraries into one, which supports both topic and queue.
-
-- As per prefix of `spring.cloud.azure.servicebus`
+We have merged these two libraries into one, which supports both topic and queue.And the binder type is combined as `servicebus`.
 
 - New configuration properties
 
@@ -376,6 +374,8 @@ We have merged these two libraries into one, which supports both topic and queue
 |:---|:---
 |`spring.cloud.stream.servicebus.queue.bindings.*` | `spring.cloud.stream.servicebus.bindings.*`
 |`spring.cloud.stream.servicebus.topic.bindings.*` | `spring.cloud.stream.servicebus.bindings.*`
+
+please note: the binder type is renamed from: servicebus-queue/servicebus-topic to `servicebus`.
 
 - If you use the Spring Cloud Stream binder for Azure Service Bus queue/topic，now your properties configuration should be changed to:
 
@@ -544,6 +544,14 @@ Modern code:
     }
 ```
 
+### spring-cloud-azure-stream-binder-servicebus
+| Legacy class                                                | Modern class                                   |
+| ------------------------------------------------------------| -----------------------------------------------------|
+| com.azure.spring.integration.core.api.Checkpointer          | com.azure.spring.messaging.checkpoint.Checkpointer   |
+| com.azure.spring.integration.core.AzureHeaders | com.azure.spring.messaging.AzureHeaders |
+| com.azure.spring.integration.servicebus.converter.ServiceBusMessageHeaders|com.azure.spring.servicebus.support.ServiceBusMessageHeaders|
+
+
 #### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
  - Combine the original `ServiceBusQueueTemplate#sendAsync` and `ServiceBusTopicTemplate#sendAsync` as `ServiceBusTemplate#sendAsync`
  and drop class of `ServiceBusQueueTemplate` and `ServiceBusTopicTemplate`.
@@ -579,14 +587,6 @@ Modern code:
 | com.azure.spring.integration.core.AzureHeaders                      | com.azure.spring.messaging.AzureHeaders                    |
 | com.azure.spring.integration.storage.queue.StorageQueueOperation    | com.azure.spring.storage.queue.core.StorageQueueOperation  |
 
-
-### spring-cloud-azure-stream-binder-servicebus
-
-| Legacy class                                                | Modern class                                   |
-| ------------------------------------------------------------| -----------------------------------------------------|
-| com.azure.spring.integration.core.api.Checkpointer          | com.azure.spring.messaging.checkpoint.Checkpointer   |
-| com.azure.spring.integration.core.AzureHeaders | com.azure.spring.messaging.AzureHeaders |
-| com.azure.spring.integration.servicebus.converter.ServiceBusMessageHeaders|com.azure.spring.servicebus.support.ServiceBusMessageHeaders|
 
 ### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)` & `spring-cloud-azure-stream-binder-eventhubs(legacy: azure-spring-cloud-stream-binder-eventhubs)`
 
