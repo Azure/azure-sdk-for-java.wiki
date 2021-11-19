@@ -306,13 +306,22 @@ Provide Spring Integration support for these Azure serices: eh, sb, storage q
 
 ##### Dependency Setup
 
+```xml
+<dependency>
+  <groupId>com.azure.spring</groupId>
+  <artifactId>azure-spring-integration-eventhubs</artifactId>
+</dependency>
+```
+
 ##### Configuration
+
 
 for full configurations, check appendix
 
 ##### Basic Usage
 
 ##### Samples
+Please refer to this [sample project](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/tag_azure-spring-boot_3.6.0/eventhubs/azure-spring-integration-sample-eventhubs) to learn how to use Event Hubs integration.
 
 #### Spring Integration with Azure Service Bus
 
