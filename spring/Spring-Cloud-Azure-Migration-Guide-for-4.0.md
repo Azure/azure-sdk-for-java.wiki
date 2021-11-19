@@ -349,4 +349,13 @@ target Azure resources.
 | com.azure.spring.autoconfigure.b2c.AADB2COidcLoginConfigurer                        | com.azure.spring.cloud.autoconfigure.aad.b2c.implementation.AADB2COidcLoginConfigurer                        |
 
 
+### spring-cloud-azure-starter-integration-storage-queue  
+| Legacy class                                                        | Modern class                                               |
+|---------------------------------------------------------------------|------------------------------------------------------------|
+| com.azure.spring.integration.core.api.CheckpointMode                | com.azure.spring.messaging.checkpoint.CheckpointMode       |
+| com.azure.spring.integration.core.api.reactor.Checkpointer          | com.azure.spring.messaging.checkpoint.Checkpointer         |
+| com.azure.spring.integration.core.api.reactor.DefaultMessageHandler | com.azure.spring.integration.handler.DefaultMessageHandler |
+| com.azure.spring.integration.core.AzureHeaders                      | com.azure.spring.messaging.AzureHeaders                    |
+| com.azure.spring.integration.storage.queue.StorageQueueOperation    | com.azure.spring.storage.queue.core.StorageQueueOperation  |
+
 
