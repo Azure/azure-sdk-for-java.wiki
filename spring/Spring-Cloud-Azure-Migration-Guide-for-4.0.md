@@ -365,7 +365,7 @@ For all configuration options supported in spring-cloud-azure-stream-binder-serv
 
 |  Modern Spring Cloud Azure 4.0 | description
 |:---|:---
-| `spring.cloud.azure.servicebus.entity-type`|` ` |
+| `spring.cloud.azure.servicebus.entity-type`|`If you use the sending function, you need to set the entity-type, which can be set to topic or queue. ` |
 
 - Properties Configuration Changed
 
@@ -402,56 +402,7 @@ spring:
                 initial-delay: 0
 
 ```
- - If you use the Spring Cloud Stream Binder for multiple Azure Service Bus namespaces,now your properties configuration should be changed to:
-
-```yaml
-spring:
-    cloud:
-        stream:
-            function:
-                definition: queueConsume;queueSupply;topicConsume;topicSupply;
-            bindings:
-                topicConsume-in-0:
-                    destination: [servicebus-topic-1-name]
-                    group: [topic-subscription-name]
-                topicSupply-out-0:
-                    destination: [servicebus-topic-1-name]
-                queueConsume-in-0:
-                    binder: servicebus-2
-                    destination: [servicebus-queue-1-name]
-                queueSupply-out-0:
-                    binder: servicebus-2
-                    destination: [servicebus-queue-1-name]
-            binders:
-                servicebus-1:
-                    type: servicebus
-                    default-candidate: true
-                    environment:
-                        spring:
-                            cloud:
-                                azure:
-                                    servicebus:
-                                        connection-string: [servicebus-namespace-1-connection-string]
-                servicebus-2:
-                    type: servicebus
-                    default-candidate: false
-                    environment:
-                        spring:
-                            cloud:
-                                azure:
-                                    servicebus:
-                                        connection-string: [servicebus-namespace-2-connection-string]
-            servicebus:
-                bindings:
-                    topicSupply-out-0:
-                        producer:
-                            entity-type: topic
-                    queueSupply-out-0:
-                        producer:
-                            entity-type: queue
-            poller:
-              initial-delay: 0
-              fixed-delay: 1000
+ 
 ```
 - If you use the Spring Cloud Stream binder for Azure Service Bus topic,now your properties configuration should be changed to:
 
@@ -480,11 +431,6 @@ spring:
                 fixed-delay: 1000
                 initial-delay: 0
 ```
-
-
-
-
-
 
 
 ## API breaking changes
