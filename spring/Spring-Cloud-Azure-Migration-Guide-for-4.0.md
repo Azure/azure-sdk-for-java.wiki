@@ -310,7 +310,7 @@ spring:
 | azure.storage.file-endpoint | spring.cloud.azure.storage.fileshare.endpoint     |
    
 
-#### spring-cloud-azure-starter-integration-storage-queue
+#### From **azure-spring-cloud-starter-storage-queue** to **spring-cloud-azure-starter-integration-storage-queue**
 All configuration property names changed the prefix from `spring.cloud.azure.storage` to `spring.cloud.azure.storage.queue`.
 
 | Legacy properties                         | Morden properties                                        |
