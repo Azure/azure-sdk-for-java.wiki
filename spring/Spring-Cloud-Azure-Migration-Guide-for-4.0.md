@@ -359,13 +359,15 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 
 #### spring-cloud-azure-stream-binder-servicebus
 > (legacy: azure-spring-cloud-stream-binder-servicebus-queue,azure-spring-cloud-stream-binder-servicebus-topic)
+We have merged these two libraries into one, which supports both topic and queue
+
 - As per prefix of `spring.cloud.azure.servicebus`
 
 - New configuration properties
 
 |  Modern Spring Cloud Azure 4.0 | description
 |:---|:---
-| `spring.cloud.azure.servicebus.entity-type`|`If you use the sending function, you need to set the entity-type, which can be set to topic or queue. ` |
+| `spring.cloud.stream.servicebus.bindings.{channel}.producer.entity-type`|`If you use the sending function, you need to set the entity-type, which can be set to topic or queue. ` |
 
 - Properties Configuration Changed
 
