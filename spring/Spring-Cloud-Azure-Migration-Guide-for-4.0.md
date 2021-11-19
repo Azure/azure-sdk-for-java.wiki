@@ -399,7 +399,7 @@ spring:
           consume-in-0:
             consumer:
               checkpoint-mode: MANUAL
-          supply-out-o:
+          supply-out-0:
             producer:
               entity-type: queue#topic
 
@@ -460,15 +460,18 @@ spring:
 
 ## API breaking changes
 
+### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)` & `spring-cloud-azure-stream-binder-eventhubs(legacy: azure-spring-cloud-stream-binder-eventhubs)`
 
-### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)`
-EventHubsInboundChannelAdapter instantiation process is changed, including the package path and also its constructor.
-EventHubOperation is replaced by EventHubsProcessorContainer in the EventHubsInboundChannelAdapter bean definition. 
-Please see the 
-following for reference:
+- Drop `EventHubOperation`, with its functionalities divided into `EventHubsTemplate` and `EventHubsProcessorContainer`.
+- Drop `EventHubsInboundChannelAdapter` and use new named `EventHubsInboundChannelAdapter`, also changed its 
+  constructor signature.
+- Change `CheckpointConfig` instantiation style to simple constructor instead of build style.
+> Notes:  
+> In accordance with the `'Azure Event Hubs'` service name, class `EventHubInboundChannelAdapter` is renamed
+> to `EventHubsInboundChannelAdapter` and `'eventhub'` configuration entry is renamed to `'eventhubs'`, both 
+> appending one **'s'** character after 'eventhub', you can see this difference in the other parts in this document.
 
-> Notes: EventHubsInboundChannelAdapter has a `'s'` after `EventHub`.
-
+EventHubsInboundChannelAdapter usage for eventhubs integration:  
 Legacy code:
 ```java
 @Bean
@@ -498,10 +501,9 @@ Modern code:
     }
 ```
 
-And also see the MessageHandler bean definition, EventHubOperation is replaced by EventHubsTemplate. Please see the 
-following for reference.
+And also EventHubOperation usage:
 
- Legacy code:
+Legacy code:
 
 ```java
  @Bean
@@ -546,6 +548,21 @@ Modern code:
         return handler;
     }
 ```
+- Package path changes:
+
+| Legacy class                                  | Modern class                                                  |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| com.azure.spring.integration.core.EventHubsHeaders | com.azure.spring.eventhubs.support.EventHubsHeaders |
+| com.azure.spring.integration.core.AzureHeaders.CHECKPOINTER | com.azure.spring.messaging.AzureHeaders.CHECKPOINTER |
+| com.azure.spring.integration.core.api.reactor.Checkpointer | com.azure.spring.messaging.checkpoint.Checkpointer |
+| com.azure.spring.integration.core.api.CheckpointConfig | com.azure.spring.messaging.checkpoint.CheckpointConfig |
+| com.azure.spring.integration.core.api.CheckpointMode | com.azure.spring.messaging.checkpoint.CheckpointMode
+| com.azure.spring.integration.core.api.reactor.DefaultMessageHandler | com.azure.spring.integration.handler.DefaultMessageHandler |
+| com.azure.spring.integration.eventhub.inbound.EventHubInboundChannelAdapter | com.azure.spring.integration.eventhubs.inbound.EventHubsInboundChannelAdapter |
+| com.azure.spring.integration.eventhub.api.EventHubOperation | com.azure.spring.eventhubs.core.EventHubsTemplate |
+| NONE                                                        | com.azure.spring.eventhubs.core.EventHubsProcessorContainer |
+
+ 
 
 ### spring-cloud-azure-stream-binder-servicebus
 | Legacy class                                                | Modern class                                   |
@@ -678,19 +695,7 @@ Modern code:
 | com.azure.spring.integration.storage.queue.StorageQueueOperation    | com.azure.spring.storage.queue.core.StorageQueueOperation  |
 
 
-### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)` & `spring-cloud-azure-stream-binder-eventhubs(legacy: azure-spring-cloud-stream-binder-eventhubs)`
 
-| Legacy class                                  | Modern class                                                  |
-| ------------------------------------------------------- | ------------------------------------------------------------ |
-| com.azure.spring.integration.core.EventHubsHeaders | com.azure.spring.eventhubs.support.EventHubsHeaders |
-| com.azure.spring.integration.core.AzureHeaders| com.azure.spring.messaging.AzureHeaders|
-| com.azure.spring.integration.core.api.reactor.Checkpointer | com.azure.spring.messaging.checkpoint.Checkpointer |
-| com.azure.spring.integration.core.api.CheckpointConfig | com.azure.spring.messaging.checkpoint.CheckpointConfig |
-| com.azure.spring.integration.core.api.CheckpointMode | com.azure.spring.messaging.checkpoint.CheckpointMode
-| com.azure.spring.integration.core.api.reactor.DefaultMessageHandler | com.azure.spring.integration.handler.DefaultMessageHandler |
-| com.azure.spring.integration.eventhub.inbound.EventHubInboundChannelAdapter | com.azure.spring.integration.eventhubs.inbound.EventHubsInboundChannelAdapter |
-| com.azure.spring.integration.eventhub.api.EventHubOperation | com.azure.spring.eventhubs.core.EventHubsTemplate |
-| NONE                                                        | com.azure.spring.eventhubs.core.EventHubsProcessorContainer |
 
 
 
