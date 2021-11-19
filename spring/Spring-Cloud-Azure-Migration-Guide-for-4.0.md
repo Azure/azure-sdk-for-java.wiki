@@ -602,7 +602,7 @@ for the `ProducerProperties#entityType`.
     @Bean
     @ServiceActivator(inputChannel = "OUTPUT_CHANNEL_NAME")
     public MessageHandler queueMessageSender(ServiceBusQueueOperation queueOperation) {
-        DefaultMessageHandler handler = new DefaultMessageHandler(QUEUE_NAME, queueOperation);
+        DefaultMessageHandler handler = new DefaultMessageHandler("QUEUE_NAME", queueOperation);
         handler.setSendCallback(new ListenableFutureCallback<Void>() {
             @Override
             public void onSuccess(Void result) {
@@ -683,7 +683,7 @@ Modern code:
 | Legacy class                                  | Modern class                                                  |
 | ------------------------------------------------------- | ------------------------------------------------------------ |
 | com.azure.spring.integration.core.EventHubsHeaders | com.azure.spring.eventhubs.support.EventHubsHeaders |
-| com.azure.spring.integration.core.AzureHeaders.CHECKPOINTER | com.azure.spring.messaging.AzureHeaders.CHECKPOINTER |
+| com.azure.spring.integration.core.AzureHeaders| com.azure.spring.messaging.AzureHeaders|
 | com.azure.spring.integration.core.api.reactor.Checkpointer | com.azure.spring.messaging.checkpoint.Checkpointer |
 | com.azure.spring.integration.core.api.CheckpointConfig | com.azure.spring.messaging.checkpoint.CheckpointConfig |
 | com.azure.spring.integration.core.api.CheckpointMode | com.azure.spring.messaging.checkpoint.CheckpointMode
