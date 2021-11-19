@@ -186,7 +186,7 @@ configurations can be divided into five categories:
 | spring.cloud.azure.proxy      | To configure the proxy options apply to all Azure SDK clients. |
 | spring.cloud.azure.retry      | To configure the retry options apply to all Azure SDK clients. |
 
-Check [here](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-4.0-Reference#appendix) for a full list of common configurations.
+Check [here](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-4.0-Reference#a-configuration-properties) for a full list of configurations.
 
 ### Each SDK configurations
 
