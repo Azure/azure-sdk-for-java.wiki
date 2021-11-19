@@ -358,7 +358,8 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 
 
 #### spring-cloud-azure-stream-binder-servicebus
-> (legacy: azure-spring-cloud-stream-binder-servicebus-queue,azure-spring-cloud-stream-binder-servicebus-topic)
+> (legacy: azure-spring-cloud-stream-binder-servicebus-queue,azure-spring-cloud-stream-binder-servicebus-topic)   
+
 We have merged these two libraries into one, which supports both topic and queue
 
 - As per prefix of `spring.cloud.azure.servicebus`
@@ -373,64 +374,86 @@ We have merged these two libraries into one, which supports both topic and queue
 
 |  Legacy | Modern Spring Cloud Azure 4.0
 |:---|:---
-|`spring.cloud.stream.servicebus.queue.bindings.consume1-in-0.consumer.checkpoint-mode` | `spring.cloud.stream.servicebus.bindings.topicSupply-out-0.producer.entity`
-|`spring.cloud.stream.servicebus.queue.bindings.consume2-in-0.consumer.checkpoint-mode` | `spring.cloud.stream.servicebus.bindings.queueSupply-out-0.producer.entity`
+|`spring.cloud.stream.servicebus.queue.bindings.*` | `spring.cloud.stream.servicebus.bindings.*`
+|`spring.cloud.stream.servicebus.topic.bindings.*` | `spring.cloud.stream.servicebus.bindings.*`
 
-- If you use the Spring Cloud Stream binder for Azure Service Bus queue，now your properties configuration should be changed to:
+- If you use the Spring Cloud Stream binder for Azure Service Bus queue/topic，now your properties configuration should be changed to:
 
 ```yaml
 spring:
-    cloud:
-        azure:
-            servicebus:
-                connection-string: [servicebus-namespace-connection-string]
-                entity-type: queue
-        stream:
-            function:
-                definition: consume;supply
-            bindings:
-                consume-in-0:
-                    destination: [servicebus-queue-name]
-                supply-out-0:
-                    destination: [servicebus-queue-name-same-as-above]
-            servicebus:
-                queue:
-                    bindings:
-                        consume-in-0:
-                            consumer:
-                                checkpoint-mode: MANUAL
-            poller:
-                fixed-delay: 1000
-                initial-delay: 0
+  cloud:
+    azure:
+      servicebus:
+        connection-string: [servicebus-namespace-connection-string]
+    stream:
+      function:
+        definition: consume;supply
+      bindings:
+        consume-in-0:
+          destination: [servicebus-queue-name]
+        supply-out-0:
+          destination: [servicebus-queue-name-same-as-above]
+      servicebus:
+        bindings:
+          consume-in-0:
+            consumer:
+              checkpoint-mode: MANUAL
+          supply-out-o:
+            producer:
+              entity-type: queue#topic
 
 ```
  
-- If you use the Spring Cloud Stream binder for Azure Service Bus topic,now your properties configuration should be changed to:
+-- If you use the Spring Cloud Stream Binder for multiple Azure Service Bus namespaces,now your properties configuration should be changed to:
 
 ```yaml
 spring:
-    cloud:
-        azure:
-            servicebus:
-                connection-string: [servicebus-namespace-connection-string]
-                entity-type: topic
-        stream:
-            function:
-                definition: consume;supply
-            bindings:
-                consume-in-0:
-                    destination: [servicebus-topic-name]
-                supply-out-0:
-                    destination: [servicebus-topic-name-same-as-above]
-            servicebus:
-                queue:
-                    bindings:
-                        consume-in-0:
-                            consumer:
-                                checkpoint-mode: MANUAL
-            poller:
-                fixed-delay: 1000
-                initial-delay: 0
+  cloud:
+    stream:
+      function:
+        definition: queueConsume;queueSupply;topicConsume;topicSupply;
+      bindings:
+        topicConsume-in-0:
+          destination: [ servicebus-topic-1-name ]
+          group: [ topic-subscription-name ]
+        topicSupply-out-0:
+          destination: [ servicebus-topic-1-name ]
+        queueConsume-in-0:
+          binder: servicebus-2
+          destination: [ servicebus-queue-1-name ]
+        queueSupply-out-0:
+          binder: servicebus-2
+          destination: [ servicebus-queue-1-name ]
+      binders:
+        servicebus-1:
+          type: servicebus
+          default-candidate: true
+          environment:
+            spring:
+              cloud:
+                azure:
+                  servicebus:
+                    connection-string: [ servicebus-namespace-1-connection-string ]
+        servicebus-2:
+          type: servicebus
+          default-candidate: false
+          environment:
+            spring:
+              cloud:
+                azure:
+                  servicebus:
+                    connection-string: [ servicebus-namespace-2-connection-string ]
+      servicebus:
+        bindings:
+          topicSupply-out-0:
+            producer:
+              entity-type: topic
+          queueSupply-out-0:
+            producer:
+              entity-type: queue
+      poller:
+        initial-delay: 0
+        fixed-delay: 1000
 ```
 
 
