@@ -8,7 +8,7 @@
 
 Spring Cloud Azure offers a convenient way to interact with **Azure** provided services using well-known Spring idioms and APIs for Spring developers.
 
-- [[ What's New in 4.0 since 3.10.x ]]
+- [[ What is New in 4.0 since 3.10.x ]]
 
 ## Introduction
 
