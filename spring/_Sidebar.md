@@ -23,3 +23,7 @@
 ### Reference Docs
 
 - [[ Spring Cloud Azure 4.0 Reference ]]
+
+### Migration Guide for version 4.0
+
+- [[ Spring Cloud Migration Guide for 4.0 ]]
