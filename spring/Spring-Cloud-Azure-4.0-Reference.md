@@ -210,10 +210,25 @@ pattern
 If you choose to add Spring Cloud Azure Actuator, include actuator dependencies.
 
 ```xml
-<dependency>
-    <groupId>com.azure.spring</groupId>
-    <artifactId>spring-cloud-azure-starter-actuator</artifactId>
-</dependency>
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>spring-cloud-azure-starter-actuator</artifactId>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
 #### Enable Health Indicator
@@ -255,10 +270,27 @@ for full configurations, check appendix
 spring-cloud-azure-starter-keyvault-secrets adds Azure Key Vault as one of the Spring PropertySource, so secrets stored in Azure Key Vault could be easily used and conveniently accessed like other externalized configuration property, e.g. properties in files.
 
 #### Dependency Setup
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>spring-cloud-azure-starter-keyvault-secrets</artifactId>
-</dependency>
+```xml
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>spring-cloud-azure-starter-keyvault-secrets</artifactId>
+    </dependency>
+  </dependencies>
+</project>
+```
 
 #### Configuration
 ```yml
@@ -333,10 +365,25 @@ Provide Spring Integration support for these Azure serices: eh, sb, storage q
 ##### Dependency Setup
 
 ```xml
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>azure-spring-integration-eventhubs</artifactId>
-</dependency>
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>azure-spring-integration-eventhubs</artifactId>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
 ##### Configuration
@@ -354,10 +401,25 @@ Please refer to this [sample project](https://github.com/Azure-Samples/azure-spr
 ##### Dependency Setup
 
 ```xml
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>azure-spring-integration-servicebus</artifactId>
-</dependency>
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>azure-spring-integration-servicebus</artifactId>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
 ##### Configuration
@@ -450,10 +512,25 @@ public ResponseEntity<String> sendMessage(@RequestParam String message) {
 #### Dependency Setup
 
 ```xml
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>azure-spring-integration-storage-queue</artifactId>
-</dependency>
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>azure-spring-integration-storage-queue</artifactId>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
 #### Configuration
@@ -472,10 +549,25 @@ Please refer to this [sample project](https://github.com/Azure-Samples/azure-spr
 
 ##### Dependency Setup
 ```xml
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>spring-cloud-azure-stream-binder-eventhubs</artifactId>
-</dependency>
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>spring-cloud-azure-stream-binder-eventhubs</artifactId>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
 ##### Configuration
@@ -739,10 +831,25 @@ For checkpointing mode as MANUAL, you can use below code to send messages and co
 
 ##### Dependency Setup
 ```xml
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>spring-cloud-azure-stream-binder-servicebus</artifactId>
-</dependency>
+<project>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.azure.spring</groupId>
+        <artifactId>spring-cloud-azure-dependencies</artifactId>
+        <version>4.0.0-beta.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>spring-cloud-azure-stream-binder-servicebus</artifactId>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
 ##### Configuration
