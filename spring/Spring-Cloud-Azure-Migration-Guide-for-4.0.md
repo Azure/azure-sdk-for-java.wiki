@@ -224,7 +224,7 @@ to:
 spring:
   cloud:
     azure:
-      `eventhubs`:
+      eventhubs:
         connection-string: [eventhub-namespace-connection-string]
         processor:
           checkpoint-store:
@@ -281,7 +281,7 @@ to:
 spring:
   cloud:
     stream:
-      `eventhubs`:
+      eventhubs:
         bindings:
             <binding-name>:
                 consumer:
