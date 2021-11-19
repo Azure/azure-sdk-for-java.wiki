@@ -489,6 +489,91 @@ spring:
 
 ## API breaking changes
 
+
+### `spring-cloud-azure-starter-integration-eventhubs(legacy: azure-spring-cloud-starter-eventhubs)`
+EventHubsInboundChannelAdapter instantiation process is changed, including the package path and also its constructor.
+EventHubOperation is replaced by EventHubsProcessorContainer in the EventHubsInboundChannelAdapter bean definition. 
+Please see the 
+following for reference:
+
+Legacy code:
+```java
+@Bean
+    public EventHubInboundChannelAdapter messageChannelAdapter(
+        @Qualifier(INPUT_CHANNEL) MessageChannel inputChannel, EventHubOperation eventhubOperation) {
+        eventhubOperation.setCheckpointConfig(CheckpointConfig.builder().checkpointMode(CheckpointMode.MANUAL).build());
+        EventHubInboundChannelAdapter adapter = new EventHubInboundChannelAdapter(EVENTHUB_NAME,
+            eventhubOperation, CONSUMER_GROUP);
+        adapter.setOutputChannel(inputChannel);
+        return adapter;
+    }
+```
+
+Modern code:
+```java
+    @Bean
+    public EventHubsInboundChannelAdapter messageChannelAdapter(
+        @Qualifier(INPUT_CHANNEL) MessageChannel inputChannel,
+        EventHubsProcessorContainer processorContainer) {
+        CheckpointConfig config = new CheckpointConfig(CheckpointMode.MANUAL);
+
+        EventHubsInboundChannelAdapter adapter =
+                new EventHubsInboundChannelAdapter(processorContainer, EVENTHUB_NAME,
+              CONSUMER_GROUP, config);
+        adapter.setOutputChannel(inputChannel);
+        return adapter;
+    }
+```
+
+And also see the MessageHandler bean definition, EventHubOperation is replaced by EventHubsTemplate. Please see the 
+following for reference.
+
+ Legacy code:
+
+```java
+ @Bean
+    @ServiceActivator(inputChannel = OUTPUT_CHANNEL)
+    public MessageHandler messageSender(EventHubOperation queueOperation) {
+        DefaultMessageHandler handler = new DefaultMessageHandler(EVENTHUB_NAME, queueOperation);
+        handler.setSendCallback(new ListenableFutureCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                LOGGER.info("Message was sent successfully.");
+            }
+
+            @Override
+            public void onFailure(Throwable ex) {
+                LOGGER.error("There was an error sending the message.", ex);
+            }
+        });
+
+        return handler;
+    }
+```
+
+Modern code:
+
+```java
+@Bean
+    @ServiceActivator(inputChannel = OUTPUT_CHANNEL)
+    public MessageHandler messageSender(EventHubsTemplate queueOperation) {
+        DefaultMessageHandler handler = new DefaultMessageHandler(EVENTHUB_NAME, queueOperation);
+        handler.setSendCallback(new ListenableFutureCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                LOGGER.info("Message was sent successfully.");
+            }
+
+            @Override
+            public void onFailure(Throwable ex) {
+                LOGGER.error("There was an error sending the message.", ex);
+            }
+        });
+
+        return handler;
+    }
+```
+
 #### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
  - Combine the original `ServiceBusQueueTemplate#sendAsync` and `ServiceBusTopicTemplate#sendAsync` as `ServiceBusTemplate#sendAsync`
  and drop class of `ServiceBusQueueTemplate` and `ServiceBusTopicTemplate`.
