@@ -333,23 +333,6 @@ for full configurations, check appendix
 The project provides **Spring Cloud Stream Binder for Azure Event Hubs** which allows you to build message-driven
 microservice using **Spring Cloud Stream** based on [Azure Event Hubs][azure_event_hub] service.
 
-[Source code][src] | [Package (Maven)][package] | [API reference documentation][refdocs] | [Product documentation][docs] | [Samples][sample]
-
-## Getting started
-
-### Prerequisites
-- [Environment checklist][environment_checklist]
-
-### Include the package
-1. [Add azure-spring-cloud-dependencies].
-1. Add dependency. `<version>` can be skipped because we already add `azure-spring-cloud-dependencies`.
-```xml
-<dependency>
-  <groupId>com.azure.spring</groupId>
-  <artifactId>spring-cloud-azure-stream-binder-eventhubs</artifactId>
-</dependency>
-```
-
 ## Key concepts
 
 ### EventHub Binder Overview
