@@ -328,52 +328,21 @@ for full configurations, check appendix
 
 ### Spring Cloud Stream Support (@gary)
 
-#### spring-cloud-azure-stream-binder-eventhubs
+#### Spring Cloud Stream Binder for Azure Event Hubs
 
-The project provides **Spring Cloud Stream Binder for Azure Event Hubs** which allows you to build message-driven
-microservice using **Spring Cloud Stream** based on [Azure Event Hubs][azure_event_hub] service.
+##### Dependency Setup
+```xml
+<dependency>
+  <groupId>com.azure.spring</groupId>
+  <artifactId>spring-cloud-azure-stream-binder-eventhubs</artifactId>
+</dependency>
+```
 
-##### Key concepts
-
-###### EventHub Binder Overview
-
-The Spring Cloud Stream Binder for Azure Event Hubs provides the binding implementation for the Spring Cloud Stream.
-This implementation uses Spring Integration Event Hub Channel Adapters at its foundation. From design's perspective,
-Event Hub is similar as Kafka. Also, Event Hub could be accessed via Kafka API. If your project has tight dependency
-on Kafka API, you can try [Event Hub with Kafka API Sample][kafka_sample]
-####### Consumer Group
-
-Event Hub provides similar support of consumer group as Apache Kafka, but with slight different logic. While Kafka
-stores all committed offsets in the broker, you have to store offsets of event hub messages
-being processed manually. Event Hub SDK provide the function to store such offsets inside Azure Storage Account. So
-that's why you have to fill `spring.cloud.stream.eventhubs.checkpoint-storage-account`.
-
-####### Partitioning Support
-
-Event Hub provides a similar concept of physical partition as Kafka. But unlike Kafka's auto rebalancing between consumers and partitions, Event Hub provides a kind of preemptive mode. The storage account acts as a lease to determine which partition is owned by which consumer. When a new consumer starts, it will try to steal some partitions
-from most heavy-loaded consumers to achieve the workload balancing.
-
-####### Batch Consumer Support
-Azure Event Hubs Spring Cloud Stream Binder supports
-[Spring Cloud Stream Batch Consumer feature](https://docs.spring.io/spring-cloud-stream/docs/3.1.2/reference/html/spring-cloud-stream.html#_batch_consumers).
-
-When enabled, an **org.springframework.messaging.Message** of which the payload is a list of batched events will be received and passed to the consumer function. Each message header is also converted as a list, of which the content is the associated header value parsed from each event. For the communal headers of **com.azure.spring.integration.core.AzureHeaders#RAW_PARTITION_ID** and **com.azure.spring.integration.core.AzureHeaders.CHECKPOINTER**, they are presented as a single value for the entire batch of events share the same one. Note, the checkpoint header only exists when **MANUAL** checkpoint mode is used.
-
-Checkpointing of batch consumer supports two modes: BATCH and MANUAL. BATCH mode is an auto checkpointing mode to checkpoint the entire batch of events together once they are received by the binder. MANUAL mode is to checkpoint the events by users. When used, the
-**com.azure.spring.integration.core.api.reactor.Checkpointer** will be passes into the message header, and users could use it to do checkpointing.
-
-The batch size can be specified by properties of `max-size` and `max-wait-time` with prefix as `spring.cloud.stream.
-eventhubs.bindings.<binding-name>.consumer.batch.`. See the below section for more information about the
-[configuration](#batch-consumer) and [examples](#batch-consumer-sample).
-##### Examples
-
-Please use this [sample][sample] as a reference for how to use this binder.
-
-###### Configuration Options
+##### Configuration
 
 The binder provides the following configuration options in `application.properties`.
 
-####### Spring Cloud Azure Properties ####
+###### Spring Cloud Azure Properties ######
 
 |Name | Description | Required | Default
 |:---|:---|:---|:---
@@ -392,17 +361,17 @@ spring.cloud.azure.eventhub.checkpoint-access-key | StorageAccount access key fo
 spring.cloud.azure.eventhub.checkpoint-container | StorageAccount container name for message checkpoint | Yes
 spring.cloud.azure.eventhub.namespace | Event Hub Namespace. Auto creating if missing | Yes if service principal or MSI is used as credential configuration. |
 
-####### Common Producer Properties ####
+###### Common Producer Properties ######
 
 You can use the producer configurations of **Spring Cloud Stream**,
 it uses the configuration with the format of `spring.cloud.stream.bindings.<channelName>.producer`.
 
-######## Partition configuration
+####### Partition configuration
 
 The system will obtain the parameter `PartitionSupply` to send the message,
 the following is the process of obtaining the priority of the partition ID and key:
 
-![Create PartitionSupply parameter process](resource/create-partition-supply-process.png)
+![Create PartitionSupply parameter process](https://user-images.githubusercontent.com/13167207/142611562-38dfd834-47e6-4b8c-ba7d-b811f88a2821.png)
 
 The following are configuration items related to the producer:
 
@@ -428,7 +397,7 @@ Default: null
 
 For more information about setting partition for the producer properties, please refer to the [Producer Properties of Spring Cloud Stream][spring_cloud_stream_current_producer_properties].
 
-####### Event Hub Producer Properties #######
+###### Event Hub Producer Properties ######
 
 It supports the following configurations with the format of `spring.cloud.stream.eventhubs.bindings.<channelName>.producer`.
 
@@ -445,12 +414,12 @@ Effective only if `sync` is set to true. The amount of time to wait for a respon
 
 Default: `10000`
 
-####### Common Consumer Properties #######
+###### Common Consumer Properties ######
 
 You can use the below consumer configurations of **Spring Cloud Stream**,
 it uses the configuration with the format of `spring.cloud.stream.bindings.<channelName>.consumer`.
 
-######## Batch Consumer
+####### Batch Consumer
 
 When `spring.cloud.stream.bindings.<binding-name>.consumer.batch-mode` is set to `true`, all of the received events
 will be presented as a `List<?>` to the consumer function. Otherwise, the function will be called with one event at a time.
@@ -463,7 +432,7 @@ Whether to enable the entire batch of messages to be passed to the consumer func
 
 Default: `False`
 
-####### Event Hub Consumer Properties #######
+###### Event Hub Consumer Properties ######
 
 It supports the following configurations with the format of `spring.cloud.stream.eventhubs.bindings.<channelName>.consumer`.
 
@@ -520,11 +489,17 @@ The max time `Duration` to wait to receive a batch of events upto the max batch 
 
 Default: `null`
 
-###### Error Channels
+for full configurations, check appendix
+
+##### Basic Usage
+
+##### Samples
+
+####### Error Channels
 **_consumer error channel_**
 
 this channel is open by default, you can handle the error message in this way:
-```java
+```
     // Replace destination with spring.cloud.stream.bindings.input.destination
     // Replace group with spring.cloud.stream.bindings.input.group
     @ServiceActivator(inputChannel = "{destination}.{group}.errors")
@@ -541,7 +516,7 @@ spring.cloud.stream.default.producer.errorChannelEnabled=true
 ```
 
 you can handle the error message in this way:
-```java
+```
     // Replace destination with spring.cloud.stream.bindings.output.destination
     @ServiceActivator(inputChannel = "{destination}.errors")
     public void producerError(Message<?> message) {
@@ -549,9 +524,9 @@ you can handle the error message in this way:
     }
 ```
 
-###### Batch Consumer Sample
+####### Batch Consumer Sample
 
-####### Configuration Options
+######## Configuration Options
 To enable the batch consumer mode, you should add below configuration
 ```yaml
 spring:
@@ -562,7 +537,7 @@ spring:
           destination: {event-hub-name}
           group: [consumer-group-name]
           consumer:
-            batch-mode: true
+            batch-mode: true 
       eventhubs:
         bindings:
           consume-in-0:
@@ -574,7 +549,7 @@ spring:
                 max-wait-time: 1m # Optional, the default value is null
 ```
 
-####### Consume messages in batches
+######## Consume messages in batches
 For checkpointing mode as BATCH, you can use below code to send messages and consume in batches.
 ```java
     @Bean
@@ -619,20 +594,6 @@ For checkpointing mode as MANUAL, you can use below code to send messages and co
         };
     }
 ```
-
-
-
-#### Spring Cloud Stream Binder for Azure Event Hubs
-
-##### Dependency Setup
-
-##### Configuration
-
-for full configurations, check appendix
-
-##### Basic Usage
-
-##### Samples
 
 #### Spring Cloud Stream Binder for Azure Service Bus
 
