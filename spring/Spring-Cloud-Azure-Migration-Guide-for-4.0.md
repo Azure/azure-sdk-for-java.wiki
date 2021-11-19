@@ -105,8 +105,8 @@ new artifacts to better serve some scenarios.
 | azure-spring-cloud-autoconfigure                  | N/A                                                          | This artifact has been deleted with all functionality be merged into the new `spring-cloud-azure-autoconfigure` artifact. |
 | azure-spring-cloud-context                        | N/A                                                          | This artifact has been deleted with all functionality be merged into the new `spring-cloud-azure-autoconfigure`  and `spring-cloud-azure-resourcemanager` artifacts. |
 | azure-spring-cloud-messaging                      | // TODO                                                      |                                                              |
-| azure-spring-cloud-starter-cache                  | // TODO                                                      |                                                              |
-| azure-spring-cloud-starter-eventhubs-kafka        | // TODO                                                      |                                                              |
+| azure-spring-cloud-starter-cache                  | N/A                                                      | This artifact has been deleted, for using redis, just add spring-data-redis and spring-cloud-azure-starter.                                                             |
+| azure-spring-cloud-starter-eventhubs-kafka        | N/A                                                       | This artifact has been deleted, for using kafka, just add spring kafka and spring-cloud-azure-starter.                                                            |
 | azure-spring-cloud-starter-eventhubs              | spring-cloud-azure-starter-integration-eventhubs             | Starter for using Azure Event Hubs Spring Integration client library                                                             |
 | azure-spring-cloud-starter-servicebus             | spring-cloud-azure-starter-integration-servicebus            | Starter for using Azure Service Bus Spring Integration client library                                                             |
 | azure-spring-cloud-starter-storage-queue          | spring-cloud-azure-starter-integration-storage-queue         | Starter for using Azure Storage Queue Spring Integration client library                                                             |
@@ -162,6 +162,13 @@ crash.
 | ------------------------------------------------------- | ------------------------------------------------------------ |
 | org.springframework.boot:spring-boot-starter-validation | Please include the validation starter if you want to use the Hibernate Validator. |
 
+## Authentication
+
+Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows to configure a
+global token credential as well as providing the token credential at each service level. But credential is not required
+to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in local developing environment, or
+managed identity in Azure Services, just make sure the principal has been granted sufficient permission to access the
+target Azure resources.
 
 
 ## Configuration properties
@@ -349,8 +356,6 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 | spring.cloud.azure.storage.access-key     | spring.cloud.azure.storage.queue.account-key             |
 | spring.cloud.azure.storage.resource-group | spring.cloud.azure.storage.queue.resource.resource-group |
 
-#### From **azure-spring-boot-starter-servicebus-jms** to **spring-cloud-azure-starter-servicebus-jms**
-Nothing changed, the prefix still is `spring.jms.servicebus`.
 
 #### Merge **azure-spring-cloud-stream-binder-servicebus-queue and azure-spring-cloud-stream-binder-servicebus-topic** to **spring-cloud-azure-stream-binder-servicebus**
 
@@ -478,27 +483,19 @@ spring:
 
 
 
+
+
+
+
 ## API breaking changes
 
 #### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
-1. SendOperation
  - Combine the original `ServiceBusQueueTemplate#sendAsync` and `ServiceBusTopicTemplate#sendAsync` as `ServiceBusTemplate#sendAsync`
  and drop class of `ServiceBusQueueTemplate` and `ServiceBusTopicTemplate`.
  - Drop interface of `ServiceBusQueueOperation` and `ServiceBusTopicOperation`.
  - Drop API of `ServiceBusQueueOperation#abandon` and `ServiceBusQueueOperation#deadletter`.
-2. SubscribeOperation
  - Combine the original `ServiceBusQueueTemplate#subscribe` and `ServiceBusTopicTemplate#subscribe` as `ServiceBusProcessorClient#subscribe`.
  - Deprecate the interface of `SubscribeOperation`.
-
-## Authentication
-
-Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows to configure a
-global token credential as well as providing the token credential at each service level. But credential is not required
-to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in local developing environment, or
-managed identity in Azure Services, just make sure the principal has been granted sufficient permission to access the
-target Azure resources.
-
-## Package name
 
 ### spring-cloud-azure-starter-active-directory
 | Legacy class                                                                        | Modern class                                                                                                 |
