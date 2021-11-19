@@ -360,7 +360,7 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 #### spring-cloud-azure-stream-binder-servicebus
 > (legacy: azure-spring-cloud-stream-binder-servicebus-queue,azure-spring-cloud-stream-binder-servicebus-topic)   
 
-We have merged these two libraries into one, which supports both topic and queue
+We have merged these two libraries into one, which supports both topic and queue.
 
 - As per prefix of `spring.cloud.azure.servicebus`
 
