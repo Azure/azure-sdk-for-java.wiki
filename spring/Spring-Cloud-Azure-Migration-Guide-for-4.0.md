@@ -113,8 +113,8 @@ new artifacts to better serve some scenarios.
 | azure-spring-cloud-stream-binder-eventhubs        | spring-cloud-azure-stream-binder-eventhubs                   | This artifact has been refactored using new redesign, mainly `spring-cloud-azure-stream-binder-eventhubs` and `spring-cloud-azure-stream-binder-eventhubs-core`.
 | N/A                                               | spring-cloud-azure-stream-binder-eventhubs-core                   |                                                              |
 | azure-spring-cloud-stream-binder-service-core  | spring-cloud-azure-stream-binder-servicebus-core             |                                                              |
-| azure-spring-cloud-stream-binder-servicebus-queue | // TODO                                                      |                                                              |
-| azure-spring-cloud-stream-binder-servicebus-topic | // TODO                                                      |                                                              |
+| azure-spring-cloud-stream-binder-servicebus-queue | spring-cloud-azure-stream-binder-servicebus                  |  Starter for using Azure Service Bus Spring Cloud Stream Binder of both Queue and Topic                                                             |
+| azure-spring-cloud-stream-binder-servicebus-topic | spring-cloud-azure-stream-binder-servicebus                  |  Starter for using Azure Service Bus Spring Cloud Stream Binder of both Queue and Topic                                                             |
 | azure-spring-integration-core                     | spring-integration-azure-core                                |                                                              |
 | azure-spring-integration-eventhubs                | spring-integration-azure-eventhubs                           |                                                              |
 | azure-spring-integration-servicebus               | spring-integration-azure-servicebus                          |                                                              |
@@ -338,6 +338,131 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 #### From **azure-spring-boot-starter-servicebus-jms** to **spring-cloud-azure-starter-servicebus-jms**
 Nothing changed, the prefix still is `spring.jms.servicebus`.
 
+#### spring-cloud-azure-stream-binder-servicebus
+For all configuration options supported in spring-cloud-azure-stream-binder-servicebus libraries, the prefix remains to be as spring.cloud.azure.servicebus..
+
+- New configuration properties
+
+|  Modern Spring Cloud Azure 4.0 | description
+|:---|:---
+| `spring.cloud.azure.servicebus.entity-type`|` ` |
+
+- Properties Configuration Changed
+
+|  Legacy | Modern Spring Cloud Azure 4.0
+|:---|:---
+|`spring.cloud.stream.servicebus.queue.bindings.consume1-in-0.consumer.checkpoint-mode` | `spring.cloud.stream.servicebus.bindings.topicSupply-out-0.producer.entity`
+|`spring.cloud.stream.servicebus.queue.bindings.consume2-in-0.consumer.checkpoint-mode` | `spring.cloud.stream.servicebus.bindings.queueSupply-out-0.producer.entity`
+
+- If you use the Spring Cloud Stream binder for Azure Service Bus queue，now your properties configuration should be changed to:
+
+```yaml
+spring:
+    cloud:
+        azure:
+            servicebus:
+                connection-string: [servicebus-namespace-connection-string]
+                entity-type: queue
+        stream:
+            function:
+                definition: consume;supply
+            bindings:
+                consume-in-0:
+                    destination: [servicebus-queue-name]
+                supply-out-0:
+                    destination: [servicebus-queue-name-same-as-above]
+            servicebus:
+                queue:
+                    bindings:
+                        consume-in-0:
+                            consumer:
+                                checkpoint-mode: MANUAL
+            poller:
+                fixed-delay: 1000
+                initial-delay: 0
+
+```
+ - If you use the Spring Cloud Stream Binder for multiple Azure Service Bus namespaces,now your properties configuration should be changed to:
+
+```yaml
+spring:
+    cloud:
+        stream:
+            function:
+                definition: queueConsume;queueSupply;topicConsume;topicSupply;
+            bindings:
+                topicConsume-in-0:
+                    destination: [servicebus-topic-1-name]
+                    group: [topic-subscription-name]
+                topicSupply-out-0:
+                    destination: [servicebus-topic-1-name]
+                queueConsume-in-0:
+                    binder: servicebus-2
+                    destination: [servicebus-queue-1-name]
+                queueSupply-out-0:
+                    binder: servicebus-2
+                    destination: [servicebus-queue-1-name]
+            binders:
+                servicebus-1:
+                    type: servicebus
+                    default-candidate: true
+                    environment:
+                        spring:
+                            cloud:
+                                azure:
+                                    servicebus:
+                                        connection-string: [servicebus-namespace-1-connection-string]
+                servicebus-2:
+                    type: servicebus
+                    default-candidate: false
+                    environment:
+                        spring:
+                            cloud:
+                                azure:
+                                    servicebus:
+                                        connection-string: [servicebus-namespace-2-connection-string]
+            servicebus:
+                bindings:
+                    topicSupply-out-0:
+                        producer:
+                            entity-type: topic
+                    queueSupply-out-0:
+                        producer:
+                            entity-type: queue
+            poller:
+              initial-delay: 0
+              fixed-delay: 1000
+```
+- If you use the Spring Cloud Stream binder for Azure Service Bus topic,now your properties configuration should be changed to:
+
+```yaml
+spring:
+    cloud:
+        azure:
+            servicebus:
+                connection-string: [servicebus-namespace-connection-string]
+                entity-type: topic
+        stream:
+            function:
+                definition: consume;supply
+            bindings:
+                consume-in-0:
+                    destination: [servicebus-topic-name]
+                supply-out-0:
+                    destination: [servicebus-topic-name-same-as-above]
+            servicebus:
+                queue:
+                    bindings:
+                        consume-in-0:
+                            consumer:
+                                checkpoint-mode: MANUAL
+            poller:
+                fixed-delay: 1000
+                initial-delay: 0
+```
+
+
+
 ## API breaking changes
 
 #### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
@@ -387,4 +512,11 @@ target Azure resources.
 | com.azure.spring.integration.core.AzureHeaders                      | com.azure.spring.messaging.AzureHeaders                    |
 | com.azure.spring.integration.storage.queue.StorageQueueOperation    | com.azure.spring.storage.queue.core.StorageQueueOperation  |
 
+
+### spring-cloud-azure-stream-binder-servicebus
+
+| Legacy class                                                | Modern class                                   |
+| ------------------------------------------------------------| -----------------------------------------------------|
+| com.azure.spring.integration.core.api.Checkpointer          | com.azure.spring.messaging.checkpoint.Checkpointer   |
+| com.azure.spring.integration.core.AzureHeaders.CHECKPOINTER | com.azure.spring.messaging.AzureHeaders.CHECKPOINTER |
 
