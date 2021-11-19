@@ -294,7 +294,8 @@ spring:
                     interval: [checkpoint-interval]
 ```
  
-#### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
+#### spring-cloud-azure-starter-integration-servicebus
+> (legacy: azure-spring-cloud-starter-servicebus)
 For all configuration options supported in spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus libraries,
 the prefix remains to be as `spring.cloud.azure.servicebus.`.
 
@@ -466,6 +467,8 @@ EventHubOperation is replaced by EventHubsProcessorContainer in the EventHubsInb
 Please see the 
 following for reference:
 
+> Notes: EventHubsInboundChannelAdapter has a `'s'` after `EventHub`.
+
 Legacy code:
 ```java
 @Bean
@@ -552,13 +555,25 @@ Modern code:
 | com.azure.spring.integration.servicebus.converter.ServiceBusMessageHeaders|com.azure.spring.servicebus.support.ServiceBusMessageHeaders|
 
 
-#### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
+### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
  - Combine the original `ServiceBusQueueTemplate#sendAsync` and `ServiceBusTopicTemplate#sendAsync` as `ServiceBusTemplate#sendAsync`
  and drop class of `ServiceBusQueueTemplate` and `ServiceBusTopicTemplate`.
+ - Drop RxJava and CompletableFuture support of `ServiceBusTemplate` and support Reactor instead.
  - Drop interface of `ServiceBusQueueOperation` and `ServiceBusTopicOperation`.
  - Drop API of `ServiceBusQueueOperation#abandon` and `ServiceBusQueueOperation#deadletter`.
  - Combine the original `ServiceBusQueueTemplate#subscribe` and `ServiceBusTopicTemplate#subscribe` as `ServiceBusProcessorClient#subscribe`.
  - Deprecate the interface of `SubscribeOperation`.
+ - Add new API of `setDefaultEntityType` for `ServiceBusTemplate`, the default entity type of a ServiceBusTemplate is required when no bean of `PropertiesSupplier<String, ProducerProperties>` is provided
+for the `ProducerProperties#entityType`.
+ - Drop class of `ServiceBusQueueInboundChannelAdapter` and `ServiceBusTopicInboundChannelAdapter` and combine them as `ServiceBusInboundChannelAdapter`.
+ - Package path changes:
+
+| Legacy class                                                                        | Modern class                                                                                                 |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| com.azure.spring.integration.core.DefaultMessageHandler                             | com.azure.spring.integration.handler.DefaultMessageHandler                |
+| com.azure.spring.integration.servicebus.ServiceBusTemplate                          | com.azure.spring.servicebus.core.ServiceBusTemplate|
+| com.azure.spring.integration.servicebus.inbound.ServiceBusQueueInboundChannelAdapter                          | com.azure.spring.integration.servicebus.inbound.ServiceBusInboundChannelAdapter|
+| com.azure.spring.integration.servicebus.inbound.ServiceBusTopicInboundChannelAdapter                          | com.azure.spring.integration.servicebus.inbound.ServiceBusInboundChannelAdapter|
 
 ### spring-cloud-azure-starter-active-directory
 | Legacy class                                                                        | Modern class                                                                                                 |
