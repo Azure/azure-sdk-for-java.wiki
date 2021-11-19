@@ -399,7 +399,7 @@ spring:
           consume-in-0:
             consumer:
               checkpoint-mode: MANUAL
-          supply-out-o:
+          supply-out-0:
             producer:
               entity-type: queue#topic
 
