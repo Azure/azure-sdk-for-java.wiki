@@ -404,7 +404,7 @@ spring:
 
 ```
  
--- If you use the Spring Cloud Stream Binder for multiple Azure Service Bus namespaces,now your properties configuration should be changed to:
+- If you use the Spring Cloud Stream Binder for multiple Azure Service Bus namespaces,now your properties configuration should be changed to:
 
 ```yaml
 spring:
