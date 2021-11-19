@@ -476,6 +476,17 @@ spring:
 
 
 
+
+
+
+## Authentication
+
+Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows to configure a
+global token credential as well as providing the token credential at each service level. But credential is not required
+to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in local developing environment, or
+managed identity in Azure Services, just make sure the principal has been granted sufficient permission to access the
+target Azure resources.
+
 ## API breaking changes
 
 #### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
@@ -487,16 +498,6 @@ spring:
 2. SubscribeOperation
  - Combine the original `ServiceBusQueueTemplate#subscribe` and `ServiceBusTopicTemplate#subscribe` as `ServiceBusProcessorClient#subscribe`.
  - Deprecate the interface of `SubscribeOperation`.
-
-## Authentication
-
-Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows to configure a
-global token credential as well as providing the token credential at each service level. But credential is not required
-to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in local developing environment, or
-managed identity in Azure Services, just make sure the principal has been granted sufficient permission to access the
-target Azure resources.
-
-## Package name
 
 ### spring-cloud-azure-starter-active-directory
 | Legacy class                                                                        | Modern class                                                                                                 |
