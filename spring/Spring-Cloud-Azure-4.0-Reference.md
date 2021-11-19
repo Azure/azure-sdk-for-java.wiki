@@ -14,7 +14,7 @@ This section covers the changes made from version 3.10 to version 4.0.0-beta.1.
 
 ### Unified Branding and Development Experience
 
-1. Unified project name will make it easier for developers or users to get started with the libaries.
+1. Unified project name will make it easier for developers or users to get started with the libraries.
 2. Artifact ids are unified and renamed according to related Spring projects, make it easier to locate the libraries you need.
 3. Properties are unified to provide a consistent development experience.
 
@@ -25,7 +25,7 @@ Merged two dependency BOMs into one made dependency management much easier.
 ### More Flexible and Secure Authentication
 
 1. Managed Identity supported for first party Azure SDKs, which enables building credential-free applications.
-2. Credential chain enabled by default, will find credentials from running environment, in the order of application properties, environment variables, managed identity, Intellij IDEA, Visual Studio Code, Azure CLI, and Azure PowerShell. It will provide better develpment experience. 
+2. Credential chain enabled by default, will find credentials from running environment, in the order of application properties, environment variables, managed identity, Intellij IDEA, Visual Studio Code, Azure CLI, and Azure PowerShell. It will provide better development experience. 
 3. All authentication methods supported for each SDK client, could configure different authentication methods for each sdk client in a flexible way.
 4. Providing authentication not only in Azure service level, but also supports configuring at finer resource leve, such as configuring authentication for a Service Bus queue or Event Hubs event hub.
 
@@ -57,7 +57,7 @@ This project consists of ...
 
 Provides support for authentication and auto-configuration, provides starters for all Azure SDK, contains components:
 
-Spring Cloud Azure Starters are a set of convenient dependency descriptors to include in your application. It boosts your Spring Boot application developement with Azure services. For example, if you want to get started using Spring and Azure Cosmos DB for data persistence, include the `spring-cloud-azure-starter-cosmos` dependency in your project.
+Spring Cloud Azure Starters are a set of convenient dependency descriptors to include in your application. It boosts your Spring Boot application development with Azure services. For example, if you want to get started using Spring and Azure Cosmos DB for data persistence, include the `spring-cloud-azure-starter-cosmos` dependency in your project.
 
 #### Production Ready Support
 
@@ -65,7 +65,7 @@ Starter for using Spring Boot’s Actuator which provides production ready featu
 
 Actuator endpoints let you monitor and interact with your application. `Spring Boot Actuator` provides the infrastructure required for actuator endpoints.
 
-This module extends the `Spring Boot Actuator` module and provides the actuating support for Azure servcies.
+This module extends the `Spring Boot Actuator` module and provides the actuating support for Azure services.
 
 // add actuator starter
 
@@ -102,7 +102,7 @@ Current binder implementations include:
 
 #### Starter Dependencies
 
-Spring Cloud Azure Starters are a set of convenient dependency descriptors to include in your application. Each starter contains all the dependencies and transitive dependencies needed to begin using their corresponding Spring Cloud Azure module. It boosts your Spring Boot application developement with Azure services.
+Spring Cloud Azure Starters are a set of convenient dependency descriptors to include in your application. Each starter contains all the dependencies and transitive dependencies needed to begin using their corresponding Spring Cloud Azure module. It boosts your Spring Boot application development with Azure services.
 
  For example, if you want to get started using Spring and Azure Cosmos DB for data persistence, include the `spring-cloud-azure-starter-cosmos` dependency in your project.
 
@@ -143,7 +143,7 @@ Below are starters for **Spring Cloud Stream** support:
 | Name                                         | Description                                                  |
 | -------------------------------------------- | ------------------------------------------------------------ |
 | spring-cloud-azure-starter-stream-eventhubs  | Starter for using Azure Event Hubs and Spring Cloud Stream Binder |
-| spring-cloud-azure-starter-stream-servicebus | Starter for using Azure Service Bus and Spring Cloud Stream Binde |
+| spring-cloud-azure-starter-stream-servicebus | Starter for using Azure Service Bus and Spring Cloud Stream Binder |
 
 ### Learning Spring Cloud Azure
 
@@ -155,7 +155,7 @@ https://github.com/Azure-Samples/azure-spring-boot-samples
 
 ### Configuration
 
-Most of Azure Service SDKs could divided into two categories by transport type, HTTP-based and AMQP-based. There're properties that are common to all SDKs such as authentication principals and Azure environment settings. Or common to all HTTP-based clients, such as setting logging level to log http requests and responses. In Spring Cloud Azure 4.0 we added five common categories of configuration properties, which could be specified to each Azure service.
+Most of Azure Service SDKs could divide into two categories by transport type, HTTP-based and AMQP-based. There are properties that are common to all SDKs such as authentication principals and Azure environment settings. Or common to all HTTP-based clients, such as setting logging level to log http requests and responses. In Spring Cloud Azure 4.0 we added five common categories of configuration properties, which could be specified to each Azure service.
 
 | Prefix                                           | Description                                                  |
 | ------------------------------------------------ | ------------------------------------------------------------ |
@@ -165,7 +165,7 @@ Most of Azure Service SDKs could divided into two categories by transport type, 
 | spring.cloud.azure.*\<azure-service>*.proxy      | To configure the proxy options for one Azure service SDK.    |
 | spring.cloud.azure.*\<azure-service>*.retry      | To configure the retry options apply to one Azure service SDK. |
 
-There're some properties that could be shared among different Azure services, for example using the same service principal to access Azure Cosmos DB and Azure Event Hubs. Spring Cloud Azure 4.0 allows developers to define properties that apply to all Azure SDKs in the namespace `spring.cloud.azure`. 
+There are some properties that could be shared among different Azure services, for example using the same service principal to access Azure Cosmos DB and Azure Event Hubs. Spring Cloud Azure 4.0 allows developers to define properties that apply to all Azure SDKs in the namespace `spring.cloud.azure`. 
 
 | Prefix                        | Description                                                  |
 | ----------------------------- | ------------------------------------------------------------ |
@@ -175,9 +175,9 @@ There're some properties that could be shared among different Azure services, fo
 | spring.cloud.azure.proxy      | To configure the proxy options apply to all Azure SDK clients by default. |
 | spring.cloud.azure.retry      | To configure the retry options apply to all Azure SDK clients by default. |
 
-Please note that propeties configured under each Azure service will override the global configurations.
+Please note that properties configured under each Azure service will override the global configurations.
 
-The configuration properties' prefixes have been unified to `spring.cloud.azure` namespace since Spring Cloud Azure 4.0, it will make configuration proeprties more consistent and configuring it in a more intuitive way. Here's a quick review of the prefixes of supported Azure services.
+The configuration properties' prefixes have been unified to `spring.cloud.azure` namespace since Spring Cloud Azure 4.0, it will make configuration properties more consistent and configuring it in a more intuitive way. Here's a quick review of the prefixes of supported Azure services.
 
 | Azure Service               | Configuration Property Prefix           |
 | --------------------------- | --------------------------------------- |
@@ -226,7 +226,7 @@ management.health.azure-cosmos.enabled: true
 
 // TODO add table for all servcies
 
-> Warnign: Call `http://{hostname}:{port}/actuator/health/cosmos` to get the Cosmos DB health info. **Please note**: it will calculate [RUs](https://docs.microsoft.com/azure/cosmos-db/request-units).
+> Warning: Call `http://{hostname}:{port}/actuator/health/cosmos` to get the Cosmos DB health info. **Please note**: it will calculate [RUs](https://docs.microsoft.com/azure/cosmos-db/request-units).
 
 #### Enable Sleuth
 
@@ -448,7 +448,7 @@ Default: `LATEST`
 The mode in which checkpoints are updated.
 
 `RECORD`, `default` mode. Checkpoints occur after each record is successfully processed by user-defined message
-handler without any exception. If you use `StorageAccount` as checkpoint store, this might become botterneck.
+handler without any exception. If you use `StorageAccount` as checkpoint store, this might become bottleneck.
 
 `BATCH`, checkpoints occur after each batch of messages successfully processed by user-defined message handler
 without any exception. Be aware that batch size could be any value and `BATCH` mode is only supported when consume
@@ -485,7 +485,7 @@ Default: `10`
 
 **_max-wait-time_**
 
-The max time `Duration` to wait to receive a batch of events upto the max batch size before invoking the consumer callback.
+The max time `Duration` to wait to receive a batch of events up to the max batch size before invoking the consumer callback.
 
 Default: `null`
 
@@ -745,7 +745,7 @@ Enable auto-complete and auto-abandon of received messages.
 Default: `false`
 ###### Support for Service Bus Message Headers and Properties
 The following table illustrates how Spring message headers are mapped to Service Bus message headers and properties.
-When creat a message, developers can specify the header or property of a Service Bus message by below constants.
+When create a message, developers can specify the header or property of a Service Bus message by below constants.
 
 For some Service Bus headers that can be mapped to multiple Spring header constants, the priority of different Spring headers is listed.
 
@@ -864,7 +864,7 @@ Connect to Azure Event Hubs using Kafka libraries
 
 1. scary Identity error log 
 
-## Appedix 
+## Appendix 
 
 
 
