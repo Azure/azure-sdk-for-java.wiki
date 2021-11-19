@@ -403,7 +403,6 @@ spring:
 
 ```
  
-```
 - If you use the Spring Cloud Stream binder for Azure Service Bus topic,now your properties configuration should be changed to:
 
 ```yaml
