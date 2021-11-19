@@ -286,6 +286,7 @@ the prefix remains to be as `spring.cloud.azure.servicebus.`.
 |`retry-options.delay`|`retry.delay`|Duration
 |`retry-options.max-delay`|`retry.max-delay`|Duration
 |`retry-options.try-timeout`|`retry.timeout`|Duration
+|`retry-options.retry-mode`|Dropped, will be configured according to `retry.backoff.multiplier`|NA
 
 #### spring-cloud-azure-starter-active-directory
 1. All configuration property names changed the prefix from `azure.activedirectory.` to `spring.cloud.azure.active-directory.`.
