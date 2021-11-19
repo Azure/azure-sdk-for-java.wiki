@@ -184,23 +184,24 @@ For a full list of common configurations, check this list **[placeholder]**.
 
 ### Each SDK configurations
 
-#### azure-spring-cloud-starter-eventhubs
-#### azure-spring-integration-eventhubs
-#### azure-spring-cloud-stream-binder-eventhubs
+#### spring-cloud-azure-starter-integration-eventhubs  
+> (legacy: azure-spring-cloud-starter-eventhubs)
+- As per prefix of `spring.cloud.azure.`  
 
-- For checkpoint account settings:
-
-`Notes`: prefix changed from
+prefix changed from
 `spring.cloud.azure.eventhub.`
 to
 `spring.cloud.azure.eventhubs.`
+
+Changes for the child entries for this prefix, please refer the following tables: 
 
 |  Legacy | Modern Spring Cloud Azure 4.0
  |:---|:---
 |`checkpoint-storage-account`|`processor.checkpoint-store.account-name`
 |`checkpoint-access-key`|`processor.checkpoint-store.account-key`
 |`checkpoint-container`|`processor.checkpoint-store.container-name`
-for example, you should change from:
+
+For example, change from:
 ```yaml
 spring:
   cloud:
@@ -225,27 +226,33 @@ spring:
             account-key: [checkpoint-access-key]
 ```
 
-- For batch consume settings:
+#### spring-cloud-azure-stream-binder-eventhubs
+> (legacy: azure-spring-cloud-stream-binder-eventhubs)
+- As per prefix of `spring.cloud.azure.`  
+  [please refer the above section](#azure-spring-cloud-starter-eventhubs)
 
-  `Note`: the prefix `spring.cloud.stream.bindings.<binding-name>.consumer.` is omitted for simplicity.
+- As per prefix of `spring.cloud.stream.binders.<eventhub-name>.environment.spring.cloud.azure`:  
+prefix change from:  
+`spring.cloud.stream.binders.<eventhub-name>.environment.spring.cloud.azure.eventhub`   
+to:  
+`spring.cloud.stream.binders.<eventhub-name>.environment.spring.cloud.azure.eventhubs`
 
-|  Legacy | Modern Spring Cloud Azure 4.0
- |:---|:---
-|`batch-mode`|`batch.mode`
+- As per prefix of `spring.cloud.stream.eventhub`:  
+    prefix changed from  
+    `spring.cloud.stream.eventhub.bindings.<binding-name>.`  
+    to  
+    `spring.cloud.stream.eventhubs.bindings.<binding-name>.`
 
-- For additional consumer batch settings and checkpoint settings
-
-`Notes`: prefix changed from
-`spring.cloud.stream.eventhub.bindings.<binding-name>.`
-to
-`spring.cloud.stream.eventhubs.bindings.<binding-name>.`
-
+Changes for the child entries for following prefix, please refer the following table:    
 
 |  Legacy | Modern Spring Cloud Azure 4.0
 |:---|:---
 |`consumer.max-batch-size` | `consumer.batch.max-size`
 |`consumer.max-wait-time`|`consumer.batch.max-wait-time`
 |`consumer.checkpoint-mode`|`consumer.checkpoint.mode`
+|`consumer.checkpoint-count`|`consumer.checkpoint.count`
+|`consumer.checkpoint-interval`|`consumer.checkpoint.interval`
+
 For example, you should change from:
 ```yaml
 spring:
@@ -258,6 +265,9 @@ spring:
                   max-batch-size: [max-batch-size]
                   max-wait-time: [max-wait-time]
                   checkpoint-mode: [check-point-mode]
+                  checkpoint-count: [checkpoint-count]
+                  checkpoint-interval: [checkpoint-interval]
+
 ```
 to:
 ```yaml
@@ -273,7 +283,10 @@ spring:
                     max-wait-time: [max-wait-time]
                   checkpoint:
                     mode: [check-point-mode]
+                    count: [checkpoint-count]
+                    interval: [checkpoint-interval]
 ```
+ 
 #### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
 For all configuration options supported in spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus libraries,
 the prefix remains to be as `spring.cloud.azure.servicebus.`.
