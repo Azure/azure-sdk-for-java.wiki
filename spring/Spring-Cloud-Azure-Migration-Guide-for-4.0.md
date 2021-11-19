@@ -291,7 +291,7 @@ spring:
 | azure.cosmos.populateQueryMetrics | spring.cloud.azure.cosmos.populateQueryMetrics |
 
 
-#### spring-cloud-azure-starter-storage-blob
+#### From **azure-spring-boot-starter-storage** to **spring-cloud-azure-starter-storage-blob**
 1. All configuration property names changed the prefix from `azure.storage` to `spring.cloud.azure.storage.blob`.
 
 | Legacy properties           | Morden properties                            | 
@@ -300,7 +300,7 @@ spring:
 | azure.storage.account-key   | spring.cloud.azure.storage.blob.account-key  |
 | azure.storage.blob-endpoint | spring.cloud.azure.storage.blob.endpoint     |
 
-#### spring-cloud-azure-starter-storage-file-share
+#### From **azure-spring-boot-starter-storage** to **spring-cloud-azure-starter-storage-file-share**
  All configuration property names changed the prefix from `azure.storage` to `spring.cloud.azure.storage.fileshare`.
 
 | Legacy properties           | Morden properties                                 | 
