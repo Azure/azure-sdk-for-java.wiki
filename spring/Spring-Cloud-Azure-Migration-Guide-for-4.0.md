@@ -349,8 +349,6 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 | spring.cloud.azure.storage.access-key     | spring.cloud.azure.storage.queue.account-key             |
 | spring.cloud.azure.storage.resource-group | spring.cloud.azure.storage.queue.resource.resource-group |
 
-#### From **azure-spring-boot-starter-servicebus-jms** to **spring-cloud-azure-starter-servicebus-jms**
-Nothing changed, the prefix still is `spring.jms.servicebus`.
 
 #### Merge **azure-spring-cloud-stream-binder-servicebus-queue and azure-spring-cloud-stream-binder-servicebus-topic** to **spring-cloud-azure-stream-binder-servicebus**
 
