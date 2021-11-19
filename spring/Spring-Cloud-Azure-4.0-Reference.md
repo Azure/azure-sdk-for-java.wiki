@@ -419,6 +419,27 @@ public ResponseEntity<String> sendMessage(@RequestParam String message) {
 > the value of the session id will eventually be used to overwrite the value of the partition key.
 
 
+#### Spring Integration with Azure Event Hubs
+
+#### Dependency Setup
+
+```xml
+<dependency>
+  <groupId>com.azure.spring</groupId>
+  <artifactId>azure-spring-integration-storage-queue</artifactId>
+</dependency>
+```
+
+#### Configuration
+
+for full configurations, check appendix
+
+#### Basic Usage
+
+#### Samples
+
+Please refer to this [sample project](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/tag_azure-spring-boot_3.6.0/storage/azure-spring-integration-sample-storage-queue) illustrating how to use Storage Queue integration.
+
 ### Spring Cloud Stream Support (@gary)
 
 #### Spring Cloud Stream Binder for Azure Event Hubs
