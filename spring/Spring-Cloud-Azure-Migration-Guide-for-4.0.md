@@ -555,7 +555,8 @@ Modern code:
 | com.azure.spring.integration.servicebus.converter.ServiceBusMessageHeaders|com.azure.spring.servicebus.support.ServiceBusMessageHeaders|
 
 
-### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
+### spring-cloud-azure-starter-integration-servicebus
+> (legacy: azure-spring-cloud-starter-servicebus)
  - Combine the original `ServiceBusQueueTemplate#sendAsync` and `ServiceBusTopicTemplate#sendAsync` as `ServiceBusTemplate#sendAsync`
  and drop class of `ServiceBusQueueTemplate` and `ServiceBusTopicTemplate`.
  - Drop RxJava and CompletableFuture support of `ServiceBusTemplate` and support Reactor instead.
@@ -574,6 +575,80 @@ for the `ProducerProperties#entityType`.
 | com.azure.spring.integration.servicebus.ServiceBusTemplate                          | com.azure.spring.servicebus.core.ServiceBusTemplate|
 | com.azure.spring.integration.servicebus.inbound.ServiceBusQueueInboundChannelAdapter                          | com.azure.spring.integration.servicebus.inbound.ServiceBusInboundChannelAdapter|
 | com.azure.spring.integration.servicebus.inbound.ServiceBusTopicInboundChannelAdapter                          | com.azure.spring.integration.servicebus.inbound.ServiceBusInboundChannelAdapter|
+
+ Legacy code:
+
+```java
+    @Bean
+    public ServiceBusQueueInboundChannelAdapter queueMessageChannelAdapter(
+        @Qualifier("INPUT_CHANNEL_NAME") MessageChannel inputChannel, ServiceBusQueueOperation queueOperation) {
+        queueOperation.setCheckpointConfig(CheckpointConfig.builder().checkpointMode(CheckpointMode.MANUAL).build());
+        ServiceBusQueueInboundChannelAdapter adapter = new ServiceBusQueueInboundChannelAdapter("QUEUE_NAME",
+            queueOperation);
+        adapter.setOutputChannel(inputChannel);
+        return adapter;
+    }
+
+    @Bean
+    public ServiceBusTopicInboundChannelAdapter topicMessageChannelAdapter(
+        @Qualifier("INPUT_CHANNEL_NAME") MessageChannel inputChannel, ServiceBusTopicOperation topicOperation) {
+        topicOperation.setCheckpointConfig(CheckpointConfig.builder().checkpointMode(CheckpointMode.MANUAL).build());
+        ServiceBusTopicInboundChannelAdapter adapter = new ServiceBusTopicInboundChannelAdapter("TOPIC_NAME",
+            topicOperation, "SUBSCRIPTION_NAME");
+        adapter.setOutputChannel(inputChannel);
+        return adapter;
+    }
+
+    @Bean
+    @ServiceActivator(inputChannel = "OUTPUT_CHANNEL_NAME")
+    public MessageHandler queueMessageSender(ServiceBusQueueOperation queueOperation) {
+        DefaultMessageHandler handler = new DefaultMessageHandler(QUEUE_NAME, queueOperation);
+        handler.setSendCallback(new ListenableFutureCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                LOGGER.info("Message was sent successfully.");
+            }
+            @Override
+            public void onFailure(Throwable ex) {
+                LOGGER.info("There was an error sending the message.");
+            }
+        });
+        return handler;
+    }
+```
+
+Modern code:
+
+```java
+    public ServiceBusInboundChannelAdapter queueMessageChannelAdapter(
+        @Qualifier("INPUT_CHANNEL_NAME") MessageChannel inputChannel, ServiceBusProcessorContainer processorContainer) {
+        ServiceBusInboundChannelAdapter adapter = new ServiceBusInboundChannelAdapter(processorContainer, "QUEUE_NAME",
+            new CheckpointConfig(CheckpointMode.MANUAL));
+        adapter.setOutputChannel(inputChannel);
+        return adapter;
+    }
+
+    @Bean
+    @ServiceActivator(inputChannel = "OUTPUT_CHANNEL_NAME")
+    public MessageHandler queueMessageSender(ServiceBusTemplate serviceBusTemplate) {
+        serviceBusTemplate.setDefaultEntityType(ServiceBusEntityType.QUEUE);
+        DefaultMessageHandler handler = new DefaultMessageHandler("QUEUE_NAME", serviceBusTemplate);
+        handler.setSendCallback(new ListenableFutureCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                LOGGER.info("Message was sent successfully for {}.", "QUEUE_NAME);
+            }
+
+            @Override
+            public void onFailure(Throwable ex) {
+                LOGGER.info("There was an error sending the message.");
+            }
+        });
+
+        return handler;
+    }
+
+```
 
 ### spring-cloud-azure-starter-active-directory
 | Legacy class                                                                        | Modern class                                                                                                 |
