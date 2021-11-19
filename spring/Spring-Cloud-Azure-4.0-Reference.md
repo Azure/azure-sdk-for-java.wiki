@@ -191,7 +191,7 @@ The configuration properties' prefixes have been unified to `spring.cloud.azure`
 | Azure Storage File Share    | spring.cloud.azure.storage.fileshare    |
 | Azure Storage Queue         | spring.cloud.azure.storage.queue        |
 
-### Authentication
+### Authentication (xiaolu)
 
 #### Authenticate with Azure Active Directory
 
@@ -232,11 +232,11 @@ management.health.azure-cosmos.enabled: true
 
 #### Integrate with Azure Monitor
 
-### Auto-Configure Azure SDK Clients
+### Auto-Configure Azure SDK Clients (@xiaolu)
 
 
 
-### Resource Handling
+### Resource Handling （@zhihao)
 
 #### Dependency Setup
 
@@ -250,7 +250,7 @@ for full configurations, check appendix
 
 
 
-### Secret Management
+### Secret Management (kv secrets @rujun)
 
 brief introduction of the project
 
@@ -268,7 +268,7 @@ for full configurations, check appendix
 
 #### Samples
 
-### Spring Data Support
+### Spring Data Support (@zhihao)
 
 #### Cosmos DB
 
@@ -286,7 +286,7 @@ for full configurations, check appendix
 
 
 
-### Spring Security with Azure AD
+### Spring Security with Azure AD (@rujun)
 
 #### Dependency Setup
 
@@ -298,7 +298,7 @@ for full configurations, check appendix
 
 #### Samples
 
-### Spring Integration Support
+### Spring Integration Support (@yiliu)
 
 Provide Spring Integration support for these Azure serices: eh, sb, storage q
 
@@ -326,7 +326,7 @@ for full configurations, check appendix
 
 ##### Samples
 
-### Spring Cloud Stream Support
+### Spring Cloud Stream Support (@gary)
 
 Provide Spring Integration support for these Azure serices: eh, sb
 
@@ -354,13 +354,13 @@ for full configurations, check appendix
 
 ##### Samples
 
-### Kafka Support
+### Kafka Support (@moary)
 
 Connect to Azure Event Hubs using Kafka libraries
 
-### Redis Support
+### Redis Support (@moary)
 
-### Resource Manager
+### Resource Manager (@moary)
 
 
 
