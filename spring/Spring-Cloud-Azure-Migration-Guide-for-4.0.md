@@ -340,7 +340,7 @@ Nothing changed, the prefix still is `spring.jms.servicebus`.
 
 #### Merge **azure-spring-cloud-stream-binder-servicebus-queue and azure-spring-cloud-stream-binder-servicebus-topic** to **spring-cloud-azure-stream-binder-servicebus**
 
-For all configuration options supported in spring-cloud-azure-stream-binder-servicebus libraries, the prefix remains to be as spring.cloud.azure.servicebus..
+For all configuration options supported in spring-cloud-azure-stream-binder-servicebus libraries, the prefix remains to be as spring.cloud.azure.servicebus.
 
 - New configuration properties
 
