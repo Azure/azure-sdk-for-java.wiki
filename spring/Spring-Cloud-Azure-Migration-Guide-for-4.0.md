@@ -466,6 +466,8 @@ EventHubOperation is replaced by EventHubsProcessorContainer in the EventHubsInb
 Please see the 
 following for reference:
 
+> Notes: EventHubsInboundChannelAdapter has a `s` after `EventHub`.
+
 Legacy code:
 ```java
 @Bean
