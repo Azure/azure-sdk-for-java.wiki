@@ -294,7 +294,8 @@ spring:
                     interval: [checkpoint-interval]
 ```
  
-#### spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus
+#### spring-cloud-azure-starter-integration-servicebus
+> (legacy: azure-spring-cloud-starter-servicebus)
 For all configuration options supported in spring-cloud-azure-starter-integration-servicebus & spring-integration-azure-servicebus libraries,
 the prefix remains to be as `spring.cloud.azure.servicebus.`.
 
