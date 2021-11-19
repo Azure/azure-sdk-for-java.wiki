@@ -26,4 +26,4 @@
 
 ### Migration Guide for version 4.0
 
-- [[ Spring Cloud Migration Guide for 4.0 ]]
+- [[ Spring Cloud Azure Migration Guide for 4.0 ]]
