@@ -357,9 +357,9 @@ All configuration property names changed the prefix from `spring.cloud.azure.sto
 | spring.cloud.azure.storage.resource-group | spring.cloud.azure.storage.queue.resource.resource-group |
 
 
-#### Merge **azure-spring-cloud-stream-binder-servicebus-queue and azure-spring-cloud-stream-binder-servicebus-topic** to **spring-cloud-azure-stream-binder-servicebus**
-
-For all configuration options supported in spring-cloud-azure-stream-binder-servicebus libraries, the prefix remains to be as spring.cloud.azure.servicebus.
+#### spring-cloud-azure-stream-binder-servicebus
+> (legacy: azure-spring-cloud-stream-binder-servicebus-queue,azure-spring-cloud-stream-binder-servicebus-topic)
+- As per prefix of `spring.cloud.azure.servicebus`
 
 - New configuration properties
 
