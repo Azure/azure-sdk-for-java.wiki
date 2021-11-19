@@ -333,27 +333,27 @@ for full configurations, check appendix
 The project provides **Spring Cloud Stream Binder for Azure Event Hubs** which allows you to build message-driven
 microservice using **Spring Cloud Stream** based on [Azure Event Hubs][azure_event_hub] service.
 
-## Key concepts
+##### Key concepts
 
-### EventHub Binder Overview
+###### EventHub Binder Overview
 
 The Spring Cloud Stream Binder for Azure Event Hubs provides the binding implementation for the Spring Cloud Stream.
 This implementation uses Spring Integration Event Hub Channel Adapters at its foundation. From design's perspective,
 Event Hub is similar as Kafka. Also, Event Hub could be accessed via Kafka API. If your project has tight dependency
 on Kafka API, you can try [Event Hub with Kafka API Sample][kafka_sample]
-#### Consumer Group
+####### Consumer Group
 
 Event Hub provides similar support of consumer group as Apache Kafka, but with slight different logic. While Kafka
 stores all committed offsets in the broker, you have to store offsets of event hub messages
 being processed manually. Event Hub SDK provide the function to store such offsets inside Azure Storage Account. So
 that's why you have to fill `spring.cloud.stream.eventhubs.checkpoint-storage-account`.
 
-#### Partitioning Support
+####### Partitioning Support
 
 Event Hub provides a similar concept of physical partition as Kafka. But unlike Kafka's auto rebalancing between consumers and partitions, Event Hub provides a kind of preemptive mode. The storage account acts as a lease to determine which partition is owned by which consumer. When a new consumer starts, it will try to steal some partitions
 from most heavy-loaded consumers to achieve the workload balancing.
 
-#### Batch Consumer Support
+####### Batch Consumer Support
 Azure Event Hubs Spring Cloud Stream Binder supports
 [Spring Cloud Stream Batch Consumer feature](https://docs.spring.io/spring-cloud-stream/docs/3.1.2/reference/html/spring-cloud-stream.html#_batch_consumers).
 
@@ -365,15 +365,15 @@ Checkpointing of batch consumer supports two modes: BATCH and MANUAL. BATCH mode
 The batch size can be specified by properties of `max-size` and `max-wait-time` with prefix as `spring.cloud.stream.
 eventhubs.bindings.<binding-name>.consumer.batch.`. See the below section for more information about the
 [configuration](#batch-consumer) and [examples](#batch-consumer-sample).
-## Examples
+##### Examples
 
 Please use this [sample][sample] as a reference for how to use this binder.
 
-### Configuration Options
+###### Configuration Options
 
 The binder provides the following configuration options in `application.properties`.
 
-#### Spring Cloud Azure Properties ####
+####### Spring Cloud Azure Properties ####
 
 |Name | Description | Required | Default
 |:---|:---|:---|:---
@@ -392,12 +392,12 @@ spring.cloud.azure.eventhub.checkpoint-access-key | StorageAccount access key fo
 spring.cloud.azure.eventhub.checkpoint-container | StorageAccount container name for message checkpoint | Yes
 spring.cloud.azure.eventhub.namespace | Event Hub Namespace. Auto creating if missing | Yes if service principal or MSI is used as credential configuration. |
 
-#### Common Producer Properties ####
+####### Common Producer Properties ####
 
 You can use the producer configurations of **Spring Cloud Stream**,
 it uses the configuration with the format of `spring.cloud.stream.bindings.<channelName>.producer`.
 
-##### Partition configuration
+######## Partition configuration
 
 The system will obtain the parameter `PartitionSupply` to send the message,
 the following is the process of obtaining the priority of the partition ID and key:
@@ -428,7 +428,7 @@ Default: null
 
 For more information about setting partition for the producer properties, please refer to the [Producer Properties of Spring Cloud Stream][spring_cloud_stream_current_producer_properties].
 
-#### Event Hub Producer Properties ####
+####### Event Hub Producer Properties #######
 
 It supports the following configurations with the format of `spring.cloud.stream.eventhubs.bindings.<channelName>.producer`.
 
@@ -445,12 +445,12 @@ Effective only if `sync` is set to true. The amount of time to wait for a respon
 
 Default: `10000`
 
-#### Common Consumer Properties ####
+####### Common Consumer Properties #######
 
 You can use the below consumer configurations of **Spring Cloud Stream**,
 it uses the configuration with the format of `spring.cloud.stream.bindings.<channelName>.consumer`.
 
-##### Batch Consumer
+######## Batch Consumer
 
 When `spring.cloud.stream.bindings.<binding-name>.consumer.batch-mode` is set to `true`, all of the received events
 will be presented as a `List<?>` to the consumer function. Otherwise, the function will be called with one event at a time.
@@ -463,7 +463,7 @@ Whether to enable the entire batch of messages to be passed to the consumer func
 
 Default: `False`
 
-#### Event Hub Consumer Properties ####
+####### Event Hub Consumer Properties #######
 
 It supports the following configurations with the format of `spring.cloud.stream.eventhubs.bindings.<channelName>.consumer`.
 
@@ -520,7 +520,7 @@ The max time `Duration` to wait to receive a batch of events upto the max batch 
 
 Default: `null`
 
-### Error Channels
+###### Error Channels
 **_consumer error channel_**
 
 this channel is open by default, you can handle the error message in this way:
@@ -549,9 +549,9 @@ you can handle the error message in this way:
     }
 ```
 
-### Batch Consumer Sample
+###### Batch Consumer Sample
 
-#### Configuration Options
+####### Configuration Options
 To enable the batch consumer mode, you should add below configuration
 ```yaml
 spring:
@@ -574,7 +574,7 @@ spring:
                 max-wait-time: 1m # Optional, the default value is null
 ```
 
-#### Consume messages in batches
+####### Consume messages in batches
 For checkpointing mode as BATCH, you can use below code to send messages and consume in batches.
 ```java
     @Bean
@@ -619,29 +619,7 @@ public Supplier<Message<String>> supply() {
     };
     }
 ```
-## Troubleshooting
-### Logging setting
-Please refer to [spring logging document] to get more information about logging.
 
-#### Logging setting examples
-- Example: Setting logging level of hibernate
-```properties
-logging.level.root=WARN
-logging.level.org.springframework.web=DEBUG
-logging.level.org.hibernate=ERROR
-```
-
-## Next steps
-
-The following section provide a sample project illustrating how to use the starter.
-### More sample code
-- [Eventhubs Binder Sample][sample]
-- [Eventhubs Multibinders Sample][eventhubs_multibinders_sample]
-
-## Contributing
-This project welcomes contributions and suggestions.  Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.microsoft.com.
-
-Please follow [instructions here][contributing_md] to build from source or contribute.
 
 <!-- Link -->
 [src]: https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring/spring-cloud-azure-stream-binder-eventhubs/src
