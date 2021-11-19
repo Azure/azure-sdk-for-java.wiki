@@ -134,6 +134,8 @@ new artifacts to better serve some scenarios.
 | N/A                                               | spring-cloud-azure-starter-storage-queue                     | Starter for using Azure Storage Queue Client library for Java.                       |
 | N/A                                               | spring-cloud-azure-starter-stream-eventhubs                  | Starter for using Azure Event Hubs Spring Cloud Stream Binder                                                             |
 | N/A                                               | spring-cloud-azure-starter-stream-servicebus                 | Starter for using Azure Service Bus Spring Cloud Stream Binder                                                             |
+| N/A                                               | spring-cloud-azure-starter-cosmos                | Starter for using Azure Cosmos Client library for Java                                                           |
+
 
 ## Dependencies changes
 
