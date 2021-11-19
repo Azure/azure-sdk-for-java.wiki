@@ -95,7 +95,7 @@ new artifacts to better serve some scenarios.
 | azure-spring-boot-starter                         | spring-cloud-azure-starter                                   | This artifact has been deleted with all functionality be merged into the new `spring-cloud-azure-starter` artifact. |
 | azure-spring-boot-starter-active-directory        | spring-cloud-azure-starter-active-directory                  |                                                              |
 | azure-spring-boot-starter-active-directory-b2c    | spring-cloud-azure-starter-active-directory-b2c              |                                                              |
-| azure-spring-boot-starter-cosmos                  | spring-cloud-azure-starter-cosmos                            |                                                              |
+| azure-spring-boot-starter-cosmos                  | spring-cloud-azure-starter-data-cosmos                           |                                                              |
 | azure-spring-boot-starter-keyvault-certificates   | // TODO                                                      |                                                              |
 | azure-spring-boot-starter-keyvault-secrets        | spring-cloud-azure-starter-keyvault-secrets                  |                                                              |
 | azure-spring-boot-starter-servicebus-jms          | spring-cloud-azure-starter-servicebus-jms                    |                                                              |
@@ -280,7 +280,7 @@ spring:
 1. All configuration property names changed the prefix from `azure.activedirectory.b2c.` to `spring.cloud.azure.active-directory.b2c.`.
 2. New property `spring.cloud.azure.active-directory.b2c.enabled=true` is necessary to enable related features.
 
-### spring-cloud-azure-starter-data-cosmos
+#### From `azure-spring-boot-starter-cosmos` to `spring-cloud-azure-starter-data-cosmos`
 1. All configuration property names changed the prefix from `azure.cosmos` to `spring.cloud.azure.cosmos`.
 
 | Legacy properties                 | Morden properties                              | 
@@ -291,7 +291,7 @@ spring:
 | azure.cosmos.populateQueryMetrics | spring.cloud.azure.cosmos.populateQueryMetrics |
 
 
-### spring-cloud-azure-starter-storage-blob
+#### spring-cloud-azure-starter-storage-blob
 1. All configuration property names changed the prefix from `azure.storage` to `spring.cloud.azure.storage.blob`.
 
 | Legacy properties           | Morden properties                            | 
@@ -300,7 +300,7 @@ spring:
 | azure.storage.account-key   | spring.cloud.azure.storage.blob.account-key  |
 | azure.storage.blob-endpoint | spring.cloud.azure.storage.blob.endpoint     |
 
-### spring-cloud-azure-starter-storage-file-share
+#### spring-cloud-azure-starter-storage-file-share
  All configuration property names changed the prefix from `azure.storage` to `spring.cloud.azure.storage.fileshare`.
 
 | Legacy properties           | Morden properties                                 | 
@@ -310,7 +310,7 @@ spring:
 | azure.storage.file-endpoint | spring.cloud.azure.storage.fileshare.endpoint     |
    
 
-### spring-cloud-azure-starter-integration-storage-queue
+#### spring-cloud-azure-starter-integration-storage-queue
 All configuration property names changed the prefix from `spring.cloud.azure.storage` to `spring.cloud.azure.storage.queue`.
 
 | Legacy properties                         | Morden properties                                        |
