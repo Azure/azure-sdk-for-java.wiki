@@ -46,15 +46,6 @@ This migration guide will be consisted of following sections:
 - Artifact changes: renamed / added / deleted
 
 - Configuration properties
-- Authentication
-Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows configuring a
-global token credential as well as providing the token credential at each service level. But credential is not required
-to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in a local developing environment, or
-managed identity in Azure Services, just make sure the principal has been granted sufficient permission to access the
-target Azure resources.
-
-A chained credential, the [DefaultAzureCredential](https://docs.microsoft.com/en-us/java/api/overview/azure/identity-readme?view=azure-java-stable#defaultazurecredential) bean is auto-configured by default and will be used by all components if no more authentication information is specified.
-> Warning: There could be some `ERROR` logs be printed out while the `DefaultAzureCredential` running the chain and trying to find the first available credential. It doesn't mean the `DefaultAzureCredential` is broken or unavailable. Meanwhile, we'll keep improving this logging experience.
 
 ## Naming changes
 
@@ -169,11 +160,14 @@ crash.
 
 ## Authentication
 
-Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows to configure a
+Spring Cloud Azure 4.0 supports all the authentication methods each Azure Service SDK supports. It allows configuring a
 global token credential as well as providing the token credential at each service level. But credential is not required
-to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in local developing environment, or
+to configure in Spring Cloud Azure 4.0, it can leverage the credential stored in a local developing environment, or
 managed identity in Azure Services, just make sure the principal has been granted sufficient permission to access the
 target Azure resources.
+
+A chained credential, the [DefaultAzureCredential](https://docs.microsoft.com/en-us/java/api/overview/azure/identity-readme?view=azure-java-stable#defaultazurecredential) bean is auto-configured by default and will be used by all components if no more authentication information is specified.
+> Warning: There could be some `ERROR` logs be printed out while the `DefaultAzureCredential` running the chain and trying to find the first available credential. It doesn't mean the `DefaultAzureCredential` is broken or unavailable. Meanwhile, we'll keep improving this logging experience.
 
 
 ## Configuration properties
