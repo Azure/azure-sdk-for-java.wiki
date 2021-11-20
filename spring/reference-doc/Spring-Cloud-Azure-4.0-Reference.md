@@ -43,9 +43,7 @@ This project consists of:
 
 ### [[ Spring Cloud Stream Support ]] (@gary)
 
-### Kafka Support (@moary)
-
-Connect to Azure Event Hubs using Kafka libraries
+### [[ Kafka Support ]] (@moary)
 
 ### Redis Support (@moary)
 
