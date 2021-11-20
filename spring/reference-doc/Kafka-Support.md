@@ -1,4 +1,4 @@
-# Kafka Support (@moary)
+# Kafka Support
 
 ## Key concepts
 
