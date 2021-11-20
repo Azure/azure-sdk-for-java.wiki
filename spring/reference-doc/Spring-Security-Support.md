@@ -21,7 +21,7 @@ This starter provides the following properties:
 | **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.scopes                   | API permissions of a resource server that the application is going to acquire.                 |
 | **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.on-demand                | This is used for incremental consent. The default value is false. If it's true, it's not consent when user login, when application needs the additional permission, incremental consent is performed with one OAuth2 authorization code flow.|
 | **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.authorization-grant-type | Type of authorization client. Supported types are [authorization_code] (default type for webapp), [on_behalf_of] (default type for resource-server), [client_credentials]. |
-| **spring.cloud.azure.active-directory**.application-type                                             | Refer to [Application type](#application-type).|
+| **spring.cloud.azure.active-directory**.application-type                                             | Refer to [Application type](#property-example-1--application-type).|
 | **spring.cloud.azure.active-directory**.base-uri                                                     | Base uri for authorization server, the default value is `https://login.microsoftonline.com/`.  |
 | **spring.cloud.azure.active-directory**.client-id                                                    | Registered application ID in Azure AD.                                                         |
 | **spring.cloud.azure.active-directory**.client-secret                                                | client secret of the registered application.                                                   |
@@ -36,7 +36,18 @@ This starter provides the following properties:
 
 Here are some examples about how to use these properties:
 
-### Property example 1: Use [Azure China] instead of Azure Global.
+#### Property example 1: Application type
+
+This property(`spring.cloud.azure.active-directory.application-type`) is optional, its value can be inferred by dependencies, only `web_application_and_resource_server` must be configured manually: `spring.cloud.azure.active-directory.application-type=web_application_and_resource_server`.
+
+| Has dependency: spring-security-oauth2-client | Has dependency: spring-security-oauth2-resource-server |                  Valid values of application type                                                     | Default value               |
+|-----------------------------------------------|--------------------------------------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------|
+|                      Yes                      |                          No                            |                       `web_application`                                                               |       `web_application`     |
+|                      No                       |                          Yes                           |                       `resource_server`                                                               |       `resource_server`     |
+|                      Yes                      |                          Yes                           | `web_application`,`resource_server`,`resource_server_with_obo`, `web_application_and_resource_server` | `resource_server_with_obo`  |
+
+
+#### Property example 2: Use [Azure China] instead of Azure Global.
 
 * Step 1: Add property in application.yml
 ```yaml
@@ -48,7 +59,7 @@ spring:
         graph-base-uri: https://microsoftgraph.chinacloudapi.cn
 ```
 
-### Property example 2: Use `group name` or `group id` to protect some method in web application.
+#### Property example 3: Use `group name` or `group id` to protect some method in web application.
 
 * Step 1: Add property in application.yml
 ```yaml
@@ -118,7 +129,7 @@ public class RoleController {
 }
 ```
 
-### Property example 3: [Incremental consent] in Web application visiting resource servers.
+#### Property example 4: [Incremental consent] in Web application visiting resource servers.
 
 * Step 1: Add property in application.yml
 ```yaml
@@ -157,7 +168,7 @@ After the scopes have been consented, AAD server will remember that this user ha
 the permission to the web application. So incremental consent will not happen anymore after user
 consented.
 
-### Property example 4: [Client credential flow] in resource server visiting resource servers.
+#### Property example 5: [Client credential flow] in resource server visiting resource servers.
 
 * Step 1: Add property in application.yml
 ```yaml
@@ -192,8 +203,6 @@ public class SampleController {
 ```
 
 ### Basic Usage
-
-### Samples
 
 #### Accessing a web application
 
@@ -526,16 +535,8 @@ public class AADWebApplicationAndResourceServerConfig {
 }
 ```
 
-## Application type
-
-This property(`spring.cloud.azure.active-directory.application-type`) is optional, its value can be inferred by dependencies, only `web_application_and_resource_server` must be configured manually: `spring.cloud.azure.active-directory.application-type=web_application_and_resource_server`.
-
-| Has dependency: spring-security-oauth2-client | Has dependency: spring-security-oauth2-resource-server |                  Valid values of application type                                                     | Default value               |
-|-----------------------------------------------|--------------------------------------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------|
-|                      Yes                      |                          No                            |                       `web_application`                                                               |       `web_application`     |
-|                      No                       |                          Yes                           |                       `resource_server`                                                               |       `resource_server`     |
-|                      Yes                      |                          Yes                           | `web_application`,`resource_server`,`resource_server_with_obo`, `web_application_and_resource_server` | `resource_server_with_obo`  |
-
+### Samples
+(todo: @chenrujun Add link here.)
 
 
 
@@ -569,8 +570,6 @@ This property(`spring.cloud.azure.active-directory.application-type`) is optiona
 For full configurations, check appendix.
 
 ### Basic Usage
-
-### Key concepts
 
 A `web application` is any web based application that allows user to login Azure AD, whereas a `resource server` will either
 accept or deny access after validating access_token obtained from Azure AD. We will cover 4 scenarios in this guide:
@@ -900,7 +899,7 @@ public class ResourceServerConfiguration extends WebSecurityConfigurerAdapter {
 	 Get the access token for `webApiA` resource and access `http://localhost:8081/webApiA/sample`
 	 as the Bearer authorization header.
 
-## Resource server accessing other resource servers
+#### Resource server accessing other resource servers
 
 This scenario is an upgrade of **Accessing a resource server**, supports access to other application resources, based on OAuth2 client credentials flow.
 
@@ -1006,7 +1005,7 @@ Security configuration code is the same with **Accessing a resource server** sce
 ### Samples
 
 #### Accessing a web application
-Please refer to [azure-spring-boot-sample-active-directory-b2c-oidc]. (todo: @rujun. update this link)
+Please refer to [azure-spring-boot-sample-active-directory-b2c-oidc]. (todo: @chenrujun. update this link)
 
 #### Accessing a resource server
 Please refer to [azure-spring-boot-sample-active-directory-b2c-resource-server].
