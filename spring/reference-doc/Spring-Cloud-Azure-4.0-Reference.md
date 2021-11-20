@@ -33,25 +33,9 @@ This project consists of:
 
 ### [[ Resource Handling ]]（@zhihao)
 
-### [[ Secret-Management.md ]] (@rujun)
+### [[ Secret Management ]] (@rujun)
 
-### Spring Data Support (@zhihao)
-
-#### Cosmos DB
-
-brief introduction of the project
-
-#### Dependency Setup
-
-#### Configuration
-
-for full configurations, check appendix
-
-#### Basic Usage
-
-#### Samples
-
-
+### [[ Spring Data Support ]] (@zhihao)
 
 ### Spring Security with Azure AD (@rujun)
 
