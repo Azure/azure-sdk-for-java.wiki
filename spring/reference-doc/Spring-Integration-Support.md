@@ -1,6 +1,5 @@
 # Spring Integration Support
 
-
 Spring Integration Extension for Azure provides Spring Integration adapters for the various services provided by the [Azure SDK for Java](https://github.com/Azure/azure-sdk-for-java/). Below is a list of supported adapters:
 
 - spring-integration-azure-eventhbus
@@ -9,9 +8,9 @@ Spring Integration Extension for Azure provides Spring Integration adapters for 
 
 Provide Spring Integration support for these Azure serices: eh, sb, storage q
 
-#### Spring Integration with Azure Event Hubs
+## Spring Integration with Azure Event Hubs
 
-##### Dependency Setup
+### Dependency Setup
 
 ```xml
 <dependency>
@@ -20,19 +19,19 @@ Provide Spring Integration support for these Azure serices: eh, sb, storage q
 </dependency>
 ```
 
-##### Configuration
+### Configuration
 
 
 for full configurations, check appendix
 
-##### Basic Usage
+### Basic Usage
 
-##### Samples
+### Samples
 Please refer to this [sample project](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/tag_azure-spring-boot_3.6.0/eventhubs/azure-spring-integration-sample-eventhubs) to learn how to use Event Hubs integration. (todo: @chenrujun, update this link)
 
-#### Spring Integration with Azure Service Bus
+## Spring Integration with Azure Service Bus
 
-##### Dependency Setup
+### Dependency Setup
 
 ```xml
 <dependency>
@@ -41,13 +40,13 @@ Please refer to this [sample project](https://github.com/Azure-Samples/azure-spr
 </dependency>
 ```
 
-##### Configuration
+### Configuration
 
 for full configurations, check appendix
 
-##### Basic Usage
+### Basic Usage
 
-##### Samples
+### Samples
 
 **Example: Manually set the partition key for the message**
 
@@ -134,9 +133,9 @@ public class SampleController {
 > the value of the session id will eventually be used to overwrite the value of the partition key.
 
 
-#### Spring Integration with Azure Event Hubs
+## Spring Integration with Azure Storage Queue
 
-#### Dependency Setup
+### Dependency Setup
 
 ```xml
 <dependency>
@@ -145,12 +144,12 @@ public class SampleController {
 </dependency>
 ```
 
-#### Configuration
+### Configuration
 
 for full configurations, check appendix
 
-#### Basic Usage
+### Basic Usage
 
-#### Samples
+### Samples
 
 Please refer to this [sample project](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/tag_azure-spring-boot_3.6.0/storage/azure-spring-integration-sample-storage-queue) illustrating how to use Storage Queue integration.
