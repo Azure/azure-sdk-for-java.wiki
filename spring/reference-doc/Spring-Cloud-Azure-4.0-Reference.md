@@ -45,9 +45,9 @@ This project consists of:
 
 ### [[ Kafka Support ]] (@moary)
 
-### Redis Support (@moary)
+### [[ Redis Support ]] (@moary)
 
-### Resource Manager (@moary)
+### [[ Resource Manager ]] (@moary)
 
 ## Known Issues
 
