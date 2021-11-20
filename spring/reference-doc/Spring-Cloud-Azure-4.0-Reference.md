@@ -49,9 +49,7 @@ This project consists of:
 
 ### [[ Resource Manager ]] (@moary)
 
-## Known Issues
-
-1. scary Identity error log 
+## [[ Known Issues ]]
 
 ## Appendix 
 
