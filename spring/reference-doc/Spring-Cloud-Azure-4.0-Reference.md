@@ -33,11 +33,11 @@ This project consists of:
 
 ### [[ Resource Handling ]]（@zhihao)
 
-### [[ Secret Management ]] (@rujun)
+### [[ Secret Management ]] (@chenrujun)
 
 ### [[ Spring Data Support ]] (@zhihao)
 
-### [[ Spring Security Support ]] (@rujun)
+### [[ Spring Security Support ]] (@chenrujun)
 
 ### [[ Spring Integration Support ]] (@yiliu)
 
