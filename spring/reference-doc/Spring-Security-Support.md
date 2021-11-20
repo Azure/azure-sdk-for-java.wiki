@@ -20,7 +20,7 @@ This starter provides the following properties:
 | **spring.cloud.azure.active-directory**.authorization-clients                                        | A map configure the resource APIs the application is going to visit. Each item corresponding to one resource API the application is going to visit. In Spring code, each item corresponding to one OAuth2AuthorizedClient object|
 | **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.scopes                   | API permissions of a resource server that the application is going to acquire.                 |
 | **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.on-demand                | This is used for incremental consent. The default value is false. If it's true, it's not consent when user login, when application needs the additional permission, incremental consent is performed with one OAuth2 authorization code flow.|
-| **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.authorization-grant-type | Type of authorization client. Supported types are [authorization_code] (default type for webapp), [on_behalf_of] (default type for resource-server), [client_credentials]. |
+| **spring.cloud.azure.active-directory**.authorization-clients.{client-name}.authorization-grant-type | Type of authorization client. Supported types are [authorization_code](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow) (default type for webapp), [on_behalf_of](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-on-behalf-of-flow) (default type for resource-server), [client_credentials](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow). |
 | **spring.cloud.azure.active-directory**.application-type                                             | Refer to [Application type](#property-example-1--application-type).|
 | **spring.cloud.azure.active-directory**.base-uri                                                     | Base uri for authorization server, the default value is `https://login.microsoftonline.com/`.  |
 | **spring.cloud.azure.active-directory**.client-id                                                    | Registered application ID in Azure AD.                                                         |
@@ -47,7 +47,7 @@ This property(`spring.cloud.azure.active-directory.application-type`) is optiona
 |                      Yes                      |                          Yes                           | `web_application`,`resource_server`,`resource_server_with_obo`, `web_application_and_resource_server` | `resource_server_with_obo`  |
 
 
-#### Property example 2: Use [Azure China] instead of Azure Global.
+#### Property example 2: Use [Azure China](https://docs.microsoft.com/azure/china/resources-developer-guide#check-endpoints-in-azure) instead of Azure Global.
 
 * Step 1: Add property in application.yml
 ```yaml
@@ -129,7 +129,7 @@ public class RoleController {
 }
 ```
 
-#### Property example 4: [Incremental consent] in Web application visiting resource servers.
+#### Property example 4: [Incremental consent](https://docs.microsoft.com/azure/active-directory/azuread-dev/azure-ad-endpoint-comparison#incremental-and-dynamic-consent) in Web application visiting resource servers.
 
 * Step 1: Add property in application.yml
 ```yaml
@@ -206,7 +206,7 @@ public class SampleController {
 
 #### Accessing a web application
 
-This scenario uses the [The OAuth 2.0 authorization code grant] flow to login in a user with a Microsoft account.
+This scenario uses the [The OAuth 2.0 authorization code grant](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow) flow to login in a user with a Microsoft account.
 
 **System diagram**:
 
@@ -234,7 +234,7 @@ This scenario uses the [The OAuth 2.0 authorization code grant] flow to login in
 </dependencies>
 ```
 
-* Step 3: Add properties in application.yml. These values should be got in [prerequisite].
+* Step 3: Add properties in application.yml. These values should be got in [prerequisite](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring/azure-spring-boot-starter-active-directory#prerequisites).
 ```yaml
 spring:
   cloud:
@@ -277,7 +277,7 @@ public class AADOAuth2LoginSecurityConfig extends AADWebSecurityConfigurerAdapte
 
 ![web-application-visiting-resource-servers.png](https://user-images.githubusercontent.com/13167207/142617853-0526205f-fdef-47f9-ac01-77963f8c34be.png)
 
-* Step 1: Make sure `redirect URI` has been set, just like [Accessing a web application].
+* Step 1: Make sure `redirect URI` has been set, just like [Accessing a web application](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring/azure-spring-boot-starter-active-directory#accessing-a-web-application).
 
 * Step 2: Add the following dependencies in you pom.xml.
 
@@ -583,7 +583,7 @@ accept or deny access after validating access_token obtained from Azure AD. We w
 
 #### Accessing a web application
 
-This scenario uses the [The OAuth 2.0 authorization code grant] flow to login in a user with your Azure AD B2C user.
+This scenario uses the [The OAuth 2.0 authorization code grant](https://docs.microsoft.com/azure/active-directory/develop/v2-oauth2-auth-code-flow) flow to login in a user with your Azure AD B2C user.
 
 1. Select **Azure AD B2C** from the portal menu, click **Applications**, and then click **Add**.
 
@@ -826,7 +826,7 @@ public class SampleConfiguration {
 
 This scenario not support login. Just protect the server by validating the access token, and if valid, serves the request.
 
-1. Refer to [Web application accessing resource servers][web_application_accessing_resource_servers] to build your `WebApiA` permission.
+1. Refer to [Web application accessing resource servers](#web-application-accessing-resource-servers) to build your `WebApiA` permission.
 
 1. Add `WebApiA` permission and grant admin consent for your web application.
 
@@ -1005,7 +1005,7 @@ Security configuration code is the same with **Accessing a resource server** sce
 ### Samples
 
 #### Accessing a web application
-Please refer to [azure-spring-boot-sample-active-directory-b2c-oidc]. (todo: @chenrujun. update this link)
+Please refer to [azure-spring-boot-sample-active-directory-b2c-oidc](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/tag_azure-spring-boot_3.6.0/aad/azure-spring-boot-sample-active-directory-b2c-oidc). (todo: @chenrujun. update this link)
 
 #### Accessing a resource server
-Please refer to [azure-spring-boot-sample-active-directory-b2c-resource-server].
+Please refer to [azure-spring-boot-sample-active-directory-b2c-resource-server](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/tag_azure-spring-boot_3.6.0/aad/azure-spring-boot-sample-active-directory-b2c-resource-server).

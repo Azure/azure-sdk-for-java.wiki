@@ -76,7 +76,7 @@ When interface `PartitionKeyExtractorStrategy` is not implemented, it will be ca
 
 Default: null
 
-For more information about setting partition for the producer properties, please refer to the [Producer Properties of Spring Cloud Stream][spring_cloud_stream_current_producer_properties].
+For more information about setting partition for the producer properties, please refer to the [Producer Properties of Spring Cloud Stream](https://docs.spring.io/spring-cloud-stream/docs/current/reference/html/spring-cloud-stream.html#_producer_properties).
 
 #### Event Hub Producer Properties ######
 
@@ -334,7 +334,7 @@ When interface `PartitionKeyExtractorStrategy` is not implemented, it will be ca
 
 Default: null
 
-For more information about setting partition for the producer properties, please refer to the [Producer Properties of Spring Cloud Stream][spring_cloud_stream_current_producer_properties].
+For more information about setting partition for the producer properties, please refer to the [Producer Properties of Spring Cloud Stream](https://docs.spring.io/spring-cloud-stream/docs/current/reference/html/spring-cloud-stream.html#_producer_properties).
 
 #### Serivce Bus Queue Producer Properties
 
@@ -528,4 +528,4 @@ public ResponseEntity<String> sendMessage(@RequestParam String message) {
 > **NOTE:** When the `ServiceBusMessageHeaders.SESSION_ID` is set in the message headers, and a different `ServiceBusMessageHeaders.PARTITION_KEY` (or `AzureHeaders.PARTITION_KEY`) header is also set,
 > the value of the session id will eventually be used to overwrite the value of the partition key.
 Please use this `sample` as a reference to learn more about how to use this binder in your project.
-- [Service Bus Queue][spring_cloud_stream_binder_service_bus_queue]
+- [Service Bus Queue](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/servicebus/azure-spring-cloud-stream-binder-servicebus-queue)
