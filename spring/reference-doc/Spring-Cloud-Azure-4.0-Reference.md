@@ -1,7 +1,5 @@
 # Spring Cloud Azure 4.0 Reference
 
-
-
 [TOC]
 
 ## Preface
@@ -16,7 +14,7 @@ This first part of the reference documentation is a high-level overview of Sprin
 
 This project consists of:
 
- - [[ Spring Boot Support ]]
+- [[ Spring Boot Support ]]
 
 - [[ Spring Data Support ]]
 
