@@ -11,7 +11,7 @@ Spring Cloud Azure offers a convenient way to interact with **Azure** provided s
 ## [[ Getting Started ]]
 
 ## Features
-- [[ Configuration ]]
+- [[  Spring Cloud Azure Configuration ]]
 - [[ Authentication ]] (xiaolu)
 - [[ Production Ready ]]
 - [[ Auto Configure Azure SDK Clients ]] (@xiaolu)

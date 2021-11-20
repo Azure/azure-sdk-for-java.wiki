@@ -5,7 +5,7 @@
 ## [[ Getting Started ]]
 
 ## Features
-- [[ Configuration ]]
+- [[ Spring Cloud Azure Configuration ]]
 - [[ Authentication ]]
 - [[ Production Ready ]]
 - [[ Auto Configure Azure SDK Clients ]]
