@@ -25,7 +25,7 @@ inconsistency of project naming, artifact ids, versions, configurations made the
 
 To improve the development experience across Spring Cloud Azure libraries, a set of design guidelines was introduced to
 ensure that Spring Cloud Azure libraries have a natural and idiomatic feel with respect to the Spring ecosystem. Further
-details are available in the guidelines**[placeholder]** for those interested.
+details are available in the [design doc](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-4.0-design) for those interested.
 
 The **Spring Cloud Azure 4.0** provides the shared experience across libraries integrating with different Spring
 projects, for example Spring Boot, Spring Integration, Spring Cloud Stream, etc. The shared experience includes:
