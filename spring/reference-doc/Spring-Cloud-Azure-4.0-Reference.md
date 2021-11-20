@@ -25,11 +25,11 @@ Spring Cloud Azure offers a convenient way to interact with **Azure** provided s
 - [[ Redis Support ]] (@moary)
 - [[ Resource Manager ]] (@moary)
 
-## [[ Known Issues ]]
 
 ## Appendix 
 - [[ Configuration-Properties ]]
 - [[ Spring Cloud Azure Migration Guide for 4.0 ]]
+- [[ Known Issues ]]
 
 
 
