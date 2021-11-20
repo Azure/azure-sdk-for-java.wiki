@@ -10,11 +10,9 @@ Example or screenshot
 
 Dependency management is one of the core value pillars that has helped Spring establish preeminence over to other Java frameworks. In that spirit, we have also been exploring ways to make dependency management easier for Spring developers on Azure. In this release, we have codified best practices and expertise from Spring experts and condensed all of our dependency BOMs into one, `spring-cloud-azure-dependencies`, which we believe will further bring down the learning curve and avoid ill-handling of dependencies. 
 
-## Expanded support scope of Azure Support 
+## Expanded support scope of Azure Support on https://start.spring.io
 
-The Azure Support module in Spring Initializr provides auto-configuration of many Azure services.  
-
-
+The Azure Support module in [Spring Initializr](https://start.spring.io) provides auto-configuration of many Azure services.  
 
 In this release we have expanded the scope of Azure Support to cover the additional 4 more services: 
 
