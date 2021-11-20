@@ -25,7 +25,7 @@ This project consists of:
 
 ### [[ Configuration ]]
 
-### Authentication (xiaolu)
+### [[ Authentication ]] (xiaolu)
 
 #### Authenticate with Azure Active Directory
 
