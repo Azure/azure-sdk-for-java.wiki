@@ -80,3 +80,10 @@ Running this sample will be charged by Azure. You can check the usage and bill a
   ```
 
   When this error is found, add this configuration item `spring.cloud.stream.kafka.binder.replicationFactor`, with the value set to at least 1. For more information, see [Spring Cloud Stream Kafka Binder Reference Guide](https://docs.spring.io/spring-cloud-stream-binder-kafka/docs/current/reference/html/spring-cloud-stream-binder-kafka.html).
+
+<!-- LINKS -->
+[azure-account]: https://azure.microsoft.com/account/
+[azure-portal]: https://ms.portal.azure.com/
+[create-event-hubs]: https://docs.microsoft.com/azure/event-hubs/
+[create-sp-using-azure-cli]: https://github.com/Azure-Samples/azure-spring-boot-samples/blob/main/create-sp-using-azure-cli.md
+[application.yaml]: https://github.com/Azure-Samples/azure-spring-boot-samples/blob/main/eventhubs/azure-spring-cloud-starter-eventhubs-kafka/eventhubs-kafka/src/main/resources/application.yaml
