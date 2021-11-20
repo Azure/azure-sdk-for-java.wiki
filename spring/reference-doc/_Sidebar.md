@@ -1,4 +1,4 @@
-# Spring Cloud Azure 4.0 Reference
+# Reference Doc
 
 ## [[ What is New in 4.0 since 3.10.x ]]
 
@@ -6,18 +6,18 @@
 
 ## Features
 - [[ Configuration ]]
-- [[ Authentication ]] (xiaolu)
+- [[ Authentication ]]
 - [[ Production Ready ]]
-- [[ Auto Configure Azure SDK Clients ]] (@xiaolu)
-- [[ Resource Handling ]]（@zhihao)
-- [[ Secret Management ]] (@chenrujun)
-- [[ Spring Data Support ]] (@zhihao)
-- [[ Spring Security Support ]] (@chenrujun)
-- [[ Spring Integration Support ]] (@yiliu)
-- [[ Spring Cloud Stream Support ]] (@gary)
-- [[ Kafka Support ]] (@moary)
-- [[ Redis Support ]] (@moary)
-- [[ Resource Manager ]] (@moary)
+- [[ Auto Configure Azure SDK Clients ]]
+- [[ Resource Handling ]]
+- [[ Secret Management ]]
+- [[ Spring Data Support ]]
+- [[ Spring Security Support ]]
+- [[ Spring Integration Support ]]
+- [[ Spring Cloud Stream Support ]]
+- [[ Kafka Support ]]
+- [[ Redis Support ]]
+- [[ Resource Manager ]]
 
 ## Appendix
 - [[ Configuration-Properties ]]
