@@ -20,7 +20,7 @@ This project consists of ...
 
 ### [[ Spring Data Support ]]
 
-### Spring Security Support
+### [[ Spring Security Support ]]
 
 ### Spring Integration Support
 
