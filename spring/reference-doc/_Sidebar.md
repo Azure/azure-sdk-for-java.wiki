@@ -2,7 +2,7 @@
 
 ## [[ What is New in 4.0 since 3.10.x ]]
 
-## [[ Getting Started ]]
+## [[ Spring Cloud Azure Getting Started ]]
 
 ## Features
 - [[ Spring Cloud Azure Configuration ]]
