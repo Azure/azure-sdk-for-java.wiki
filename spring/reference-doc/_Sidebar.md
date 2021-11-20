@@ -1,4 +1,4 @@
-# Spring Cloud Azure 4.0 Reference
+# [[ Spring Cloud Azure 4.0 Reference ]]
 
 ## [[ What is New in 4.0 since 3.10.x ]]
 
