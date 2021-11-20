@@ -31,17 +31,8 @@ This project consists of:
 
 ### Auto-Configure Azure SDK Clients (@xiaolu)
 
-### Resource Handling （@zhihao)
+### [[ Resource Handling ]]（@zhihao)
 
-#### Dependency Setup
-
-#### Configuration
-
-for full configurations, check appendix
-
-#### Basic Usage
-
-#### Samples
 
 
 
