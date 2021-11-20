@@ -32,25 +32,10 @@ This project consists of:
 If you choose to add Spring Cloud Azure Actuator, include actuator dependencies.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-actuator</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>spring-cloud-azure-starter-actuator</artifactId>
+</dependency>
 ```
 
 #### Enable Health Indicator
@@ -93,25 +78,10 @@ spring-cloud-azure-starter-keyvault-secrets adds Azure Key Vault as one of the S
 
 #### Dependency Setup
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-keyvault-secrets</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>spring-cloud-azure-starter-keyvault-secrets</artifactId>
+</dependency>
 ```
 
 #### Configuration
@@ -170,25 +140,10 @@ for full configurations, check appendix
 
 #### Dependency Setup
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>spring-cloud-azure-starter-active-directory</artifactId>
+</dependency>
 ```
 
 #### Configuration
@@ -390,29 +345,16 @@ This scenario uses the [The OAuth 2.0 authorization code grant] flow to login in
 * Step 2: Add the following dependencies in your pom.xml.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-client</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>spring-cloud-azure-starter-active-directory</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-client</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 * Step 3: Add properties in application.yml. These values should be got in [prerequisite].
@@ -463,29 +405,16 @@ public class AADOAuth2LoginSecurityConfig extends AADWebSecurityConfigurerAdapte
 * Step 2: Add the following dependencies in you pom.xml.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-client</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>spring-cloud-azure-starter-active-directory</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-client</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 * Step 3: Add properties in application.yml:
@@ -530,29 +459,16 @@ To use **aad-starter** in this scenario, we need these steps:
 * Step 1: Add the following dependencies in you pom.xml.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>spring-cloud-azure-starter-active-directory</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 * Step 2: Add properties in application.yml:
@@ -605,33 +521,20 @@ To use **aad-starter** in this scenario, we need these steps:
 * Step 1: Add the following dependencies in you pom.xml.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-client</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>spring-cloud-azure-starter-active-directory</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-client</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 * Step 2: Add properties in application.yml:
@@ -671,33 +574,20 @@ To use **aad-starter** in this scenario, we need these steps:
 * Step 1: Add the following dependencies in you pom.xml.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-client</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>spring-cloud-azure-starter-active-directory</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-oauth2-client</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 * Step 2: Add properties in application.yml:
@@ -781,25 +671,12 @@ This property(`spring.cloud.azure.active-directory.application-type`) is optiona
 
 #### Dependency Setup
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-starter-active-directory-b2c</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>spring-cloud-azure-starter-active-directory-b2c</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 #### Configuration
@@ -858,41 +735,28 @@ This scenario uses the [The OAuth 2.0 authorization code grant] flow to login in
 1. Add the following dependencies in your *pom.xml*.
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>azure-spring-boot-starter-active-directory-b2c</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-thymeleaf</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-security</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.thymeleaf.extras</groupId>
-      <artifactId>thymeleaf-extras-springsecurity5</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependencies>
+	<dependency>
+		<groupId>com.azure.spring</groupId>
+		<artifactId>azure-spring-boot-starter-active-directory-b2c</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-web</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-thymeleaf</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-security</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>org.thymeleaf.extras</groupId>
+		<artifactId>thymeleaf-extras-springsecurity5</artifactId>
+	</dependency>
+</dependencies>
 ```
 
 1. Add properties in *application.yml* using the values you created earlier, for example:
@@ -1273,25 +1137,10 @@ Provide Spring Integration support for these Azure serices: eh, sb, storage q
 ##### Dependency Setup
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>azure-spring-integration-eventhubs</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>azure-spring-integration-eventhubs</artifactId>
+</dependency>
 ```
 
 ##### Configuration
@@ -1309,25 +1158,10 @@ Please refer to this [sample project](https://github.com/Azure-Samples/azure-spr
 ##### Dependency Setup
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>azure-spring-integration-servicebus</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>azure-spring-integration-servicebus</artifactId>
+</dependency>
 ```
 
 ##### Configuration
@@ -1420,25 +1254,10 @@ public ResponseEntity<String> sendMessage(@RequestParam String message) {
 #### Dependency Setup
 
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>azure-spring-integration-storage-queue</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>azure-spring-integration-storage-queue</artifactId>
+</dependency>
 ```
 
 #### Configuration
@@ -1457,25 +1276,10 @@ Please refer to this [sample project](https://github.com/Azure-Samples/azure-spr
 
 ##### Dependency Setup
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-stream-binder-eventhubs</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>spring-cloud-azure-stream-binder-eventhubs</artifactId>
+</dependency>
 ```
 
 ##### Configuration
@@ -1739,25 +1543,10 @@ For checkpointing mode as MANUAL, you can use below code to send messages and co
 
 ##### Dependency Setup
 ```xml
-<project>
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.azure.spring</groupId>
-        <artifactId>spring-cloud-azure-dependencies</artifactId>
-        <version>4.0.0-beta.1</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>com.azure.spring</groupId>
-      <artifactId>spring-cloud-azure-stream-binder-servicebus</artifactId>
-    </dependency>
-  </dependencies>
-</project>
+<dependency>
+	<groupId>com.azure.spring</groupId>
+	<artifactId>spring-cloud-azure-stream-binder-servicebus</artifactId>
+</dependency>
 ```
 
 ##### Configuration
