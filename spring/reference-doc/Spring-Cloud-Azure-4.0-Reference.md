@@ -27,18 +27,6 @@ This project consists of:
 
 ### [[ Authentication ]] (xiaolu)
 
-#### Authenticate with Azure Active Directory
-
-#### Managed Identity
-
-We encourage using manged identity ...
-
-pattern
-
-#### default token credential chain
-
-> scary error logs
-
 ### Production Ready
 
 If you choose to add Spring Cloud Azure Actuator, include actuator dependencies.
