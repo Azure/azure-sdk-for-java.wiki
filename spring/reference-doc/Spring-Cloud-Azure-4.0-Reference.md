@@ -18,7 +18,7 @@ This project consists of ...
 
 ### [[ Spring Boot Support ]]
 
-### Spring Data Support
+### [[ Spring Data Support ]]
 
 ### Spring Security Support
 
