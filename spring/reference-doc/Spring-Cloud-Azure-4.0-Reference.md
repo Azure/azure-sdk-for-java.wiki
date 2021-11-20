@@ -14,11 +14,9 @@ Spring Cloud Azure offers a convenient way to interact with **Azure** provided s
 
 This first part of the reference documentation is a high-level overview of Spring Cloud Azure and the underlying concepts and some code snippets that can help you get up and running as quickly as possible.
 
-
-
 This project consists of ...
 
-
+### [[ Spring Boot Support ]]
 
 ### Spring Data Support
 
