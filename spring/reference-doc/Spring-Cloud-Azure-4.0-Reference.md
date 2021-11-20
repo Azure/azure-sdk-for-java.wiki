@@ -53,9 +53,9 @@ This project consists of:
 
 ## Appendix 
 
-### Appendix A. [[ Configuration-Properties ]]
+### [[ Configuration-Properties ]]
 
-### Appendix B. Migration Guide from Spring Cloud Azure 3.x to 4.x
+### [[ Spring Cloud Azure Migration Guide for 4.0 ]]
 
 
 
