@@ -11,8 +11,6 @@
 - [[ Spring Cloud Azure auto configure design ]]
 - [[ Spring Cloud Azure Core design]]
 - [[ Spring Cloud Azure Messaging design ]]
-- [[ Spring Cloud Azure 4.0 Reference ]]
-- [[ Spring Cloud Azure Migration Guide for 4.0 ]]
 
 ### Design Docs
 
