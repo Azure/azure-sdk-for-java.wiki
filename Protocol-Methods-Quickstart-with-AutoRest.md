@@ -6,6 +6,8 @@ A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt
 
 Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 8 or above, and Python 3.
 
+If you are new to Java development environment, see [Appendix](#appendix-java-development-environment-and-autorest) for details.
+
 Required options from user:
 - `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
 - `group`: Group name under `sdk/`, sample: `storage`.
@@ -79,3 +81,32 @@ A blank Java test file is generated as `ClientTests.java`, with set-up code that
 In `Client` and `AsyncClient`, generated methods are annotated with `@Generated`. If you want to modify these methods, do remove the annotation when doing so. You can add new methods.
 
 The feature of merging generated code and your hand-written code in `Client` and `AsyncClient` is still under development.
+
+# Appendix: Java Development Environment and AutoRest
+
+### Windows
+
+Download [Java](https://www.microsoft.com/openjdk), install.
+
+Download [Maven](https://maven.apache.org/), unpack, set to PATH.
+
+Download [Node.js](https://nodejs.org/en/), install.
+
+Install AutoRest with `npm install -g autorest` in command line.
+
+Optional for Git and Python:
+- Download [Git](https://gitforwindows.org/), install.
+- Download [Python](https://www.anaconda.com/products/individual), install.
+
+### Linux with APT
+
+```
+sudo apt -y install openjdk-17-jdk
+
+sudo apt -y install maven
+
+curl -sL https://deb.nodesource.com/setup_16.x | sudo bash -
+sudo apt -y install nodejs
+
+npm install -g autorest
+```
