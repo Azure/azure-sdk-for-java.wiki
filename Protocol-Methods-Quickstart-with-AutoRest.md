@@ -31,6 +31,12 @@ E.g. `autorest --use=@autorest/java@4.0.40 swagger/README_SPEC.md`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest Java Release](https://github.com/Azure/autorest.java/releases)).
 
+The possible settings can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
+
+A few commonly used settings:
+- `title` and `service-name` is used to specify the entry of your SDK. Usually it be as e.g. `title=PurviewAccountClient` and `service-name=PurviewAccount`.
+- `polling` if the polling strategy of your long-running operation does not fit to [pre-defined polling strategies](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/util/polling/DefaultPollingStrategy.java).
+
 # Build
 
 See [[Building]] and [[Adding a Module]].
