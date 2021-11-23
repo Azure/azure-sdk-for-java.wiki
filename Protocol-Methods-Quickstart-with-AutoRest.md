@@ -47,6 +47,11 @@ Further, it requires modifying `eng/versioning/version_client.txt` to add your n
 
 And configuration of the CI/release pipeline would likely require modifying `sdk/<group>/ci.yml` by adding your artifact to it.
 
+Here is the list of files that you need to modify/confirm for your new module.
+- `/eng/versioning/version_client.txt` for versioning
+- `/sdk/<group>/pom.xml` for project
+- `/sdk/<group>/ci.yml` for CI
+
 # Improve SDK documentation
 
 There is many information about the SDK that AutoRest will never know. These can only be provided by a contributor.
