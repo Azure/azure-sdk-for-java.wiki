@@ -21,6 +21,8 @@ python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azur
 
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
 
+The Python script also builds the generated project. It is possible that the verification fails due to Java code quality requirements. See [Build](#build) section on how to fix.
+
 ### Follow-up code generation
 
 An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
