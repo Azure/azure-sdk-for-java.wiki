@@ -9,15 +9,9 @@ pom.xml
 <dependency>
   <groupId>com.azure</groupId>
   <artifactId>azure-core</artifactId>
-  <version>1.16.0</version>
-</dependency>
-<dependency>
-  <groupId>com.azure</groupId>
-  <artifactId>azure-core-experimental</artifactId>
-  <version>1.0.0-beta.13</version>
+  <version>1.23.0</version>
 </dependency>
 ```
-
 
 Application.java
 ```java
@@ -26,12 +20,12 @@ ExampleClient client = new ExampleClientBuilder()
     .credential(new DefaultAzureCredentialBuilder().build())
     .buildClient();
 
-Response<ResponseContent> response = client.getHelloWithResponse(/*RequestOptions*/null, Context.NONE);
+Response<BinaryData> response = client.getHelloWithResponse(/*RequestOptions*/null);
 
 if (response.getStatusCode() != 200) {
-    System.out.println("Failed with message " + response.getBody().toString());
+    System.out.println("Failed with message " + response.getValue().toString());
 } else {
-    System.out.println("Succeeded with message " + response.getBody().toString());
+    System.out.println("Succeeded with message " + response.getValue().toString());
 }
 ```
 
@@ -44,7 +38,7 @@ if (response.getStatusCode() != 200) {
 
 ## What is a protocol method
 
-Our protocol methods provide simple, reliable connection to raw HTTP for previews and advanced usage. We provide caller `send_request` on the client to send requests to the service.
+Our protocol methods provide simple, reliable connection to raw HTTP for previews and advanced usage.
 Calls through this method fully harness the power of `azure-core` and [`azure-identity`][azure_identity_docs]. We provide both synchronous and asynchronous protocol methods.
 
 The basic structure of calls with protocol methods is:
@@ -74,7 +68,7 @@ As an installation note, the [`azure-identity`][azure_identity_docs] library is 
 <dependency>
   <groupId>com.azure</groupId>
   <artifactId>azure-identity</artifactId>
-  <version>1.2.5</version>
+  <version>1.4.1</version>
 </dependency>
 ```
 
@@ -93,8 +87,9 @@ Some libraries support authenticating with an [`AzureKeyCredential`][azure_key_c
 [`AzureKeyCredential`][azure_key_credential]
 
 ```java
-HttpPipelinePolicy authPolicy = new AzureKeyCredentialPolicy("key-name",
-            new AzureKeyCredential("key-value"));
+HttpPipelinePolicy authPolicy = new AzureKeyCredentialPolicy(
+    "key-name",
+    new AzureKeyCredential("key-value"));
 
 ExampleClient client = new ExampleClientBuilder()
     .endpoint("https://example.org/")
@@ -106,14 +101,14 @@ ExampleClient client = new ExampleClientBuilder()
 
 All client methods in the low level client will list all the required path, query, header, body parameters, and a `RequestOptions` parameter in the parameter list for the specific service method call. The `RequestOptions` parameter allows users to manipulate all aspects of the requests, before it is ultimately sent to the appropriate Azure endpoint.
 
-The return type will be of `Response<ResponseContent>` for sync APIs and `Mono<Response<ResponseContent>`> for async APIs.
+The return type will be of `Response<BinaryData>` for sync APIs and `Mono<Response<BinaryData>`> for async APIs.
 
 ```java
-Response<ResponseContent> methodCallWithResponse(String param1, String param2, RequestContent body, RequestOptions options, Context context);
+Response<BinaryData> methodCallWithResponse(String param1, String param2, BinaryData body, RequestOptions options);
 ```
 
 ```java
-Mono<Response<ResponseContent>> methodCallWithResponse(String param1, String param2, RequestContent body, RequestOptions options);
+Mono<Response<BinaryData>> methodCallWithResponse(String param1, String param2, BinaryData body, RequestOptions options);
 ```
 
 ### `RequestOptions`
@@ -123,22 +118,23 @@ The `RequestOptions` object allows customizing the HTTP request before the it's 
 When an API method from the Swagger spec is called, the URL, HTTP method, and the required parameters will be populated during the method call. Only the optional parameters should be specified as needed in `RequestOptions`, before the request is handed off to the `HttpPipeline` to be sent.
 
 ```java
-package com.azure.core.http;
+package com.azure.core.http.rest;
 
 public class RequestOptions {
     public RequestOptions() { }
 
     public RequestOptions addQueryParam(String parameterName, String value);
     public RequestOptions addHeader(String header, String value);
+    public RequestOptions setHeader(String header, String value);
     public RequestOptions addRequestCallback(Consumer<HttpRequest> requestCallback);
+    public RequestOptions setBody(BinaryData requestBody);
+    public RequestOptions setContext(Context context);
 }
 ```
 
 ### Request body
 
-The request body will be provided in type `RequestContent`. Users can choose the to use `byte[]`, `String` or `Flux<ByteBuffer>` to populate the request content. 
-
-(This is currently being developed at https://github.com/Azure/azure-sdk-for-java/pull/21320)
+The request body will be provided in type `BinaryData`. Users can choose the to use `byte[]`, `String` or `Flux<ByteBuffer>` to populate the request content. 
 
 ### Optional query & header parameters
 
@@ -148,7 +144,7 @@ The optional query & header parameters can be specified on the `RequestOptions`.
 RequestOptions options = new RequestOptions()
     .addQueryParam("skipEncoding", "true")
     .addHeader("x-ms-header", "foo");
-client.invokeWithResponse(options, Context.NONE); // Response<ResponseContent>
+client.invokeWithResponse(options); // Response<>
 ```
 
 ### Request URL & HTTP method
@@ -160,25 +156,24 @@ RequestOptions options = new RequestOptions()
     .addRequestCallback(request -> {
         request.setHttpMethod(HttpMethod.POST);
     })
-client.invokeWithResponse(options, Context.NONE); // Response<ResponseContent>
+client.invokeWithResponse(options); // Response<>
 ```
 
 Users can also call the "catch-all" `invokeWithResponse()` method on the client to send an arbitrary request with the current http pipeline:
 
 ```java
-public Response<ResponseContent> invokeWithResponse(String url, HttpMethod httpMethod, BinaryData body, RequestOptions options, Context context);
+public Response<BinaryData> invokeWithResponse(String url, HttpMethod httpMethod, BinaryData body, RequestOptions options);
 ```
 
 ## 3. Handle the Response
 
-### `ResponseContent`
-The protocol methods will return type `Response<ResponseContent>` where `ResponseContent` stores the response body. You can then convert the response body to the type you like.
+### `BinaryData`
 
-(This is still being designed & developed in azure-core)
+The protocol methods will return type `Response<BinaryData>` where `BinaryData` stores the response body. You can then convert the response body to the type you like.
 
 ### Headers
 
-The headers will be accessible as strings on the azure-core type `DynamicResponse`.
+The headers will be accessible as from `Response<>` type.
 
 ## Examples
 
@@ -188,22 +183,22 @@ This is an example of using [JSON-P](https://jsonp.java.net/) for constructing a
 
 ```java
 TextAnalyticsClient client = new TextAnalyticsClientBuilder()
-        .credential(new AzureKeyCredential("{ApiKey}"))
-        .endpoint("{Endpoint}")
-        .httpClient(new NettyAsyncHttpClientBuilder().build())
-        .buildClient();
+     .credential(new AzureKeyCredential("{ApiKey}"))
+     .endpoint("{Endpoint}")
+     .httpClient(HttpClient.createDefault())
+     .buildClient();
 
 JsonObject document = Json.createObjectBuilder()
-        .add("id", "0")
-        .add("text", "Old Faithful is a geyser at Yellowstone Park.")
-        .build();
+    .add("id", "0")
+    .add("text", "Old Faithful is a geyser at Yellowstone Park.")
+    .build();
 
 JsonObject batchInput = Json.createObjectBuilder()
-        .add("documents", Json.createArrayBuilder().add(document).build())
-        .build();
+    .add("documents", Json.createArrayBuilder().add(document).build())
+    .build();
 
-String response = client.entitesLinkingWithResponse(RequestContent.create(requestBody.toString()), null)
-    .getBodyAsString();
+String response = client.entitesLinkingWithResponse(BinaryData.fromString(requestBody.toString()), null)
+    .getValue().toString();
 
 JsonReader jsonReader = Json.createReader(new StringReader(response));
 JsonObject result = jsonReader.readObject();
