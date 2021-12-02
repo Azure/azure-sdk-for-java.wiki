@@ -20,3 +20,8 @@
 - [[ Spring Support Multiple Versions ]]
 - [[ Spring Versions Mapping ]]
 
+### Others
+
+- [[ Spring Cloud Azure tasks for a new Spring Boot release ]]
+
+
