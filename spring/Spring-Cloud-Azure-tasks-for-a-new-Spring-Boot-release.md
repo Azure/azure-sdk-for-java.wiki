@@ -1,7 +1,6 @@
 # Background
 
-When Spring Boot released a new version, we need do the following tasks.
-It's suggested to copy the following list into a new GitHub issue.
+When Spring Boot released a new version, we need do the following tasks. It's suggested to copy the following list into a new GitHub issue to track these tasks.
 
 # Task list
 - Before azure-sdk-for-java in band release

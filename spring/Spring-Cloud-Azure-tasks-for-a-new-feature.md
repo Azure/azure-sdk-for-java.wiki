@@ -1,7 +1,6 @@
 # About
 
-When develop a new feature, we need do the following tasks.
-It's suggested to copy the following list into a new GitHub issue.
+When develop a new feature, we need do the following tasks. It's suggested to copy the following list into a new GitHub issue to track these tasks.
 
 # Task list
  - [ ] Create a new GitHub issue, has a clear description about this feature. Past this list into that issue.
