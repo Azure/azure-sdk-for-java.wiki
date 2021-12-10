@@ -1,10 +1,9 @@
-
+## Spring Cloud Azure
 
 ### Home
 
+- [[ Spring Cloud Azure ]]
 - [[ Spring Cloud Azure roadmap]]
-
-### Spring Cloud Azure 4.0
 
 ### Design Docs
 
@@ -23,5 +22,4 @@
 ### Others
 
 - [[ Spring Cloud Azure tasks for a new Spring Boot release ]]
-
-
+- [[ Spring Cloud Azure tasks for a new feature ]]
