@@ -10,6 +10,9 @@ Table: Version mapping between Spring Boot and Spring Cloud Azure
 | 2.5.x       | 2021-05-20      | 2022-05-19     | 3.6.0-3.11.0, 4.0.0-beta.1-4.0.0-beta.2 |
 | 2.6.x       | 2021-11-17      | 2022-11-24     | Not supported yet                       |
 
+ - It's suggest to use the latest compatible version.
+ - The next version of Spring Cloud Azure is 4.0.0, it will be released around 2022-12-20.
+
 ## Manage Spring Cloud Azure libraries' versions in your application
 
 ### Step 1: Decide which Spring Cloud Azure version to use
@@ -44,7 +47,7 @@ For Spring Cloud Azure, a lot of things changed from version 3.x to version 4.x.
 </dependencyManagement>
 ```
 
-For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies, the following table shows all supported versions. The latest version(2.11.0) is suggested to use.
+For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies, the following table shows all supported versions. The latest version(3.11.0 and 2.11.0) is suggested to use.
 
 | Spring Boot | azure-spring-boot-bom | azure-spring-cloud-dependencies |
 | ----------- | --------------------- | ------------------------------- |
