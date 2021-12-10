@@ -12,6 +12,6 @@ When Spring Boot released a new version, we need do the following tasks. It's su
   - [ ] Update [CHANGELOG](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring).
   - [ ] Update [Reference doc](https://github.com/microsoft/spring-cloud-azure/tree/docs/docs/src/main/asciidoc).
   - [ ] Update [MS docs](https://docs.microsoft.com/en-us/azure/developer/java/spring-framework/).
-  - [ ] Update related wiki pages: [Spring-Support-Multiple-Versions.md](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Support-Multiple-Versions), [Spring-Versions-Mapping](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Versions-Mapping).
+  - [ ] Update related wiki pages: [Spring-Support-Multiple-Versions](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Support-Multiple-Versions), [Spring-Versions-Mapping](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Versions-Mapping).
 
 
