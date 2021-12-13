@@ -43,7 +43,7 @@ A draft pull request will be generated at [pull requests](https://github.com/Azu
 
 An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
 
-E.g. `autorest --use=@autorest/java@4.0.41 swagger/README_SPEC.md`
+E.g. `autorest --use=@autorest/java@4.0.42 swagger/README_SPEC.md`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest Java Release](https://github.com/Azure/autorest.java/releases)).
 
