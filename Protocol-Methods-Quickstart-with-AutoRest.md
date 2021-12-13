@@ -15,6 +15,9 @@ Required options from user:
 - `credential-types`: Credential types, sample: `tokencredential` for AAD credential for OAuth 2.0 authentication.
 - `credential-scopes`: OAuth 2.0 scopes, required if `credential-types` includes `tokencredential`.
 
+For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java_introduction.html#namespaces) in Java Guideline.
+If the namespace is `com.azure.storage.blob`, the module would be `azure-storage-blob`.
+
 As an example,
 
 ```
