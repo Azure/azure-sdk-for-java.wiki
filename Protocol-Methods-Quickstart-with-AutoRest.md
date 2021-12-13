@@ -60,6 +60,16 @@ Here is the list of files that you need to modify/confirm for your new module.
 - `/sdk/<group>/pom.xml` for project
 - `/sdk/<group>/ci.yml` for CI
 
+# Install for Local Test
+
+See [[Building]].
+Install SDK to local maven repository.
+
+`mvn install -f sdk/<group>/<module>/pom.xml -Dgpg.skip -Drevapi.skip -DskipTests`
+
+See [Maven Getting Start Guide](https://maven.apache.org/guides/getting-started/index.html), if you would like to create a client that uses your SDK.
+See `sdk/<group>/<module>/README.md` for adding the SDK to dependency.
+
 # Improve SDK documentation
 
 There is many information about the SDK that AutoRest will never know. These can only be provided by a contributor.
