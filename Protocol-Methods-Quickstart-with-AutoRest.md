@@ -35,7 +35,7 @@ The Python script also builds the generated project. It is possible that the ver
 
 There is an internal pipeline [java - client generation - data](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which calls the above Python script and create pull request of the generated SDK.
 
-It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `--input-file` option, `GROUP` and `MODULE` variable for `--group` and `--module` option.
+It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `GROUP` and `MODULE` variable for `group` and `module` option.
 
 A draft pull request will be generated at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), name starts with `[Automation] Generate Data-plane SDK`.
 
