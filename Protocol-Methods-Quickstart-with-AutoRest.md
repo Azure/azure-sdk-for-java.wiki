@@ -10,13 +10,13 @@ If you are new to Java development environment, see [Java Development Environmen
 
 Required options from user:
 - `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
-- `group`: Group name under `sdk/`, sample: `storage`.
-- `module`: Module name under `sdk/<group>/`, sample: `azure-storage-blob`.
+- `service`: Service name under `sdk/`, sample: `storage`.
+- `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
 - `credential-types`: Credential types, sample: `tokencredential` for AAD credential for OAuth 2.0 authentication.
 - `credential-scopes`: OAuth 2.0 scopes, required if `credential-types` includes `tokencredential`.
 
-For `group`, it is usually your service group in [REST API specifications](https://github.com/Azure/azure-rest-api-specs).
-For instance, if the JSON is under `specification/storage`, the group would normally be `storage`.
+For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs).
+For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
 
 For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java_introduction.html#namespaces) in Java Guideline.
 For example, if the namespace is `com.azure.storage.blob`, the module should be `azure-storage-blob`.
@@ -24,7 +24,7 @@ For example, if the namespace is `com.azure.storage.blob`, the module should be 
 As an example,
 
 ```
-python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azure/azure-rest-api-specs/blob/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json --group=purview --module=azure-analytics-purview-account --credential-types=tokencredential --credential-scopes=https://purview.azure.net/.default
+python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azure/azure-rest-api-specs/blob/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json --service=purview --module=azure-analytics-purview-account --credential-types=tokencredential --credential-scopes=https://purview.azure.net/.default
 ```
 
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
@@ -35,7 +35,7 @@ The Python script also builds the generated project. It is possible that the ver
 
 There is an internal pipeline [java - client generation - data](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which calls the above Python script and create pull request of the generated SDK.
 
-It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `GROUP` and `MODULE` variable for `group` and `module` option.
+It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
 
 A draft pull request will be generated at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 
@@ -57,25 +57,25 @@ A few commonly used settings:
 
 See [[Building]] and [[Adding a Module]].
 
-The actual configuration of the maven project would likely require modifying the aggregated `sdk/<group>/pom.xml` by adding your new `sdk/<group>/<module>` to it (and even `pom.xml` at root, if this is a new group).
+The actual configuration of the maven project would likely require modifying the aggregated `sdk/<service>/pom.xml` by adding your new `sdk/<service>/<module>` to it (and even `pom.xml` at root, if this is a new service).
 
 Further, it requires modifying `eng/versioning/version_client.txt` to add your new module to it.
 
-And configuration of the CI/release pipeline would likely require modifying `sdk/<group>/ci.yml` by adding your artifact to it.
+And configuration of the CI/release pipeline would likely require modifying `sdk/<service>/ci.yml` by adding your artifact to it.
 
 Here is the list of files that you need to modify/confirm for your new module.
 - `/eng/versioning/version_client.txt` for versioning
-- `/sdk/<group>/pom.xml` for project
-- `/sdk/<group>/ci.yml` for CI
+- `/sdk/<service>/pom.xml` for project
+- `/sdk/<service>/ci.yml` for CI
 
 # Install for Local Test
 
 See [[Building]].
 Install SDK to local maven repository:
-`mvn install -f sdk/<group>/<module>/pom.xml -Dgpg.skip -Drevapi.skip -DskipTests`
+`mvn install -f sdk/<service>/<module>/pom.xml -Dgpg.skip -Drevapi.skip -DskipTests`
 
 See [Maven Getting Start Guide](https://maven.apache.org/guides/getting-started/index.html), if you would like to create a client that uses your SDK.
-See `sdk/<group>/<module>/README.md` for adding the SDK to dependency.
+See `sdk/<service>/<module>/README.md` for adding the SDK to dependency.
 
 # Improve SDK documentation
 
