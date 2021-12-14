@@ -99,11 +99,7 @@ A blank Java test file is generated as `ClientTests.java`, with set-up code that
 
 # Improve SDK code
 
-`ClientBuilder`, `Client`, `AsyncClient` is likely the user-facing API surface that you might be interested to improve. See [Partial Update](#partial-update).
-
-In `Client` and `AsyncClient`, generated methods are annotated with `@Generated`. If you want to modify these methods, do remove the annotation when doing so. You can add new methods.
-
-The feature of merging generated code and your hand-written code in `Client` and `AsyncClient` is still under development.
+`ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve. See [Partial Update](#partial-update).
 
 # Appendix
 
@@ -137,6 +133,8 @@ npm install -g autorest
 ```
 
 ## Partial Update
+
+Since `autorest/java@4.0.42` and support of `partial-update` option, you can in-place modify the generated code, and AutoRest.Java will keep it intact when it re-generates the SDK.
 
 The customer facing API is of pattern:
 
