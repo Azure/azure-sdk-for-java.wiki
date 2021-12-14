@@ -134,9 +134,9 @@ npm install -g autorest
 
 ## Partial Update
 
-Since `autorest/java@4.0.42` and support of `partial-update` option, you can in-place modify the generated code, and AutoRest.Java will keep it intact when it re-generates the SDK.
+Since `autorest/java@4.0.42` and with `partial-update` option, you can in-place modify the generated code, and AutoRest.Java will keep it intact when it re-generates the SDK.
 
-The customer facing API is of pattern:
+The user-facing API is of pattern:
 
 ```java
 FooClient client = new FooClientBuilder()
