@@ -14,6 +14,7 @@ Required options from user:
 - `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
 - `credential-types`: Credential types, sample: `tokencredential` for AAD credential for OAuth 2.0 authentication.
 - `credential-scopes`: OAuth 2.0 scopes, required if `credential-types` includes `tokencredential`.
+- `title`: Optional for client name. The name should always ends with "Client". Sample: `BlobClient`, which makes `BlobClientBuilder` as builder class.
 
 For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs).
 For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
