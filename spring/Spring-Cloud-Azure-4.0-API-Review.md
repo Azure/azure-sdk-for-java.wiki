@@ -65,7 +65,7 @@ public BlobServiceClientBuilder buildBlobServiceClientBuilder(StorageProperties 
 }
 ```
 
-And the methods are not convenient for us to use extension points provided by the Spring framework, such as `BeanPostProcessor` and `BeanFactoryPostProcessor`, when extending them we'll be able to configure the Spring beans we create in the same manner. Just like what we do to inject the default `TokenCredential` to all *ClientBuilderFactorys:
+And the methods are not convenient for us to use extension points provided by the Spring framework, such as `BeanPostProcessor` and `BeanFactoryPostProcessor`, when extending them we'll be able to configure the Spring beans we create in an easy and consistent way. Just like what we do to inject the default `TokenCredential` to all *ClientBuilderFactorys:
 ```java
 static class AzureServiceClientBuilderFactoryPostProcessor implements BeanPostProcessor, BeanFactoryAware {
 
