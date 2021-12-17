@@ -131,7 +131,7 @@ User applications won't directly depend on this artifact, and the Spring Boot co
 
 ### Value it provides (over plain Azure SDK usage)
 
-Explained in [this section](#what-does-spring-cloud-azure-resourcemanager-provide).
+Explained in [this section](#why-do-we-need-spring-cloud-azure-core-spring-cloud-azure-service-and-spring-cloud-azure-resourcemanager).
 
 ### API
 
@@ -266,7 +266,7 @@ User applications won't directly depend on this artifact, and the Spring Boot co
 
 ### Value it provides (over plain Azure SDK usage)
 
-Explained in [this section](#why-do-we-need-spring-cloud-azure-core-spring-cloud-azure-service-and-spring-cloud-azure-resourcemanager).
+Explained in [this section](#what-does-spring-cloud-azure-resourcemanager-provide).
 
 ### API
 
