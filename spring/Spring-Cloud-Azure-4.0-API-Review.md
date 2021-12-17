@@ -1,7 +1,7 @@
-- [Why do we need spring-cloud-azure-core, spring-cloud-azure-service, and spring-cloud-azure-resourcemanager](#why-do-we-need-spring-cloud-azure-core--spring-cloud-azure-service--and-spring-cloud-azure-resourcemanager)
-  * [Why do we need spring-cloud-azure-core, spring-cloud-azure-service](#why-do-we-need-spring-cloud-azure-core--spring-cloud-azure-service)
-  * [Why do we need those *ClientBuilderFactorys](#why-do-we-need-those--clientbuilderfactorys)
-  * [Why spring-cloud-azure-core depends on `storage-blob` and `storage-file-share`](#why-spring-cloud-azure-core-depends-on--storage-blob--and--storage-file-share-)
+- [Why do we need spring-cloud-azure-core, spring-cloud-azure-service, and spring-cloud-azure-resourcemanager](#why-do-we-need-spring-cloud-azure-core-spring-cloud-azure-service-and-spring-cloud-azure-resourcemanager)
+  * [Why do we need spring-cloud-azure-core, spring-cloud-azure-service](#why-do-we-need-spring-cloud-azure-core-spring-cloud-azure-service)
+  * [Why do we need those *ClientBuilderFactorys](#why-do-we-need-those-clientbuilderfactorys)
+  * [Why spring-cloud-azure-core depends on `storage-blob` and `storage-file-share`](#why-spring-cloud-azure-core-depends-on-storage-blob-and-storage-file-share)
   * [What does spring-cloud-azure-resourcemanager provide](#what-does-spring-cloud-azure-resourcemanager-provide)
 - [spring-cloud-azure-core](#spring-cloud-azure-core)
   * [Realistic app example](#realistic-app-example)
@@ -197,7 +197,7 @@ User applications won't directly depend on this artifact, and the Spring Boot co
 
 ### Value it provides (over plain Azure SDK usage)
 
-Explained in [this section](#why-do-we-need-spring-cloud-azure-core--spring-cloud-azure-service--and-spring-cloud-azure-resourcemanager).
+Explained in [this section](#why-do-we-need-spring-cloud-azure-core-spring-cloud-azure-service-and-spring-cloud-azure-resourcemanager).
 
 ### API
 
@@ -266,7 +266,7 @@ User applications won't directly depend on this artifact, and the Spring Boot co
 
 ### Value it provides (over plain Azure SDK usage)
 
-Explained in [this section](#why-do-we-need-spring-cloud-azure-core--spring-cloud-azure-service--and-spring-cloud-azure-resourcemanager).
+Explained in [this section](#why-do-we-need-spring-cloud-azure-core-spring-cloud-azure-service-and-spring-cloud-azure-resourcemanager).
 
 ### API
 
