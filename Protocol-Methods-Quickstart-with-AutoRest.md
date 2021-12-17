@@ -1,8 +1,18 @@
+# Before you Start
+
+[Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the data-plane SDK.
+
 # Generate SDK
+
+You can choose from
+1. [Python script](#use-python-script-for-first-time-code-generation), Java developer environment required
+2. [Azure pipeline](#use-azure-pipeline-for-first-time-code-generation)
+
+to create your first data-plane SDK.
 
 ## Use Python script for first-time code generation
 
-A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate_data.py) in Azure SDK for Java can help generate a minimal data-plane client SDK from OpenAPI specs.
+A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate_data.py) in Azure SDK for Java can help generate a minimal data-plane client SDK from [OpenAPI 2.0 specification](https://swagger.io/specification/v2/).
 
 Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 8 or above, and Python 3.
 
@@ -14,7 +24,7 @@ Required options from user:
 - `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
 - `credential-types`: Credential types, sample: `tokencredential` for AAD credential for OAuth 2.0 authentication.
 - `credential-scopes`: OAuth 2.0 scopes, required if `credential-types` includes `tokencredential`.
-- `title`: Optional for client name. The name should always ends with "Client". Sample: `BlobClient`, which makes `BlobClientBuilder` as builder class.
+- `title`: Optional for client name. The name should always ends with "Client", sample: `BlobClient`, which results in `BlobClientBuilder` as builder class.
 
 For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs).
 For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
@@ -32,19 +42,21 @@ This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. 
 
 The Python script also builds the generated project. It is possible that the verification fails due to Java code quality requirements. See [Build](#build) section on how to fix.
 
-## Use pipeline for first-time code generation
+## Use Azure pipeline for first-time code generation
 
-There is an internal pipeline [java - client generation - data](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which calls the above Python script and create pull request of the generated SDK.
+There is an internal pipeline [java - client generation - data](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
 
 It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
 
-A draft pull request will be generated at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
+A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 
 ## Follow-up code generation
 
 An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
 
-E.g. `autorest --use=@autorest/java@4.0.42 swagger/README_SPEC.md`
+As an example,
+
+`autorest --use=@autorest/java@4.0.43 swagger/README_SPEC.md`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
@@ -52,22 +64,19 @@ The possible settings can be found either from `autorest --help --java`, or from
 
 A few commonly used settings:
 - `title` and `service-name` is used to specify the entry of your SDK. Usually it be as e.g. `title=PurviewAccountClient` and `service-name=PurviewAccount`.
-- `polling` if the polling strategy of your long-running operation does not fit to [pre-defined polling strategies](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/util/polling/DefaultPollingStrategy.java).
+- `service-versions` is a list of compatible `api-version` for the SDK. If other `api-version` of your service is compatible with this OpenAPI 2.0 specification, you can add them to this list.
+- `polling` if the polling strategy of your long-running operation is not covered from [pre-defined polling strategies](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/util/polling/DefaultPollingStrategy.java).
 
 # Build
 
 See [[Building]] and [[Adding a Module]].
 
-The actual configuration of the maven project would likely require modifying the aggregated `sdk/<service>/pom.xml` by adding your new `sdk/<service>/<module>` to it (and even `pom.xml` at root, if this is a new service).
-
-Further, it requires modifying `eng/versioning/version_client.txt` to add your new module to it.
-
-And configuration of the CI/release pipeline would likely require modifying `sdk/<service>/ci.yml` by adding your artifact to it.
-
-Here is the list of files that you need to modify/confirm for your new module.
+Here is the list of files that you are required to modify/confirm for your new module.
 - `/eng/versioning/version_client.txt` for versioning
 - `/sdk/<service>/pom.xml` for project
 - `/sdk/<service>/ci.yml` for CI
+
+The Python script automatically created/modified these files for you. However it is still advised that you double check them.
 
 # Install for Local Test
 
