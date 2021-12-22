@@ -4,6 +4,8 @@ A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt
 
 Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 11 or above, and Python 3.
 
+Python package `PyYAML` and `requests` is required to be installed, e.g. via `pip3 install --upgrade PyYAML requests`.
+
 As an example, if the spec is [resourcegraph](https://github.com/Azure/azure-rest-api-specs/tree/main/specification/resourcegraph/resource-manager), one can call below command line to generate Java management SDK for it.
 
 ```
