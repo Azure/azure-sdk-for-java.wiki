@@ -18,7 +18,7 @@ A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt
 
 Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 8 or above, and Python 3.
 
-`PyYAML` and `requests` is required to be installed, e.g. via `pip3 install --upgrade PyYAML requests`.
+Python package `PyYAML` and `requests` is required to be installed, e.g. via `pip3 install --upgrade PyYAML requests`.
 
 If you are new to Java development environment, see [Java Development Environment](#java-development-environment-and-autorest) for details.
 
