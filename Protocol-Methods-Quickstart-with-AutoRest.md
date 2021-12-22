@@ -145,6 +145,8 @@ sudo apt -y install nodejs
 
 npm install -g autorest
 
+sudo apt -y install python3
+sudo apt -y install python3-pip
 pip3 install --upgrade wheel
 pip3 install --upgrade PyYAML requests
 ```
