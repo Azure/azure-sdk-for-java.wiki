@@ -140,6 +140,9 @@ curl -sL https://deb.nodesource.com/setup_16.x | sudo bash -
 sudo apt -y install nodejs
 
 npm install -g autorest
+
+pip3 install --upgrade wheel
+pip3 install --upgrade PyYAML requests
 ```
 
 ## Partial Update
