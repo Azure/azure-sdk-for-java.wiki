@@ -10,6 +10,8 @@ You can choose from
 
 to create your first data-plane SDK.
 
+If you have access to the Azure pipeline, it is recommended to use it.
+
 ## Use Python script for first-time code generation
 
 A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate_data.py) in Azure SDK for Java can help generate a minimal data-plane client SDK from [OpenAPI 2.0 specification](https://swagger.io/specification/v2/).
