@@ -1,4 +1,4 @@
-## Spring Cloud Azure Starter ServiceBus Jms Design
+## Spring Cloud Azure Service Bus Support For Spring JMS Design
 
 ## Overview
 
