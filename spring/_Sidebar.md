@@ -12,6 +12,7 @@
 - [[ Spring Cloud Azure auto configure design ]]
 - [[ Spring Cloud Azure Core design]]
 - [[ Spring Cloud Azure Messaging design ]]
+- [[ Spring Cloud Azure ServiceBus Spring Jms Support Design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 
 ### Versions
