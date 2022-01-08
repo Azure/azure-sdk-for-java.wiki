@@ -48,6 +48,16 @@ To create Uber version of your application and to relocate conflicting Jackson d
             <pattern>com.azure</pattern>
             <shadedPattern>org.example.shaded.com.azure</shadedPattern>
           </relocation>
+
+          <!--In Databricks 10.2 you nay also need to relocate reactor netty packages-->
+          <relocation>
+            <pattern>io.netty</pattern>
+            <shadedPattern>ms.shaded.io.netty</shadedPattern>
+          </relocation>
+          <relocation>
+            <pattern>reactor.netty</pattern>
+            <shadedPattern>ms.shaded.reactor.netty</shadedPattern>
+          </relocation>
         </relocations>
       </configuration>
     </execution>
