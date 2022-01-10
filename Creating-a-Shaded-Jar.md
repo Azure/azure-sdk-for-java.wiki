@@ -55,8 +55,8 @@ To create Uber version of your application and to relocate conflicting Jackson d
             <shadedPattern>ms.shaded.io.netty</shadedPattern>
           </relocation>
           <relocation>
-            <pattern>reactor.netty</pattern>
-            <shadedPattern>ms.shaded.reactor.netty</shadedPattern>
+            <pattern>reactor</pattern>
+            <shadedPattern>ms.shaded.reactor</shadedPattern>
           </relocation>
         </relocations>
       </configuration>
