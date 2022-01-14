@@ -46,7 +46,7 @@ python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azur
 
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
 
-The Python script also builds the generated project. It is possible that the verification fails due to Java code quality requirements. See [Build](#build) section on how to fix.
+Tips: The Python script also builds and verifies the generated project. It is possible that the verification fails due to Java code quality requirements. See [Build](#build) section on how to fix.
 
 ## Use Azure pipeline for first-time code generation
 
@@ -68,7 +68,7 @@ It is advised to use the latest version of `autorest/java` extension (see [AutoR
 
 The possible settings can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
 
-A few commonly used settings:
+Tips: A few commonly used settings:
 - `title` and `service-name` is used to specify the entry of your SDK. Usually it be as e.g. `title=PurviewAccountClient` and `service-name=PurviewAccount`.
 - `service-versions` is a list of compatible `api-version` for the SDK. If other `api-version` of your service is compatible with this OpenAPI 2.0 specification, you can add them to this list.
 - `polling` if the polling strategy of your long-running operation is not covered from [pre-defined polling strategies](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/util/polling/DefaultPollingStrategy.java).
@@ -90,6 +90,8 @@ See [[Building]].
 Install SDK to local maven repository:
 `mvn install -f sdk/<service>/<module>/pom.xml -Dgpg.skip -Drevapi.skip -DskipTests`
 
+Tips: Javadoc might fail if other than Java 11. If you see error message like "Error while generating Javadoc", you can add option `-Dmaven.javadoc.skip` to skip Javadoc.
+
 See [Maven Getting Start Guide](https://maven.apache.org/guides/getting-started/index.html), if you would like to create a client that uses your SDK.
 See `sdk/<service>/<module>/README.md` for adding the SDK to dependency.
 
@@ -106,6 +108,8 @@ You might want to modify `[product_documentation]` to point to your service docu
 ### Samples
 
 A blank Java sample file is generated as `ReadmeSamples.java`, which is synchronized with your README (see [[JavaDoc with CodeSnippet]]).
+
+Add your sample code between `// BEGIN: ...` and `// END: ...` in `ReadmeSamples.java`, and build the project, you will find your Examples section in README updated with the code.
 
 A collection of generated Java sample files (based on `x-ms-examples` in OpenAPI specs) is generated under `<module>.generated` package. They might not be directly usable as runnable sample codes, however you should get the basic idea on how code works, and may even modify some to be runnable.
 
