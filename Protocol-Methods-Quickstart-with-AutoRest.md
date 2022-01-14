@@ -1,6 +1,7 @@
 # Before you Start
 
 [Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the data-plane SDK.
+Make sure you are familiar with concepts such as "Service Client" and "Packaging".
 
 # Generate SDK
 
