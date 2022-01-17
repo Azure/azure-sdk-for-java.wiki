@@ -3,6 +3,8 @@
 [Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the data-plane SDK.
 Make sure you are familiar with concepts such as "Service Client" and "Packaging".
 
+Please also take a look at [[Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
+
 # Generate SDK
 
 You can choose from
