@@ -5,18 +5,17 @@
 The protocol methods AutoRest-Java generates look like this:
 
 ```java
-Response<ResponseContent> methodCallWithResponse(String param1, String param2, RequestContent body, RequestOptions options, Context context);
+Response<BinaryData> methodCallWithResponse(String param1, String param2, BinaryData body, RequestOptions options);
 ```
 
 ```java
-Mono<Response<ResponseContent>> methodCallWithResponse(String param1, String param2, RequestContent body, RequestOptions options);
+Mono<Response<BinaryData>> methodCallWithResponse(String param1, String param2, BinaryData body, RequestOptions options);
 ```
 
 Compared to the high level methods, here are some of the advantages protocol methods have against breaking changes:
 
 1. Only required parameters are generated on the method signature - additions or removals of optional parameters will not affect protocol methods
 2. There are no models or enums in protocol method parameters - users are expected to provide their own String valued enum (with assistance from Javadocs) and build their own JSON request body. The breaking changes in these areas won't affect protocol methods
-3. There are no models or errors in protocol method responses - users are expected to decide on the error status and parse the response JSON themselves. The breaking changes in response models, and response status code definitions won't affect protocol methods
 
 ## Evolution
 
@@ -46,26 +45,18 @@ When convenience methods are added, we expect our clients to contain both conven
 Foo methodCall(String param1, String param2, Bar body);
 Foo methodCall(String param1, String param2, Bar body, String optionalParam1, int operationParam2);
 Response<Foo> methodCallWithResponse(String param1, String param2, Bar body, String optionalParam1, int operationParam2, Context context);
-Response<BinaryData> methodCallWithResponse(String param1, String param2, RequestContent body, RequestOptions options, Context context);
+Response<BinaryData> methodCallWithResponse(String param1, String param2, BinaryData body, RequestOptions options);
 ```
 
 ```java
 Mono<Foo> methodCall(String param1, String param2, Bar body);
 Mono<Foo> methodCall(String param1, String param2, Bar body, String optionalParam1, int operationParam2);
 Mono<Response<Foo>> methodCallWithResponse(String param1, String param2, Bar body, String optionalParam1, int operationParam2);
-Mono<Response<BinaryData>> methodCallWithResponse(String param1, String param2, RequestContent body, RequestOptions options);
+Mono<Response<BinaryData>> methodCallWithResponse(String param1, String param2, BinaryData body, RequestOptions options);
 ```
 
 The convenience methods call the protocol methods underneath, assemble the `RequestOptions` object as needed, and handle the serialization / deserialization work. The hand crafted methods **must** be defined before all the protocol methods - leaving the protocol methods at the bottom of the file. This is to simplify code generation as explained below.
 
 #### Generate code in files with hand-written code
 
-When developers add hand-written convenience code to the files, generation becomes difficult in order not to erase the hand written code. To re-generate the protocol methods, the current flag to use is `--low-level-client`. The files specified in the `--output-folder` will be analyzed to identity which methods were auto-generated and which were not - and only overwrite the ones that were auto-generated.
-
-The specific details of how this works is still pending codegen design. In the short term, if existing code is detected, AutoRest-Java will only overwrite the methods starting from a warning comment message:
-
-```java
-// WARNING: GENERATED CODE BELOW - CHANGES WILL BE LOST
-```
-
-If such comment is not detected, AutoRest-Java will add all the protocol methods to the bottom of the class after all the existing methods.
+See [[Partial Update|Protocol Methods Quickstart with AutoRest#partial-update]].
