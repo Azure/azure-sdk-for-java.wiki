@@ -229,7 +229,7 @@ An example of adding live tests is demonstrated in this [commit](https://github.
 
 The live tests only runs when environment variable `AZURE_TEST_MODE` is set to `LIVE`, and hence it is usually run manually.
 
-If you are making lots of customization to the SDK, and wish these tests to run every time you modify code and as a consequence triggering a continuous integration, you can consider changing them to record/playback tests.
+If you are making lots of customization to the SDK, and wish these tests to run every time during continuous integration when you modify code, you can consider changing them to record/playback tests.
 
 #### Record
 
@@ -249,13 +249,13 @@ Copy the folder to `sdk/<service>/<module>/src/test/resources/session-records/` 
 
 After `session-records` folder added to SDK repository, these recorded tests can now be run in playback mode automatically (it can be run locally via the same `mvn test` call, by setting environment variable `AZURE_TEST_MODE` to `PLAYBACK`).
 
-Be aware that in playback mode in continuous integration, there is no test environment nor environment variables available. Hence if you rely on `Configuration.getGlobalConfiguration().get("<env_variable>")`, make sure you provide a second parameter as the default value, for the case when `<env_variable>` is not available.
+Be aware that in playback mode during continuous integration, there is no test environment nor environment variables available. Hence if you rely on `Configuration.getGlobalConfiguration().get("<env_variable>")`, make sure you provide a second parameter as the default value, for the case when `<env_variable>` is not available.
 
 An example of adding record/playback tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/779d4f275a38520bc72983db130660bfd26b20e7).
 
 ## Partial Update
 
-Since `autorest/java@4.0.42` and with `partial-update` option, you can in-place modify the generated code, and AutoRest.Java will keep it intact when it re-generates the SDK.
+Since `autorest/java@4.0.42` and with `partial-update` option, you can in-place modify the generated code, and AutoRest.Java will keep the hand-written code intact when it re-generates the SDK.
 
 The user-facing API is of pattern:
 
@@ -263,19 +263,19 @@ The user-facing API is of pattern:
 FooClient client = new FooClientBuilder()
     .endpoint(...)
     .credential(new DefaultAzureCredentialBuilder().build())
-    .buildFooClient();
+    .buildClient();
 
 FooAsyncClient asyncClient = new FooClientBuilder()
     .endpoint(...)
     .credential(new DefaultAzureCredentialBuilder().build())
-    .buildFooAsyncClient();
+    .buildAsyncClient();
 ```
 
 And the classes involved is `FooClient`, `FooAsyncClient`, and `FooClientBuilder`.
 
 All of these classes can be customized in-place, to enhance the usability of the SDK, or to add new feature.
 
-You can add new class variable and new class method to these classes, and with `partial-update` option in `swagger/README_SPEC.md`, new code generated via AutoRest will not override your change.
+You can add new class variables and new class methods to these classes, and with `partial-update` option in `swagger/README_SPEC.md`, new code generated via AutoRest will not override your change.
 
 For modifying the signature or the implementation of a class method, please remove the `@Generated` annotation, so AutoRest.Java can recognize that you have modified the method.
 
