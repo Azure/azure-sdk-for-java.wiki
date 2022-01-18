@@ -116,6 +116,8 @@ Add your sample code between `// BEGIN: ...` and `// END: ...` in `ReadmeSamples
 
 A collection of generated Java sample files (based on `x-ms-examples` in OpenAPI specs) is generated under `<module>.generated` package. They might not be directly usable as runnable sample codes, however you should get the basic idea on how code works, and may even modify some to be runnable.
 
+An example of adding samples is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/2258dbcaf2a8c5ba3f7f243cabf9cacc4055049d).
+
 ### Tests
 
 A blank Java test file is generated as `ClientTests.java`, with set-up code that prepares the environment for test record and playback. You can follow-up with your test codes.
@@ -125,6 +127,8 @@ See [Adding Tests](#adding-tests).
 # Improve SDK code
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve. See [Partial Update](#partial-update).
+
+An example of SDK customization is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/094bcbc1092688d551309a32a68c59db48d6c11b).
 
 # Appendix
 
@@ -164,6 +168,9 @@ pip3 install --upgrade PyYAML requests
 
 ## Adding Tests
 
+Adding runnable tests requires both a good understanding of the service, and the knowledge of the client and test framework.
+Feel free to contact SDK developers, if you encountered issues on client or test framework.
+
 ### Test environment
 
 Before testing the client, it is recommended that you prepare an ARM template (or code, or CLI script, equivalent to the ARM template) that creates all required Azure resources and assigns necessary RBAC for your client.
@@ -172,7 +179,7 @@ This ARM template will be very helpful for you to re-run the tests after version
 ### Client authentication
 
 If your service does not support connection string or API key authentication, it would likely use AzureAD OAuth2 token for authentication.
-A common solution is provide an [application and its service principal](https://docs.microsoft.com/azure/active-directory/develop/app-objects-and-service-principals) and provide RBAC to them for the access to the Azure resource of your service.
+A common solution is to provide an [application and its service principal](https://docs.microsoft.com/azure/active-directory/develop/app-objects-and-service-principals) and to provide RBAC to the service principal for the access to the Azure resource of your service.
 
 Client requires following 3 environment variables for the service principal using client ID/secret for authentication:
 ```
@@ -203,6 +210,7 @@ It is common for you to put configuration from your test environment to the code
 Alternatively, you can keep rely on `Configuration.getGlobalConfiguration().get("<env_variable>")` and define a few additional environment variables.
 
 After you settle down the `builder`, you can decide which REST APIs you want to test, and write the code and verification in the `testClient()` method.
+The generated samples under <module>.generated` package can be used as reference for your test code.
 
 After you finish the test code, call `mvn test` under `sdk/<service>/<module>` to execute the tests.
 If everything works fine, you will see following log.
