@@ -120,6 +120,8 @@ A collection of generated Java sample files (based on `x-ms-examples` in OpenAPI
 
 A blank Java test file is generated as `ClientTests.java`, with set-up code that prepares the environment for test record and playback. You can follow-up with your test codes.
 
+See [Adding Tests](#adding-tests).
+
 # Improve SDK code
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve. See [Partial Update](#partial-update).
@@ -159,6 +161,89 @@ sudo apt -y install python3-pip
 pip3 install --upgrade wheel
 pip3 install --upgrade PyYAML requests
 ```
+
+## Adding Tests
+
+### Test environment
+
+Before testing the client, it is recommended that you prepare an ARM template (or code, or CLI script, equivalent to the ARM template) that creates all required Azure resources and assigns necessary RBAC for your client.
+This ARM template will be very helpful for you to re-run the tests after version update, or for other developers to create their test environment.
+
+### Client authentication
+
+If your service does not support connection string or API key authentication, it would likely use AzureAD OAuth2 token for authentication.
+A common solution is provide an [application and its service principal](https://docs.microsoft.com/azure/active-directory/develop/app-objects-and-service-principals) and provide RBAC to them for the access to the Azure resource of your service.
+
+Client requires following 3 environment variables for the service principal using client ID/secret for authentication:
+```
+AZURE_TENANT_ID
+AZURE_CLIENT_ID
+AZURE_CLIENT_SECRET
+```
+
+On Linux, you can call `export`:
+```
+export AZURE_TENANT_ID=<tenant_id>
+export AZURE_CLIENT_ID=<client_id>
+export AZURE_CLIENT_SECRET=<client_secret>
+```
+On Windows, it is `set`.
+
+### Live tests
+
+Live tests requires one more environment variable:
+```
+export AZURE_TEST_MODE=LIVE
+```
+
+AutoRest.Java already provided you the blank Java test file at `sdk/<service>/<module>/src/test/java/<namespace>/ClientTest.java`, and its `setup()` method prepares the `builder` for you.
+You should double check the `setup()` method, and modify it if necessary.
+
+It is common for you to put configuration from your test environment to the code, as long as they are not a secret.
+Alternatively, you can keep rely on `Configuration.getGlobalConfiguration().get("<env_variable>")` and define a few additional environment variables.
+
+After you settle down the `builder`, you can decide which REST APIs you want to test, and write the code and verification in the `testClient()` method.
+
+After you finish the test code, call `mvn test` under `sdk/<service>/<module>` to execute the tests.
+If everything works fine, you will see following log.
+
+```
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.776 s - in com.azure.messaging.webpubsubnew.ClientTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+```
+
+An example of adding live tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/6b49bca319813731481a8476571ec8db42983c67).
+
+### Record/playback tests
+
+The live tests only runs when environment variable `AZURE_TEST_MODE` is set to `LIVE`, and hence it is usually run manually.
+
+If you are making lots of customization to the SDK, and wish these tests to run every time you modify code and as a consequence triggering a continuous integration, you can consider changing them to record/playback tests.
+
+#### Record
+
+Firstly, the tests need to be recorded.
+
+Remove `@DoNotRecord(skipInPlayback = true)` annotation in `ClientTests.java`.
+And set environment variable `AZURE_TEST_MODE` to `RECORD`:
+```
+export AZURE_TEST_MODE=RECORD
+```
+
+Then call `mvn test` as if this is live tests.
+Different from live tests, a folder `sdk/<service>/<module>/target/test-classes/session-records/` is created with the recorded request/response of the REST APIs.
+Copy the folder to `sdk/<service>/<module>/src/test/resources/session-records/` and commit it to the SDK repository.
+
+#### Playback
+
+After `session-records` folder added to SDK repository, these recorded tests can now be run in playback mode automatically (it can be run locally via the same `mvn test` call, by setting environment variable `AZURE_TEST_MODE` to `PLAYBACK`).
+
+Be aware that in playback mode in continuous integration, there is no test environment nor environment variables available. Hence if you rely on `Configuration.getGlobalConfiguration().get("<env_variable>")`, make sure you provide a second parameter as the default value, for the case when `<env_variable>` is not available.
+
+An example of adding record/playback tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/779d4f275a38520bc72983db130660bfd26b20e7).
 
 ## Partial Update
 
