@@ -210,7 +210,7 @@ It is common for you to put configuration from your test environment to the code
 Alternatively, you can keep rely on `Configuration.getGlobalConfiguration().get("<env_variable>")` and define a few additional environment variables.
 
 After you settle down the `builder`, you can decide which REST APIs you want to test, and write the code and verification in the `testClient()` method.
-The generated samples under <module>.generated` package can be used as reference for your test code.
+The generated samples under `<module>.generated` package can be used as reference for your test code.
 
 After you finish the test code, call `mvn test` under `sdk/<service>/<module>` to execute the tests.
 If everything works fine, you will see following log.
