@@ -135,6 +135,18 @@ See [Adding Tests](#adding-tests).
 
 An example of SDK customization is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/094bcbc1092688d551309a32a68c59db48d6c11b).
 
+# Code Review
+
+Code review happens on 2 places.
+
+One is the usual GitHub pull request, for developers.
+
+Another is the [apiview](https://apiview.dev/), for architects.
+1. [Build the SDK](#build).
+2. Login [apiview](https://apiview.dev/) with GitHub account.
+3. "Create review" at top-left corner.
+4. "Browse" and upload `sdk/<service>/<module>/target/<module>-<version>-sources.jar`.
+
 # Appendix
 
 ## Java Development Environment and AutoRest
