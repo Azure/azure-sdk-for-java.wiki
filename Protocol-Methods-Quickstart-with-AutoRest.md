@@ -68,7 +68,7 @@ An AutoRest configuration file is generated at `swagger/README_SPEC.md` during t
 If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
 It requires the installation of Node.js 10 or above.
 
-As an example,
+As an example, under folder `sdk/<service>/<module>/`, call
 
 `autorest --use=@autorest/java@4.0.47 swagger/README_SPEC.md`
 
@@ -86,9 +86,9 @@ Tips: A few commonly used settings:
 See [[Building]] and [[Adding a Module]].
 
 Here is the list of files that you are required to modify/confirm for your new module.
-- `/eng/versioning/version_client.txt` for versioning
-- `/sdk/<service>/pom.xml` for project
-- `/sdk/<service>/ci.yml` for CI
+- `eng/versioning/version_client.txt` for versioning
+- `sdk/<service>/pom.xml` for project
+- `sdk/<service>/ci.yml` for CI
 
 The Python script automatically created/modified these files for you. However it is still advised that you double check them.
 
