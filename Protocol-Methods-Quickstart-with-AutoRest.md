@@ -20,7 +20,8 @@ If you already have SDK generated, but want to update it (for example, when swag
 
 A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate_data.py) in Azure SDK for Java can help generate a minimal data-plane client SDK from [OpenAPI 2.0 specification](https://swagger.io/specification/v2/).
 
-Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 8 or above, and Python 3.
+Please see [[Working with AutoRest]] for the installation of `autorest` CLI.
+It also requires the installation of Node.js 10 or above, Java 8 or above, and Python 3.
 
 Python package `PyYAML` and `requests` is required to be installed, e.g. via `pip3 install --upgrade PyYAML requests`.
 
@@ -62,9 +63,10 @@ A draft pull request will be created at [pull requests](https://github.com/Azure
 
 ## Follow-up code generation
 
-An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
+An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation (sometime it is `swagger/README.md` if done manually). You can now edit it, and generate code through this configuration file.
 
-If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above.
+If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
+It requires the installation of Node.js 10 or above.
 
 As an example,
 
