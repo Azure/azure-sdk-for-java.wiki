@@ -7,8 +7,8 @@ Table: Version mapping between Spring Boot and Spring Cloud Azure
 
 | Spring Boot | Initial release | End of Support | Compatible Spring Cloud Azure versions  |
 | ----------- | --------------- | -------------- | --------------------------------------- |
-| 2.5.x       | 2021-05-20      | 2022-05-19     | 3.6.0-3.11.0, 4.0.0-beta.1-4.0.0-beta.2 |
-| 2.6.x       | 2021-11-17      | 2022-11-24     | Not supported yet                       |
+| 2.5.x       | 2021-05-20      | 2022-05-19     | 3.6.0-3.12.x, 4.0.0-beta.1-4.0.0-beta.2 |
+| 2.6.x       | 2021-11-17      | 2022-11-24     | 3.12.1                       |
 
  - It's suggest to use the latest compatible version.
  - The next version of Spring Cloud Azure is 4.0.0, it will be released around 2022-12-20.
@@ -32,14 +32,14 @@ For Spring Cloud Azure, a lot of things changed from version 3.x to version 4.x.
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>azure-spring-boot-bom</artifactId>
-      <version>3.11.0</version>
+      <version>3.12.1</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>azure-spring-cloud-dependencies</artifactId>
-      <version>2.11.0</version>
+      <version>2.12.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -47,12 +47,12 @@ For Spring Cloud Azure, a lot of things changed from version 3.x to version 4.x.
 </dependencyManagement>
 ```
 
-For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies, the following table shows all supported versions. The latest version(3.11.0 and 2.11.0) is suggested to use.
+For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies, the following table shows all supported versions. The latest version(3.12.1 and 2.12.0) is suggested to use.
 
 | Spring Boot | azure-spring-boot-bom | azure-spring-cloud-dependencies |
 | ----------- | --------------------- | ------------------------------- |
-| 2.5.x       | 3.6.0 - 3.11.0        | 2.6.0 - 2.11.0                  |
-| 2.6.x       | Not supported.        | Not supported.                  |
+| 2.5.x       | 3.6.0 - 3.12.1        | 2.6.0 - 2.12.0                  |
+| 2.6.x       | 3.12.1        | 2.12.0                  |
 
 
 #### If Spring Cloud Azure 4.x is used
