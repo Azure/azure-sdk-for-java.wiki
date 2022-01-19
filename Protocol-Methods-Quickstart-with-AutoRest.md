@@ -12,8 +12,9 @@ You can choose from
 2. [Azure pipeline](#use-azure-pipeline-for-first-time-code-generation)
 
 to create your first data-plane SDK.
-
 If you have access to the Azure pipeline, it is recommended to use it.
+
+If you already have SDK generated, but want to update it (for example, when swagger specification updated, or new api-version added), please see [Follow-up code generation](#follow-up-code-generation).
 
 ## Use Python script for first-time code generation
 
