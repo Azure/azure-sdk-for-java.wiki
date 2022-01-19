@@ -63,7 +63,7 @@ A draft pull request will be created at [pull requests](https://github.com/Azure
 
 ## Follow-up code generation
 
-An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation (sometime it is `swagger/README.md` if done manually). You can now edit it, and generate code through this configuration file.
+An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation (sometimes it is `swagger/README.md` if it was created manually). You can now edit it, and generate code through this configuration file.
 
 If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
 It requires the installation of Node.js 10 or above.
