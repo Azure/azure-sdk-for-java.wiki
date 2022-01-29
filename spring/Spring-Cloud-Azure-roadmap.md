@@ -24,3 +24,8 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 ### Messaging
 
 * Support AsyncAPI, integrated with https://github.com/asyncapi/java-spring-cloud-stream-template
+
+### Framework
+
+* Support Spring Framework 6 and Spring Boot 3.
+* Support Spring Native.
