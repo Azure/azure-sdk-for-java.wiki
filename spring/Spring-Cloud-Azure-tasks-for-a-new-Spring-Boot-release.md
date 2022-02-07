@@ -5,7 +5,7 @@ When Spring Boot released a new version, we need do the following tasks. It's su
 # Task list
 - Before azure-sdk-for-java in band release
   - [ ] Read spring boot release notes. Sample: [Spring-Boot-2.6-Release-Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.6-Release-Notes).
-  - [ ] Upgrade dependencies' version according to spring-boot-dependencies and spring-cloud-dependencies. Sample issue: [azure-sdk-for-java#24291](https://github.com/Azure/azure-sdk-for-java/issues/24291).
+  - [ ] Upgrade external dependencies' version according to spring-boot-dependencies and spring-cloud-dependencies. Refer to [related readme](https://github.com/Azure/azure-sdk-for-java/blob/f958712452a9bbc1aedd598181278d63ab40e06a/sdk/spring/scripts/README.md)
 
 - After azure-sdk-for-java in band release.
   - [ ] Update [azure-spring-boot-samples](https://github.com/Azure-Samples/azure-spring-boot-samples)
