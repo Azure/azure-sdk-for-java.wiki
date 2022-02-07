@@ -32,14 +32,14 @@ For Spring Cloud Azure, a lot of things changed from version 3.x to version 4.x.
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>azure-spring-boot-bom</artifactId>
-      <version>3.12.1</version>
+      <version>3.13.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>azure-spring-cloud-dependencies</artifactId>
-      <version>2.12.0</version>
+      <version>2.13.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
