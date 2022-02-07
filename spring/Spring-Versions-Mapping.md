@@ -63,7 +63,7 @@ For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies, th
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>spring-cloud-azure-dependencies</artifactId>
-      <version>4.0.0-beta.2</version>
+      <version>4.0.0-beta.3</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -71,7 +71,7 @@ For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies, th
 </dependencyManagement>
 ```
 
-For the version of spring-cloud-azure-dependencies, the following table shows all supported versions. The latest version(4.0.0-beta.2) is suggested to use.
+For the version of spring-cloud-azure-dependencies, the following table shows all supported versions. The latest version(4.0.0-beta.3) is suggested to use.
 
 | Spring Boot | spring-cloud-azure-dependencies | 
 | ----------- |-------------------------------- |
