@@ -1,3 +1,7 @@
+## Important
+
+This wiki is for developers working on the Azure SDK for Java. If you want to learn more about how to use the Azure SDK for Java, there is [documentation available on docs.microsoft.com](https://docs.microsoft.com/azure/developer/java/sdk/overview).
+
 Welcome to the Azure SDK for Java wiki! This wiki contains useful content and links for users of the Azure SDK for Java, as well as contributors to this SDK. There are two sections: for client libraries and for management libraries.
 
 **Client** libraries follow the [Azure SDK Design Guidelines for Java](https://azure.github.io/azure-sdk/java/guidelines/) and share a number of core features such as HTTP retries, logging, transport protocols, authentication protocols, etc., so that once you learn how to use these features in one client library, you will know how to use them in other client libraries.
@@ -11,18 +15,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 This section contains guidance for people *using* the Azure Java SDK:
 
 * [[Frequently Asked Questions]]
-* [[Migration Guides]]
-* [[Creating Service Clients]]
-* [[Logging|Logging-with-Azure-SDK]]
-* [[Exceptions]]
-* [[Identity and Authentication]]
 * [[Configuration]]
-* [[Tracing]]
-* [[HTTP clients]]
-* [[HTTP pipelines]]
-* [[Proxying]]
-* [[Pagination and Iteration]]
-* [Long-running operations](https://github.com/Azure/azure-sdk-for-java/wiki/Supporting-long-running-operations-in-a-client-library)
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Unit Testing]]
@@ -32,15 +25,8 @@ This section contains guidance for people *using* the Azure Java SDK:
 #### Extension Points
 
 * [[Custom HTTP clients]]
-* [[Custom HTTP pipeline policies]]
 * [[Custom JSON serializer]]
-* [[Tracing plugins]]
-* [[PartitionManagers for Event Processor]]
 
-#### Troubleshooting
-
-* [[Diagnosing Networking Issues]]
- 
 ### Contributor Guides
 
 This section contains guidance for people *building* the Azure Java SDK:
