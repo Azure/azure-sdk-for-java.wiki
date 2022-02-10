@@ -115,7 +115,7 @@ You might want to modify `[product_documentation]` to point to your service docu
 
 ### Samples
 
-A blank Java sample file is generated as `ReadmeSamples.java`, which is synchronized with your README (see [[JavaDoc with CodeSnippet]]).
+A blank Java sample file is generated as `ReadmeSamples.java`, which is synchronized with your README (see [Codesnippet Maven Plugin](https://github.com/Azure/azure-sdk-tools/blob/main/packages/java-packages/codesnippet-maven-plugin/README.md)).
 
 Add your sample code between `// BEGIN: ...` and `// END: ...` in `ReadmeSamples.java`, and build the project, you will find your Examples section in README updated with the code.
 
