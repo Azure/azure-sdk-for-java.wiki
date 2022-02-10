@@ -3,16 +3,8 @@
 ### User Guides
 
 * [[Frequently Asked Questions]]
-* [[Creating Service Clients]]
-* [[Logging|Logging-with-Azure-SDK]]
-* [[Exceptions]]
-* [[Identity and Authentication]]
-  * [[Azure Identity Examples]]
+* [[Azure Identity Examples]]
 * [[Configuration]]
-* [[Tracing]]
-* [[HTTP clients]]
-* [[Pagination and Iteration]]
-* [Long-running operations](https://github.com/Azure/azure-sdk-for-java/wiki/Supporting-long-running-operations-in-a-client-library)
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Unit Testing]]
@@ -24,15 +16,8 @@
 #### Extension Points
 
 * [[Custom HTTP clients]]
-* [[Custom HTTP pipeline policies]]
 * [[Custom JSON serializer]]
-* [[Tracing plugins]]
-* [[PartitionManagers for Event Processor]]
 
-#### Troubleshooting
-
-* [[Diagnosing Networking Issues]]
- 
 ### Contributor Guides
 
 * [[Adding a Module]]
