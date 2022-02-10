@@ -1,1 +1,0 @@
-The content for this wiki page has been relocated to https://docs.microsoft.com/azure/developer/java/sdk/proxying
