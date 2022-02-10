@@ -31,7 +31,6 @@ This section contains guidance for people *building* the Azure Java SDK:
 * [[Writing Performance Tests]]
 * [[Working with AutoRest]]
 * [[Deprecation|Deprecation]]
-* [[Performance benchmarks]]
 * [[BOM guidelines]]
 * [[Release process]]
 
