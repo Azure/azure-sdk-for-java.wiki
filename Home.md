@@ -1,6 +1,4 @@
-## Important
-
-This wiki is for developers working on the Azure SDK for Java. If you want to learn more about how to use the Azure SDK for Java, there is [documentation available on docs.microsoft.com](https://docs.microsoft.com/azure/developer/java/sdk/overview).
+**Important:** This wiki is for developers working on the Azure SDK for Java. If you want to learn more about how to use the Azure SDK for Java, there is [documentation available on docs.microsoft.com](https://docs.microsoft.com/azure/developer/java/sdk/overview).
 
 Welcome to the Azure SDK for Java wiki! This wiki contains useful content and links for users of the Azure SDK for Java, as well as contributors to this SDK. There are two sections: for client libraries and for management libraries.
 
@@ -9,10 +7,6 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 **Management** libraries enable you to provision specific resources. They are responsible for directly mirroring and consuming Azure service's REST endpoints.
 
 ## Client Library
-
-### User Guides
-
-This section contains guidance for people *using* the Azure Java SDK:
 
 * [[Frequently Asked Questions]]
 * [[Configuration]]
@@ -37,16 +31,11 @@ This section contains guidance for people *building* the Azure Java SDK:
 * [[Writing Performance Tests]]
 * [[Working with AutoRest]]
 * [[Deprecation|Deprecation]]
-* [[Supporting long running operations in a client library]]
 * [[Performance benchmarks]]
 * [[BOM guidelines]]
 * [[Release process]]
 
 ## Management Library
-
-This section contains guidance for people *managing* services through the Azure Management Libraries for Java:
-
-### User Guides
 
 * [[ Authentication | [Management]-Authentication ]]
 * [[ Client configuration | [Management]-Configuration ]]
