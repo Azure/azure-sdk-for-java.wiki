@@ -1,3 +1,7 @@
+# Codesnippet Maven Plugin
+
+See [Codesnippet Maven Plugin](https://github.com/Azure/azure-sdk-tools/blob/main/packages/java-packages/codesnippet-maven-plugin/README.md)
+
 # Adding codesnippets to JavaDocs
 
 For all public facing APIs and classes, we recommend having a descriptive JavaDoc that clearly outlines the purpose of the class or method. Including relevant code samples to show how to use the class or methods in JavaDoc enables users to easily understand how to use the APIs and these samples can demonstrate best practices. If code samples are included in the JavaDoc, when the HTML documentation is generated the code might not be properly encoded and will not be rendered correctly. Another issue with manually writing code samples in JavaDoc is that when the code changes, the doc can become stale. To avoid these issues, we use a tool called [`codesnippet`](https://github.com/jtulach/codesnippet4javadoc) that can inject code into JavaDoc from a `*.java` file with proper encoding. This will allow us to write code in a Java file, compile and inject the code samples into JavaDocs. 
