@@ -23,7 +23,6 @@
 * [[Adding a Module]]
 * [[Building|Building]]
 * [[Deprecation|Deprecation]]
-* [[Supporting long running operations in a client library]]
 * [[Configuring custom SDK checkstyle with IntelliJ]]
 * [[JavaDoc with CodeSnippet]]
 
