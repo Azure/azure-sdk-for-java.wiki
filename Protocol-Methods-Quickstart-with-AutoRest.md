@@ -31,10 +31,10 @@ Required options from user:
 - `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
 - `service`: Service name under `sdk/`, sample: `storage`.
 - `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
-- `credential-types`: Credential types, sample: `tokencredential` for AAD credential for OAuth 2.0 authentication.
-- `credential-scopes`: OAuth 2.0 scopes, required if `credential-types` includes `tokencredential`.
 
 Optional options:
+- `security`: Credential types, sample: `AADToken` for AAD credential for OAuth 2.0 authentication. See [Authentication in AutoRest](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md), and we recommend service to define them in OpenAPI.
+- `security-scopes`: OAuth 2.0 scopes, required if `security` includes `AADToken`.
 - `title`: Client name. The name should always ends with "Client", sample: `BlobClient`, which results in `BlobClientBuilder` as builder class.
 
 For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs).
@@ -44,9 +44,8 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 For example, if the namespace is `com.azure.storage.blob`, the module should be `azure-storage-blob`.
 
 As an example,
-
 ```
-python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azure/azure-rest-api-specs/blob/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json --service=purview --module=azure-analytics-purview-account --credential-types=tokencredential --credential-scopes=https://purview.azure.net/.default
+python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azure/azure-rest-api-specs/blob/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json --service=purview --module=azure-analytics-purview-account --security=AADToken --security-scopes=https://purview.azure.net/.default
 ```
 
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
@@ -55,7 +54,7 @@ Tips: The Python script also builds and verifies the generated project. It is po
 
 ## Use Azure pipeline for first-time code generation
 
-There is an internal pipeline [java - client generation - data](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
+There is an internal pipeline [java - data-plane generator](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
 
 It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
 
