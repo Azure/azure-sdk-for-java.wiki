@@ -21,3 +21,11 @@ This will generate or update the SDK under `sdk/resourcegraph/azure-resourcemana
 There is an internal pipeline `java - lite generation - mgmt`, which calls the above Python script and create pull request of the generated SDK.
 
 It takes similar input parameters as the script, e.g. `README` variable for `readme` option, `TAG` variable for `tag` option.
+
+### Automation in azure-rest-api-specs
+
+In PR on azure-rest-api-specs or azure-rest-api-specs-pr, it is easy to enable the automation for management SDK.
+
+As resource provider, one only need to ensure `- repo: azure-sdk-for-java` is added to `swagger-to-sdk` yaml section, so that Java SDK automation is enabled.
+
+Reference on [SDK Automation](https://github.com/Azure/azure-rest-api-specs/tree/main/documentation/sdkautomation).
