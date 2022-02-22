@@ -38,6 +38,8 @@ result.subscribe(response -> {
 
 ### <a name="dependency-conflict"></a>I'm getting a NoSuchMethodError or NoClassDefFoundError
 
+Please check out [Troubleshoot dependency version conflicts](https://docs.microsoft.com/en-us/azure/developer/java/sdk/troubleshooting-dependency-version-conflict) for more details.
+
 #### Explanation of the Cause
 This exception is commonly the result of dependency conflicts. When two libraries depend on different versions of the same package, Maven will simply pick the first version that it sees and ignore the others ("First" is determined by which version is closer to the root project, and if they are the same distance, then the one declared first in the pom will be chosen) . If the two versions are sufficiently incompatible, it is possible that they offer a different set of types and methods. The library depending on the version that wasn't picked may then be unable to find the types or methods it depends on at runtime, resulting in these errors. 
 
