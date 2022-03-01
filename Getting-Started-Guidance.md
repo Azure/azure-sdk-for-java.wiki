@@ -20,7 +20,7 @@ If you do not have JDK 8 and 11 on your development machine, consider downloadin
 
 * [OpenJDK 8 (with Hotspot)](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot)
 * [OpenJDK 11 (with Hotspot)](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
-
+* [Oracle JDK 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 Once Java is installed, add a `JAVA_HOME` environment variable to point to JDK 8. Once this is done, you should be able to run `java -version` from your terminal and see a Java version printed out. If this fails, you will need to add `JAVA_HOME` to your `PATH`, by appending the following: `%JAVA_HOME%\bin`.
 
 #### Maven
