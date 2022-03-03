@@ -87,9 +87,9 @@ For the version of spring-cloud-azure-dependencies, the following table shows ea
 3. For the same minor version, you should use the latest patch version. We may fix bugs in patch version release.
 4. The following table shows each version's compatible Spring Boot version and Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
 
-| Date       | spring-cloud-azure-dependencies | Compatible Spring Boot Version | Compatible Spring Cloud Version |
-|------------|---------------------------------|--------------------------------|---------------------------------|
-| 2022-01-18 | 4.0.0-beta.3                    | 2.5 and 2.6                    | 2021.0                          |
+| spring-cloud-azure-dependencies | Compatible Spring Boot Version | Compatible Spring Cloud Version |
+|---------------------------------|--------------------------------|---------------------------------|
+| 4.0.0-beta.3                    | 2.5 and 2.6                    | 2021.0                          |
 
 
 
