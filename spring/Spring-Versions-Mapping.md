@@ -8,7 +8,11 @@
 
 ## 1. Spring Cloud Azure support policy
 
-**Spring Cloud Azure** support policy is same to [Spring Boot OSS support policy](https://spring.io/projects/spring-boot#support). Current supported versions are 2.5 and 2.6.
+**Spring Cloud Azure** supports all [Spring Boot OSS supported versions](https://spring.io/projects/spring-boot#support). Current supported versions are 2.5 and 2.6.
+
+If your Spring Boot version < 2.5, please refer to [the legacy README page](https://github.com/Azure/azure-sdk-for-java/tree/azure-spring-boot_3.12.0/sdk/spring#azure-spring-boot) to get more information about version mapping between Spring Boot version and Spring Cloud Azure libraries' version.
+
+The following contents will only cover Spring Boot 2.5 and 2.6.
 
 ## 2. Manage Spring Cloud Azure libraries version in your application
 
