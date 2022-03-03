@@ -1,10 +1,10 @@
 
 - [1. Spring Cloud Azure support policy](#1-spring-cloud-azure-support-policy)
 - [2. Manage Spring Cloud Azure libraries version in your application](#2-manage-spring-cloud-azure-libraries-version-in-your-application)
-	* [2.1. Decide which Spring Cloud Azure version to use](#21-decide-which-spring-cloud-azure-version-to-use)
+	* [2.1. Decide use 3.x or 4.x](#21-decide-use-3x-or-4x)
 	* [2.2. Add dependencyManagement in your pom.xml](#22-add-dependencymanagement-in-your-pomxml)
-		+ [2.2.1. If Spring Cloud Azure 3.x is used](#221-if-spring-cloud-azure-3x-is-used)
-		+ [2.2.2. If Spring Cloud Azure 4.x is used](#222-if-spring-cloud-azure-4x-is-used)
+		+ [2.2.1. If 3.x is used](#221-if-3x-is-used)
+		+ [2.2.2. If 4.x is used](#222-if-4x-is-used)
 
 ## 1. Spring Cloud Azure support policy
 
@@ -12,16 +12,15 @@
 
 ## 2. Manage Spring Cloud Azure libraries version in your application
 
-### 2.1. Decide which Spring Cloud Azure version to use
+### 2.1. Decide use 3.x or 4.x
 
-For Spring Cloud Azure, a lot of things changed from version 3.x to version 4.x. You can refer to the [reference doc](https://microsoft.github.io/spring-cloud-azure/4.0.0-beta.3/4.0.0-beta.3/reference/html/index.html#what-is-new-in-4-0-since-3-10-x) to get more information. 
- - 4.x is suggested to use if you are creating a new project.
+For Spring Cloud Azure, a lot of things changed from version 3.x to 4.x. You can refer to the [reference doc](https://microsoft.github.io/spring-cloud-azure/4.0.0-beta.3/4.0.0-beta.3/reference/html/index.html#what-is-new-in-4-0-since-3-10-x) to get more information. 
+ - 4.x is suggested to use if you first contact Spring Cloud Azure.
  - If you already used 3.x, it's suggested to upgrade to 4.0. If you don't want to upgrade in a short time, it's OK to still use 3.x.
-
 
 ### 2.2. Add dependencyManagement in your pom.xml
 
-#### 2.2.1. If Spring Cloud Azure 3.x is used
+#### 2.2.1. If 3.x is used
 
 ```xml
 <dependencyManagement>
@@ -65,7 +64,7 @@ For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies:
 | 3.14.0                | 2.14.0                          | 2.5 and 2.6                    | 2021.0                          |
 
 
-#### 2.2.2. If Spring Cloud Azure 4.x is used
+#### 2.2.2. If 4.x is used
 
 ```xml
 <dependencyManagement>
