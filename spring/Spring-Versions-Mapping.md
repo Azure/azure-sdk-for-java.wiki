@@ -53,7 +53,8 @@ For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies:
 3. For the same minor version, you should use the latest patch version. We may fix bugs in patch version release.
 4. azure-spring-boot-bom and azure-spring-cloud-dependencies' minor version should be the same. For example azure-spring-boot-bom:3.14 and azure-spring-cloud-dependencies:2.14.
 5. azure-spring-boot-bom and azure-spring-cloud-dependencies may have different patch version. For example: azure-spring-boot-bom:3.12.1 and azure-spring-cloud-dependencies:2.12.0.
-6. The following table shows each version's compatible Spring Boot version and Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
+6. You can refer to the pom file([azure-spring-boot-bom](https://repo1.maven.org/maven2/com/azure/spring/azure-spring-boot-bom/) and [azure-spring-cloud-dependencies](https://repo1.maven.org/maven2/com/azure/spring/azure-spring-cloud-dependencies/)) to get the artifact list managed by azure-spring-boot-bom and azure-spring-cloud-dependencies.
+7. The following table shows each version's compatible Spring Boot version and Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
 
 | azure-spring-boot-bom | azure-spring-cloud-dependencies | Compatible Spring Boot Version | Compatible Spring Cloud Version |
 |-----------------------|---------------------------------|--------------------------------|---------------------------------|
@@ -88,7 +89,8 @@ For the version of spring-cloud-azure-dependencies, the following table shows ea
 1. The version follows [Semantic Versioning](https://semver.org/).
 2. It's suggested to use the latest minor version. We may release new features in minor version release.
 3. For the same minor version, you should use the latest patch version. We may fix bugs in patch version release.
-4. The following table shows each version's compatible Spring Boot version and Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
+4. You can refer to the pom file([spring-cloud-azure-dependencies](https://repo1.maven.org/maven2/com/azure/spring/spring-cloud-azure-dependencies/)) to get the artifact list managed by azure-spring-boot-bom and azure-spring-cloud-dependencies.
+5. The following table shows each version's compatible Spring Boot version and Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
 
 | spring-cloud-azure-dependencies | Compatible Spring Boot Version | Compatible Spring Cloud Version |
 |---------------------------------|--------------------------------|---------------------------------|
