@@ -41,8 +41,7 @@ For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies:
 1. azure-spring-boot-bom and azure-spring-cloud-dependencies' minor version should be the same. For example azure-spring-boot-bom:3.14 and azure-spring-cloud-dependencies:2.14.
 2. For the same minor version, it's suggested to always use the latest patch version. For example, use azure-spring-boot-bom:3.10.2 and azure-spring-cloud-dependencies:2.10.2 instead of azure-spring-boot-bom:3.10.1 and azure-spring-cloud-dependencies:2.10.1.
 3. azure-spring-boot-bom and azure-spring-cloud-dependencies may have different patch version. For example: azure-spring-boot-bom:3.12.1 and azure-spring-cloud-dependencies:2.12.0.
-4. The following table shows each version's compatible Spring Boot version can Spring Cloud Version.
-5. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
+4. The following table shows each version's compatible Spring Boot version can Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
 
 | azure-spring-boot-bom | azure-spring-cloud-dependencies | Compatible Spring Boot Version | Compatible Spring Cloud Version |
 |-----------------------|---------------------------------|--------------------------------|---------------------------------|
@@ -75,7 +74,7 @@ For the version of azure-spring-boot-bom and azure-spring-cloud-dependencies:
 
 For the version of spring-cloud-azure-dependencies, the following table shows each version's compatible Spring Boot version.
 1. For the same minor version, it's suggested to always use the latest patch version. For example, use 4.0.0-beta.3 instead of 4.0.0-beta.2.
-2. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
+2. The following table shows each version's compatible Spring Boot version can Spring Cloud Version. You can refer to [[ Spring Cloud Azure Timeline ]] to get more information about release history.
 
 | Date       | spring-cloud-azure-dependencies | Compatible Spring Boot Version | Compatible Spring Cloud Version |
 |------------|---------------------------------|--------------------------------|---------------------------------|
