@@ -37,4 +37,4 @@
 | Date       | Upgrade spring-boot-dependencies | Upgrade spring-cloud-dependencies | spring-cloud-azure-dependencies | spring-boot-dependencies Version | spring-cloud-dependencies Version |
 |------------|----------------------------------|-----------------------------------|---------------------------------|----------------------------------|-----------------------------------|
 | 2022-01-18 |                                  |                                   | 4.0.0-beta.3                    | 2.5 and 2.6                      | 2021.0                            |
-| 2022-03-10 | 2.6.3（2.5.9 tested)             | 2021.0.1（2020.0.5tested）               |                                 |                         |                                   |
+| 2022-03-10 | 2.6.3（2.5.9 tested)             | 2021.0.1（2020.0.5 tested）               |                                 |                         |                                   |
