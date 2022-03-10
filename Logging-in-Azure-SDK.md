@@ -4,7 +4,7 @@ User-facing content for this wiki page has been relocated to https://docs.micros
 
 ## Setting an HttpLogDetailLevel
 
-Regardless of the logging mechanism used, if a client builder offers the ability to set [HttpLogOptions](/java/api/com.azure.core.http.policy.httplogoptions?view=azure-java-stable), these options must additionally be configured to output any logs. An [HttpLogDetailLevel](/java/api/com.azure.core.http.policy.httplogdetaillevel?view=azure-java-stable) must be specifed to indicate what information should be logged.  This value defaults to `NONE`, so if it is not specified, no logs will be output even if the logging framework or fallback logging is properly configured. For security reasons, headers and query parameters are redacted by default, so the log options must also be provided with a `Set<String>` indicating which headers and query parameters are safe to print. These value may be configured as shown below. The logging is set to print both body content and header values, all header values will be redacted except the value for the user specified metadata corresponding to the key `"foo"`, and all query parameters will be redacted except for the sas token query parameter `"sv"` indicating the signed version of any sas which may be present. 
+Regardless of the logging mechanism used, if a client builder offers the ability to set [HttpLogOptions](/java/api/com.azure.core.http.policy.httplogoptions?view=azure-java-stable), these options must additionally be configured to output any logs. An [HttpLogDetailLevel](/java/api/com.azure.core.http.policy.httplogdetaillevel?view=azure-java-stable) must be specifed to indicate what information should be logged.  This value defaults to `NONE`, so if it is not specified, no logs will be output even if the logging framework or fallback logging is properly configured. For security reasons, headers and query parameters are redacted by default, so the log options must also be provided with a `Set<String>` indicating which headers and query parameters are safe to print. These value may be configured as shown below. The logging is set to print both body content and header values, all header values will be redacted except the value for the user specified metadata corresponding to the key `"foo"`, and all query parameters will be redacted except for the sas token query parameter `"sv"` indicating the signed version of any sas which may be present.
 
 ```java
 new BlobClientBuilder().endpoint(<endpoint>)
@@ -58,7 +58,7 @@ logger.warning("something bad happened", new NullPointerException("test"));
 
 The output depends on the log level and logging implementation. Below is an output from logback with default configuration.
 
-- if debus is enabled:
+- if debug is enabled:
 
   ```log
   2022-02-23 15:41:13,660 ERROR [main] org.example.Application: 'value' can't be null java.lang.NullPointerException: 'value' can't be null
