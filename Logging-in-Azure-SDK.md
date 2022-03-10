@@ -15,7 +15,7 @@ new BlobClientBuilder().endpoint(<endpoint>)
             .buildClient();
 ```
 
-**NOTE:** This example uses a Storage client builder, but the principle applies for any builder which accepts `HttpLogOptions`. Furthermore, this example does not demonstrate complete configuration of a client and is only intended to illustrate configuration of logging. For more information on configuring clients, see the documentation on the respective builders.
+**NOTE:** This example uses a Storage client builder, but the principle applies for any builder which accepts `HttpLogOptions`. Furthermore, this example does not demonstrate the complete configuration of a client and is only intended to illustrate the configuration of logging. For more information on configuring clients, see the documentation on the respective builders.
 
 ## Logging for Azure client library developers
 
@@ -23,13 +23,13 @@ new BlobClientBuilder().endpoint(<endpoint>)
 
 `ClientLogger` can only influence log messages. It's up to logging implementation (logback, log4j, JUL) to format a full message that contains a timestamp, level, thread, class, MDC.
 
-If there is no SLF4J-compatible logging implementation on classpath, `ClientLogger` falls back to home-grown [`DefaultLogger`](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/implementation/logging/DefaultLogger.java), in which case we control the layout and content of the whole log message.
+If there is no SLF4J-compatible logging implementation on the classpath, `ClientLogger` falls back to home-grown [`DefaultLogger`](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/implementation/logging/DefaultLogger.java), in which case we control the layout and content of the whole log message.
 
 ### Basic usage
 
 - Create `ClientLogger` in classes that log things.
 - Avoid creating `ClientLogger` on a hot path - use static instance instead.
-- Use SLF4J placeholders (`{}`) instead of `%s` to avoid string formatting when logging at given level is disabled.
+- Use SLF4J placeholders (`{}`) instead of `%s` to avoid string formatting when logging at a given level is disabled.
 
 ```java
 ClientLogger logger = new ClientLogger(Application.class);
@@ -56,7 +56,7 @@ throw logger.logThrowableAsError(new NullPointerException("'value' can't be null
 logger.warning("something bad happened", new NullPointerException("test"));
 ```
 
-The output depends on the log level and logging implementation. Below is an output from logback with default configuration.
+The output depends on the log level and logging implementation. Below is an output from logback with the default configuration.
 
 - if debug is enabled:
 
@@ -121,7 +121,7 @@ throw logger.atError()
 //  debug disabled: 2022-02-23 16:08:15,422 ERROR [main] org.example.Application: {"az.sdk.message":"","exception":"'value' can't be null","baz":true} 
 ```
 
-Similarly to non-contextual case, exception output depends on log level (stack trace and type info appear when debug level is enabled).
+Similar to the non-contextual case, exception output depends on log level (stack trace and type info appear when debug level is enabled).
 
 ### Logging and tracing
 
@@ -141,7 +141,7 @@ If I configure [opentelemtery-agent](https://github.com/open-telemetry/opentelem
 
 ### Query logs
 
-Our logs are in json format, users of Azure Monitor can parse them at query time
+Our logs are in JSON format, users of Azure Monitor can parse them at query time
 
 ```kql
 traces 
