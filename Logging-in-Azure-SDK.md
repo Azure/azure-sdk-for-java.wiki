@@ -125,7 +125,7 @@ Similar to the non-contextual case, exception output depends on log level (stack
 
 ### Logging and tracing
 
-Logs can be automagcally correlated to traces. E.g. if I add `opentelemetry-extension-annotations` and configure [Application Insights agent](https://docs.microsoft.com/azure/azure-monitor/app/java-standalone-config), log record will appear under `doSomething` span.
+Logs can be automagically correlated to traces. E.g. if I add `opentelemetry-extension-annotations` and configure [Application Insights agent](https://docs.microsoft.com/azure/azure-monitor/app/java-standalone-config), log record will appear under `doSomething` span.
 
 ```java
 @WithSpan
