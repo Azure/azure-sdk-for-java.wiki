@@ -53,7 +53,11 @@ logger.info("hi there - my value: '{}'", "foo");
 throw logger.logThrowableAsError(new NullPointerException("'value' can't be null"));
 
 // log only
-logger.warning("something bad happened", new NullPointerException("test"));
+try {
+  // ...
+} catch (Throwable t) {
+  logger.warning("something bad happened", t);
+}
 ```
 
 The output depends on the log level and logging implementation. Below is an output from logback with the default configuration.
@@ -105,9 +109,9 @@ logger.atVerbose()
 
 // pass strings and primitive types, otherwise toString will be (lazily) called
 logger.atInfo()
-        .addKeyValue("foo", new ComplexType())
+        .addKeyValue("foo", complexObject)
         .log("hi there - lazy toString");
-// 2022-02-23 16:04:02,966 INFO  [main] org.example.Application: {"az.sdk.message":"hi there - lazy toString","foo":"ComplexType.toString()"} 
+// 2022-02-23 16:04:02,966 INFO  [main] org.example.Application: {"az.sdk.message":"hi there - lazy toString","foo":"<ComplexType.toString()>"} 
 
 // log exceptions with context
 logger.atWarning()
