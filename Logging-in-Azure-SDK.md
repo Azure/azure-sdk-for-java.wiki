@@ -46,7 +46,7 @@ logger.info("hi there - my value: '{}'", "foo");
 
 - Log exceptions once where they're first created or detected - don't log them again
 - No need to call `toString` or add placeholder (`{}`) - just pass exception instance as the last parameter after log message
-- Put the most important context in the exception message and log entry.
+- Put the most important context in both the exception message and log entry.
 
 ```java
 // throw
@@ -83,11 +83,12 @@ The output depends on the log level and logging implementation. Below is an outp
 
 ### Context
 
-`ClientLogger` supports adding per-client and per-entry context. Contextual logging changes output format to json.
+`ClientLogger` supports adding per-client and per-entry context. Contextual logging changes the output format to JSON.
 
-- Use context when it could be beneficial to query or aggregate logs using given property. Use it for things like endpoints, connection-ids, client-names.
-- Keep context keys consistent across different classes (and related client libraries) to allow query across all logs
+- Use context when it could be beneficial to query or aggregate logs using given property. Use it for things like endpoints, connection-ids, client names.
+- Keep context keys consistent across different classes (and related client libraries) to allow queries across all logs
 - Use lazy value calculation.
+- Prefer a static logger without global context to a logger with a global context. When there are multiple global context properties, it's likely more performant to have a per-instance logger with global context than a static logger. Benchmark with logging enabled to pick the best option.
 
 ```java
 // global context
