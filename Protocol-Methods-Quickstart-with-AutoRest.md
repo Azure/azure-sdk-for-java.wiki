@@ -35,7 +35,7 @@ Required options from user:
 Optional options:
 - `security`: Credential types, sample: `AADToken` for AAD credential for OAuth 2.0 authentication. See [Authentication in AutoRest](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md), and we recommend service to define them in OpenAPI.
 - `security-scopes`: OAuth 2.0 scopes, required if `security` includes `AADToken`.
-- `title`: Client name. The name should always ends with "Client", sample: `BlobClient`, which results in `BlobClientBuilder` as builder class.
+- `title`: Client name. The name should always ends with "Client", sample: `BlobClient`, which results in `BlobServiceVersion` as service version class.
 
 For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs).
 For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
@@ -69,16 +69,15 @@ It requires the installation of Node.js 10 or above.
 
 As an example,
 
-`autorest --use=@autorest/java@4.0.51 sdk/<service>/<module>/swagger/README_SPEC.md`
+`autorest --use=@autorest/java@4.0.52 sdk/<service>/<module>/swagger/README_SPEC.md`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
 The possible settings can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
 
-Tips: A few commonly used settings:
+Tips: A few commonly used settings (see [Data-Plane Client](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane.md) for details):
 - `title` and `service-name` is used to specify the entry of your SDK. Usually it be as e.g. `title=PurviewAccountClient` and `service-name=PurviewAccount`.
 - `service-versions` is a list of compatible `api-version` for the SDK. If other `api-version` of your service is compatible with this OpenAPI 2.0 specification, you can add them to this list.
-- `polling` if the polling strategy of your long-running operation is not covered from [pre-defined polling strategies](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/core/azure-core/src/main/java/com/azure/core/util/polling/DefaultPollingStrategy.java).
 
 # Build
 
@@ -124,7 +123,7 @@ An example of adding samples is demonstrated in this [commit](https://github.com
 
 ### Tests
 
-A blank Java test file is generated as `ClientTests.java`, with set-up code that prepares the environment for test record and playback. You can follow-up with your test codes.
+A `<client>TestBase` file and a collection of generated Java test files (based on `x-ms-examples` in OpenAPI specs) is generated under `<module>.generated` package.
 
 See [Adding Tests](#adding-tests).
 
@@ -189,7 +188,7 @@ Feel free to contact SDK developers, if you encountered issues on client or test
 
 ### Test environment
 
-Before testing the client, it is recommended that you prepare an ARM template (or code, or CLI script, equivalent to the ARM template) that creates all required Azure resources and assigns necessary RBAC for your client.
+Before testing the client, it is recommended that you prepare a Bicep or ARM template (or code, or CLI script, equivalent to the ARM template) that creates all required Azure resources and assigns necessary RBAC for your client.
 This ARM template will be very helpful for you to re-run the tests after version update, or for other developers to create their test environment.
 
 ### Client authentication
@@ -219,8 +218,10 @@ Live tests requires one more environment variable:
 export AZURE_TEST_MODE=LIVE
 ```
 
-AutoRest.Java already provided you the blank Java test file at `sdk/<service>/<module>/src/test/java/<namespace>/ClientTest.java`, and its `setup()` method prepares the `builder` for you.
-You should double check the `setup()` method, and modify it if necessary.
+AutoRest.Java already provided you the generated Java test files at `sdk/<service>/<module>/src/test/java/<namespace>/generated` folder, and a `<client>TestBase` class.
+You should double check the `beforeTest()` method in `<client>TestBase` class, and modify it if necessary.
+
+It is recommended to copy the test files you would like to modify and use to `sdk/<service>/<module>/src/test/java/<namespace>` folder.
 
 It is common for you to put configuration from your test environment to the code, as long as they are not a secret.
 Alternatively, you can keep rely on `Configuration.getGlobalConfiguration().get("<env_variable>")` and define a few additional environment variables.
@@ -239,7 +240,7 @@ If everything works fine, you will see following log.
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 ```
 
-An example of adding live tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/6b49bca319813731481a8476571ec8db42983c67).
+An example of adding live tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/27647/commits/8471797165c804a9e5601e61ba3e33783c94ae31).
 
 ### Record/playback tests
 
@@ -267,7 +268,7 @@ After `session-records` folder added to SDK repository, these recorded tests can
 
 Be aware that in playback mode during continuous integration, there is no test environment nor environment variables available. Hence if you rely on `Configuration.getGlobalConfiguration().get("<env_variable>")`, make sure you provide a second parameter as the default value, for the case when `<env_variable>` is not available.
 
-An example of adding record/playback tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/779d4f275a38520bc72983db130660bfd26b20e7).
+An example of adding record/playback tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/27647/commits/d0990781a6abc7c3dbf10cd2ca759dfc12c8180d).
 
 ## Partial Update
 
