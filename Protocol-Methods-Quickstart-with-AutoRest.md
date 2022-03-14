@@ -140,6 +140,8 @@ Code review happens on 2 places.
 One is the usual GitHub pull request, for developers.
 
 Another is the [apiview](https://apiview.dev/), for architects.
+GitHub pull request should automatically trigger the apiview.
+If this does not happen, upload one manually:
 1. [Build the SDK](#build).
 2. Login [apiview](https://apiview.dev/) with GitHub account.
 3. "Create review" at top-left corner.
