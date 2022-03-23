@@ -60,4 +60,4 @@ Mono<Response<BinaryData>> methodCallWithResponse(String param1, String param2, 
 
 #### Generate code in files with hand-written code
 
-See [[Partial Update|Protocol Methods Quickstart with AutoRest#partial-update]].
+See [[Partial Update|Protocol Methods Quickstart with AutoRest#partial-update]] and [Customization](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane-customization.md).
