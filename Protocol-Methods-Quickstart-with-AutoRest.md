@@ -129,9 +129,8 @@ See [Adding Tests](#adding-tests).
 
 # Improve SDK code
 
-`ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve. See [Partial Update](#partial-update).
-
-An example of SDK customization is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/094bcbc1092688d551309a32a68c59db48d6c11b).
+`ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve.
+See [Partial Update](#partial-update) and [Customization](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane-customization.md).
 
 # Code Review
 
