@@ -1,11 +1,36 @@
 # Background
 
-When Spring Boot released a new version, we need do the following tasks. It's suggested to copy the following list into a new GitHub issue to track these tasks.
+When Spring Boot release a new version, Spring Cloud Azure team should do something to supported latest release version.
 
-# Task list
+Spring boot have the following types of versions:
+ - BUILD-SNAPSHOT: Current development release.
+ - M[number]: Milestone release.
+ - RC[number]: Release Candidate.
+ - RELEASE: GA, for General Availability.
+
+You can refer to [Spring Projects Version Naming](https://www.baeldung.com/spring-projects-version-naming) to get more information.
+
+
+# Tasks For Each Release 
+
+## Snapshot Release
+We don't need to do anything about this kind of release.
+
+## Milestone Release And Release Candidate
+- [ ] Create **draft** PR to upgrade external dependencies' version according to spring-boot-dependencies and spring-cloud-dependencies. Refer to [related readme](https://github.com/Azure/azure-sdk-for-java/blob/aec4c6247ba7ba4de57dd866e3f5511ca4fbd387/sdk/spring/scripts/README.md)
+- [ ] Run tests by commands:
+  - `/azp run java - spring - tests`
+  - `/azp run java - cosmos - tests`
+  - `/azp run java - keyvault - tests`
+- [ ] Fix the test failures.
+- [ ] Close draft PR.
+
+Sample PR: [#24670](https://github.com/Azure/azure-sdk-for-java/pull/24670).
+
+## GA Versions
 - Before azure-sdk-for-java in band release
   - [ ] Read spring boot release notes. Sample: [Spring-Boot-2.6-Release-Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.6-Release-Notes).
-  - [ ] Upgrade external dependencies' version according to spring-boot-dependencies and spring-cloud-dependencies. Refer to [related readme](https://github.com/Azure/azure-sdk-for-java/blob/f958712452a9bbc1aedd598181278d63ab40e06a/sdk/spring/scripts/README.md)
+  - [ ] Upgrade external dependencies' version according to spring-boot-dependencies and spring-cloud-dependencies. Refer to [related readme](https://github.com/Azure/azure-sdk-for-java/blob/aec4c6247ba7ba4de57dd866e3f5511ca4fbd387/sdk/spring/scripts/README.md)
 
 - After azure-sdk-for-java in band release.
   - [ ] Update [azure-spring-boot-samples](https://github.com/Azure-Samples/azure-spring-boot-samples)
