@@ -41,7 +41,10 @@ You can refer to [Reference Doc](https://microsoft.github.io/spring-cloud-azure/
 If your Spring Boot version can not found in above table, you can upgrade your Spring Boot version, or asking help by creating a new issue in [azure-sdk-for-java repo](https://github.com/Azure/azure-sdk-for-java/issues).
 
 # If I'm Using Spring Cloud Azure 3.x.x
-Spring Cloud Azure 3.x.x have all reached end of life status and are no longer supported. Please refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.0. If you still want to use 3.x.x, please import pom like this:
+Spring Cloud Azure 3.x.x have reached end of life status and are no longer supported. 
+
+ - It's suggested to upgrade to 4.0. Please refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/appendix.html#migration-guide-for-4-0) to get more information about how to do migration.
+ - If you still want to use 3.x.x, please import bom like this:
 
 ```xml
 <dependencyManagement>
