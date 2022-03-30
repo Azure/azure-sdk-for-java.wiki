@@ -55,3 +55,26 @@ If you want to use Spring Cloud Azure, please upgrade the version of Spring Boot
 
 # 4. If I'm Using Spring Cloud Azure 3.x.x
 Spring Cloud Azure 3.x.x have all reached end of life status and are no longer supported. Please refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.0.
+
+If you still want to use 3.x.x, please import pom like this:
+
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>azure-spring-boot-bom</artifactId>
+      <version>3.14.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.azure.spring</groupId>
+      <artifactId>azure-spring-cloud-dependencies</artifactId>
+      <version>2.14.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+```
