@@ -35,6 +35,8 @@ Now that you know which version to use, you can add the Spring Cloud Azure BOM t
 </dependencyManagement>
 ```
 
+You can refer to [Reference Doc](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/index.html#setting-up-dependencies) to get more information about setting up dependencies.
+
 # If My Spring Boot Version Can Not Found in Above Table
 If your Spring Boot version can not found in above table, then you can not use Spring Cloud Azure.
 If you want to use Spring Cloud Azure, please upgrade the version of Spring Boot.
