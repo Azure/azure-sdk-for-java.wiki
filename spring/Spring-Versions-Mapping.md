@@ -3,11 +3,11 @@
 
 Table 1: Mapping from Spring Boot / Spring Cloud version to Spring Cloud Azure version
 
-| Spring Boot version   | Spring Cloud version   | Spring Cloud Azure version   |
-|-----------------------|------------------------|------------------------------|
-| 2.6.x                 | 2021.0.x               | 4.0.0                        |
-| 2.5.x                 | 2020.0.x               | 4.0.0                        |
-| 2.4.x                 | 2020.0.x               | 3.14.0                       |
+| Spring Boot version   | Spring Cloud version   | Spring Cloud Azure version                                                                                                                                                                                            |
+|-----------------------|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2.6.x                 | 2021.0.x               | [![Maven Central](https://img.shields.io/maven-central/v/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0.svg)](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0/jar) |
+| 2.5.x                 | 2020.0.x               | [![Maven Central](https://img.shields.io/maven-central/v/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0.svg)](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0/jar) |
+| 2.4.x                 | 2020.0.x               | [![Maven Central](https://img.shields.io/maven-central/v/com.azure.spring/azure-spring-boot/3.14.0.svg)](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot/3.14.0/jar)                             |
 
 **NOTE**: Spring Cloud Azure 3.x.x have all reached end of life status and are no longer supported. Please upgrade to 4.0.0. You can refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.0.
 
