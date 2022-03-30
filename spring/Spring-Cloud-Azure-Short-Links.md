@@ -1,7 +1,7 @@
 
 
 
-| Short Links                      | Description                                                                    |
+| Short Link                       | Description                                                                    |
 |----------------------------------|--------------------------------------------------------------------------------|
 | https://aka.ms/spring/links      | List of all short links (Current page)                                         |
 | https://aka.ms/spring/repo       | Source code repository                                                         |
