@@ -38,8 +38,7 @@ Now that you know which version to use, you can add the Spring Cloud Azure BOM t
 You can refer to [Reference Doc](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/index.html#setting-up-dependencies) to get more information about setting up dependencies.
 
 # If My Spring Boot Version Can Not Found in Above Table
-If your Spring Boot version can not found in above table, then you can not use Spring Cloud Azure.
-If you want to use Spring Cloud Azure, please upgrade the version of Spring Boot.
+If your Spring Boot version can not found in above table, you can upgrade your Spring Boot version, or asking help by creating a new issue in [azure-sdk-for-java repo](https://github.com/Azure/azure-sdk-for-java/issues).
 
 # If I'm Using Spring Cloud Azure 3.x.x
 Spring Cloud Azure 3.x.x have all reached end of life status and are no longer supported. Please refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.0.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.0. If you still want to use 3.x.x, please import pom like this:
