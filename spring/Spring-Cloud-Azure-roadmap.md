@@ -23,6 +23,7 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 
 ### Development Experience
 
+* ✅ GA Spring Cloud Azure 4.0 https://spring.io/projects/spring-cloud-azure
 * Azure Spring Initializr
 * Spring on Azure site to provide consistent and unified doc / samples for spring users.
 
