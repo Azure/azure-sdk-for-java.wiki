@@ -9,6 +9,7 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 ### Security
 
 * Support [Azure Private Link](https://docs.microsoft.com/en-us/azure/private-link/private-link-overview) in all supported azure services
+* Support credential-free connection for 3rd party libraries
 
 ### Messaging
 
@@ -18,6 +19,13 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 
 * Support Spring Framework 6 and Spring Boot 3.
 * Support Spring Native.
+* Multi-version support policy (N - 2)
+
+### Development Experience
+
+* Azure Spring Initializr
+* Spring on Azure site to provide consistent and unified doc / samples for spring users.
+
 
 
 ## 2021
