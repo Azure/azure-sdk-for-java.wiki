@@ -33,7 +33,7 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 | when  | what | owner | status |
 | --------  | ------------------------------------------------------- | ---------------------  | ---------------------- |
 | Jul | Production Ready - Spring Boot Health indicators support      | Xiaolu Dai             | ✅                    |
-| Jul | Security - Realize azure credential chain to simplify and unify developer credential management experience across spring libraries. |    Xiaolu Dai         |In Progress|
+| Jul | Security - Realize azure credential chain to simplify and unify developer credential management experience across spring libraries. |    Xiaolu Dai         |✅|
 | Aug | Production Ready - Support multiple active spring versions    | Xiaolu Dai             | ✅                     |
 | Aug | AAD - Support Web-application and resource-server in one spring boot application | Rujun Chen  | ✅            |
 | Sep | E2E Sample demonstrating all Azure Spring Cloud Starters      | Zhihao Guo                       |✅                       |
