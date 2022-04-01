@@ -4,7 +4,7 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 
 ## 2022
 
-## Feature Caididates 
+## Feature Candidates 
 
 ### Security
 
@@ -29,8 +29,8 @@ This page list our (spring cloud azure) team's roadmap, things are expected to c
 | Aug | Production Ready - Support multiple active spring versions    | Xiaolu Dai             | ✅                     |
 | Aug | AAD - Support Web-application and resource-server in one spring boot application | Rujun Chen  | ✅            |
 | Sep | E2E Sample demonstrating all Azure Spring Cloud Starters      | Zhihao Guo                       |✅                       |
-| Oct | Messaging - enable configurations supported by Azure SDK      | Xiaolu Dai             |                       |
-| Nov | Observability - Support metrics and tracing for Azure messaging and database|Xiaolu Dai|                       |
-| Dec | Reactive API support - Compatible with Spring Boot Webflux    |                        |                       |
+| Oct | Messaging - enable configurations supported by Azure SDK      | Xiaolu Dai             |          ✅              |
+| Nov | Observability - Support metrics and tracing for Azure messaging and database|Xiaolu Dai|          blocked             |
+| Dec | Reactive API support - Compatible with Spring Boot Webflux    |                        |          put back to backlog             |
 
 
