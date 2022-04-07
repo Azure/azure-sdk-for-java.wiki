@@ -20,6 +20,10 @@
 - [[ Spring Support Multiple Versions ]]
 - [[ Spring Versions Mapping ]]
 
+### Blogs
+
+- [[ Spring Cloud Azure Blog Proposals ]]
+
 ### Others
 
 - [[ Spring Cloud Azure tasks for a new Spring Boot release ]]
