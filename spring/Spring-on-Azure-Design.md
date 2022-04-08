@@ -8,24 +8,9 @@
 ## Current Problem
 When a customer use Spring and Azure, here is the flow chart to get document:
 
-```mermaid
-graph TD
-    A[Developer] --> |I want to develop a spring application which use Azure cloud. | B{Know where to get related doc?}
-    B --> |Yes| C[Search and read the searched docs.]
-    B --> |No| D[Problem 1: Developer don't know where to get required doc.]
-    C --> E{Get related doc?}
-    E --> |Yes| F[Read the doc.]
-    E --> |No| G[Problem 2: Developer can't find related doc.]
-    F --> H{Know whether the doc is applicable?}
-    H --> |Yes| I[Read the doc.]
-    H --> |No| J[Problem 3: Developer not sure whether the doc is applicable to his secnario.]
-    I --> K{Understand doc?}
-    K --> |Yes| L[Read the doc.]
-    K --> |No| M[Problem 4: Developer can't understand the doc.]
-    L --> N{Doc is latest and reproducable?}
-    N --> |Yes| O[Use the doc.]
-    N --> |No| P[Problem 5: Doc is outdated or no-reproducable.]
-```
+![image](https://user-images.githubusercontent.com/13167207/162409956-59f270e7-56dc-4268-9599-78f4736ea6eb.png)
+
+[Click here to edit this image](https://mermaid-js.github.io/mermaid-live-editor/edit/#pako:eNp9k01T2zAQhv_Kji69ADPl4-IDHcCBpIGUKXBgbA7C2sQabMnVRzOtk__O2ka2gQw-eaTVs49eSTXLtEAWsZXhVQ73caqAvrMkxr9Y6ArNE-zvn8JmBmuuHDgNopsBDrYyUq2AV1UhM-6kVrDOZZaDtwhn_71ByArtxQFs4LyeK72meaRRoqzQgcGCOxQgdPZj2zU-77o9ot3ARXKH3BCOK0G1XIDLEWw71q2yB0_vli30BuLk1ujnAkv4HkG_C6pW3xy87HD446XpcIF20dIm9dVux8nI8TL5HcRGgMmgc9XrHI51Mt7oLGW7s75DWH_Zrp_2kRHehB4gbUicsMFpOnKa7XSaDk4_e6ejsZPSDmxzaF92bILLacRipriROvBnLX9ePyiBxrrmzEaZzUd-1zv95oPfTe93_DkzP_A_EK5bwqKOO-UmVeveLk9ltPDvEluMjH4lD3RjP-AWg9BtL3RCQh1eeyfac9NdcqGHpLoGwfZYiabkUtDrqhtkyqhDiSmL6FfgkvvCpSxVWyr1VQObCOm0YdGSFxb3GPdO3_1TGYuc8RiKYsnpsZZvVdtXiHU7Yw)
 
 
 1. Developers don't know where to find the required document.
