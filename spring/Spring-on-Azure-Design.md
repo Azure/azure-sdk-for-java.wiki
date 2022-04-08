@@ -3,16 +3,16 @@
 
 ## Background
 1. [Spring](https://spring.io/why-spring) is the world's most popular Java framework. 
-2. [Azure](https://azure.microsoft.com/en-us/overview/what-is-azure/) is a cloud platform that provides more than 200 produces and cloud services designed to help users bring new solutions to life.
+2. [Azure](https://azure.microsoft.com/en-us/overview/what-is-azure/) is a cloud platform that provides more than 200 produces and cloud services designed to help developers bring new solutions to life.
 
 ## Current Problem
-1. Users don't know where to find the required document.
-2. After got the documents by searching, users are not sure whether the document is applicable to their scenario.
+1. Developers don't know where to find the required document.
+2. After got the documents by searching, developers are not sure whether the document is applicable to their scenario.
 3. Lack document for advanced scenarios.
 
 ## Goal
-1. Help user know where to find **Spring and Azure** related documents.
-2. Help user know whether this document is applicable to their scenario easily.
+1. Help developers know where to find **Spring and Azure** related documents.
+2. Help developers know whether this document is applicable to their scenario easily.
 3. Provide more documents about advanced scenarios.
 
 # Spike Research
