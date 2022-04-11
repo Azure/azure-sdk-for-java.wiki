@@ -1,43 +1,46 @@
 
-## Timeline of azure-spring-boot-bom and azure-spring-cloud-dependencies
 
-| Date       | Upgrade spring-boot-dependencies | Upgrade spring-cloud-dependencies | Release azure-spring-boot-bom | Release azure-spring-cloud-dependencies | spring-boot-dependencies Version | spring-cloud-dependencies Version |
-|------------|----------------------------------|-----------------------------------|-------------------------------|-----------------------------------------|----------------------------------|-----------------------------------|
-| 2021-01-04 |                                  |                                   | 3.0.0                         |                                         |                                  |                                   |
-| 2021-01-28 |                                  |                                   | 3.1.0                         |                                         |                                  |                                   |
-| 2021-03-10 | 2.4.3                            | 2020.0.1                          | 3.2.0                         |                                         |                                  |                                   |
-| 2021-03-30 |                                  |                                   | 3.3.0                         |                                         |                                  |                                   |
-| 2021-04-23 | 2.4.5                            | 2020.0.2                          | 3.4.0                         | 2.4.0                                   |                                  |                                   |
-| 2021-04-25 |                                  |                                   | 3.2.1                         |                                         |                                  |                                   |
-| 2021-05-24 |                                  |                                   | 3.5.0                         | 2.5.0                                   |                                  |                                   |
-| 2021-05-27 | 2.5.0                            |                                   |                               |                                         |                                  |                                   |
-| 2021-06-23 |                                  |                                   | 3.6.0                         | 2.6.0                                   | 2.5.0                            | 2020.0.2                          |
-| 2021-07-07 | 2.5.2                            | 2020.0.3                          |                               |                                         |                                  |                                   |
-| 2021-07-12 |                                  |                                   | 3.6.1                         |                                         | 2.5.0                            | 2020.0.2                          |
-| 2021-07-20 |                                  |                                   | 3.7.0                         | 2.7.0                                   | 2.5.2                            | 2020.0.3                          |
-| 2021-07-26 | 2.5.3                            |                                   |                               |                                         |                                  |                                   |
-| 2021-09-05 |                                  |                                   | 3.8.0                         | 2.8.0                                   | 2.5.3                            | 2020.0.3                          |
-| 2021-09-06 | 2.5.4                            |                                   |                               |                                         |                                  |                                   |
-| 2021-09-26 |                                  |                                   | 3.9.0                         | 2.9.0                                   | 2.5.4                            | 2020.0.3                          |
-| 2021-11-03 |                                  |                                   | 3.10.0                        | 2.10.0                                  | 2.5.4                            | 2020.0.3                          |
-| 2021-11-18 |                                  |                                   | 3.10.1                        | 2.10.1                                  | 2.5.4                            | 2020.0.3                          |
-| 2021-11-19 |                                  |                                   | 3.10.2                        | 2.10.2                                  | 2.5.4                            | 2020.0.3                          |
-| 2021-11-26 |                                  |                                   | 3.11.0                        | 2.11.0                                  | 2.5.4                            | 2020.0.3                          |
-| 2021-12-07 | 2.6.1                            | 2020.0.4                          |                               |                                         |                                  |                                   |
-| 2021-12-23 |                                  | 2021.0.0                          |                               |                                         |                                  |                                   |
-| 2021-12-29 |                                  |                                   | 3.12.0                        |                                         | 2.6.1                            | 2021.0.0                          |
-| 2022-01-06 |                                  |                                   | 3.12.1                        | 2.12.0                                  | 2.6.1                            | 2021.0.0                          |
-| 2022-01-11 | 2.6.2                            |                                   |                               |                                         |                                  |                                   |
-| 2022-01-26 |                                  |                                   | 3.13.0                        | 2.13.0                                  | 2.6.2                            | 2021.0.0                          |
-| 2022-03-10 |                                  |                                   | 3.13.1                        | 2.13.0                                  | 2.6.2                            | 2021.0.0                          |
-| 2022-03-01 | 2.6.3                            | 2021.0.1                          | 3.14.0                        | 2.14.0                                  | 2.6.2                            | 2021.0.0                          
-|
+# Spring Cloud Azure Time
+This wiki page is used to track the timeline for Spring Cloud Azure. So we can get the answer of these questions quickly:
+ - When is the external dependencies' version align to SpringBoot:x.y.z?
+ - For SpringCloudAzure:x.y.z, which version of SpringBoot and SpringCloud does it depend on?
 
+This page should be updated when:
+ - Make external dependencies' version align to new version of spring-boot-dependencies or spring-cloud-dependencies.
+ - Release a new version of spring-cloud-azure-dependencies / azure-spring-boot-bom / azure-spring-cloud-dependencies.
 
+## Timeline
 
-## Timeline of spring-cloud-azure-dependencies
-
-| Date       | Upgrade spring-boot-dependencies | Upgrade spring-cloud-dependencies | spring-cloud-azure-dependencies | spring-boot-dependencies Version | spring-cloud-dependencies Version |
-|------------|----------------------------------|-----------------------------------|---------------------------------|----------------------------------|-----------------------------------|
-| 2022-01-18 |                                  |                                   | 4.0.0-beta.3                    | 2.5 and 2.6                      | 2021.0                            |
-| 2022-03-10 | 2.6.3（2.5.9 tested)             | 2021.0.1（2020.0.5 tested）               |                                 |                         |                                   |
+ - **2022-03-28**: Released spring-cloud-azure-dependencies:4.0.0, which depends on SpringBoot:2.6.3 and SpringCloud:2021.0.1. Unit tests passed for (1). SpringBoot:2.6.5 and SpringCloud:2021.0.1. (2). SpringBoot:2.5.11 and SpringCloud:2020.0.5.
+ - **2022-03-10**: Make external dependencies' version align to spring-boot-dependencies:2.6.3 and spring-cloud-dependencies:2021.0.1.
+ - **2022-03-01**: Make external dependencies' version align to spring-boot-dependencies:2.6.3.
+ - **2022-03-10**: Released azure-spring-boot-bom:3.13.1, which depends on SpringBoot:2.6.2 and SpringCloud:2021.0.0.
+ - **2022-01-26**: Released azure-spring-boot-bom:3.13.0 and azure-spring-cloud-dependencies:2.13.0, which depends on SpringBoot:2.6.2 and SpringCloud:2021.0.0.
+ - **2022-01-18**: Released spring-cloud-azure-dependencies:4.0.0-beta.3, which depends on SpringBoot:2.6.1 and SpringCloud:2021.0.0.
+ - **2022-01-11**: Make external dependencies' version align to spring-boot-dependencies:2.6.2.
+ - **2022-01-06**: Released azure-spring-boot-bom:3.12.1 and azure-spring-cloud-dependencies:2.12.0, which depends on SpringBoot:2.6.1 and SpringCloud:2021.0.0.
+ - **2021-12-29**: Released azure-spring-boot-bom:3.12.0, which depends on SpringBoot:2.6.1 and SpringCloud:2021.0.0.
+ - **2021-12-23**: Make external dependencies' version align to spring-cloud-dependencies:2021.0.0.
+ - **2021-12-07**: Make external dependencies' version align to spring-boot-dependencies:2.6.1 and spring-cloud-dependencies:2020.0.4.
+ - **2021-11-26**: Released azure-spring-boot-bom:3.11.0 and azure-spring-cloud-dependencies:2.11.0, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
+ - **2021-11-19**: Released azure-spring-boot-bom:3.10.2 and azure-spring-cloud-dependencies:2.10.2, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
+ - **2021-11-18**: Released azure-spring-boot-bom:3.10.1 and azure-spring-cloud-dependencies:2.10.1, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
+ - **2021-11-03**: Released azure-spring-boot-bom:3.10.0 and azure-spring-cloud-dependencies:2.10.0, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
+ - **2021-09-26**: Released azure-spring-boot-bom:3.9.0 and azure-spring-cloud-dependencies:2.9.0, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
+ - **2021-09-06**: Make external dependencies' version align to spring-boot-dependencies:2.5.4.
+ - **2021-09-05**: Released azure-spring-boot-bom:3.8.0 and azure-spring-cloud-dependencies:2.8.0, which depends on SpringBoot:2.5.3 and SpringCloud:2020.0.3.
+ - **2021-07-26**: Make external dependencies' version align to spring-boot-dependencies:2.5.3.
+ - **2021-07-20**: Released azure-spring-boot-bom:3.7.0 and azure-spring-cloud-dependencies:2.7.0, which depends on SpringBoot:2.5.2 and SpringCloud:2020.0.3.
+ - **2021-07-12**: Released azure-spring-boot-bom:3.6.1, which depends on SpringBoot:2.5.0 and SpringCloud:2020.0.2.
+ - **2021-07-07**: Make external dependencies' version align to spring-boot-dependencies:2.5.2 and spring-cloud-dependencies:2020.0.3.
+ - **2021-06-23**: Released azure-spring-boot-bom:3.6.0 and azure-spring-cloud-dependencies:2.6.0, which depends on SpringBoot:2.5.0 and SpringCloud:2020.0.2.
+ - **2021-05-27**: Make external dependencies' version align to spring-boot-dependencies:2.5.0.
+ - **2021-05-24**: Released azure-spring-boot-bom:3.5.0 and azure-spring-cloud-dependencies:2.5.0.
+ - **2021-04-25**: Released azure-spring-boot-bom:3.2.1
+ - **2021-04-23**: Make external dependencies' version align to spring-boot-dependencies:2.4.5 and spring-cloud-dependencies:2020.0.2.
+ - **2021-04-23**: Released azure-spring-boot-bom:3.4.0 and azure-spring-cloud-dependencies:2.4.0.
+ - **2021-03-30**: Released azure-spring-boot-bom:3.3.0.
+ - **2021-03-10**: Released azure-spring-boot-bom:3.2.0.
+ - **2021-03-10**: Make external dependencies' version align to spring-boot-dependencies:2.4.3 and spring-cloud-dependencies:2020.0.1.
+ - **2021-01-28**: Released azure-spring-boot-bom:3.1.0.
+ - **2021-01-04**: Released azure-spring-boot-bom:3.0.0.
