@@ -8,7 +8,7 @@ This wiki page is used to track the timeline for Spring Cloud Azure. So we can g
 2. Which version of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z depend on?
 3. Which versions of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z compatible with? Did we run unit tests for these versions?
 
-## **When will this page be updated?**
+## When Will This Page Be Updated?
 1. When making external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies, this page should be updated.
 2. In "java - spring - ci" pipeline, unit tests will run after making external dependencies' versions align to specific version of spring-boot-dependencies or spring-cloud-dependencies. When the spring-boot-dependencies or spring-cloud-dependencies updated, this page should be updated.
 3. When release a new version of spring-cloud-azure-dependencies / azure-spring-boot-bom / azure-spring-cloud-dependencies, this page should be updated.
