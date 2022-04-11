@@ -1,6 +1,6 @@
 
 
-# Spring Cloud Azure Time
+# Spring Cloud Azure Timeline
 
 ## What Does This Page Used For?
 This wiki page is used to track the timeline for Spring Cloud Azure. So we can get the answer of these questions quickly:
