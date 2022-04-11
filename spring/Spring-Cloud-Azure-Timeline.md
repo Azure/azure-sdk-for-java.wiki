@@ -2,8 +2,9 @@
 
 # Spring Cloud Azure Time
 This wiki page is used to track the timeline for Spring Cloud Azure. So we can get the answer of these questions quickly:
- - When is the external dependencies' version align to SpringBoot:x.y.z?
- - For SpringCloudAzure:x.y.z, which version of SpringBoot and SpringCloud does it depend on?
+ - When did azure-sdk-for-java repo sync external dependencies' version to spring-boot-dependencies:x.x.x and spring-cloud-dependencies:y.y.y.
+ - Which version of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z depend on?
+ - Which versions of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z compatible with? Did we run unit tests for these versions?
 
 This page should be updated when:
  - Make external dependencies' version align to new version of spring-boot-dependencies or spring-cloud-dependencies.
