@@ -9,20 +9,19 @@ This wiki page is used to track the timeline for Spring Cloud Azure. So we can g
 3. Which versions of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z compatible with? Did we run unit tests for these versions?
 
 ## **When will this page be updated?**
-This page should be updated when:
-1. Make external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies.
-2. In unit test, make external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies.
-3. Release a new version of spring-cloud-azure-dependencies / azure-spring-boot-bom / azure-spring-cloud-dependencies.
+1. When making external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies, this page should be updated.
+2. In "java - spring - ci" pipeline, unit tests will run after making external dependencies' versions align to specific version of spring-boot-dependencies or spring-cloud-dependencies. When the spring-boot-dependencies or spring-cloud-dependencies updated, this page should be updated.
+3. When release a new version of spring-cloud-azure-dependencies / azure-spring-boot-bom / azure-spring-cloud-dependencies, this page should be updated.
 
 ## Timeline
 
  - **2022-03-28**: Released spring-cloud-azure-dependencies:4.0.0, which depends on:SpringBoot:2.6.3 andSpringCloud:2021.0.1. Unit tests passed when make external dependencies' versions align to:
    - spring-boot-dependencies:2.6.5 and spring-cloud-azure-dependencies:2021.0.1. 
    - spring-boot-dependencies:2.5.11 and spring-cloud-azure-dependencies:2020.0.5.
- - **2022-03-25**: In unit test, make external dependencies' versions align to:
+ - **2022-03-25**: In "java - spring - ci" pipeline, run unit tests after making external dependencies' versions align to:
    - spring-boot-dependencies:2.6.5 and spring-cloud-azure-dependencies:2021.0.1. 
    - spring-boot-dependencies:2.5.11 and spring-cloud-azure-dependencies:2020.0.5.
- - **2022-03-23**: In unit test, make external dependencies' versions align to:
+ - **2022-03-23**: In "java - spring - ci "pipeline, run unit tests after making external dependencies' versions align to:
    - spring-boot-dependencies:2.6.4 and spring-cloud-azure-dependencies:2021.0.1. 
    - spring-boot-dependencies:2.5.10 and spring-cloud-azure-dependencies:2020.0.5.
  - **2022-03-10**: Make external dependencies' versions align to spring-boot-dependencies:2.6.3 and spring-cloud-dependencies:2021.0.1.
