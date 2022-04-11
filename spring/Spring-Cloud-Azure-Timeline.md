@@ -1,50 +1,59 @@
 
 
 # Spring Cloud Azure Time
+
+## What Does This Page Used For?
 This wiki page is used to track the timeline for Spring Cloud Azure. So we can get the answer of these questions quickly:
-1. When did azure-sdk-for-java repo make external dependencies' version align to spring-boot-dependencies:x.x.x and spring-cloud-dependencies:y.y.y managed versions.
+1. When did azure-sdk-for-java repo make external dependencies' versions align to spring-boot-dependencies:x.x.x and spring-cloud-dependencies:y.y.y managed versions.
 2. Which version of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z depend on?
 3. Which versions of SpringBoot and SpringCloud does SpringCloudAzure:x.y.z compatible with? Did we run unit tests for these versions?
 
+## **When will this page be updated?**
 This page should be updated when:
-1. Make external dependencies' version align to new version of spring-boot-dependencies or spring-cloud-dependencies.
-2. In unit test, make external dependencies' version align to new version of spring-boot-dependencies or spring-cloud-dependencies.
+1. Make external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies.
+2. In unit test, make external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies.
 3. Release a new version of spring-cloud-azure-dependencies / azure-spring-boot-bom / azure-spring-cloud-dependencies.
 
 ## Timeline
 
- - **2022-03-28**: Released spring-cloud-azure-dependencies:4.0.0, which depends on SpringBoot:2.6.3 and SpringCloud:2021.0.1. Unit tests passed for (1). spring-boot-dependencies:2.6.5 and spring-cloud-azure-dependencies:2021.0.1. (2). spring-boot-dependencies:2.5.11 and spring-cloud-azure-dependencies:2020.0.5.
- - **2022-03-25**: In unit test, make external dependencies' version align to: (1). spring-boot-dependencies:2.6.5 and spring-cloud-azure-dependencies:2021.0.1. (2). spring-boot-dependencies:2.5.11 and spring-cloud-azure-dependencies:2020.0.5.
- - **2022-03-23**: In unit test, make external dependencies' version align to: (1). spring-boot-dependencies:2.6.4 and spring-cloud-azure-dependencies:2021.0.1. (2). spring-boot-dependencies:2.5.10 and spring-cloud-azure-dependencies:2020.0.5.
- - **2022-03-10**: Make external dependencies' version align to spring-boot-dependencies:2.6.3 and spring-cloud-dependencies:2021.0.1.
- - **2022-03-01**: Make external dependencies' version align to spring-boot-dependencies:2.6.3.
+ - **2022-03-28**: Released spring-cloud-azure-dependencies:4.0.0, which depends on:SpringBoot:2.6.3 andSpringCloud:2021.0.1. Unit tests passed when make external dependencies' versions align to:
+   - spring-boot-dependencies:2.6.5 and spring-cloud-azure-dependencies:2021.0.1. 
+   - spring-boot-dependencies:2.5.11 and spring-cloud-azure-dependencies:2020.0.5.
+ - **2022-03-25**: In unit test, make external dependencies' versions align to:
+   - spring-boot-dependencies:2.6.5 and spring-cloud-azure-dependencies:2021.0.1. 
+   - spring-boot-dependencies:2.5.11 and spring-cloud-azure-dependencies:2020.0.5.
+ - **2022-03-23**: In unit test, make external dependencies' versions align to:
+   - spring-boot-dependencies:2.6.4 and spring-cloud-azure-dependencies:2021.0.1. 
+   - spring-boot-dependencies:2.5.10 and spring-cloud-azure-dependencies:2020.0.5.
+ - **2022-03-10**: Make external dependencies' versions align to spring-boot-dependencies:2.6.3 and spring-cloud-dependencies:2021.0.1.
+ - **2022-03-01**: Make external dependencies' versions align to spring-boot-dependencies:2.6.3.
  - **2022-03-10**: Released azure-spring-boot-bom:3.13.1, which depends on SpringBoot:2.6.2 and SpringCloud:2021.0.0.
  - **2022-01-26**: Released azure-spring-boot-bom:3.13.0 and azure-spring-cloud-dependencies:2.13.0, which depends on SpringBoot:2.6.2 and SpringCloud:2021.0.0.
  - **2022-01-18**: Released spring-cloud-azure-dependencies:4.0.0-beta.3, which depends on SpringBoot:2.6.1 and SpringCloud:2021.0.0.
- - **2022-01-11**: Make external dependencies' version align to spring-boot-dependencies:2.6.2.
+ - **2022-01-11**: Make external dependencies' versions align to spring-boot-dependencies:2.6.2.
  - **2022-01-06**: Released azure-spring-boot-bom:3.12.1 and azure-spring-cloud-dependencies:2.12.0, which depends on SpringBoot:2.6.1 and SpringCloud:2021.0.0.
  - **2021-12-29**: Released azure-spring-boot-bom:3.12.0, which depends on SpringBoot:2.6.1 and SpringCloud:2021.0.0.
- - **2021-12-23**: Make external dependencies' version align to spring-cloud-dependencies:2021.0.0.
- - **2021-12-07**: Make external dependencies' version align to spring-boot-dependencies:2.6.1 and spring-cloud-dependencies:2020.0.4.
+ - **2021-12-23**: Make external dependencies' versions align to spring-cloud-dependencies:2021.0.0.
+ - **2021-12-07**: Make external dependencies' versions align to spring-boot-dependencies:2.6.1 and spring-cloud-dependencies:2020.0.4.
  - **2021-11-26**: Released azure-spring-boot-bom:3.11.0 and azure-spring-cloud-dependencies:2.11.0, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
  - **2021-11-19**: Released azure-spring-boot-bom:3.10.2 and azure-spring-cloud-dependencies:2.10.2, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
  - **2021-11-18**: Released azure-spring-boot-bom:3.10.1 and azure-spring-cloud-dependencies:2.10.1, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
  - **2021-11-03**: Released azure-spring-boot-bom:3.10.0 and azure-spring-cloud-dependencies:2.10.0, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
  - **2021-09-26**: Released azure-spring-boot-bom:3.9.0 and azure-spring-cloud-dependencies:2.9.0, which depends on SpringBoot:2.5.4 and SpringCloud:2020.0.3.
- - **2021-09-06**: Make external dependencies' version align to spring-boot-dependencies:2.5.4.
+ - **2021-09-06**: Make external dependencies' versions align to spring-boot-dependencies:2.5.4.
  - **2021-09-05**: Released azure-spring-boot-bom:3.8.0 and azure-spring-cloud-dependencies:2.8.0, which depends on SpringBoot:2.5.3 and SpringCloud:2020.0.3.
- - **2021-07-26**: Make external dependencies' version align to spring-boot-dependencies:2.5.3.
+ - **2021-07-26**: Make external dependencies' versions align to spring-boot-dependencies:2.5.3.
  - **2021-07-20**: Released azure-spring-boot-bom:3.7.0 and azure-spring-cloud-dependencies:2.7.0, which depends on SpringBoot:2.5.2 and SpringCloud:2020.0.3.
  - **2021-07-12**: Released azure-spring-boot-bom:3.6.1, which depends on SpringBoot:2.5.0 and SpringCloud:2020.0.2.
- - **2021-07-07**: Make external dependencies' version align to spring-boot-dependencies:2.5.2 and spring-cloud-dependencies:2020.0.3.
+ - **2021-07-07**: Make external dependencies' versions align to spring-boot-dependencies:2.5.2 and spring-cloud-dependencies:2020.0.3.
  - **2021-06-23**: Released azure-spring-boot-bom:3.6.0 and azure-spring-cloud-dependencies:2.6.0, which depends on SpringBoot:2.5.0 and SpringCloud:2020.0.2.
- - **2021-05-27**: Make external dependencies' version align to spring-boot-dependencies:2.5.0.
+ - **2021-05-27**: Make external dependencies' versions align to spring-boot-dependencies:2.5.0.
  - **2021-05-24**: Released azure-spring-boot-bom:3.5.0 and azure-spring-cloud-dependencies:2.5.0.
  - **2021-04-25**: Released azure-spring-boot-bom:3.2.1
- - **2021-04-23**: Make external dependencies' version align to spring-boot-dependencies:2.4.5 and spring-cloud-dependencies:2020.0.2.
+ - **2021-04-23**: Make external dependencies' versions align to spring-boot-dependencies:2.4.5 and spring-cloud-dependencies:2020.0.2.
  - **2021-04-23**: Released azure-spring-boot-bom:3.4.0 and azure-spring-cloud-dependencies:2.4.0.
  - **2021-03-30**: Released azure-spring-boot-bom:3.3.0.
  - **2021-03-10**: Released azure-spring-boot-bom:3.2.0.
- - **2021-03-10**: Make external dependencies' version align to spring-boot-dependencies:2.4.3 and spring-cloud-dependencies:2020.0.1.
+ - **2021-03-10**: Make external dependencies' versions align to spring-boot-dependencies:2.4.3 and spring-cloud-dependencies:2020.0.1.
  - **2021-01-28**: Released azure-spring-boot-bom:3.1.0.
  - **2021-01-04**: Released azure-spring-boot-bom:3.0.0.
