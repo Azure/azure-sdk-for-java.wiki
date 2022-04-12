@@ -27,6 +27,7 @@
 
 ### Others
 
+- [[ Spring Cloud Azure Timeline ]]
 - [[ Spring Cloud Azure tasks for a new Spring Boot release ]]
 - [[ Spring Cloud Azure tasks for a new feature ]]
 - [[ Spring Cloud Azure Short Links ]]
