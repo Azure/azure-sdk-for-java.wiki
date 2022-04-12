@@ -16,25 +16,25 @@ When a customer use Spring and Azure, here is the flow chart to get document:
 
 ### I Can Find Docs (Samples) Easily
 
-1. I need a best practice doc about using Spring and Azure. For example: 
+1. I can find best practices on using Spring and Azure. For example:
 
-    1.1. Is there any IDE plugin or other tools that is officially suggested when testing and deploying Spring application in Azure?
+    1.1. Is there any official web page that I can find search for doc and samples
 
-    1.2. Is there any official web page that I can find search for doc and samples?
+    1.2. Is there any IDE plugin or other tools that is officially suggested when testing and deploying Spring application in Azure?
 
 2. I can find docs by Spring projects. For example, I want some doc about using Spring Cloud Stream.
 
 3. I can find docs by Azure resources. For example, I want some doc about using Azure Active Directory.
 
-4. I can find docs that fit my knowledge. For example:
+4. I learn starting from the basics and build my knowledge on top of things I've learned. For example:
 
     4.1. I know nothing about spring-security and Azure Active Directory. I want to find a doc that teaches me implement single sign-on in my application.
 
     4.2. I already implemented single sign-on in my application, how can I implement access control by Azure Active Directory.
 
-5. I need the docs always updated. For example: After sprig-boot released a new version, the docs and should be updated in short time.
+5. I can find updated content. For example: After sprig-boot released a new version, the guides and samples will be updated.
 
-### I Want to Be Notified if There Is Any New Features About Spring and Azure
+### I Can Read and Subscribe News About Spring and Azure from Blogs
 
 1. I want to be notified if there is any new features of Spring projects that can be used with Azure resources.
 
