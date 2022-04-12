@@ -8,7 +8,7 @@
 ## Current Problem
 When a customer use Spring and Azure, here is the flow chart to get document:
 
-![image](https://user-images.githubusercontent.com/13167207/162891651-1eed6a0b-fa91-424d-bf4c-8f2c2baef7da.png)
+![image](https://user-images.githubusercontent.com/13167207/162892612-fd458ed3-b6f2-4b9b-aec1-e4b47beef968.png)
 
 [Click here to edit this image](https://mermaid-js.github.io/mermaid-live-editor/edit/#pako:eNp9k8lOwzAQhl9l5AuXgsR2yQEETTcKBVE4oKQHE08bi8QOXqgg7bvjJM0CVOQUWTPffP5t5ySSDIlHVopmMTz5oQD3XQU-fmAiM1QLODy8gM0E1lQYMBKsRtCZ4mIFVDC4-rIKIUqkZUewget8KuQa1jG6VVe9QgMKE2qQAZPR5bYacF1RX1BvoB_MkaooLnEKKQMTuxHlWtWljxY_2mZyA37woORrgikce9DYumpxYOBtj8O75arC1bR-SRvko_2Og47jMHisxTqAQaszanROujoRLXSWvNxZM6HuH5b94yYyh1f1DOAaaJYlPKIOWzuNO06TvU7j1ummcTrtOglpQBeH9u_EIrjYrWiMBFVc1vxJyZ_mz4Kh0qY4s05m047f7V6_aet31_id_c3MtvxfhNuSMMv9SrlIVZvd5cmUZPZHYrOO0X3w7C7vL9ysFXpohM6dUIWX1rDy3GSVXD2Du7oCQXokRZVSztwrygtkSNyEFEPiuV-GS2oTE5JQbF2pzQrYgHEjFfGWNNHYI9QaOf8UEfGMslgX-Zy6R5nuqrbf6PoyPw)
 
