@@ -16,11 +16,11 @@ When a customer use Spring and Azure, here is the flow chart to get document:
 
 ### I Can Find Docs (Samples) Easily
 
-1 I need a best practice doc about using Spring and Azure. For example: 
+1. I need a best practice doc about using Spring and Azure. For example: 
 
-  1.1. Is there any IDE plugin or other tools that is officially suggested when testing and deploying Spring application in Azure?
+    1.1. Is there any IDE plugin or other tools that is officially suggested when testing and deploying Spring application in Azure?
 
-  1.2. Is there any official web page that I can find search for doc and samples?
+    1.2. Is there any official web page that I can find search for doc and samples?
 
 2. I can find docs by Spring projects. For example, I want some doc about using Spring Cloud Stream.
 
