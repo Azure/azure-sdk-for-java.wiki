@@ -1,14 +1,4 @@
 
-| Author     | Created At | Version |                                                              
-|------------|------------|---------|
-| Strong Liu | 2022.04.02 | 1.0     |      
-
-**Revision**
-
-| Version | Date       | History                              |                                                              
-|---------|------------|--------------------------------------|
-| 1.1     | 2022.04.06 | Add description about issue priority |  
-
 We're now using GitHub for all our development activities, it is important for everyone using a consistent process. Hence we have this guidelines. 
 
 > [!NOTE]
