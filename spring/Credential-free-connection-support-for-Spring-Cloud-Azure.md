@@ -2,7 +2,7 @@
 
 Support for managed identity has become a fundamental principle for Azure, providing a security baseline at the individual service level. We believe aligning on those guidelines will also benefit Spring developers at large.
 
-We do not support credential-free connection for any 3rd party libraries today, and for 1st party libraries where we already have support, documentation and samples are lacking to guide Spring developers to complete their journey. Lack of samples has been one of the top challenges reported in the [Nov 2021 Java on Azure E2E](https://microsoft.sharepoint.com/:p:/t/JavaonAzureE2EExperiences/ESKPSPGqa-9LvjyPUcQLXewBjzNLtMWDSEHUtPkKFi3yDQ?e=k98h4f) report.
+We do not support credential-free connection for any 3rd party libraries today, and for 1st party libraries where we already have support, documentation and samples are lacking to guide Spring developers to complete their journey. Lack of samples has been one of the top challenges from the Spring Cloud Azure users.
 
 # Scope
 The scope to describe credential-free support can be divided into 4 dimensions: types of credential-free connection, the target Azure service to connect to, the running environment and the developing framework in use.
