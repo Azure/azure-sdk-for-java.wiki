@@ -73,23 +73,38 @@ To achieve credential-free connection with Managed Identities, developers shoule
 #### Event Hubs - Kafka
 For credential free support of Event Hubs for Apache Kafka, the developing frameworks to support include: 
 - spring Kafka
-- spring integration Kafka
-- spring cloud stream binder Kafka
+- spring integration support for Kafka
+- spring cloud stream binder support for Kafka
 
 #### Event Hubs
 For credential free support of Event Hubs, the developing frameworks to support include: 
 - Autoconfiguration for Event Hubs raw clients
-- spring integration Event Hubs
-- spring cloud stream binder Event Hubs
+- spring integration support for Event Hubs
+- spring cloud stream binder support for Event Hubs
 
 #### Service Bus
 For credential free support of Service Bus, the developing frameworks to support include: 
 - Autoconfiguration for Service Bus raw clients
-- spring integration Service Bus
-- spring cloud stream binder Service Bus
+- spring integration support for Service Bus
+- spring cloud stream binder support for Service Bus
 - spring jms support for Service Bus (pending for discussion)
 
-The user scenarios or each service should cover below cases:
+#### Storage Blobs
+For credential free support of Storage Blobs, the developing frameworks to support include: 
+- Autoconfiguration for Storage Blobs raw clients
+- spring resource support for Storage Blobs
+
+#### Storage Files
+For credential free support of Storage Files, the developing frameworks to support include: 
+- Autoconfiguration for Storage Files raw clients
+- spring resource support for Storage Files
+
+#### Storage Queues
+For credential free support of Storage Queues, the developing frameworks to support include: 
+- Autoconfiguration for Storage Queues raw clients
+- spring integration support for Storage Queues
+
+The user scenarios for each service should cover below cases:
 1. With a Spring Cloud Azure library, developers can use any of the mentioned frameworks to configure Managed Identities and connect to the associated Azure service.
 2. Developers can find reference documentations for the above library guidance.
 3. Developers can find samples to experience the above library with all the supported frameworks. 
