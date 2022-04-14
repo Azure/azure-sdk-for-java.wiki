@@ -74,10 +74,23 @@ To achieve credential-free connection with Managed Identities, developers shoule
 For credential free support of Event Hubs for Apache Kafka, the developing frameworks to support include: 
 - spring Kafka
 - spring integration Kafka
-- spring cloud stream Kafka
+- spring cloud stream binder Kafka
 
-The user scenarios should cover below cases:
-1. With a Spring Cloud Azure library, developers can use any of the above frameworks to configure Managed Identities and connect to Azure Event Hubs.
+#### Event Hubs
+For credential free support of Event Hubs, the developing frameworks to support include: 
+- Autoconfiguration for Event Hubs raw clients
+- spring integration Event Hubs
+- spring cloud stream binder Event Hubs
+
+#### Service Bus
+For credential free support of Service Bus, the developing frameworks to support include: 
+- Autoconfiguration for Service Bus raw clients
+- spring integration Service Bus
+- spring cloud stream binder Service Bus
+- spring jms support for Service Bus (pending for discussion)
+
+The user scenarios or each service should cover below cases:
+1. With a Spring Cloud Azure library, developers can use any of the mentioned frameworks to configure Managed Identities and connect to the associated Azure service.
 2. Developers can find reference documentations for the above library guidance.
 3. Developers can find samples to experience the above library with all the supported frameworks. 
 4. Developers can find quick-start documentations to remove sorts of credentials from an existing application, and transform to credential-free application via Managed Identities.
