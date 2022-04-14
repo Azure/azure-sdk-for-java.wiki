@@ -15,6 +15,7 @@
 - [[ Spring Cloud Azure ServiceBus Spring Jms Support Design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 - [[ Spring on Azure Design ]]
+- [[ Credential free connection support for Spring Cloud Azure ]]
 
 ### Versions
 
@@ -31,6 +32,7 @@
 - [[ Spring Cloud Azure tasks for a new Spring Boot release ]]
 - [[ Spring Cloud Azure tasks for a new feature ]]
 - [[ Spring Cloud Azure Short Links ]]
+- [[ Spring Cloud Azure GitHub issue and pull request Guideline]]
 
 ### API Review
 
