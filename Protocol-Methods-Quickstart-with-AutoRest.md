@@ -69,7 +69,7 @@ It requires the installation of Node.js 10 or above.
 
 As an example,
 
-`autorest --use=@autorest/java@4.0.52 sdk/<service>/<module>/swagger/README_SPEC.md`
+`autorest --use=@autorest/java@4.0.55 sdk/<service>/<module>/swagger/README_SPEC.md`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
