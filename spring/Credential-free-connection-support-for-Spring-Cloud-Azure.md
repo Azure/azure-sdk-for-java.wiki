@@ -109,6 +109,8 @@ Besides, when developers need to remove credentials from their existing applicat
 | Key Vault | Spring JMS support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
 | Key Vault | Spring Boot Starter for Storage Blobs clients | Service Blobs | Yes | Yes | N/A | No |  |  |
 | Key Vault | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Boot Starter for Storage Files clients | Service Files | Yes | Yes | N/A | No |  |  |
+| Key Vault | Spring Resource Support for Storage Files clients | Storage Files | Yes | Yes | N/A | No |  |  |
 | Key Vault | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | N/A | No |  |  |
 | Key Vault | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No |  |  |
 
