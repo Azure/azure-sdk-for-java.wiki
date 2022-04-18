@@ -38,7 +38,7 @@ Provide one-stop-shop for Spring developers to discover, learn and developer Spr
       + Azure Active Directory
       + Event Hubs
       + Service Bus
-      + App Config
+      + App Configuration
       + Key Vault
       + Storage
       + Redis Cache.
