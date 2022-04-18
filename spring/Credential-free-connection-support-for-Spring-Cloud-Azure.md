@@ -22,7 +22,7 @@ To connect to an Azure service in a credential-free way, the possible approaches
 The target Azure services that we should support credential-free connection to include:
 
 | Priority | Azure Service |
-|--|--|
+|:--:|:--:|
 | 0 | SQL Server |
 | 0 | MySQL |
 | 0 | PostgreSQL |
@@ -82,7 +82,7 @@ Therefore, for above cases, developers are able to refer to a collection of samp
 Besides, when developers need to remove credentials from their existing applications, they should be able to refer to quick-start documentations to help transform to credential-free applications via Key Vault.
 
 | Credential-free Approaches | Spring Projects  | Azure Services | Library Ready | Referece Doc Ready | Quickstart Ready | Sample Ready | Key Vault Secret Name | Credential Type |
-|--|--|--|--|--|--|--|--|--|
+|:--:|--|--|:--:|:--:|:--:|:--:|:--:|:--:|
 | Managed Identities | Spring Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
 | Managed Identities | Spring Integration Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
 | Managed Identities | Spring Cloud Stream Binder Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
@@ -93,9 +93,9 @@ Besides, when developers need to remove credentials from their existing applicat
 | Managed Identities | Spring Integration support for Service Bus | Service Bus | Yes | Yes | No | No | N/A | N/A |
 | Managed Identities | Spring Cloud Stream Binder support for Service Bus | Service Bus | Yes | Yes | No | No | N/A | N/A |
 | Managed Identities | Spring JMS support for Service Bus | Service Bus | No | No | No | No | N/A | N/A |
-| Managed Identities | Spring Boot Starter for Service Blobs clients | Service Blobs | Yes | Yes | No | No | N/A | N/A |
-| Managed Identities | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | N/A | No | N/A | N/A |
-| Managed Identities | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Boot Starter for Service Blobs clients | Service Blobs | Yes | Yes | N/A | No | N/A | N/A |
+| Managed Identities | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | N/A | No | N/A | N/A |
 | Managed Identities | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No | N/A | N/A |
 | Key Vault | Spring Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
 | Key Vault | Spring Integration Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
@@ -103,13 +103,13 @@ Besides, when developers need to remove credentials from their existing applicat
 | Key Vault | Spring Boot Starter for Event Hubs clients | Event Hubs | Yes | Yes | N/A | No |  |  |
 | Key Vault | Spring Integration support for Event Hubs | Event Hubs | Yes | Yes | No | No |  |  |
 | Key Vault | Spring Cloud Stream Binder support for Event Hubs | Event Hubs | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Boot Starter for Service Bus clients | Service Bus | Yes | Yes | N/A | No | N/A |  |  |
+| Key Vault | Spring Boot Starter for Service Bus clients | Service Bus | Yes | Yes | N/A | No |  |  |
 | Key Vault | Spring Integration support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
 | Key Vault | Spring Cloud Stream Binder support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
 | Key Vault | Spring JMS support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Boot Starter for Service Blobs clients | Service Blobs | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Boot Starter for Storage Blobs clients | Service Blobs | Yes | Yes | N/A | No |  |  |
+| Key Vault | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | N/A | No |  |  |
 | Key Vault | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No |  |  |
 
 # Exit criteria
