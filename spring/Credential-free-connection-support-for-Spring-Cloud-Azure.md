@@ -6,15 +6,15 @@ We do not support credential-free connection for any 3rd party libraries today, 
 
 # Scope
 The scope to describe credential-free support can be divided into 4 dimensions: 
-- Credential-free connection solutions
+- Credential-free connection approaches
 - Target Azure services to connect to
 - Hosting environments
 - Developing frameworks in use
 
 The credential free support should cover all user scenarios combined with the above four dimentions, because a developer may want to use a certain Java framework to connect one Azure service without credentials, and he/she may deploy the application on a certain environment for production requirements.
 
-## Credential-free connection solutions
-To connect to an Azure service in a credential-free way, the possible solutions include:
+## Credential-free connection approaches
+To connect to an Azure service in a credential-free way, the possible approaches include:
 - Use **Managed Identities** to obtain Azure AD tokens and then connect to the Azure service with those tokens.
 - Store credentials in **Key Vault** and use Key Vault as a property source to load credentials within the application.
 
@@ -54,14 +54,14 @@ The hosting environments that an application deploys on can be vaiours, we shoul
 ## Developing frameworks
 The Java frameworks to support are scoped with Spring eco-system.
 
-# User stories
-To achieve credential-free connection, developers can use solutions of **Managed Identities** and **Key Vault** as claimed above, the user stories are introduced on the basis of credential-free solutions.
+# User scenarios
+To achieve credential-free connection, developers can use approaches of **Managed Identities** and **Key Vault** as claimed above, the user stories are introduced on the basis of credential-free approaches.
 
 ## Managed Identities
-For the solution of Managed Identities, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services that support Azure AD authentication. For each case, developers are able to know:
+For the approach of Managed Identities, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services that support Azure AD authentication. For each case, developers are able to know:
 1. How to create and configure Managed Identities for different hosting environments:
    
-   Operations to create and configure Managed Identities can be different according to different Azure hosting services. Each hosting service has published its own MS documentation for guidance, which is placed separately. When developers use the managed-identity credential-free solution, they should be able to find the managed-identity guidance entrances of all hosting services from our credential-free feature documentation.
+   Operations to create and configure Managed Identities can be different according to different Azure hosting services. Each hosting service has published its own MS documentation for guidance, which is placed separately. When developers use the managed-identity credential-free approach, they should be able to find the managed-identity guidance entrances of all hosting services from our credential-free feature documentation.
 
 2. How to configure Managed Identities for their applications which is built with various spring eco-system frameworks and then connect to an Azure service:
 
@@ -71,60 +71,54 @@ For the solution of Managed Identities, the user scenarios should cover all comb
    - Developers can find samples to experience the above library with all the supported frameworks. 
    - Developers can find quick-start documentations to remove sorts of credentials from an existing application, and transform to credential-free application via Managed Identities.
 
-The spring eco-system framework to support is listed below.
-
-#### Event Hubs - Kafka
-For credential free support of Event Hubs for Apache Kafka, the developing frameworks to support include: 
-- spring Kafka
-- spring integration support for Kafka
-- spring cloud stream binder support for Kafka
-
-#### Event Hubs
-For credential free support of Event Hubs, the developing frameworks to support include: 
-- Autoconfiguration for Event Hubs raw clients
-- spring integration support for Event Hubs
-- spring cloud stream binder support for Event Hubs
-
-#### Service Bus
-For credential free support of Service Bus, the developing frameworks to support include: 
-- Autoconfiguration for Service Bus raw clients
-- spring integration support for Service Bus
-- spring cloud stream binder support for Service Bus
-- spring jms support for Service Bus (pending for discussion)
-
-#### Storage Blobs
-For credential free support of Storage Blobs, the developing frameworks to support include: 
-- Autoconfiguration for Storage Blobs raw clients
-- spring resource support for Storage Blobs
-
-#### Storage Files
-For credential free support of Storage Files, the developing frameworks to support include: 
-- Autoconfiguration for Storage Files raw clients
-- spring resource support for Storage Files
-
-#### Storage Queues
-For credential free support of Storage Queues, the developing frameworks to support include: 
-- Autoconfiguration for Storage Queues raw clients
-- spring integration support for Storage Queues
-
 ## Key Vault
-For the solution of Key Vault, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services. For each case, developers can know that when hosting an application on different environments, how they can leverage Key Vault to load and configure credentials to their applications, where the application can be built with various spring projects.
+For the approach of Key Vault, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services. For each case, developers can know that how they should store credentials in Key Vault, and how to connect to Key Vault with Managed Identities when the application is hosting on different environments.
 
-To guide developers to leverage Key Vault for credential-free connection, we need to establish a collection of samples for each scenarios. Samples are aimed to show
-1. creating and configuring Managed Identites for differenct hosting environments (this is overlapped with the Managed Identities solution， thus could reuse the same content.)
-2. leveraging Managed Identities to connect to Key Vault via `spring-cloud-azure-starter-keyvault-secrets`
-3. loading necessary properties as credentials according to different spring frameworks in use
-4. connecting to different Azure services
+Therefore, for above cases, developers are able to refer to a collection of samples which shows:
+1. when storing credentials in Key Vault, what credentials and secret names should be set towards different spring projects and target services
+2. how developers can create and configure Managed Identites for differenct hosting environments
+3. how developers can leverage Managed Identities to connect to Key Vault via `spring-cloud-azure-starter-keyvault-secrets`
 
-Besides, we can provide quick-start documentations to help developers remove sorts of credentials from an existing application, and transform to credential-free application via Key Vault.
+Besides, when developers need to remove credentials from their existing applications, they should be able to refer to quick-start documentations to help transform to credential-free applications via Key Vault.
+
+| Credential-free Approaches | Spring Projects  | Azure Services | Library Ready | Referece Doc Ready | Quickstart Ready | Sample Ready | Key Vault Secret Name | Credential Type |
+|--|--|--|--|--|--|--|--|--|
+| Managed Identities | Spring Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
+| Managed Identities | Spring Integration Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
+| Managed Identities | Spring Cloud Stream Binder Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
+| Managed Identities | Spring Boot Starter for Event Hubs clients | Event Hubs | Yes | Yes | N/A | No | N/A | N/A |
+| Managed Identities | Spring Integration support for Event Hubs | Event Hubs | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Cloud Stream Binder support for Event Hubs | Event Hubs | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Boot Starter for Service Bus clients | Service Bus | Yes | Yes | N/A | No | N/A | N/A |
+| Managed Identities | Spring Integration support for Service Bus | Service Bus | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Cloud Stream Binder support for Service Bus | Service Bus | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring JMS support for Service Bus | Service Bus | No | No | No | No | N/A | N/A |
+| Managed Identities | Spring Boot Starter for Service Blobs clients | Service Blobs | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | N/A | No | N/A | N/A |
+| Managed Identities | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | No | No | N/A | N/A |
+| Managed Identities | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No | N/A | N/A |
+| Key Vault | Spring Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Integration Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Cloud Stream Binder Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Boot Starter for Event Hubs clients | Event Hubs | Yes | Yes | N/A | No |  |  |
+| Key Vault | Spring Integration support for Event Hubs | Event Hubs | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Cloud Stream Binder support for Event Hubs | Event Hubs | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Boot Starter for Service Bus clients | Service Bus | Yes | Yes | N/A | No | N/A |  |  |
+| Key Vault | Spring Integration support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Cloud Stream Binder support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
+| Key Vault | Spring JMS support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Boot Starter for Service Blobs clients | Service Blobs | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | N/A | No |  |  |
+| Key Vault | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | No | No |  |  |
+| Key Vault | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No |  |  |
 
 # Exit criteria
-1. For each user scenario of Managed Identities credential-free solutions, the final output should cover:
+1. For each user scenario of Managed Identities credential-free approach, the final output should cover:
    - a collection of managed-identity guidance documentations from all the supported hosting services
    - a collection of Spring Cloud Azure libraries supporting using Managed Identities to connect to different Azure services via different spring projects
    - a collection of reference documentations introducing the above libraries
    - a collection of sample projects showing how to leverage the above libraries
    - a collection of quick-start documentations to guide migration to credential-free applications with Managed Identities
-2. For each user scenario of Key Vault credential-free solutions, the final output should cover:
+2. For each user scenario of Key Vault credential-free approach, the final output should cover:
    - a collection of samples to leverage Key Vault for credential-free connection for each scenarios
    - a collection of quick-start documentations to guide migration to credential-free applications with Key Vault
