@@ -58,17 +58,20 @@ The Java frameworks to support are scoped with Spring eco-system.
 To achieve credential-free connection, developers can use solutions of **Managed Identities** and **Key Vault** as claimed above, the user stories are introduced on the basis of credential-free solutions.
 
 ## Managed Identities
-For the solution of Managed Identities, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services that support Azure AD authentication. For each case, developers are able to know 
-1. how to create and configure Managed Identities for different hosting environments
-2. how to configure Managed Identities for their applications which is built with various spring eco-system frameworks and then connect to an Azure service.
+For the solution of Managed Identities, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services that support Azure AD authentication. For each case, developers are able to know:
+1. How to create and configure Managed Identities for different hosting environments:
+   
+   Operations to create and configure Managed Identities can be different according to different Azure hosting services. Each hosting service has published its own MS documentation for guidance, which is placed separately. When developers use the managed-identity credential-free solution, they should be able to find the managed-identity guidance entrances of all hosting services from our credential-free feature documentation.
 
-### Create and configure Managed Identities for hosting environments
-Operations to create and configure Managed Identities can be different according to different Azure hosting services. Each hosting service has published its own MS documentation for guidance, which is placed separately. When developers use the managed-identity credential-free solution, they should be able to find the managed-identity guidance of all hosting services from our credential-free feature documentation.
+2. How to configure Managed Identities for their applications which is built with various spring eco-system frameworks and then connect to an Azure service:
 
-We need to collect the above MS documentations and display to developers in the feature's reference documentaion.
+   To achieve credential-free connection with Managed Identities, developers shoule be able to configure the Managed Identities to applications which can be built with various spring frameworks towards different Azure services. The user scenarios for each service should cover below cases:
+   - With a Spring Cloud Azure library, developers can use any of the mentioned frameworks to configure Managed Identities and connect to the associated Azure service.
+   - Developers can find reference documentations for the above library guidance.
+   - Developers can find samples to experience the above library with all the supported frameworks. 
+   - Developers can find quick-start documentations to remove sorts of credentials from an existing application, and transform to credential-free application via Managed Identities.
 
-### Configure Managed Identities based on Azure services and spring eco-system
-To achieve credential-free connection with Managed Identities, developers shoule be able to configure the managed identities to applications which can be built with various spring frameworks towards different Azure services.
+The spring eco-system framework to support is listed below.
 
 #### Event Hubs - Kafka
 For credential free support of Event Hubs for Apache Kafka, the developing frameworks to support include: 
@@ -103,12 +106,6 @@ For credential free support of Storage Files, the developing frameworks to suppo
 For credential free support of Storage Queues, the developing frameworks to support include: 
 - Autoconfiguration for Storage Queues raw clients
 - spring integration support for Storage Queues
-
-The user scenarios for each service should cover below cases:
-1. With a Spring Cloud Azure library, developers can use any of the mentioned frameworks to configure Managed Identities and connect to the associated Azure service.
-2. Developers can find reference documentations for the above library guidance.
-3. Developers can find samples to experience the above library with all the supported frameworks. 
-4. Developers can find quick-start documentations to remove sorts of credentials from an existing application, and transform to credential-free application via Managed Identities.
 
 ## Key Vault
 For the solution of Key Vault, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services. For each case, developers can know that when hosting an application on different environments, how they can leverage Key Vault to load and configure credentials to their applications, where the application can be built with various spring projects.
