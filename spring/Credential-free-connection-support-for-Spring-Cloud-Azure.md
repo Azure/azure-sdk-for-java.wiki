@@ -81,38 +81,46 @@ Therefore, for above cases, developers are able to refer to a collection of samp
 
 Besides, when developers need to remove credentials from their existing applications, they should be able to refer to quick-start documentations to help transform to credential-free applications via Key Vault.
 
-| Credential-free Approaches | Spring Projects  | Azure Services | Library Ready | Referece Doc Ready | Quickstart Ready | Sample Ready | Key Vault Secret Name | Credential Type |
-|:--:|--|--|:--:|:--:|:--:|:--:|:--:|:--:|
-| Managed Identities | Spring Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
-| Managed Identities | Spring Integration Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
-| Managed Identities | Spring Cloud Stream Binder Kafka | Event Hubs for Kafka | Yes | No | No | No | N/A | N/A |
-| Managed Identities | Spring Boot Starter for Event Hubs clients | Event Hubs | Yes | Yes | N/A | No | N/A | N/A |
-| Managed Identities | Spring Integration support for Event Hubs | Event Hubs | Yes | Yes | No | No | N/A | N/A |
-| Managed Identities | Spring Cloud Stream Binder support for Event Hubs | Event Hubs | Yes | Yes | No | No | N/A | N/A |
-| Managed Identities | Spring Boot Starter for Service Bus clients | Service Bus | Yes | Yes | N/A | No | N/A | N/A |
-| Managed Identities | Spring Integration support for Service Bus | Service Bus | Yes | Yes | No | No | N/A | N/A |
-| Managed Identities | Spring Cloud Stream Binder support for Service Bus | Service Bus | Yes | Yes | No | No | N/A | N/A |
-| Managed Identities | Spring JMS support for Service Bus | Service Bus | No | No | No | No | N/A | N/A |
-| Managed Identities | Spring Boot Starter for Service Blobs clients | Service Blobs | Yes | Yes | N/A | No | N/A | N/A |
-| Managed Identities | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | No | No | N/A | N/A |
-| Managed Identities | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | N/A | No | N/A | N/A |
-| Managed Identities | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No | N/A | N/A |
-| Key Vault | Spring Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Integration Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Cloud Stream Binder Kafka | Event Hubs for Kafka | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Boot Starter for Event Hubs clients | Event Hubs | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Integration support for Event Hubs | Event Hubs | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Cloud Stream Binder support for Event Hubs | Event Hubs | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Boot Starter for Service Bus clients | Service Bus | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Integration support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Cloud Stream Binder support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
-| Key Vault | Spring JMS support for Service Bus | Service Bus | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Boot Starter for Storage Blobs clients | Service Blobs | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Resource Support for Storage Blobs clients | Storage Blobs | Yes | Yes | No | No |  |  |
-| Key Vault | Spring Boot Starter for Storage Files clients | Service Files | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Resource Support for Storage Files clients | Storage Files | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Boot Starter for Storage Queues clients | Storage Queues | Yes | Yes | N/A | No |  |  |
-| Key Vault | Spring Integration Support for Storage Queues clients | Storage Queues | Yes | Yes | No | No |  |  |
+| Credential-free Approaches | Spring Projects  | Azure Services | Library Ready | Ref-doc Ready | Quick-start Ready | Sample Ready |
+|:--:|--|--|:--:|:--:|:--:|:--:|
+| Managed Identities | Spring Kafka | Event Hubs for Kafka | No | No | No | No |
+| Managed Identities | Spring Integration | Event Hubs for Kafka | No | No | No | No |
+| Managed Identities | Spring Cloud Stream | Event Hubs for Kafka | No | No | No | No |
+| Managed Identities | Spring Boot Autoconfiguration | Event Hubs | Yes | Yes | N/A | No |
+| Managed Identities | Spring Integration | Event Hubs | Yes | Yes | No | No |
+| Managed Identities | Spring Cloud Stream | Event Hubs | Yes | Yes | No | No |
+| Managed Identities | Spring Boot Autoconfiguration | Service Bus | Yes | Yes | N/A | No |
+| Managed Identities | Spring Integration | Service Bus | Yes | Yes | No | No |
+| Managed Identities | Spring Cloud Stream | Service Bus | Yes | Yes | No | No |
+| Managed Identities | Spring JMS | Service Bus | No | No | No | No |
+| Managed Identities | Spring Boot Autoconfiguration | Storage Blobs | Yes | Yes | N/A | No |
+| Managed Identities | Spring Resource | Storage Blobs | Yes | Yes | No | No |
+| Managed Identities | Spring Boot Autoconfiguration | Storage Queues | Yes | Yes | N/A | No |
+| Managed Identities | Spring Integration | Storage Queues | Yes | Yes | No | No |
+| Managed Identities | Spring Data JDBC | SQL Server | No | No | No | No |
+| Managed Identities | Spring Data JPA | SQL Server | No | No | No | No |
+| Managed Identities | Spring Data R2DBC| SQL Server | No | No | No | No |
+| Managed Identities | Spring Data LDAP| SQL Server | No | No | No | No |
+| Managed Identities | Spring Data JDBC | MySQL | No | No | No | No |
+| Managed Identities | Spring Data JPA | MySQL | No | No | No | No |
+| Managed Identities | Spring Data R2DBC| MySQL | No | No | No | No |
+| Managed Identities | Spring Data LDAP| MySQL | No | No | No | No |
+| Key Vault | Spring Kafka | Event Hubs Kafka | Yes | Yes | No | No |
+| Key Vault | Spring Integration | Event Hubs for Kafka | Yes | Yes | No | No |
+| Key Vault | Spring Cloud Stream | Event Hubs for Kafka | Yes | Yes | No | No |
+| Key Vault | Spring Boot Autoconfiguration | Event Hubs | Yes | Yes | N/A | No |
+| Key Vault | Spring Integration | Event Hubs | Yes | Yes | No | No |
+| Key Vault | Spring Cloud Stream | Event Hubs | Yes | Yes | No | No |
+| Key Vault | Spring Boot Autoconfiguration | Service Bus | Yes | Yes | N/A | No |
+| Key Vault | Spring Integration | Service Bus | Yes | Yes | No | No |
+| Key Vault | Spring Cloud Stream | Service Bus | Yes | Yes | No | No |
+| Key Vault | Spring JMS | Service Bus | Yes | Yes | No | No |
+| Key Vault | Spring Boot Autoconfiguration | Storage Blobs | Yes | Yes | N/A | No 
+| Key Vault | Spring Resource | Storage Blobs | Yes | Yes | No | No |
+| Key Vault | Spring Boot Autoconfiguration | Storage Files | Yes | Yes | N/A | No |
+| Key Vault | Spring Resource | Storage Files | Yes | Yes | N/A | No |
+| Key Vault | Spring Boot Autoconfiguration | Storage Queues | Yes | Yes | N/A | No |
+| Key Vault | Spring Integration | Storage Queues | Yes | Yes | No | No |
 
 # Exit criteria
 1. For each user scenario of Managed Identities credential-free approach, the final output should cover:
