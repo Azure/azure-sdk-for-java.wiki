@@ -8,8 +8,9 @@ Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on t
 # Prepare AutoRest Configuration
 
 The `readme.md` in [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) repository serves as the configuration for AutoRest.
+See [readme.md for SDK packages](https://github.com/Azure/autorest/blob/main/docs/openapi/howto/archboard_feedback.md#need-for-moreless-sdk-packages) for the recommended folder structure.
 
-For Java SDK, make sure you have enabled `azure-sdk-for-java` in [swagger-to-sdk](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
+For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swagger-to-sdk](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
 
 A `readme.java.md` is required to be configured. Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
 
@@ -27,7 +28,7 @@ service-versions:
   - 2019-11-01-preview
 ```
 
-Last 2 lines is useful for developer. It generates tests and samples for reference.
+Last 2 lines is optional and could be useful for developer. It generates tests and samples for reference.
 ``` yaml
 generate-samples: true
 generate-tests: true
@@ -87,7 +88,7 @@ If you have not installed the AutoRest, please see [[Working with AutoRest]] for
 It requires the installation of Node.js 10 or above.
 
 As an example,
-`autorest --use=@autorest/java@4.0.55 --java --java-sdks-folder=<java-sdk-root> <readme>`
+`autorest --use=@autorest/java@4.0.56 --java --java-sdks-folder=<java-sdk-root> <readme>`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
