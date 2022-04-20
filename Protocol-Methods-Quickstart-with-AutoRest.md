@@ -14,7 +14,7 @@ For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swag
 
 A `readme.java.md` is required to be configured. Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
 
-First 3 lines is required. Namespace and artifact ID is usually decided by arch board.
+First 3 lines is required. Namespace and artifact ID is usually decided by [SDK arch board](https://github.com/Azure/azure-sdk/issues).
 ``` yaml
 output-folder: $(java-sdks-folder)/sdk/purview/azure-analytics-purview-account
 data-plane: true
