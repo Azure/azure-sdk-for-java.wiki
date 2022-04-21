@@ -81,54 +81,493 @@ Therefore, for above cases, developers are able to refer to a collection of samp
 
 Besides, when developers need to remove credentials from their existing applications, they should be able to refer to quick-start documentations to help transform to credential-free applications via Key Vault.
 
-| Credential-free Approaches | Spring Projects  | Azure Services | Library Ready | Ref-doc Ready | Quick-start Ready | Sample Ready |
-|:--:|--|--|:--:|:--:|:--:|:--:|
-| Managed Identities | Spring Kafka | Event Hubs for Kafka | No | No | No | No |
-| Managed Identities | Spring Integration | Event Hubs for Kafka | No | No | No | No |
-| Managed Identities | Spring Cloud Stream | Event Hubs for Kafka | No | No | No | No |
-| Managed Identities | Spring Boot Autoconfiguration | Event Hubs | Yes | Yes | N/A | No |
-| Managed Identities | Spring Integration | Event Hubs | Yes | Yes | No | No |
-| Managed Identities | Spring Cloud Stream | Event Hubs | Yes | Yes | No | No |
-| Managed Identities | Spring Boot Autoconfiguration | Service Bus | Yes | Yes | N/A | No |
-| Managed Identities | Spring Integration | Service Bus | Yes | Yes | No | No |
-| Managed Identities | Spring Cloud Stream | Service Bus | Yes | Yes | No | No |
-| Managed Identities | Spring JMS | Service Bus | No | No | No | No |
-| Managed Identities | Spring Boot Autoconfiguration | Storage Blobs | Yes | Yes | N/A | No |
-| Managed Identities | Spring Resource | Storage Blobs | Yes | Yes | No | No |
-| Managed Identities | Spring Boot Autoconfiguration | Storage Queues | Yes | Yes | N/A | No |
-| Managed Identities | Spring Integration | Storage Queues | Yes | Yes | No | No |
-| Managed Identities | Spring Data JDBC | SQL Server | No | No | No | No |
-| Managed Identities | Spring Data JPA | SQL Server | No | No | No | No |
-| Managed Identities | Spring Data R2DBC| SQL Server | No | No | No | No |
-| Managed Identities | Spring Data LDAP| SQL Server | No | No | No | No |
-| Managed Identities | Spring Data JDBC | MySQL | No | No | No | No |
-| Managed Identities | Spring Data JPA | MySQL | No | No | No | No |
-| Managed Identities | Spring Data R2DBC| MySQL | No | No | No | No |
-| Managed Identities | Spring Data LDAP| MySQL | No | No | No | No |
-| Key Vault | Spring Kafka | Event Hubs Kafka | Yes | Yes | No | No |
-| Key Vault | Spring Integration | Event Hubs for Kafka | Yes | Yes | No | No |
-| Key Vault | Spring Cloud Stream | Event Hubs for Kafka | Yes | Yes | No | No |
-| Key Vault | Spring Boot Autoconfiguration | Event Hubs | Yes | Yes | N/A | No |
-| Key Vault | Spring Integration | Event Hubs | Yes | Yes | No | No |
-| Key Vault | Spring Cloud Stream | Event Hubs | Yes | Yes | No | No |
-| Key Vault | Spring Boot Autoconfiguration | Service Bus | Yes | Yes | N/A | No |
-| Key Vault | Spring Integration | Service Bus | Yes | Yes | No | No |
-| Key Vault | Spring Cloud Stream | Service Bus | Yes | Yes | No | No |
-| Key Vault | Spring JMS | Service Bus | Yes | Yes | No | No |
-| Key Vault | Spring Boot Autoconfiguration | Storage Blobs | Yes | Yes | N/A | No 
-| Key Vault | Spring Resource | Storage Blobs | Yes | Yes | No | No |
-| Key Vault | Spring Boot Autoconfiguration | Storage Files | Yes | Yes | N/A | No |
-| Key Vault | Spring Resource | Storage Files | Yes | Yes | N/A | No |
-| Key Vault | Spring Boot Autoconfiguration | Storage Queues | Yes | Yes | N/A | No |
-| Key Vault | Spring Integration | Storage Queues | Yes | Yes | No | No |
-
 # Exit criteria
-1. For each user scenario of Managed Identities credential-free approach, the final output should cover:
-   - a collection of managed-identity guidance documentations from all the supported hosting services
-   - a collection of Spring Cloud Azure libraries supporting using Managed Identities to connect to different Azure services via different spring projects
-   - a collection of reference documentations introducing the above libraries
-   - a collection of sample projects showing how to leverage the above libraries
-   - a collection of quick-start documentations to guide migration to credential-free applications with Managed Identities
-2. For each user scenario of Key Vault credential-free approach, the final output should cover:
-   - a collection of samples to leverage Key Vault for credential-free connection for each scenarios
-   - a collection of quick-start documentations to guide migration to credential-free applications with Key Vault
+In a nutshell, we need to provide below resources to guide developers for each user scenario:
+1. Managed Identities:
+   - a collection of managed-identity configuration documentations from all the supported hosting services
+   - a collection of Spring Cloud Azure libraries enabling Managed Identities OAuth to connect to different Azure services
+   - a collection of reference documentations introducing the feature description, working principle and supported configuration of the above libraries
+   - a collection of quick-start documentations to guide how to remove Azure services' credentials from applications building with various spring projects and migrate to using Managed Identities
+   - a collection of sample projects leveraging the above libraries to set up applications connecting to the target services using Managed Identities based on different spring projects 
+2. Key Vault:
+   - a collection of quick-start documentations to guide how to remove Azure services' credentials from applications building with various spring projects and migrate to using Key Vault
+   - a collection of sample projects setting up applications leveraging Key Vault to connect the target services 
+
+## Delivery Resource Lists
+
+The final deliveries should include:
+1. Library:
+   - A spring cloud azure library capable of Managed Identities OAuth for spring ecosystems for Kafka
+   - A spring cloud azure library capable of Managed Identities OAuth for SQL Server
+   - A spring cloud azure library capable of Managed Identities OAuth for MySQL
+   - A spring cloud azure library capable of Managed Identities OAuth for PostgreSQL
+   - A spring cloud azure library capable of Managed Identities OAuth for Cosmos DB for SQL
+2. Reference documentaion:
+   - A documentation introducing the spring cloud azure library of Managed Identities OAuth Kafka, including feature description, working principle, supported configuration
+   - A documentation introducing the spring cloud azure library of Managed Identities OAuth SQL Server, including feature description, working principle, supported configuration
+   - A documentation introducing the spring cloud azure library of Managed Identities OAuth MySQL, including feature description, working principle, supported configuration
+   - A documentation introducing the spring cloud azure library of Managed Identities OAuth PostgreSQL, including feature description, working principle, supported configuration
+   - A documentation introducing the spring cloud azure library of Managed Identities OAuth Cosmos DB for SQL, including feature description, working principle, supported configuration
+3. Quick-start documentation
+   - A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder Kafka application to using Managed Identities from using connection string to connect to Event Hubs  
+   - A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder kafka application to using Key Vault from using connection string to connect to Event Hubs  
+   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Event Hubs application to using Managed Identities from using connection string to connect to Event Hubs  
+   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Event Hubs application to using Key Vault from using connection string to connect to Event Hubs  
+   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Service Bus application to using Managed Identities from using connection string to connect to Service Bus
+   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Service Bus application to using Key Vault from using connection string to connect to Service Bus  
+   - A quick-start introducing how to migrate a spring boot/spring resource Storage Blobs application to using Managed Identities from using connection string to connect to Storage Blobs 
+   - A quick-start introducing how to migrate a spring boot/spring resource Storage Blobs application to using Key Vault from using connection string to connect to Storage Blobs
+   - A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Managed Identities from using connection string to connect to Storage Queues
+   - A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Key Vault from using connection string to connect to Storage Queues
+   - A quick-start introducing how to migrate a spring boot/spring resource Storage Files application to using Key Vault from using connection string to connect to Storage Files 
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to SQL Server
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to SQL Server
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to MySQL
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to MySQL
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to PostgreSQL
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to PostgreSQL
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using primary key to connect to Cosmos DB for SQL
+   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using primary key to connect to Cosmos DB for SQL
+   - A quick-start introducing how to migrate a spring data MongoDB application to using Key Vault from using connection string to connect to Cosmos DB for MongoDB
+   - A quick-start introducing how to migrate a spring data Cassandra application to using Key Vault from using username/password to connect to Cosmos DB for Cassandra
+   - A quick-start introducing how to migrate a spring data Redis application to using Key Vault from using access key to connect to Redis for JEDIS
+   - A quick-start introducing how to migrate a spring data Redis application to using Key Vault from using access key to connect to Redis for Lettuce
+4. Samples:
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring Kafka
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring integration Kafka
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring cloud stream binder Kafka
+   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spirng Kafka
+   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring integration Kafka
+   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring cloud stream binder Kafka
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring boot Event Hubs
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring integration Event Hubs
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring cloud stream binder Event Hubs
+   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring boot Event Hubs
+   - A sample project illustrating the usage of Key Vault to connect to Event Hubs spring integration Event Hubs
+   - A sample project illustrating the usage of Key Vault to connect to Event Hubs spring cloud stream binder Event Hubs
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring boot Service Bus
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring integration Service Bus
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring cloud stream binder Service Bus
+   - A sample project illustrating the usage of Key Vault to connect to Service Bus via spring boot Service Bus
+   - A sample project illustrating the usage of Key Vault to connect to Service Bus via spring integration Service Bus
+   - A sample project illustrating the usage of Key Vault to connect to Service Bus via spring cloud stream binder Service Bus
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Blobs with Managed Identities via spring boot Storage Blobs
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Blobs with Managed Identities via spring resource Storage Blobs
+   - A sample project illustrating the usage of Key Vault to connect to Storage Blobs via spring boot Storage Blobs
+   - A sample project illustrating the usage of Key Vault to connect to Storage Blobs via spring resource Storage Blobs
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Queues with Managed Identities via spring boot Storage Queues
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Queues with Managed Identities via spring integration Storage Queues
+   - A sample project illustrating the usage of Key Vault to connect to Storage Queues via spring boot Storage Queues
+   - A sample project illustrating the usage of Key Vault to connect to Storage Queues via spring integration Storage Queues
+   - A sample project illustrating the usage of Key Vault to connect to Storage Files via spring boot Storage Files 
+   - A sample project illustrating the usage of Key Vault to connect to Storage Files via spring resource Storage Files 
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to SQL Server with Managed Identities via spring data jdbc 
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to SQL Server with Managed Identities via spring data jpa
+   - A sample project illustrating the usage of Key Vault to connect to SQL Server via spring data jdbc 
+   - A sample project illustrating the usage of Key Vault to connect to SQL Server via spring data jpa
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to MySQL with Managed Identities via spring data jdbc 
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to MySQL with Managed Identities via spring data jpa
+   - A sample project illustrating the usage of Key Vault to connect to MySQL via spring data jdbc 
+   - A sample project illustrating the usage of Key Vault to connect to MySQL via spring data jpa
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to PostgreSQL with Managed Identities via spring data jdbc 
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to PostgreSQL with Managed Identities via spring data jpa
+   - A sample project illustrating the usage of Key Vault to connect to PostgreSQL via spring data jdbc 
+   - A sample project illustrating the usage of Key Vault to connect to PostgreSQL via spring data jpa
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Cosmos DB for SQL with Managed Identities via spring data jdbc 
+   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Cosmos DB for SQL with Managed Identities via spring data jpa
+   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for SQL via spring data jdbc 
+   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for SQL via spring data jpa
+   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for MongoDB via spring data MongoDB
+   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for Cassandra via spring data Cassandra
+   - A sample project illustrating the usage of Key Vault to connect to Redis for JEDIS via spring data Redis
+   - A sample project illustrating the usage of Key Vault to connect to Redis for Lettuce via spring data Redis
+
+## Delivery Resource Status
+
+<table>
+    <tr>
+        <td>Credential-free Approaches</td>
+        <td>Spring Projects</td>
+        <td>Azure Services</td>
+        <td>Library Ready</td>
+        <td>Ref-doc Ready</td>
+        <td>Quick-start Ready</td>
+        <td>Sample Ready</td>
+    </tr>
+    <tr>
+        <td rowspan="22">Managed Identities</td>
+        <td>Spring Kafka</td>
+        <td rowspan="3">Event Hubs for Kafka</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Cloud Stream</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="3">Event Hubs</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Cloud Stream</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="4">Service Bus</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Cloud Stream</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring JMS</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="2">Storage Blobs</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Resource</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="2">Storage Queues</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">SQL Server</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">MySQL</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">PostgreSQL</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">Cosmos DB for SQL</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td rowspan="28">Key Vault</td>
+        <td>Spring Kafka</td>
+        <td rowspan="3">Event Hubs for Kafka</td>
+        <td >Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Cloud Stream</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="3">Event Hubs</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Cloud Stream</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="4">Service Bus</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Cloud Stream</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring JMS</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="2">Storage Blobs</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Resource</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="2">Storage Files</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Resource</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Boot Autoconfiguration</td>
+        <td rowspan="2">Storage Queues</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Integration</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">SQL Server</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">MySQL</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">PostgreSQL</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JDBC</td>
+        <td rowspan="2">Cosmos DB for SQL</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data JPA</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data MongoDB</td>
+        <td>Cosmos DB for MongoDB</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data Cassandra</td>
+        <td>Cosmos DB for Cassandra</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data Redis</td>
+        <td>Redis for JEDIS</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+    <tr>
+        <td>Spring Data Redis</td>
+        <td>Redis for Lettuce</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+    </tr>
+</table>
+
