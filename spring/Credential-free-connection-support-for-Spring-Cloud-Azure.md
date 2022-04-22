@@ -97,90 +97,313 @@ In a nutshell, we need to provide below resources to guide developers for each u
 
 The final deliveries should include:
 1. Library:
-   - A spring cloud azure library capable of Managed Identities OAuth for spring ecosystems for Kafka
-   - A spring cloud azure library capable of Managed Identities OAuth for SQL Server
-   - A spring cloud azure library capable of Managed Identities OAuth for MySQL
-   - A spring cloud azure library capable of Managed Identities OAuth for PostgreSQL
-   - A spring cloud azure library capable of Managed Identities OAuth for Cosmos DB for SQL
+<table>
+    <tr>
+        <td>Resource type</td>
+        <td>Description</td>
+    </tr>
+    <tr>
+        <td rowspan="5">Spring Cloud Azrue Library</td>
+        <td>A spring cloud azure library capable of enabling Managed Identities OAuth for spring ecosystems for Kafka</td>
+    </tr>
+    <tr>
+        <td>A spring cloud azure library capable of enabling Managed Identities OAuth for SQL Server</td>
+    </tr>
+    <tr>
+        <td>A spring cloud azure library capable of enabling Managed Identities OAuth for MySQL</td>
+    </tr>
+    <tr>
+        <td>A spring cloud azure library capable of enabling Managed Identities OAuth for PostgreSQL</td>
+    </tr>
+    <tr>
+        <td>A spring cloud azure library capable of enabling Managed Identities OAuth for Cosmos DB for SQL</td>
+    </tr>
+</table>
+
 2. Reference documentaion:
-   - A documentation introducing the spring cloud azure library of Managed Identities OAuth Kafka, including feature description, working principle, supported configuration
-   - A documentation introducing the spring cloud azure library of Managed Identities OAuth SQL Server, including feature description, working principle, supported configuration
-   - A documentation introducing the spring cloud azure library of Managed Identities OAuth MySQL, including feature description, working principle, supported configuration
-   - A documentation introducing the spring cloud azure library of Managed Identities OAuth PostgreSQL, including feature description, working principle, supported configuration
-   - A documentation introducing the spring cloud azure library of Managed Identities OAuth Cosmos DB for SQL, including feature description, working principle, supported configuration
-3. Quick-start documentation
-   - A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder Kafka application to using Managed Identities from using connection string to connect to Event Hubs  
-   - A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder kafka application to using Key Vault from using connection string to connect to Event Hubs  
-   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Event Hubs application to using Managed Identities from using connection string to connect to Event Hubs  
-   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Event Hubs application to using Key Vault from using connection string to connect to Event Hubs  
-   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Service Bus application to using Managed Identities from using connection string to connect to Service Bus
-   - A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Service Bus application to using Key Vault from using connection string to connect to Service Bus  
-   - A quick-start introducing how to migrate a spring boot/spring resource Storage Blobs application to using Managed Identities from using connection string to connect to Storage Blobs 
-   - A quick-start introducing how to migrate a spring boot/spring resource Storage Blobs application to using Key Vault from using connection string to connect to Storage Blobs
-   - A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Managed Identities from using connection string to connect to Storage Queues
-   - A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Key Vault from using connection string to connect to Storage Queues
-   - A quick-start introducing how to migrate a spring boot/spring resource Storage Files application to using Key Vault from using connection string to connect to Storage Files 
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to SQL Server
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to SQL Server
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to MySQL
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to MySQL
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to PostgreSQL
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to PostgreSQL
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using primary key to connect to Cosmos DB for SQL
-   - A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using primary key to connect to Cosmos DB for SQL
-   - A quick-start introducing how to migrate a spring data MongoDB application to using Key Vault from using connection string to connect to Cosmos DB for MongoDB
-   - A quick-start introducing how to migrate a spring data Cassandra application to using Key Vault from using username/password to connect to Cosmos DB for Cassandra
-   - A quick-start introducing how to migrate a spring data Redis application to using Key Vault from using access key to connect to Redis for JEDIS
-   - A quick-start introducing how to migrate a spring data Redis application to using Key Vault from using access key to connect to Redis for Lettuce
+<table>
+    <tr>
+        <td>Resource type</td>
+        <td>Description</td>
+    </tr>
+    <tr>
+        <td rowspan="5">Reference documentation</td>
+        <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth Kafka, including feature description, working principle, supported configuration</td>
+    </tr>
+    <tr>
+        <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth SQL Server, including feature description, working principle, supported configuration</td>
+    </tr>
+    <tr>
+        <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth MySQL, including feature description, working principle, supported configuration</td>
+    </tr>
+    <tr>
+        <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth PostgreSQL, including feature description, working principle, supported configuration</td>
+    </tr>
+    <tr>
+        <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth Cosmos DB for SQL, including feature description, working principle, supported configuration</td>
+    </tr>
+</table>
+
+3. Quick-start documentation:
+<table>
+    <tr>
+        <td>Resource type</td>
+        <td>Approach</td>
+        <td>Description</td>
+    </tr>
+    <tr>
+        <td rowspan="23">Quick-start documentation</td>
+        <td rowspan="9">Managed Identities</td>
+        <td>A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder Kafka application to using Managed Identities from using connection string to connect to Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Event Hubs application to using Managed Identities from using connection string to connect to Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Service Bus application to using Managed Identities from using connection string to connect to Service Bus</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring resource Storage Blobs application to using Managed Identities from using connection string to connect to Storage Blobs</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Managed Identities from using connection string to connect to Storage Queues</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to SQL Server</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to MySQL</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to PostgreSQL</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using primary key to connect to Cosmos DB for SQL</td>
+    </tr>
+    <tr>
+        <td rowspan="14">Key Vault</td>
+        <td>A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder kafka application to using Key Vault from using connection string to connect to Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Event Hubs application to using Key Vault from using connection string to connect to Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring integration/spring cloud stream binder Service Bus application to using Key Vault from using connection string to connect to Service Bus</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring resource Storage Blobs application to using Key Vault from using connection string to connect to Storage Blobs</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Key Vault from using connection string to connect to Storage Queues</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring boot/spring resource Storage Files application to using Key Vault from using connection string to connect to Storage Files</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to SQL Server</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to MySQL</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using username/password to connect to PostgreSQL</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Key Vault from using primary key to connect to Cosmos DB for SQL</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data MongoDB application to using Key Vault from using connection string to connect to Cosmos DB for MongoDB</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data Cassandra application to using Key Vault from using username/password to connect to Cosmos DB for Cassandra</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data Redis application to using Key Vault from using access key to connect to Redis for JEDIS</td>
+    </tr>
+    <tr>
+        <td>A quick-start introducing how to migrate a spring data Redis application to using Key Vault from using access key to connect to Redis for Lettuce</td>
+    </tr>
+</table>
+
 4. Samples:
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring Kafka
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring integration Kafka
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring cloud stream binder Kafka
-   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spirng Kafka
-   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring integration Kafka
-   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring cloud stream binder Kafka
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring boot Event Hubs
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring integration Event Hubs
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring cloud stream binder Event Hubs
-   - A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring boot Event Hubs
-   - A sample project illustrating the usage of Key Vault to connect to Event Hubs spring integration Event Hubs
-   - A sample project illustrating the usage of Key Vault to connect to Event Hubs spring cloud stream binder Event Hubs
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring boot Service Bus
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring integration Service Bus
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring cloud stream binder Service Bus
-   - A sample project illustrating the usage of Key Vault to connect to Service Bus via spring boot Service Bus
-   - A sample project illustrating the usage of Key Vault to connect to Service Bus via spring integration Service Bus
-   - A sample project illustrating the usage of Key Vault to connect to Service Bus via spring cloud stream binder Service Bus
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Blobs with Managed Identities via spring boot Storage Blobs
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Blobs with Managed Identities via spring resource Storage Blobs
-   - A sample project illustrating the usage of Key Vault to connect to Storage Blobs via spring boot Storage Blobs
-   - A sample project illustrating the usage of Key Vault to connect to Storage Blobs via spring resource Storage Blobs
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Queues with Managed Identities via spring boot Storage Queues
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Queues with Managed Identities via spring integration Storage Queues
-   - A sample project illustrating the usage of Key Vault to connect to Storage Queues via spring boot Storage Queues
-   - A sample project illustrating the usage of Key Vault to connect to Storage Queues via spring integration Storage Queues
-   - A sample project illustrating the usage of Key Vault to connect to Storage Files via spring boot Storage Files 
-   - A sample project illustrating the usage of Key Vault to connect to Storage Files via spring resource Storage Files 
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to SQL Server with Managed Identities via spring data jdbc 
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to SQL Server with Managed Identities via spring data jpa
-   - A sample project illustrating the usage of Key Vault to connect to SQL Server via spring data jdbc 
-   - A sample project illustrating the usage of Key Vault to connect to SQL Server via spring data jpa
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to MySQL with Managed Identities via spring data jdbc 
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to MySQL with Managed Identities via spring data jpa
-   - A sample project illustrating the usage of Key Vault to connect to MySQL via spring data jdbc 
-   - A sample project illustrating the usage of Key Vault to connect to MySQL via spring data jpa
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to PostgreSQL with Managed Identities via spring data jdbc 
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to PostgreSQL with Managed Identities via spring data jpa
-   - A sample project illustrating the usage of Key Vault to connect to PostgreSQL via spring data jdbc 
-   - A sample project illustrating the usage of Key Vault to connect to PostgreSQL via spring data jpa
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Cosmos DB for SQL with Managed Identities via spring data jdbc 
-   - A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Cosmos DB for SQL with Managed Identities via spring data jpa
-   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for SQL via spring data jdbc 
-   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for SQL via spring data jpa
-   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for MongoDB via spring data MongoDB
-   - A sample project illustrating the usage of Key Vault to connect to Cosmos DB for Cassandra via spring data Cassandra
-   - A sample project illustrating the usage of Key Vault to connect to Redis for JEDIS via spring data Redis
-   - A sample project illustrating the usage of Key Vault to connect to Redis for Lettuce via spring data Redis
+<table>
+    <tr>
+        <td>Resource type</td>
+        <td>Approach</td>
+        <td>Target service</td>
+        <td>Description</td>
+    </tr>
+    <tr>
+        <td rowspan="48">Quick-start documentation</td>
+        <td rowspan="21">Managed Identities</td>
+        <td rowspan="3">Event Hubs for Kafka</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring Kafka</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring integration Kafka</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring cloud stream binder Kafka</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Event Hubs</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring boot Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring integration Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring cloud stream binder Event Hubs</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Service Bus</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring boot Service Bus</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring integration Service Bus</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Service Bus with Managed Identities via spring cloud stream binder Service Bus</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Storage Blobs</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Blobs with Managed Identities via spring boot Storage Blobs</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Blobs with Managed Identities via spring resource Storage Blobs</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Storage Queues</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Queues with Managed Identities via spring boot Storage Queues</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Storage Queues with Managed Identities via spring integration Storage Queues</td>
+    </tr>
+    <tr>
+        <td rowspan="2">SQL Server</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to SQL Server with Managed Identities via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to SQL Server with Managed Identities via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="2">MySQL</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to MySQL with Managed Identities via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to MySQL with Managed Identities via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="2">PostgreSQL</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to PostgreSQL with Managed Identities via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to PostgreSQL with Managed Identities via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Cosmos DB for SQL</td>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Cosmos DB for SQL with Managed Identities via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Cosmos DB for SQL with Managed Identities via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="27">Key Vault</td>
+        <td rowspan="3">Event Hubs for Kafka</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Event Hubs via spirng Kafka</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring integration Kafka</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring cloud stream binder Kafka</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Event Hubs</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Event Hubs via spring boot Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Event Hubs spring integration Event Hubs</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Event Hubs spring cloud stream binder Event Hubs</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Service Bus</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Service Bus via spring boot Service Bus</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Service Bus via spring integration Service Bus</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Service Bus via spring cloud stream binder Service Bus</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Storage Blobs</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Storage Blobs via spring resource Storage Blobs</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Storage Blobs via spring resource Storage Blobs</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Storage Queues</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Storage Queues via spring boot Storage Queues</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Storage Queues via spring integration Storage Queues</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Storage Queues</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Storage Files via spring boot Storage Files</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Storage Files via spring resource Storage Files </td>
+    </tr>
+    <tr>
+        <td rowspan="2">SQL Server</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to SQL Server via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to SQL Server via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="2">MySQL</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to MySQL via spring data jdbc</td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to MySQL via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="2">PostgreSQL</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to PostgreSQL via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to PostgreSQL via spring data jpa</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Cosmos DB for SQL</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Cosmos DB for SQL via spring data jdbc </td>
+    </tr>
+    <tr>
+        <td>A sample project illustrating the usage of Key Vault to connect to Cosmos DB for SQL via spring data jpa</td>
+    </tr>
+    <tr>
+        <td>Cosmos DB for MongoDB</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Cosmos DB for MongoDB via spring data MongoDB</td>
+    </tr>
+    <tr>
+        <td>Cosmos DB for Cassandra</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Cosmos DB for Cassandra via spring data Cassandra</td>
+    </tr>
+    <tr>
+        <td>Redis for JEDIS</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Redis for JEDIS via spring data Redis</td>
+    </tr>
+    <tr>
+        <td>Redis for Lettuce</td>
+        <td>A sample project illustrating the usage of Key Vault to connect to Redis for Lettuce via spring data Redis</td>
+    </tr>
+</table>
 
 ## Delivery Resource Status
 
@@ -195,7 +418,7 @@ The final deliveries should include:
         <td>Sample Ready</td>
     </tr>
     <tr>
-        <td rowspan="22">Managed Identities</td>
+        <td rowspan="21">Managed Identities</td>
         <td>Spring Kafka</td>
         <td rowspan="3">Event Hubs for Kafka</td>
         <td>No</td>
@@ -258,13 +481,6 @@ The final deliveries should include:
         <td>Spring Cloud Stream</td>
         <td>Yes</td>
         <td>Yes</td>
-        <td>No</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>Spring JMS</td>
-        <td>No</td>
-        <td>No</td>
         <td>No</td>
         <td>No</td>
     </tr>
@@ -359,7 +575,7 @@ The final deliveries should include:
         <td>No</td>
     </tr>
     <tr>
-        <td rowspan="28">Key Vault</td>
+        <td rowspan="27">Key Vault</td>
         <td>Spring Kafka</td>
         <td rowspan="3">Event Hubs for Kafka</td>
         <td >Yes</td>
@@ -420,13 +636,6 @@ The final deliveries should include:
     </tr>
     <tr>
         <td>Spring Cloud Stream</td>
-        <td>Yes</td>
-        <td>Yes</td>
-        <td>No</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>Spring JMS</td>
         <td>Yes</td>
         <td>Yes</td>
         <td>No</td>
