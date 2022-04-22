@@ -232,7 +232,7 @@ The final deliveries should include:
         <td>Description</td>
     </tr>
     <tr>
-        <td rowspan="48">Quick-start documentation</td>
+        <td rowspan="48">Samples</td>
         <td rowspan="21">Managed Identities</td>
         <td rowspan="3">Event Hubs for Kafka</td>
         <td>A sample project illustrating the usage of Spring Cloud Azure Managed Identity OAuth2 library to connect to Event Hubs with Managed Identities via spring Kafka</td>
