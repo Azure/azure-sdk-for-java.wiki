@@ -61,7 +61,7 @@ To achieve credential-free connection, developers can use approaches of **Manage
 For the approach of Managed Identities, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services that support Azure AD authentication. For each case, developers are able to know:
 1. How to create and configure Managed Identities for different hosting environments:
    
-   Operations to create and configure Managed Identities can be different according to different Azure hosting services. Each hosting service has published its own MS documentation for guidance, which is placed separately. When developers use the managed-identity credential-free approach, they should be able to find the managed-identity guidance entrances of all hosting services from our credential-free feature documentation.
+   Operations to create and configure Managed Identities can be different according to different Azure hosting services. Each hosting service has published its own MS documentation for guidance, which is placed separately. When developers use the managed-identity credential-free approach, they should be able to find the managed-identity guidance entrances of all hosting services from our credential-free reference documentation.
 
 2. How to configure Managed Identities for their applications which is built with various spring eco-system frameworks and then connect to an Azure service:
 
@@ -72,14 +72,12 @@ For the approach of Managed Identities, the user scenarios should cover all comb
    - Developers can find quick-start documentations to remove sorts of credentials from an existing application, and transform to credential-free application via Managed Identities.
 
 ## Key Vault
-For the approach of Key Vault, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services. For each case, developers can know that how they should store credentials in Key Vault, and how to connect to Key Vault with Managed Identities when the application is hosting on different environments.
+For credential-free connection with Key Vault, the user scenarios should cover all combinations with the above developing frameworks, hosting environments and Azure services. For each case, developers can find `samples` to learn about:
+1. how they should store credentials in Key Vault, including what credentials and secret names should be set towards different spring projects and target services
+2. how they can create and configure Managed Identites for differenct hosting environments
+3. how they can leverage Managed Identities to connect to Key Vault via `spring-cloud-azure-starter-keyvault-secrets`
 
-Therefore, for above cases, developers are able to refer to a collection of samples which shows:
-1. when storing credentials in Key Vault, what credentials and secret names should be set towards different spring projects and target services
-2. how developers can create and configure Managed Identites for differenct hosting environments
-3. how developers can leverage Managed Identities to connect to Key Vault via `spring-cloud-azure-starter-keyvault-secrets`
-
-Besides, when developers need to remove credentials from their existing applications, they should be able to refer to quick-start documentations to help transform to credential-free applications via Key Vault.
+Besides, when developers need to remove credentials from their existing applications, they should be able to refer to `quick-start` documentations to help transform to credential-free applications via Key Vault.
 
 # Exit criteria
 In a nutshell, we need to provide below resources to guide developers for each user scenario:
