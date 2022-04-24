@@ -138,6 +138,8 @@ The final deliveries should include:
 
 3. Thematic Documentation
 
+![image](https://user-images.githubusercontent.com/63028776/164969803-3b0c2376-db9a-4517-8121-f7549eace18b.png)
+
 4. Quick-start documentation:
 <table>
     <tr>
