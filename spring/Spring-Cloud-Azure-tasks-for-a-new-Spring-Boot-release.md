@@ -39,7 +39,6 @@ Sample PR: [#24670](https://github.com/Azure/azure-sdk-for-java/pull/24670).
   Update spring-boot and spring-cloud version in these places:
 
   - [ ] [azure-spring-boot-samples](https://github.com/Azure-Samples/azure-spring-boot-samples)
-  - [ ] [/sdk/spring/CHANGELOG](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/spring).
   - [ ] [Reference doc](https://github.com/microsoft/spring-cloud-azure/tree/docs/docs/src/main/asciidoc).
   - [ ] [MS docs](https://docs.microsoft.com/en-us/azure/developer/java/spring-framework/).
   - [ ] [Wiki page: Spring Cloud Azure Timeline](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Timeline)
