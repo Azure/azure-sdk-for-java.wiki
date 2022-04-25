@@ -138,7 +138,7 @@ The final deliveries should include:
 
 3. Thematic Documentation
 
-![image](https://user-images.githubusercontent.com/63028776/165008492-b1d34932-10c1-47c0-84be-721424aa79f0.png)
+![dynalist io_d_hiM5D9x76saJTBZxCVVW-p15](https://user-images.githubusercontent.com/63028776/165014162-cd2f7b5f-6a4b-4f73-b35d-72d303be4e5d.png)
 
 4. Quick-start documentation:
 <table>
