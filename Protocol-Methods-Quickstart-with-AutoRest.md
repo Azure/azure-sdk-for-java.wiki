@@ -88,7 +88,7 @@ If you have not installed the AutoRest, please see [[Working with AutoRest]] for
 It requires the installation of Node.js 10 or above.
 
 As an example,
-`autorest --use=@autorest/java@4.0.56 --java --java-sdks-folder=<java-sdk-root> <readme>`
+`autorest --use=@autorest/java@4.0.57 --java --java-sdks-folder=<java-sdk-root> <readme>`
 
 It is advised to use the latest version of `autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
