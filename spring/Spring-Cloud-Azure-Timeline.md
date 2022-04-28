@@ -15,6 +15,10 @@ This wiki page is used to track the timeline for Spring Cloud Azure. So we can g
 
 ## Timeline
 
+ - **2022-04-28**: Make external dependencies' versions align to spring-cloud-dependencies:2021.0.2.
+ - **2022-04-26**: In "java - spring - ci" pipeline, run unit tests after making external dependencies' versions align to:
+   - spring-boot-dependencies:2.6.7 and spring-cloud-azure-dependencies:2021.0.1. 
+   - spring-boot-dependencies:2.5.13 and spring-cloud-azure-dependencies:2020.0.5.
  - **2022-04-21**: In "java - spring - ci" pipeline, run unit tests after making external dependencies' versions align to:
    - spring-boot-dependencies:2.6.6 and spring-cloud-azure-dependencies:2021.0.1. 
    - spring-boot-dependencies:2.5.12 and spring-cloud-azure-dependencies:2020.0.5.
