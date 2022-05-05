@@ -460,7 +460,7 @@ We need to establish two sample projects to illustrate the usage of Managed Iden
     </tr>
 </table>
 
-# Road Map
+# Roadmap
 |Milestone|ETA|
 |:--:|:--:|
 |Kafka Managed Identities support|May 27th|
