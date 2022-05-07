@@ -97,6 +97,8 @@ Build Application With Kotlin and Spring Cloud Azure
 
 **Title**: Free Azure Event Hubs credentials in your Kafka applications
 
+(Alternative: Connect to Azure Event Hubs from your Kafka applications without connection strings)
+
 **Author**: @yiliuTo
 
 **Outline**:
