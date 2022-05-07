@@ -72,3 +72,22 @@ This blog will introduce how to use GitHub Actions to create workflows in reposi
    2.4 Use one client application access multiple resource servers.
    2.5 Client access resource-server-1, and resource-server-1 access resource-server-2
 ```
+
+**Title**: Build Application With Kotlin and Spring Cloud Azure
+
+**Author**: @backwind1233
+
+**Description**: 
+
+**Outline**:
+
+```text
+- Build Application With Kotlin and Spring Cloud Azure
+	- Create the Kotlin Application with Azure Spring Initializr
+	- Writing Code
+		- Secure App With Azure Active Directory
+		- Sending and Receiving Messages With Servicebus
+		- Retrieve Multiple Secrets from Azure Key Vault
+	- Provision Azure Resources
+	- Running and Testing
+```
