@@ -35,3 +35,10 @@ This page is used to track Spring Cloud Azure blog proposals.
   3.2 Spring Cloud Azure support
 4. Sample
 ```
+## How to Design Application Architecture Using Azure Message Services
+**Title**: How to Design Application Architecture Using Azure Message Services
+
+**Author**: @v-garyliu
+
+**Description**:
+When implementing enterprize integration for a large system, messaging service is required. In this post, we will take a short tour of what is enterprize integration and also see what message services Azure provide and how to choose and use it in your application.
