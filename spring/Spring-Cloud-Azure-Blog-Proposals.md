@@ -92,3 +92,21 @@ Build Application With Kotlin and Spring Cloud Azure
 3. Provision Azure Resources
 4. Running and Testing
 ```
+
+## Free Azure Event Hubs credentials in your Kafka applications
+
+**Title**: Free Azure Event Hubs credentials in your Kafka applications
+
+**Author**: @yiliuTo
+
+**Outline**:
+
+```text
+1. Importance and benefits of credential-free applications
+2. Brief introduction for Spring Cloud Azure Kafka support
+3. Feature description of Managed Identity OAuth support in Spring Cloud Azure Kafka
+4. Step by step turorial of how to set up an Spring Cloud Azure Kafka application with Managed Identities
+   4.1 create and configure msi for the hosting environemnt
+   4.2 import Spring Cloud Azure starter in pom.xml
+   4.3 configure application properties for managed identities
+   4.4 deploy the application to the hosting environment
