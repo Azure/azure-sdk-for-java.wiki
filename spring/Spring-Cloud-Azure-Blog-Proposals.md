@@ -42,3 +42,13 @@ This page is used to track Spring Cloud Azure blog proposals.
 
 **Description**:
 When implementing enterprize integration for a large system, messaging service is required. In this post, we will take a short tour of what is enterprize integration and also see what message services Azure provide and how to choose and use it in your application.
+
+## How to deploy an app to Azure Spring Cloud using GitHub action
+
+**Title**: How to deploy an app to Azure Spring Cloud using GitHub action.
+
+**Author**: @v-yonghuiye
+
+**Description**: Azure Spring Cloud makes it easy to deploy Spring Boot applications to Azure without any code changes. 
+GitHub Actions enables automation, customization, and execution of software development workflows. 
+This blog will introduce how to use GitHub Actions to create workflows in repositories to easily manage your Azure Spring Cloud deployments.
