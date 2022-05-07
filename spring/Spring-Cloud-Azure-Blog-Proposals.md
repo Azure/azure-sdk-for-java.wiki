@@ -52,3 +52,23 @@ When implementing enterprize integration for a large system, messaging service i
 **Description**: Azure Spring Cloud makes it easy to deploy Spring Boot applications to Azure without any code changes. 
 GitHub Actions enables automation, customization, and execution of software development workflows. 
 This blog will introduce how to use GitHub Actions to create workflows in repositories to easily manage your Azure Spring Cloud deployments.
+
+## How to use Azure Active Directory in Spring Boot application by Spring-Security
+
+**Title**: How to use Azure Active Directory in Spring Boot application by Spring-Security
+
+**Author**: @v-muyaofeng
+
+**Description**: Azure AD is a complete identity and access management solution with integrated security, but it's also complex. So, in this blog, we introduce a list of examples to help you easily use Azure AD and Spring-Security.
+
+**Outline**:
+
+```text
+1. Brief introduction for Spring-Security and Azure AD
+2. Sample introduce and show 
+   2.1 Login by OAuth 2.0 authorization code flow.
+   2.2 Use client information access resource-server
+   2.3 resource-server checks the authority from client
+   2.4 Use one client application access multiple resource servers.
+   2.5 Client access resource-server-1, and resource-server-1 access resource-server-2
+```
