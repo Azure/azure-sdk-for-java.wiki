@@ -83,12 +83,12 @@ This blog will introduce how to use GitHub Actions to create workflows in reposi
 **Outline**:
 
 ```text
-- Build Application With Kotlin and Spring Cloud Azure
-	- Create the Kotlin Application with Azure Spring Initializr
-	- Writing Code
-		- Secure App With Azure Active Directory
-		- Sending and Receiving Messages With Servicebus
-		- Retrieve Multiple Secrets from Azure Key Vault
-	- Provision Azure Resources
-	- Running and Testing
+Build Application With Kotlin and Spring Cloud Azure
+	1 Create the Kotlin Application with Azure Spring Initializr
+	2 Writing Code
+		2.1 Secure App With Azure Active Directory
+		2.2 Sending and Receiving Messages With Servicebus
+		2.3 Retrieve Multiple Secrets from Azure Key Vault
+	3 Provision Azure Resources
+	4 Running and Testing
 ```
