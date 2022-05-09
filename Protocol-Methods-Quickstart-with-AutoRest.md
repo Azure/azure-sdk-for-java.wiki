@@ -12,7 +12,9 @@ See [readme.md for SDK packages](https://github.com/Azure/autorest/blob/main/doc
 
 For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swagger-to-sdk](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
 
-A `readme.java.md` is required to be configured. Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
+A `readme.java.md` is required to be configured.
+Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
+Make sure `## Java` is written in it, so that AutoRest recognize it as configuration for Java.
 
 ### Required flags, and highly recommended flags
 
