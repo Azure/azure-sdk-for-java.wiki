@@ -7,18 +7,20 @@ Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on t
 
 # Prepare AutoRest Configuration
 
+:warning: Note that if this is not the first time you generate Java SDK code, please go directly to [Follow-up code generation](#follow-up-code-generation), as the AutoRest configuration should already be prepared. Do check with team about the location of the configuration file.
+
 The `readme.md` in [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) repository serves as the configuration for AutoRest.
 See [readme.md for SDK packages](https://github.com/Azure/autorest/blob/main/docs/openapi/howto/archboard_feedback.md#need-for-moreless-sdk-packages) for the recommended folder structure.
 
-For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swagger-to-sdk](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
+:ballot_box_with_check:	For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swagger-to-sdk](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
 
-A `readme.java.md` is required to be configured.
+:ballot_box_with_check:	A `readme.java.md` is required to be configured.
 Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
 Make sure `## Java` is written in it, so that AutoRest recognize it as configuration for Java.
 
 ### Required flags, and highly recommended flags
 
-First 3 lines is required. Namespace and artifact ID is usually decided by [SDK arch board](https://github.com/Azure/azure-sdk/issues).
+:ballot_box_with_check:	First 3 lines is required. Namespace and artifact ID is usually decided by [SDK arch board](https://github.com/Azure/azure-sdk/issues).
 ```yaml
 output-folder: $(java-sdks-folder)/sdk/purview/azure-analytics-purview-account
 data-plane: true
@@ -56,7 +58,7 @@ security-scopes: <oauth2_scope>
 security-header-name: <azure_key_header_name>
 ```
 
-Flag of tag or input-file. They are not required if they have already be configured in `readme.md`. However, they are required if `readme.md` is not provided, or not having same value as required by SDK.
+Flag of `tag` or `input-file`. They are not required if they have already be configured in `readme.md`. However, they are required if `readme.md` is not provided, or not having the specific value as required by SDK.
 ```yaml
 tag: package-2019-11-01-preview
 
@@ -67,9 +69,13 @@ See [AutoRest flags](https://github.com/Azure/autorest/tree/main/docs/generate),
 
 All possible Java flags can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
 
+:warning: Alternatively, if you cannot configure `readme.md` and `readme.java.md` in azure-rest-api-specs repository, you can opt for configuration in SDK repository.
+See [AutoRest configuration in SDK repository](#autorest-configuration-in-sdk-repository).
+
 # Generate SDK
 
-If you make pull request with the prepared configuration, CI sdk-automation in the pull request will generate Java data-plane client SDK and create pull request on [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repository for you.
+:ballot_box_with_check:	If you make pull request with the prepared configuration, CI sdk-automation in the pull request will generate Java data-plane client SDK and create pull request on [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repository for you.
+You can fork that git branch of the pull request as your own code.
 
 If you do not use CI sdk-automation, you can choose from
 1. [Python script](#use-python-script-for-first-time-code-generation), Java developer environment required
@@ -111,9 +117,9 @@ Here is an example PR created by the pipeline: https://github.com/Azure/azure-sd
 
 ## Follow-up code generation
 
-If you have configured `readme.java.md` as [recommended](#prepare-autoRest-configuration), CI sdk-automation in the pull request will continue re-generate the Java SDK upon every commit of the changes of the configuration.
+If you have configured `readme.java.md` as [recommended](#prepare-autorest-configuration), CI sdk-automation in the pull request will continue re-generate the Java SDK upon every commit of the changes of the configuration.
 
-On the other hand, it is usually more flexible to run AutoRest locally to re-generate the code, and only check-in the final version of `readme.java.md`.
+:ballot_box_with_check:	On the other hand, it is usually more flexible to run AutoRest locally to re-generate the code, and only check-in the final version of `readme.java.md`.
 Following is the guide for running AutoRest locally.
 
 If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
@@ -122,7 +128,9 @@ It requires the installation of Node.js 12 or above.
 As an example,
 `autorest --version=3.8.1 --use=@autorest/java@4.0.57 --java --java-sdks-folder=<java-sdk-root> <readme>`
 
-It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
+:ballot_box_with_check:	It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
+
+:warning: If your AutoRest configuration is in SDK repository, usually it is in folder `sdk/<service>/<module>/swagger`, named as `readme.md`, `readme_spec.md` or `readme.java.md`.
 
 # Build
 
@@ -133,7 +141,7 @@ Here is the list of files that you are required to modify/confirm for your new m
 - `sdk/<service>/pom.xml` for project
 - `sdk/<service>/ci.yml` for CI
 
-The Python script automatically created/modified these files for you. However it is still advised that you double check them.
+The sdk-automation or Python script automatically created/modified these files for you. However it is still advised that you double check them.
 
 # Install for Local Test
 
@@ -154,7 +162,7 @@ There is many information about the SDK that AutoRest will never know. These can
 
 A minimal `README.md` is generated by AutoRest. Your first task will be improving it.
 
-You might want to modify `[product_documentation]` to point to your service documentation.
+:ballot_box_with_check:	You would want to modify `[product_documentation]` to point to your service documentation.
 
 ### Samples
 
@@ -230,6 +238,13 @@ sudo apt -y install python3-pip
 pip3 install --upgrade wheel
 pip3 install --upgrade PyYAML requests
 ```
+
+## AutoRest configuration in SDK repository
+
+Prepare the same AutoRest configuration at `sdk/<service>/<module>/swagger/readme.java.md`.
+In addition to the required flags, do add `input-file` flag pointing to your OpenAPI specs.
+
+Then use [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation) to generate the SDK.
 
 ## Adding Tests
 
