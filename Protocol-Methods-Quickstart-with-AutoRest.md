@@ -56,6 +56,13 @@ security-scopes: <oauth2_scope>
 security-header-name: <azure_key_header_name>
 ```
 
+Flag of tag or input-file. They are not required if they have already be configured in `readme.md`. However, they are required if `readme.md` is not provided, or not having same value as required by SDK.
+```yaml
+tag: package-2019-11-01-preview
+
+input-file: https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json
+```
+
 See [AutoRest flags](https://github.com/Azure/autorest/tree/main/docs/generate), and [Java Data-Plane Client](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane.md) for details.
 
 All possible Java flags can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
@@ -110,7 +117,7 @@ On the other hand, it is usually more flexible to run AutoRest locally to re-gen
 Following is the guide for running AutoRest locally.
 
 If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
-It requires the installation of Node.js 10 or above.
+It requires the installation of Node.js 12 or above.
 
 As an example,
 `autorest --version=3.8.1 --use=@autorest/java@4.0.57 --java --java-sdks-folder=<java-sdk-root> <readme>`
