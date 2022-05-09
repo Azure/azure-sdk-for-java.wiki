@@ -17,9 +17,9 @@ This page is used to track Spring Cloud Azure blog proposals.
 
 **Description**: [Spring](https://spring.io/why-spring) is very popular in the java world. [Spring Boot](https://spring.io/projects/spring-boot) makes it easy to create stand-alone, production-grade Spring based Applications that you can "just run". [Azure AD](https://azure.microsoft.com/en-us/services/active-directory/#overview) is a complete identity and access management solution with integrated security. The Azure AD enterprise identity service provides single sign-on, multifactor authentication, and conditional access to guard against 99.9 percent of cybersecurity attacks. This blog will introduce how to implement Azure AD single sign-on in Spring Boot web application.
 
-## How does Spring Cloud Azure build Native Image with Spring Native?
+## How to make a Spring-extended library support Spring Native?
 
-**Title**: How does Spring Cloud Azure build Native Image with Spring Native?
+**Title**: How to make a Spring-extended library support Spring Native?
 
 **Author**: @moarychan
 
@@ -28,12 +28,12 @@ This page is used to track Spring Cloud Azure blog proposals.
 ```text
 1. Brief introduction for Spring Native
 2. Solution
-   2.1 Overall design
-   2.2 Implementation
-3. Support progress
-  3.1 Azure SDK support
-  3.2 Spring Cloud Azure support
-4. Sample
+   2.1. How Spring Native support its own libraries
+   2.2. Solution
+      2.2.1 Embedding configuration files
+      2.2.2 Extending spring-native-configuration support
+      2.2.3 Each library is implemented independently or as a whole with one library
+   2.3 How does Spring Cloud Azure work?
 ```
 ## How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
 **Title**: How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
