@@ -14,24 +14,44 @@ For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swag
 
 A `readme.java.md` is required to be configured. Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
 
+### Required flags, and highly recommended flags
+
 First 3 lines is required. Namespace and artifact ID is usually decided by [SDK arch board](https://github.com/Azure/azure-sdk/issues).
-``` yaml
+```yaml
 output-folder: $(java-sdks-folder)/sdk/purview/azure-analytics-purview-account
 data-plane: true
 namespace: com.azure.analytics.purview.account
 ```
 
 Next 2 lines is highly recommended. It specifies the service name and all compatible service api-versions. Latest api-version should be the first item in array.
-``` yaml
+```yaml
 service-name: PurviewAccount
 service-versions:
   - 2019-11-01-preview
 ```
 
 Last 2 lines is optional and could be useful for developer. It generates tests and samples for reference.
-``` yaml
+```yaml
 generate-samples: true
 generate-tests: true
+```
+
+### Optional flags
+
+Flag for partial update (see [Partial Update](#partial-update)).
+Add it after you start customizing the code.
+```yaml
+partial-update: true
+```
+
+Flag for authentication (see [Authentication](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md)).
+Usually, at least one of `AADToken` or `AzureKey` is required to be defined in swagger, or configured here.
+```yaml
+security:
+  - AADToken
+  - AzureKey
+security-scopes: <oauth2_scope>
+security-header-name: <azure_key_header_name>
 ```
 
 See [AutoRest flags](https://github.com/Azure/autorest/tree/main/docs/generate), and [Java Data-Plane Client](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane.md) for details.
