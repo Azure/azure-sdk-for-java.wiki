@@ -35,13 +35,13 @@ This page is used to track Spring Cloud Azure blog proposals.
   3.2 Spring Cloud Azure support
 4. Sample
 ```
-## How to Design Application Architecture Using Azure Message Services
-**Title**: How to Design Application Architecture Using Azure Message Services
+## How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
+**Title**: How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
 
 **Author**: @v-garyliu
 
 **Description**:
-When implementing enterprize integration for a large system, messaging service is required. In this post, we will take a short tour of what is enterprize integration and also see what message services Azure provide and how to choose and use it in your application.
+When developers considering developing a spring boot application using spring boot framework and want to take advantage of the spring boot starters, the Spring Cloud Azure starter for Azure EventHubs can be used as one good option. This post will take a tour of how to implement a fully productive spring boot application based on that.
 
 ## How to deploy an app to Azure Spring Cloud using GitHub action
 
