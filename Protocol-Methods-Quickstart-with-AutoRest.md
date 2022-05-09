@@ -62,7 +62,7 @@ All possible Java flags can be found either from `autorest --help --java`, or fr
 
 # Generate SDK
 
-If you make pull request with the prepared configuration, CI sdk-automation will generate Java data-plane client SDK and create pull request on [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repository for you.
+If you make pull request with the prepared configuration, CI sdk-automation in the pull request will generate Java data-plane client SDK and create pull request on [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repository for you.
 
 If you do not use CI sdk-automation, you can choose from
 1. [Python script](#use-python-script-for-first-time-code-generation), Java developer environment required
@@ -104,7 +104,10 @@ Here is an example PR created by the pipeline: https://github.com/Azure/azure-sd
 
 ## Follow-up code generation
 
-An AutoRest configuration file is generated at `swagger/README_SPEC.md` during the first-time code generation (sometimes it is `swagger/README.md` if it was created manually). You can now edit it, and generate code through this configuration file.
+If you have configured `readme.java.md` as [recommended](#prepare-autoRest-configuration), CI sdk-automation in the pull request will continue re-generate the Java SDK upon every commit of the changes of the configuration.
+
+On the other hand, it is usually more flexible to run AutoRest locally to re-generate the code, and only check-in the final version of `readme.java.md`.
+Following is the guide for running AutoRest locally.
 
 If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
 It requires the installation of Node.js 10 or above.
@@ -112,7 +115,7 @@ It requires the installation of Node.js 10 or above.
 As an example,
 `autorest --version=3.8.1 --use=@autorest/java@4.0.57 --java --java-sdks-folder=<java-sdk-root> <readme>`
 
-It is advised to use the latest version of `autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
+It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
 # Build
 
