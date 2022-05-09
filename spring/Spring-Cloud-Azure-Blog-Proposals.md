@@ -33,7 +33,7 @@ This page is used to track Spring Cloud Azure blog proposals.
       2.2.1 Embedding configuration files
       2.2.2 Extending spring-native-configuration support
       2.2.3 Each library is implemented independently or as a whole with one library
-   2.3 How does Spring Cloud Azure work?
+3 How does Spring Cloud Azure work?
 ```
 ## How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
 **Title**: How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
