@@ -52,9 +52,9 @@ When developers considering developing a spring boot application using spring bo
 5. testing and deployment.
 6. conclusion.
 
-## Develop a spring cloud azure stream binder servicebus application based on Visual Studio Code plugin authentication
+## Develop a Spring Cloud Azure stream binder Service bus application based on Visual Studio Code plugin authentication
 
-**Title** Develop a spring cloud azure 4.0 application based on Visual Studio Code plugin authentication
+**Title** Develop a Spring Cloud Azure stream binder Service bus application based on Visual Studio Code plugin authentication
 
 **Author** @v-yonghuiye
 
@@ -62,17 +62,19 @@ When developers considering developing a spring boot application using spring bo
 
 Spring Cloud Azure 4.0 has released. In version 4.0, it supports multiple authentication methods, 
 such as `Environment`, `Managed Identity`, `Visual Studio Code`, `Azure CLI`, etc.
-This blog will introduce how to use **Visual Studio Code plugin** authentication to develop a Spring Cloud Azure 4.0 application.
+This blog will introduce how to use **Visual Studio Code plugin** authentication to develop a Spring Cloud Azure stream binder Service bus application.
 
 **Outline**:
 ```text
-Develop a spring cloud azure 4.0 application based on Visual Studio Code plugin authentication
-1. Brief introduction to Spring Cloud Azure and Visual Studio Code
-2. Create spring cloud azure 4.0 application with Azure Spring Initializr
+Develop a Spring Cloud Azure stream binder Service bus application based on Visual Studio Code plugin authentication
+1. Brief introduction to Spring Cloud Azure stream binder Service bus and Visual Studio Code
+2. Create Spring Cloud Azure stream binder Service bus application with Azure Spring Initializr
 3. Project setup
 4. Provision Azure Resources
 5. Running and Testing
 ```
+
+
 ## How to use Spring Cloud Stream binder for Azure Service Bus Queue by retrieving connection string via ARM
 
 **Title**: How to use Spring Cloud Stream binder for Azure Service Bus Queue by retrieving connection string via ARM
