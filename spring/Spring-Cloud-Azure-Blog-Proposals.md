@@ -43,6 +43,15 @@ This page is used to track Spring Cloud Azure blog proposals.
 **Description**:
 When developers considering developing a spring boot application using spring boot framework and want to take advantage of the spring boot starters, the Spring Cloud Azure starter for Azure EventHubs can be used as one good option. This post will take a tour of how to implement a fully productive spring boot application based on that.
 
+***Outline***
+
+1. what we should know.
+2. what features we will consider.
+3. authentication and authorization.
+4. detail implementations.
+5. testing and deployment.
+6. conclusion.
+
 ## How to deploy an app to Azure Spring Cloud using GitHub action
 
 **Title**: How to deploy an app to Azure Spring Cloud using GitHub action.
