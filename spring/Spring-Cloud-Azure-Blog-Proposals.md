@@ -60,7 +60,7 @@ When developers considering developing a spring boot application using spring bo
 
 **Description** 
 
-Spring Cloud Azure 4.0 has released. In version 4.0, it supports multiple authentication methods, 
+Spring Cloud Azure 4.0 has been released. In version 4.0, it supports multiple authentication methods, 
 such as `Environment`, `Managed Identity`, `Visual Studio Code`, `Azure CLI`, etc.
 This blog will introduce how to use **Visual Studio Code plugin** authentication to develop a Spring Cloud Azure stream binder Service bus application.
 
@@ -68,7 +68,7 @@ This blog will introduce how to use **Visual Studio Code plugin** authentication
 ```text
 Develop a Spring Cloud Azure stream binder Service bus application based on Visual Studio Code plugin authentication
 1. Brief introduction to Spring Cloud Azure stream binder Service bus and Visual Studio Code
-2. Create Spring Cloud Azure stream binder Service bus application with Azure Spring Initializr
+2. Create Spring Cloud Azure stream binder Service bus application with [Spring Initializr](https://start.spring.io/)
 3. Project setup
 4. Provision Azure Resources
 5. Running and Testing
