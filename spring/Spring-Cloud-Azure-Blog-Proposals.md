@@ -52,16 +52,27 @@ When developers considering developing a spring boot application using spring bo
 5. testing and deployment.
 6. conclusion.
 
-## How to deploy an app to Azure Spring Cloud using GitHub action
+## Develop a spring cloud azure stream binder servicebus application based on Visual Studio Code plugin authentication
 
-**Title**: How to deploy an app to Azure Spring Cloud using GitHub action.
+**Title** Develop a spring cloud azure 4.0 application based on Visual Studio Code plugin authentication
 
-**Author**: @v-yonghuiye
+**Author** @v-yonghuiye
 
-**Description**: Azure Spring Cloud makes it easy to deploy Spring Boot applications to Azure without any code changes. 
-GitHub Actions enables automation, customization, and execution of software development workflows. 
-This blog will introduce how to use GitHub Actions to create workflows in repositories to easily manage your Azure Spring Cloud deployments.
+**Description** 
 
+Spring Cloud Azure 4.0 has released. In version 4.0, it supports multiple authentication methods, 
+such as `Environment`, `Managed Identity`, `Visual Studio Code`, `Azure CLI`, etc.
+This blog will introduce how to use **Visual Studio Code plugin** authentication to develop a Spring Cloud Azure 4.0 application.
+
+**Outline**:
+```text
+Develop a spring cloud azure 4.0 application based on Visual Studio Code plugin authentication
+1. Brief introduction to Spring Cloud Azure and Visual Studio Code
+2. Create spring cloud azure 4.0 application with Azure Spring Initializr
+3. Project setup
+4. Provision Azure Resources
+5. Running and Testing
+```
 ## How to use Spring Cloud Stream binder for Azure Service Bus Queue by retrieving connection string via ARM
 
 **Title**: How to use Spring Cloud Stream binder for Azure Service Bus Queue by retrieving connection string via ARM
