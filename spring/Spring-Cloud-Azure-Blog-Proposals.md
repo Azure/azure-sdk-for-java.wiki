@@ -68,7 +68,7 @@ This blog will introduce how to use **Visual Studio Code plugin** authentication
 ```text
 Develop a Spring Cloud Azure stream binder Service bus application based on Visual Studio Code plugin authentication
 1. Brief introduction to Spring Cloud Azure stream binder Service bus and Visual Studio Code
-2. Create Spring Cloud Azure stream binder Service bus application with [Spring Initializr](https://start.spring.io/)
+2. Create Spring Cloud Azure stream binder Service bus application with Spring Initializr
 3. Project setup
 4. Provision Azure Resources
 5. Running and Testing
