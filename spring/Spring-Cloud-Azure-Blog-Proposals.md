@@ -28,12 +28,12 @@ This page is used to track Spring Cloud Azure blog proposals.
 ```text
 1. Brief introduction for Spring Native
 2. Solution
-   2.1. How Spring Native support its own libraries
+   2.1. How Spring Native support its own libraries?
    2.2. Solution
       2.2.1 Embedding configuration files
       2.2.2 Extending spring-native-configuration support
       2.2.3 Each library is implemented independently or as a whole with one library
-3 How does Spring Cloud Azure work?
+3 How Spring Cloud Azure support Spring Native?
 ```
 ## How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
 **Title**: How to Develop a Spring Boot Application Using Spring Cloud Azure Stater for EventHubs
