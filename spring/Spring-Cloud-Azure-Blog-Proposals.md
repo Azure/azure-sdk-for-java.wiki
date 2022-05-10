@@ -62,24 +62,20 @@ When developers considering developing a spring boot application using spring bo
 GitHub Actions enables automation, customization, and execution of software development workflows. 
 This blog will introduce how to use GitHub Actions to create workflows in repositories to easily manage your Azure Spring Cloud deployments.
 
-## How to use Azure Active Directory in Spring Boot application by Spring-Security
+## How to use Spring Cloud Stream binder for Azure Service Bus Queue by retrieving connection string via ARM
 
-**Title**: How to use Azure Active Directory in Spring Boot application by Spring-Security
+**Title**: How to use Spring Cloud Stream binder for Azure Service Bus Queue by retrieving connection string via ARM
 
 **Author**: @v-muyaofeng
-
-**Description**: Azure AD is a complete identity and access management solution with integrated security, but it's also complex. So, in this blog, we introduce a list of examples to help you easily use Azure AD and Spring-Security.
 
 **Outline**:
 
 ```text
-1. Brief introduction for Spring-Security and Azure AD
-2. Sample introduce and show 
-   2.1 Login by OAuth 2.0 authorization code flow.
-   2.2 Use client information access resource-server
-   2.3 resource-server checks the authority from client
-   2.4 Use one client application access multiple resource servers.
-   2.5 Client access resource-server-1, and resource-server-1 access resource-server-2
+1. Brief introduction 
+  1.1 library: spring-cloud-azure-stream-binder-servicebus 
+  1.2 Service Principal
+  1.3 use ARM to get connection-string
+2. Sample showing
 ```
 
 ## Build Application With Kotlin and Spring Cloud Azure
