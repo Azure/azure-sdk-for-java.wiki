@@ -20,7 +20,6 @@
 
 ### Versions
 
-- [[ Spring Support Multiple Versions ]]
 - [[ Spring Versions Mapping ]]
 
 ### Blogs
