@@ -126,7 +126,7 @@ If you have not installed the AutoRest, please see [[Working with AutoRest]] for
 It requires the installation of Node.js 12 or above.
 
 As an example,
-`autorest --version=3.8.1 --use=@autorest/java@4.0.57 --java --java-sdks-folder=<java-sdk-root> <readme>`
+`autorest --version=3.8.1 --use=@autorest/java@4.0.58 --java --java-sdks-folder=<java-sdk-root> <readme>`
 
 :ballot_box_with_check:	It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
