@@ -128,6 +128,13 @@ A `<client>TestBase` file and a collection of generated Java test files (based o
 
 See [Adding Tests](#adding-tests).
 
+# Review API documentation
+
+Generate Javadoc:
+`mvn javadoc:javadoc -f sdk/<service>/<module>/pom.xml`
+
+Review the generated API documentation `sdk/<service>/<module>/target/site/apidocs/index.html`
+
 # Improve SDK code
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve.
