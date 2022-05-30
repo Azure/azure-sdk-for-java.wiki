@@ -14,7 +14,6 @@
 - [[ Spring Cloud Azure Messaging design ]]
 - [[ Spring Cloud Azure ServiceBus Spring Jms Support Design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
-- [[ Spring on Azure Design ]]
 - [[ Credential free connection support for Spring Cloud Azure ]]
 - [[ Credential free support for MySQL ]]
 
