@@ -1,19 +1,19 @@
 
 
 
-| Short Link                                        | Description                                                                    |
-|---------------------------------------------------|--------------------------------------------------------------------------------|
-| https://aka.ms/spring/links                       | List of all short links (Current page)                                        |
-| https://aka.ms/spring/repo                        | Source code repository                                                         |
-| https://aka.ms/spring/versions                    | Mapping from Spring Boot or Spring Cloud version to Spring Cloud Azure version |
-| https://aka.ms/spring/samples                     | Sample code repository                                                         |
-| https://aka.ms/spring/start                       | Azure Spring Initializr                                                        |
-| https://aka.ms/spring/docs                        | Reference doc                                                                  |
-| https://aka.ms/spring/docs/4.0.0                  | Reference doc of version 4.0.0                                                 |
-| https://aka.ms/spring/docs/4.1.0                  | Reference doc of version 4.1.0                                                 |
-| https://aka.ms/spring/msdocs                      | MS docs                                                                        |
-| https://aka.ms/spring/samples/latest/storage      | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest storage sample   | 
-| https://aka.ms/spring/samples/latest/aad          | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest aad sample       |
-| https://aka.ms/spring/samples/latest/cosmos       | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest cosmos sample    |
-| https://aka.ms/spring/samples/latest/keyvault     | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest key vault sample |
+| Short Link                                    | Description                                                                                                                                          |
+|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| https://aka.ms/spring/links                   | List of all short links (Current page)                                                                                                               |
+| https://aka.ms/spring/repo                    | Source code repository                                                                                                                               |
+| https://aka.ms/spring/versions                | Mapping from Spring Boot or Spring Cloud version to Spring Cloud Azure version                                                                       |
+| https://aka.ms/spring/samples                 | Sample code repository                                                                                                                               |
+| https://aka.ms/spring/start                   | Azure Spring Initializr                                                                                                                              |
+| https://aka.ms/spring/docs                    | Reference doc                                                                                                                                        |
+| https://aka.ms/spring/docs/4.0.0              | Reference doc of version 4.0.0                                                                                                                       |
+| https://aka.ms/spring/docs/4.1.0              | Reference doc of version 4.1.0                                                                                                                       |
+| https://aka.ms/spring/msdocs                  | MS docs                                                                                                                                              |
+| https://aka.ms/spring/samples/latest/storage  | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest storage sample   | 
+| https://aka.ms/spring/samples/latest/aad      | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest aad sample       |
+| https://aka.ms/spring/samples/latest/cosmos   | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest cosmos sample    |
+| https://aka.ms/spring/samples/latest/keyvault | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest key vault sample |
 
