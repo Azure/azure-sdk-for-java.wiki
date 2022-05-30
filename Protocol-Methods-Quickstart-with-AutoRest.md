@@ -5,84 +5,17 @@ Make sure you are familiar with concepts such as "Service Client" and "Packaging
 
 Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
 
-# Prepare AutoRest Configuration
-
-:warning: Note that if this is not the first time you generate Java SDK code, please go directly to [Follow-up code generation](#follow-up-code-generation), as the AutoRest configuration should already be prepared. Do check with team about the location of the configuration file.
-
-The `readme.md` in [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) repository serves as the configuration for AutoRest.
-See [readme.md for SDK packages](https://github.com/Azure/autorest/blob/main/docs/openapi/howto/archboard_feedback.md#need-for-moreless-sdk-packages) for the recommended folder structure.
-
-:ballot_box_with_check:	For Java SDK, make sure you have enabled `azure-sdk-for-java` in [readme.md swagger-to-sdk](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
-
-:ballot_box_with_check:	A `readme.java.md` is required to be configured.
-Here is an [example](https://github.com/Azure/azure-rest-api-specs/pull/18696/files).
-Make sure `## Java` is written in it, so that AutoRest recognize it as configuration for Java.
-
-### Required flags, and highly recommended flags
-
-:ballot_box_with_check:	First 3 lines is required. Namespace and artifact ID is usually decided by [SDK arch board](https://github.com/Azure/azure-sdk/issues).
-```yaml
-output-folder: $(java-sdks-folder)/sdk/purview/azure-analytics-purview-account
-data-plane: true
-namespace: com.azure.analytics.purview.account
-```
-
-Next 2 lines is highly recommended. It specifies the service name and all compatible service api-versions. Latest api-version should be the first item in array.
-```yaml
-service-name: PurviewAccount
-service-versions:
-  - 2019-11-01-preview
-```
-
-Last 2 lines is optional and could be useful for developer. It generates tests and samples for reference.
-```yaml
-generate-samples: true
-generate-tests: true
-```
-
-### Optional flags
-
-Flag for partial update (see [Partial Update](#partial-update)).
-Add it after you start customizing the code.
-```yaml
-partial-update: true
-```
-
-Flag for authentication (see [Authentication](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md)).
-Usually, at least one of `AADToken` or `AzureKey` is required to be defined in swagger, or configured here.
-```yaml
-security:
-  - AADToken
-  - AzureKey
-security-scopes: <oauth2_scope>
-security-header-name: <azure_key_header_name>
-```
-
-Flag of `tag` or `input-file`. They are not required if they have already be configured in `readme.md`. However, they are required if `readme.md` is not provided, or not having the specific value as required by SDK.
-```yaml
-tag: package-2019-11-01-preview
-
-input-file: https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json
-```
-
-See [AutoRest flags](https://github.com/Azure/autorest/tree/main/docs/generate), and [Java Data-Plane Client](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane.md) for details.
-
-All possible Java flags can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
-
-:warning: Alternatively, if you cannot configure `readme.md` and `readme.java.md` in azure-rest-api-specs repository, you can opt for configuration in SDK repository.
-See [AutoRest configuration in SDK repository](#autorest-configuration-in-sdk-repository).
+:warning: Note that if this is not the first time you generate Java SDK code, please go directly to [Follow-up code generation](#follow-up-code-generation).
 
 # Generate SDK
 
-:ballot_box_with_check:	If you make pull request with the prepared configuration, CI sdk-automation in the pull request will generate Java data-plane client SDK and create pull request on [azure-sdk-for-java](https://github.com/Azure/azure-sdk-for-java) repository for you.
-You can fork that git branch of the pull request as your own code.
-
-If you do not use CI sdk-automation, you can choose from
+You can choose from
 1. [Python script](#use-python-script-for-first-time-code-generation), Java developer environment required
 2. [Azure pipeline](#use-azure-pipeline-for-first-time-code-generation)
 
 to create your first data-plane client SDK.
-If you have access to the Azure pipeline, it is recommended to use it.
+
+:ballot_box_with_check: If you have access to the Azure pipeline, it is recommended to use the pipeline.
 
 If you already have SDK generated, but want to update it (for example, when swagger specification updated, or new api-version added), please see [Follow-up code generation](#follow-up-code-generation).
 
@@ -97,9 +30,25 @@ Python package `PyYAML` and `requests` is required to be installed, e.g. via `pi
 
 If you are new to Java development environment, see [Java Development Environment](#java-development-environment-and-autorest) for details.
 
-As an example, with configuration as `readme.md`,
+:ballot_box_with_check: Required options from user:
+- `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
+- `service`: Service name under `sdk/`, sample: `storage`.
+- `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
+
+Optional options:
+- `security`: Credential types, sample: `AADToken` for AAD credential for OAuth 2.0 authentication. See [Authentication in AutoRest](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md), and we recommend service to define them in OpenAPI.
+- `security-scopes`: OAuth 2.0 scopes, required if security includes `AADToken`.
+- `title`: Client name. The name should always ends with "Client", sample: `BlobClient`, which results in `BlobServiceVersion` as service version class.
+
+For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs). For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
+
+For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java_introduction.html#namespaces) in Java Guideline. For example, if the namespace is `com.azure.storage.blob`, the module should be `azure-storage-blob`.
+
+:ballot_box_with_check: Namespace is decided by [SDK arch board](https://github.com/Azure/azure-sdk/).
+
+As an example,
 ```
-python eng/mgmt/automation/generate_data.py --readme=https://raw.githubusercontent.com/Azure/azure-rest-api-specs/b4073323f7d83b5ff841ae31fbc5e1fe058d5a18/specification/purview/data-plane/Azure.Analytics.Purview.Account/readme.md
+python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azure/azure-rest-api-specs/blob/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json --service=purview --module=azure-analytics-purview-account
 ```
 
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
@@ -110,27 +59,26 @@ Tips: The Python script also builds and verifies the generated project. It is po
 
 There is an internal pipeline [java - data-plane generator](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
 
-It takes similar input parameters as the script, e.g. `README` variable for `readme` option.
+It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for input-file option, `SERVICE` and `MODULE` variable for service and module option.
 
 A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
 
 ## Follow-up code generation
 
-If you have configured `readme.java.md` as [recommended](#prepare-autorest-configuration), CI sdk-automation in the pull request will continue re-generate the Java SDK upon every commit of the changes of the configuration.
-
-:ballot_box_with_check:	On the other hand, it is usually more flexible to run AutoRest locally to re-generate the code, and only check-in the final version of `readme.java.md`.
-Following is the guide for running AutoRest locally.
+An AutoRest configuration file is generated at `sdk/<service>/<module>/swagger/readme.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
 
 If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
 It requires the installation of Node.js 12 or above.
 
 As an example,
-`autorest --version=3.8.1 --use=@autorest/java@4.0.58 --java --java-sdks-folder=<java-sdk-root> <readme>`
+`autorest --version=3.8.1 --use=@autorest/java@4.0.59 sdk/<service>/<module>/swagger/readme.md`
 
 :ballot_box_with_check:	It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
-:warning: If your AutoRest configuration is in SDK repository, usually it is in folder `sdk/<service>/<module>/swagger`, named as `readme.md`, `readme_spec.md` or `readme.java.md`.
+See [AutoRest flags](https://github.com/Azure/autorest/tree/main/docs/generate), and [Java Data-Plane Client](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane.md) for details.
+
+All possible Java flags can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
 
 # Build
 
@@ -141,7 +89,7 @@ Here is the list of files that you are required to modify/confirm for your new m
 - `sdk/<service>/pom.xml` for project
 - `sdk/<service>/ci.yml` for CI
 
-The sdk-automation or Python script automatically created/modified these files for you. However it is still advised that you double check them.
+The Azure pipeline or Python script automatically created/modified these files for you. However, it is still advised that you double check them.
 
 # Install for Local Test
 
