@@ -128,6 +128,27 @@ A `<client>TestBase` file and a collection of generated Java test files (based o
 
 See [Adding Tests](#adding-tests).
 
+# Feature checklist
+
+### Authentication and credential
+
+AutoRest supports [OAuth2 and ApiKey authentication](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md).
+
+However, if service requires advanced solution (for example, JWT claim or HMAC-SHA256 authentication scheme), you are responsible to provide the implementation (usually as a subclass of `HttpPipelinePolicy`), and customize the `ClientBuilder`.
+
+### Long-running operation
+
+AutoRest.Java supports a [default chained polling strategy](https://azuresdkdocs.blob.core.windows.net/$web/java/azure-core/latest/com/azure/core/util/polling/DefaultPollingStrategy.html) for long-running operation.
+
+It supports [status monitor LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#long-running-operations-with-status-monitor) and simple `Location`-header-based LRO.
+It does not support [resource based LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#resource-based-long-running-operations), or `Operation-Location` header with relative URL.
+
+If service uses non-supported or non-standard LRO, you can contact Java SDK for guidance on the implementation of a specialized polling strategy, and customization in `swagger/readme.md`.
+
+### File upload
+
+AutoRest.Java supports `application/octet-stream`, but it does not support `multipart/form-data`. An [issue](https://github.com/Azure/azure-sdk-for-java/issues/8702) in `azure-core` tracks the status of the feature.
+
 # Review API documentation
 
 Generate Javadoc:
