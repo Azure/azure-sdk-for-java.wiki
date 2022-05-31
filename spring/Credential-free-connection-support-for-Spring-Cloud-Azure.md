@@ -95,7 +95,7 @@ In a nutshell, we need to provide below resources to guide developers for each u
 ## Delivery Resource Lists
 
 The final deliveries should include:
-1. Library:
+### 1. Library:
 <table>
     <tr>
         <td>Resource type</td>
@@ -119,7 +119,7 @@ The final deliveries should include:
     </tr>
 </table>
 
-2. Reference documentaion:
+### 2. Reference documentaion:
 <table>
     <tr>
         <td>Resource type</td>
@@ -143,11 +143,11 @@ The final deliveries should include:
     </tr>
 </table>
 
-3. Thematic Documentation
+### 3. Thematic Documentation
 
 ![dynalist io_d_hiM5D9x76saJTBZxCVVW-p15](https://user-images.githubusercontent.com/63028776/165014162-cd2f7b5f-6a4b-4f73-b35d-72d303be4e5d.png)
 
-4. Quick-start documentation:
+### 4. Quick-start documentation:
 <table>
     <tr>
         <td>Resource type</td>
@@ -231,7 +231,7 @@ The final deliveries should include:
     </tr>
 </table>
 
-4. Samples:
+### 5. Samples:
 We need to establish two sample projects to illustrate the usage of Managed Identities and Key Vault for credential-free connection to all the suppported Azure services with various spring projects.
    1. For Managed Identities usage:
       - The sample project lists the links of each hosting service's Managed Identities guidance documentaion
