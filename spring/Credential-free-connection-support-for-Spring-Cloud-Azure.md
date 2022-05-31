@@ -143,7 +143,8 @@ The final deliveries should include:
     </tr>
 </table>
 
-### 3. Thematic Documentation
+### 3. [Thematic Documentation](https://dynalist.io/d/hiM5D9x76saJTBZxCVVW-p15#z=D86YB8IOuXwEejwAWqSQqT1A)
+
 ![image](https://user-images.githubusercontent.com/63028776/171127962-abb4cad5-31c4-4f99-af45-85bad7fc8cc5.png)
 
 ### 4. Quick-start documentation:
