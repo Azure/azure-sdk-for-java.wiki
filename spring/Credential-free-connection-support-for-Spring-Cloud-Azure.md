@@ -144,8 +144,7 @@ The final deliveries should include:
 </table>
 
 ### 3. Thematic Documentation
-
-![dynalist io_d_hiM5D9x76saJTBZxCVVW-p15](https://user-images.githubusercontent.com/63028776/165014162-cd2f7b5f-6a4b-4f73-b35d-72d303be4e5d.png)
+![image](https://user-images.githubusercontent.com/63028776/171127962-abb4cad5-31c4-4f99-af45-85bad7fc8cc5.png)
 
 ### 4. Quick-start documentation:
 <table>
