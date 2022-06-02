@@ -102,11 +102,8 @@ The final deliveries should include:
         <td>Description</td>
     </tr>
     <tr>
-        <td rowspan="5">Spring Cloud Azrue Library</td>
+        <td rowspan="4">Spring Cloud Azrue Library</td>
         <td>A spring cloud azure library capable of enabling Managed Identities OAuth for spring ecosystems for Kafka</td>
-    </tr>
-    <tr>
-        <td>A spring cloud azure library capable of enabling Managed Identities OAuth for SQL Server</td>
     </tr>
     <tr>
         <td>A spring cloud azure library capable of enabling Managed Identities OAuth for MySQL</td>
@@ -126,11 +123,8 @@ The final deliveries should include:
         <td>Description</td>
     </tr>
     <tr>
-        <td rowspan="5">Reference documentation</td>
+        <td rowspan="4">Reference documentation</td>
         <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth Kafka, including feature description, working principle, supported configuration</td>
-    </tr>
-    <tr>
-        <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth SQL Server, including feature description, working principle, supported configuration</td>
     </tr>
     <tr>
         <td>A documentation introducing the spring cloud azure library of Managed Identities OAuth MySQL, including feature description, working principle, supported configuration</td>
@@ -155,8 +149,8 @@ The final deliveries should include:
         <td>Description</td>
     </tr>
     <tr>
-        <td rowspan="24">Quick-start documentation</td>
-        <td rowspan="9">Managed Identities</td>
+        <td rowspan="23">Quick-start documentation</td>
+        <td rowspan="8">Managed Identities</td>
         <td>A quick-start introducing how to migrate a spring/spring integration/spring cloud stream binder Kafka application to using Managed Identities from using connection string to connect to Event Hubs</td>
     </tr>
     <tr>
@@ -170,9 +164,6 @@ The final deliveries should include:
     </tr>
     <tr>
         <td>A quick-start introducing how to migrate a spring boot/spring integration Storage Queues application to using Managed Identities from using connection string to connect to Storage Queues</td>
-    </tr>
-    <tr>
-        <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to SQL Server</td>
     </tr>
     <tr>
         <td>A quick-start introducing how to migrate a spring data jdbc/spring data jpa application to using Managed Identities from using username/password to connect to MySQL</td>
@@ -239,7 +230,7 @@ We need to establish two sample projects to illustrate the usage of Managed Iden
       - The sample project imports the dependencies of our Spring Cloud Azure Managed Identities OAuth libraries and configure the necessary Managed Identities.
       - The sample interacts with Event Hubs/Service Bus from 3 mentioned spring Kafka projects, 3 mentioned Spring Cloud Azure Event Hubs projects and 3 mentioned Spring Cloud Azure Service Bus projects
       - The sample interacts with Storage Blobs/Storage Queues from 2 mentioned Spring Cloud Azure Storage Blobs projects and 2 mentioned Spring Cloud Azure Storage Queues projects
-      - The sample interacts with one of SQL Server/MySQL/PostgreSQL databases from 2 mentioned spring data projects, which we will use maven profiles and spring profiles to enable developers for selection
+      - The sample interacts with one of MySQL/PostgreSQL databases from 2 mentioned spring data projects, which we will use maven profiles and spring profiles to enable developers for selection
       - The sample authenticates with Azure AD from spring security framework
    2. For Key Vault usage:
       - The sample project lists the links of each hosting service's Managed Identities guidance documentaion
@@ -263,14 +254,14 @@ We need to establish two sample projects to illustrate the usage of Managed Iden
         <td>Sample Ready</td>
     </tr>
     <tr>
-        <td rowspan="9">Managed Identities</td>
+        <td rowspan="8">Managed Identities</td>
         <td>Spring Kafka/Spring Integration/Spring Cloud Stream</td>
         <td>Event Hubs for Kafka</td>
         <td>No</td>
         <td>No</td>
         <td>No</td>
         <td>No</td>
-        <td rowspan="9">No</td>
+        <td rowspan="8">No</td>
     </tr>
     <tr>
         <td>Spring Boot Autoconfiguration/Spring Integration/Spring Cloud Stream</td>
@@ -301,14 +292,6 @@ We need to establish two sample projects to illustrate the usage of Managed Iden
         <td>Storage Queues</td>
         <td>Yes</td>
         <td>Yes</td>
-        <td>No</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>Spring Data JDBC/Spring Data JPA</td>
-        <td>SQL Server</td>
-        <td>No</td>
-        <td>No</td>
         <td>No</td>
         <td>No</td>
     </tr>
@@ -463,9 +446,8 @@ We need to establish two sample projects to illustrate the usage of Managed Iden
 # Roadmap
 |Milestone|ETA|
 |:--:|:--:|
-|Kafka Managed Identities support|May 27th|
+|Kafka Managed Identities support|June 24th|
 |MySQL Managed Identities support|June 24th|
-|SQL Server Managed Identities support|July 29th|
 |Postgre Managed Identities support|July 29th|
 |Azure AD Managed Identities support|July 29th|
 |Key Vault sample&quickstart&thematic doc support|Aug 26th|
