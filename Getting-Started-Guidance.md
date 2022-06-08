@@ -64,6 +64,10 @@ Mock test guidance is provided [in the wiki](https://github.com/Azure/azure-sdk-
 
 ### Recorded / Playback tests
 
+### Test parallelization
+
+Test parallelization guidance is provided [in the wiki](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Parallelization).
+
 ### Performance Testing
 
 Performance test instructions are documented [on the wiki](https://github.com/Azure/azure-sdk-for-java/wiki/Writing-Performance-Tests).
