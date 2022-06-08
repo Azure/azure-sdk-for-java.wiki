@@ -180,4 +180,49 @@ public class TelemetryEventsTest {
 }
 ```
 
+## Test parallelization
 
+Unit tests, by default, when using JUnit 5 (and further discussions assume the use of JUnit 5) are configured to run in parallel to reduce the time 
+taken to run tests, and as a side effect find parallelization bugs that may exist. Unfortunately, parallelization creates some difficulties when using
+our standard test dependencies in `reactor-test` and `mockito` where certain functionality isn't thread-safe, the following sections explain some
+well-known gotchas.
+
+### StepVerifier.setDefaultTimeout
+
+`StepVerifier.setDefaultTimeout(Duration)` before tests run, and cleaning up afterwards with `StepVerifier.resetDefaultTimeout()`, is a great way 
+to ensure that a test, or tests, doesn't result in an infinite wait, which is the default for `.verify()` and other like methods on `StepVerifier`.
+But, using this mutates a global state variable on `StepVerifier` which can result in other tests randomly failing with `AssertionError` about failing 
+to receive a verification complete before a timeout has elapsed. For example, if two test classes are ran at the same time where one sets the global
+default timeout to 5s and the other is running a longer running test that takes 1 minute to complete depending on the execution order it can result 
+in the 1 minute test throwing an exception.
+ 
+So, instead of using the global `StepVerifier` timeout it is better to use `.verify(Duration)`. If your tests are using the composed verifications 
+steps, such as `.verifiyComplete()` or `verifyError(Class<? extends Throwable>)`, you can transition them to the corresponding expectation APIs,
+`.expectComplete()` or `.expectError(Class<? extends Throwable>)`, and then chain those with `.verify(Duration)`.
+
+### StepVerifier.withVirtualTime
+
+`StepVerifier.withVirtualTime` is a great way to mock execution through time, for example mocking 30 minutes of "running" with a simple API that takes 
+milliseconds to complete. The base overload uses a shared `Scheduler` for running which can result in states where the scheduler is shutdown or isn't 
+instantiated when the test runs. So, if you need to use this API you can do one of two things:
+ 
+- Pass an instance `Scheduler` instead of using the shared `Scheduler`. (Remember to shutdown the instance `Scheduler` after tests or else threads may be leaked)
+- Annotate the test class with `@Isolated` and `@Execution(ExecutionMode.SAME_THREAD)`. (more notes on these later)
+
+### Validators hasNotDroppedElements or hasNotDroppedErrors
+
+`StepVerifier` offers the option to inspect the full runtime behavior of a reactive stream, such as ensuring that element emissions 
+(`hasNotDroppedElements`) or errors (`hasNotDroppedErrors`) aren't being dropped in the reactive call chain. These mutate the global state in `Hooks`, 
+so if other tests do drop elements or errors it may be caught in your testing and result in your test failing. If these are being used, use the guidance 
+below to ensure they run correctly.
+
+### Global mutations are required
+
+If you must use configurations that mutate global state JUnit 5 has a class-level annotation `@Isolated` that ensures the test is ran while no other 
+tests are running. Isolated test classes will run after parallel safe class complete sequentially, resulting in longer test times.
+ 
+Additionally, if your tests aren't safe to run in parallel, for example mutating the global `System.out` which is needed in validation for each test, 
+you can use `@Execution(ExecutionMode.SAME_THREAD)`. This will force the test methods in the test class to run sequentially.
+ 
+So, combining `@Isolated` and `@Execution(ExecutionMode.SAME_THREAD)` creates a well encapsulated test class run that can help prevent test from 
+failing flakily.
