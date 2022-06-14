@@ -60,9 +60,13 @@ AutoRest usage instructions for Java are documented [on the wiki](https://github
 
 ### Mock tests
 
-Mock test guidance is provided [in the wiki](https://github.com/Azure/azure-sdk-for-java/wiki/Unit-Testing).
+Mock test guidance is provided [in the wiki](https://github.com/Azure/azure-sdk-for-java/wiki/Unit-Testing#mocks-in-unit-tests).
 
 ### Recorded / Playback tests
+
+### Test parallelization
+
+Test parallelization guidance is provided [in the wiki](https://github.com/Azure/azure-sdk-for-java/wiki/Unit-Testing#test-parallelization).
 
 ### Performance Testing
 
