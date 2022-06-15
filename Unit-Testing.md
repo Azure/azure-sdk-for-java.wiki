@@ -202,12 +202,17 @@ steps, such as `.verifiyComplete()` or `verifyError(Class<? extends Throwable>)`
 
 ### StepVerifier.withVirtualTime
 
-`StepVerifier.withVirtualTime` is a great way to mock execution through time, for example mocking 30 minutes of "running" with a simple API that takes 
-milliseconds to complete. The base overload uses a shared `Scheduler` for running which can result in states where the scheduler is shutdown or isn't 
-instantiated when the test runs. So, if you need to use this API you can do one of two things:
+`StepVerifier.withVirtualTime` is a great way to mock execution through time, for example, mocking 30 minutes of "running" with a simple API that takes milliseconds to complete. 
+
+The base [overload](https://projectreactor.io/docs/test/release/api/reactor/test/StepVerifier.html#withVirtualTime-java.util.function.Supplier-) uses a shared global `VirtualTimeScheduler` to virtualize time. 
+
+When running the test, the default reactor schedulers dealing with time are replaced by shared global `VirtualTimeScheduler`. When tests using the shared global `VirtualTimeScheduler` run in parallel, it can run into states where the scheduler is shut down or isn't  instantiated when the test runs. So, if you need to use this API you have to do the following:
  
-- Pass an instance `Scheduler` instead of using the shared `Scheduler`. (Remember to shutdown the instance `Scheduler` after tests or else threads may be leaked)
-- Annotate the test class with `@Isolated` and `@Execution(ExecutionMode.SAME_THREAD)`. (more notes on these later)
+1. Use the [overload](https://projectreactor.io/docs/test/release/api/reactor/test/StepVerifier.html#withVirtualTime-java.util.function.Supplier-java.util.function.Supplier-long-) accepting scheduler and pass an instance `VirtualTimeScheduler`. Remember to `dispose` the `VirtualTimeScheduler` instance after the test, or else threads may be leaked.
+2. Annotate the test class with `@Isolated` and `@Execution(ExecutionMode.SAME_THREAD)`.
+3. Annotate the test method with `@Execution(ExecutionMode.SAME_THREAD)`.
+
+You can refer this [pull request](https://github.com/Azure/azure-sdk-for-java/pull/29492), which follows the above three steps.
 
 ### Validators hasNotDroppedElements or hasNotDroppedErrors
 
