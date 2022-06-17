@@ -1,16 +1,19 @@
-## Supported Versions
+This wiki is to help you find the corresponding Spring Cloud Azure version and its support status with the given Spring Boot / Spring Cloud version.
 
-|Spring Boot version| Spring Cloud version | Support Status|
-| --|--|--|
-| 2.7.x| 2021.0 (Jubilee) | To Support|
-| 2.6.x| 2021.0 (Jubilee)| OSS Support |
-| 2.5.x| 2020.0 (ilford)| OSS Support |
-| 2.4.x| 2020.0 (ilford) | End of Life |
-| 2.3.x| Hoxton| End of Life |
+## Spring Cloud Azure Support Status
+
+Table 1: The support status of Spring Cloud Azure with the given Spring Boot / Spring Cloud version.
+
+|Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure Support Status|
+| --|--|--| --|
+| 2.6.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
+| 2.5.x| 2020.0 (ilford) | 4.x.x | In Support  |
+| 2.4.x| 2020.0 (ilford) | 3.x.x | End of Life |
+| 2.3.x| Hoxton          | 3.x.x | End of Life |
 
 ## Which Version of Spring Cloud Azure Should I Use
 
-Table 1: Mapping from Spring Boot / Spring Cloud version to Spring Cloud Azure version
+Table 2: Mapping from Spring Boot / Spring Cloud version to Spring Cloud Azure version
 
 | Spring Boot version   | Spring Cloud version   | Spring Cloud Azure version                                                                             |
 |-----------------------|------------------------|--------------------------------------------------------------------------------------------------------|
@@ -50,7 +53,7 @@ You can refer to [Reference Doc](https://microsoft.github.io/spring-cloud-azure/
 If your Spring Boot version can not found in above table, you can upgrade your Spring Boot version, or asking help by creating a new issue in [azure-sdk-for-java repo](https://github.com/Azure/azure-sdk-for-java/issues).
 
 ## If I'm Using Spring Cloud Azure 3.x.x
-Spring Cloud Azure 3.x.x have reached end of life status and are no longer supported. 
+Spring Cloud Azure 3.x.x has reached end of life status and is no longer supported. 
 
  - It's suggested to upgrade to the latest version of 4.x. Please refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.2.0/reference/html/appendix.html#migration-guide-for-4-0) to get more information about how to do migration.
  - If you still want to use 3.x.x, please import bom like this:
