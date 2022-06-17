@@ -72,7 +72,7 @@ If you have not installed the AutoRest, please see [[Working with AutoRest]] for
 It requires the installation of Node.js 14 or above.
 
 As an example,
-`autorest --version=3.8.4 --use=@autorest/java@4.0.60 sdk/<service>/<module>/swagger/readme.md`
+`autorest --version=3.8.4 --use=@autorest/java@4.0.62 sdk/<service>/<module>/swagger/readme.md`
 
 :ballot_box_with_check:	It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
