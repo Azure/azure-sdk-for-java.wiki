@@ -4,7 +4,7 @@ This wiki is to help you find the corresponding Spring Cloud Azure version and i
 
 Table 1: The support status of Spring Cloud Azure with the given Spring Boot / Spring Cloud version.
 
-|Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure Support Status|
+|Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure support status|
 | --|--|--| --|
 | 2.6.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.5.x| 2020.0 (ilford) | 4.x.x | In Support  |
