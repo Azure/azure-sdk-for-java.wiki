@@ -1,4 +1,5 @@
-This article describes how to use Cosmos and Storage emulators to run [spring-cloud-azure-data-cosmos-sample](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/cosmos/spring-cloud-azure-starter-data-cosmos/spring-cloud-azure-data-cosmos-sample) and [storage-blob-sample](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/storage/spring-cloud-azure-starter-storage-blob/storage-blob-sample).
+This article describes how to use Cosmos and Storage emulators with Spring Cloud Azure.  
+The demos used in this article are [spring-cloud-azure-data-cosmos-sample](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/cosmos/spring-cloud-azure-starter-data-cosmos/spring-cloud-azure-data-cosmos-sample) and [storage-blob-sample](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/storage/spring-cloud-azure-starter-storage-blob/storage-blob-sample).
 ## Azure Cosmos Emulator
 ### Step01: Run the emulator on Docker for Linux
 1. Follow the [instruction](https://docs.microsoft.com/azure/cosmos-db/linux-emulator?tabs=sql-api%252Cssl-netstd21) on this page to run the cosmos emulator on Docker.
