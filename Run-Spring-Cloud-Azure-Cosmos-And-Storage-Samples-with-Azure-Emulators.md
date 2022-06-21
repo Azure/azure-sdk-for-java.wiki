@@ -83,6 +83,6 @@ mvn clean spring-boot:run
 
 ## References
 - [Run automated tests by using Azurite](https://docs.microsoft.com/azure/storage/blobs/use-azurite-to-run-automated-tests)
-- [Run the emulator on Docker for Linux](https://docs.microsoft.com/azure/cosmos-db/linux-emulator?tabs=sql-api%252Cssl-netstd21)
+- [Run the cosmos emulator on Docker for Linux](https://docs.microsoft.com/azure/cosmos-db/linux-emulator?tabs=sql-api%252Cssl-netstd21)
 - [Export the Azure Cosmos DB Emulator certificates for use with Java, Python, and Node.js apps](https://docs.microsoft.com/azure/cosmos-db/local-emulator-export-ssl-certificates)
 - [azure-spring-boot-samples](https://github.com/Azure-Samples/azure-spring-boot-samples)
