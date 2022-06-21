@@ -58,6 +58,7 @@ mvn clean spring-boot:run
 ```
 docker run -p 10000:10000 mcr.microsoft.com/azure-storage/azurite azurite-blob --blobHost 0.0.0.0
 ```
+> Please refer to this [page](https://docs.microsoft.com/azure/storage/blobs/use-azurite-to-run-automated-tests) for more information about Azurite.
 
 ### Step02: Configure storage-blob-sample
 Update application.yml in [storage-blob-sample](https://github.com/Azure-Samples/azure-spring-boot-samples/tree/main/storage/spring-cloud-azure-starter-storage-blob/storage-blob-sample) with following configuration:
