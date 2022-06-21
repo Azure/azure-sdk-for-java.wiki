@@ -25,6 +25,7 @@
 ### Blogs
 
 - [[ Spring Cloud Azure Blog Proposals ]]
+- [[ Run Spring Cloud Azure Cosmos And Storage Samples with Azure Emulators ]]
 
 ### Others
 
