@@ -10,11 +10,17 @@ This wiki page is used to track the timeline for Spring Cloud Azure. So we can g
 
 ## When Will This Page Be Updated?
 1. When making external dependencies' versions align to new version of spring-boot-dependencies or spring-cloud-dependencies, this page should be updated.
-2. In "java - spring - ci" pipeline, unit tests will run after making external dependencies' versions align to specific version of spring-boot-dependencies or spring-cloud-dependencies. When the spring-boot-dependencies or spring-cloud-dependencies updated, this page should be updated.
+2. (Deprecated)In "java - spring - ci" pipeline, unit tests will run after making external dependencies' versions align to specific version of spring-boot-dependencies or spring-cloud-dependencies. When the spring-boot-dependencies or spring-cloud-dependencies updated, this page should be updated.
 3. When release a new version of spring-cloud-azure-dependencies / azure-spring-boot-bom / azure-spring-cloud-dependencies, this page should be updated.
+4. In "java - spring - compatibility - tests" pipeline, it will tests versions from sdk/spring/spring-cloud-azure-supported-spring.json file which supportedStatus is `SUPPORTED`, so when the supported version changed, this page should be updated.
 
 ## Timeline
 
+ - **2022-06-26**: Make external dependencies' versions align to spring-boot-dependencies:2.7.1.
+ - **2022-06-17**: In "java - spring - compatibility - tests" pipeline, run unit tests:
+   - spring-boot-dependencies:2.7.0 and spring-cloud-dependencies:2021.0.3. 
+   - spring-boot-dependencies:2.6.8 and spring-cloud-dependencies:2021.0.3.
+   - spring-boot-dependencies:2.5.14 and spring-cloud-dependencies:2020.0.5.
  - **2022-05-26**: Released spring-cloud-azure-dependencies:4.2.0, which depends on: SpringBoot:2.6.7 and SpringCloud:2021.0.2. Unit tests passed when make external dependencies' versions align to:
     - spring-boot-dependencies:2.7.0 and spring-cloud-dependencies:2021.0.3-SNAPSHOT.
     - spring-boot-dependencies:2.6.8 and spring-cloud-dependencies:2021.0.2.
