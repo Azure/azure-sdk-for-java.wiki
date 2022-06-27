@@ -113,35 +113,35 @@ To support all Azure Identity supported credential types and configuration optio
     Set either Spring Boot Kafka common configuration or below ones:
 
     ```properties
-    spring.kafka.azure.admin.properties.credential.client-certificate-password
-    spring.kafka.azure.admin.properties.credential.client-certificate-path
-    spring.kafka.azure.admin.properties.credential.client-id
-    spring.kafka.azure.admin.properties.credential.client-secret
-    spring.kafka.azure.admin.properties.credential.managed-identity-enabled
-    spring.kafka.azure.admin.properties.credential.password
-    spring.kafka.azure.admin.properties.credential.username
-    spring.kafka.azure.admin.properties.profile.cloud-type
-    spring.kafka.azure.admin.properties.profile.environment.active-directory-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.active-directory-graph-api-version
-    spring.kafka.azure.admin.properties.profile.environment.active-directory-graph-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.active-directory-resource-id
-    spring.kafka.azure.admin.properties.profile.environment.azure-application-insights-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.azure-data-lake-analytics-catalog-and-job-endpoint-suffix
-    spring.kafka.azure.admin.properties.profile.environment.azure-data-lake-store-file-system-endpoint-suffix
-    spring.kafka.azure.admin.properties.profile.environment.azure-log-analytics-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.data-lake-endpoint-resource-id
-    spring.kafka.azure.admin.properties.profile.environment.gallery-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.key-vault-dns-suffix
-    spring.kafka.azure.admin.properties.profile.environment.management-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.microsoft-graph-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.portal
-    spring.kafka.azure.admin.properties.profile.environment.publishing-profile
-    spring.kafka.azure.admin.properties.profile.environment.resource-manager-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.sql-management-endpoint
-    spring.kafka.azure.admin.properties.profile.environment.sql-server-hostname-suffix
-    spring.kafka.azure.admin.properties.profile.environment.storage-endpoint-suffix
-    spring.kafka.azure.admin.properties.profile.subscription-id
-    spring.kafka.azure.admin.properties.profile.tenant-id
+    spring.kafka.admin.properties.azure.credential.client-certificate-password
+    spring.kafka.admin.properties.azure.credential.client-certificate-path
+    spring.kafka.admin.properties.azure.credential.client-id
+    spring.kafka.admin.properties.azure.credential.client-secret
+    spring.kafka.admin.properties.azure.credential.managed-identity-enabled
+    spring.kafka.admin.properties.azure.credential.password
+    spring.kafka.admin.properties.azure.credential.username
+    spring.kafka.admin.properties.azure.profile.cloud-type
+    spring.kafka.admin.properties.azure.profile.environment.active-directory-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.active-directory-graph-api-version
+    spring.kafka.admin.properties.azure.profile.environment.active-directory-graph-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.active-directory-resource-id
+    spring.kafka.admin.properties.azure.profile.environment.azure-application-insights-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.azure-data-lake-analytics-catalog-and-job-endpoint-suffix
+    spring.kafka.admin.properties.azure.profile.environment.azure-data-lake-store-file-system-endpoint-suffix
+    spring.kafka.admin.properties.azure.profile.environment.azure-log-analytics-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.data-lake-endpoint-resource-id
+    spring.kafka.admin.properties.azure.profile.environment.gallery-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.key-vault-dns-suffix
+    spring.kafka.admin.properties.azure.profile.environment.management-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.microsoft-graph-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.portal
+    spring.kafka.admin.properties.azure.profile.environment.publishing-profile
+    spring.kafka.admin.properties.azure.profile.environment.resource-manager-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.sql-management-endpoint
+    spring.kafka.admin.properties.azure.profile.environment.sql-server-hostname-suffix
+    spring.kafka.admin.properties.azure.profile.environment.storage-endpoint-suffix
+    spring.kafka.admin.properties.azure.profile.subscription-id
+    spring.kafka.admin.properties.azure.profile.tenant-id    
     ```
 
 5. Spring Cloud Stream Kafka Binder consumer configuration
