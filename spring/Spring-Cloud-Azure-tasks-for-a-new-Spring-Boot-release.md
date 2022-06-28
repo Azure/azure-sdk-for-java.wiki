@@ -43,4 +43,3 @@ Sample PR: [#24670](https://github.com/Azure/azure-sdk-for-java/pull/24670).
   - [ ] [MS docs](https://docs.microsoft.com/en-us/azure/developer/java/spring-framework/).
   - [ ] [Wiki page: Spring Cloud Azure Timeline](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Cloud-Azure-Timeline)
   - [ ] [Wiki page: Spring Versions Mapping](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Versions-Mapping)
-  - [ ] [Wiki page: Spring Support Multiple Versions](https://github.com/Azure/azure-sdk-for-java/wiki/Spring-Support-Multiple-Versions)
