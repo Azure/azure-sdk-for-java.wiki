@@ -6,6 +6,7 @@ Table 1: The support status of Spring Cloud Azure with the given Spring Boot / S
 
 |Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure support status|
 | --|--|--| --|
+| 2.7.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.6.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.5.x| 2020.0 (ilford) | 4.x.x | In Support  |
 | 2.4.x| 2020.0 (ilford) | 3.x.x | End of Life |
@@ -17,6 +18,7 @@ Table 2: Mapping from Spring Boot / Spring Cloud version to Spring Cloud Azure v
 
 | Spring Boot version   | Spring Cloud version   | Spring Cloud Azure version                                                                             |
 |-----------------------|------------------------|--------------------------------------------------------------------------------------------------------|
+| 2.7.x                 | 2021.0.x               | [4.2.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.2.0/jar) |
 | 2.6.x                 | 2021.0.x               | [4.2.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.2.0/jar) |
 | 2.5.x                 | 2020.0.x               | [4.2.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.2.0/jar) |
 | 2.4.x                 | 2020.0.x               | [3.14.0](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot/3.14.0/jar)              |
@@ -24,7 +26,7 @@ Table 2: Mapping from Spring Boot / Spring Cloud version to Spring Cloud Azure v
 **NOTE**: Spring Cloud Azure 3.x.x have all reached end of life status and are no longer supported. Please upgrade to 4.x. You can refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.2.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.x.
 
 ### I'm Using Spring Boot Version X
-If you are using Spring Boot in your project, you can find related Spring Cloud Azure version from above table. For example: if you are using Spring Boot 2.6.x, you should use Spring Cloud Azure 4.2.0.
+If you are using Spring Boot in your project, you can find related Spring Cloud Azure version from above table. For example: if you are using Spring Boot 2.7.x, you should use Spring Cloud Azure 4.2.0.
 
 ### I'm Using Spring Cloud Version Y
 If you are using Spring Cloud in your project, you can also find related Spring Cloud Azure version from above table. For example, if you are using Spring Cloud 2021.0.x, you should use Spring Cloud Azure 4.2.0.
