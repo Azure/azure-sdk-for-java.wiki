@@ -25,6 +25,7 @@
 ### Blogs
 
 - [[ Spring Cloud Azure Blog Proposals ]]
+- [[ Using Spring Cloud Azure with Azure Emulators ]]
 
 ### Others
 
