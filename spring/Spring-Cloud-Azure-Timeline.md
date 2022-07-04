@@ -15,7 +15,7 @@ This wiki page is used to track the timeline for Spring Cloud Azure. So we can g
 4. In "java - spring - compatibility - tests" pipeline, it will tests versions from sdk/spring/spring-cloud-azure-supported-spring.json file which supportedStatus is `SUPPORTED`, so when the supported version changed, this page should be updated.
 
 ## Timeline
- - **2022-05-26**: Released spring-cloud-azure-dependencies:4.3.0, which depends on: SpringBoot:2.7.1 and SpringCloud:2021.0.3. Unit tests passed when make external dependencies' versions align to:
+ - **2022-06-29**: Released spring-cloud-azure-dependencies:4.3.0, which depends on: SpringBoot:2.7.1 and SpringCloud:2021.0.3. Unit tests passed when make external dependencies' versions align to:
     - spring-boot-dependencies:2.7.1 and spring-cloud-dependencies:2021.0.3.
     - spring-boot-dependencies:2.6.9 and spring-cloud-dependencies:2021.0.3.
     - spring-boot-dependencies:2.5.14 and spring-cloud-dependencies:2020.0.5.
