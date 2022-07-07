@@ -144,7 +144,43 @@ To support all Azure Identity supported credential types and configuration optio
     spring.kafka.admin.properties.azure.profile.tenant-id    
     ```
 
-5. Spring Cloud Stream Kafka Binder consumer configuration
+5. Spring Cloud Stream Kafka Binder common configuration
+
+    Set either Spring Cloud Stream Kafka Binder common configuration as below ones:
+
+    ```properties
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.client-certificate-password
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.client-certificate-path
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.client-id
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.client-secret
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.managed-identity-enabled
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.password
+    spring.cloud.stream.kafka.binder.configuration.azure.credential.username
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.cloud-type
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.active-directory-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.active-directory-graph-api-version
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.active-directory-graph-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.active-directory-resource-id
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.azure-application-insights-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.azure-data-lake-analytics-catalog-and-job-endpoint-suffix
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.azure-data-lake-store-file-system-endpoint-suffix
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.azure-log-analytics-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.data-lake-endpoint-resource-id
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.gallery-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.key-vault-dns-suffix
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.management-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.microsoft-graph-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.portal
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.publishing-profile
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.resource-manager-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.sql-management-endpoint
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.sql-server-hostname-suffix
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.environment.storage-endpoint-suffix
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.subscription-id
+    spring.cloud.stream.kafka.binder.configuration.azure.profile.tenant-id
+    ```
+
+6. Spring Cloud Stream Kafka Binder consumer configuration
 
     Set either Spring Boot Kafka common/consumer configuration or below ones:
 
@@ -180,7 +216,7 @@ To support all Azure Identity supported credential types and configuration optio
     spring.cloud.stream.kafka.binder.consumer-properties.azure.profile.tenant-id
     ```
 
-6. Spring Cloud Stream Kafka Binder producer configuration
+7. Spring Cloud Stream Kafka Binder producer configuration
 
     Set either Spring Boot Kafka common/producer configuration or below ones:
 
@@ -218,4 +254,4 @@ To support all Azure Identity supported credential types and configuration optio
 
 7. Spring Cloud Stream Kafka Binder admin configuration
 
-    Not supported by SCS Kafka Binder, should use Spring Boot Kafka common or admin configuration.
+    Not supported by SCS Kafka Binder, should use Spring Boot Kafka common or admin configuration, or Spring Cloud Stream Kafka Binder common configuration.
