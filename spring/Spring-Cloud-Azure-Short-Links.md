@@ -20,4 +20,12 @@
 | https://aka.ms/spring/samples/latest/aad      | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest aad sample       |
 | https://aka.ms/spring/samples/latest/cosmos   | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest cosmos sample    |
 | https://aka.ms/spring/samples/latest/keyvault | Used in [Spring Initializr](https://github.com/spring-io/start.spring.io/issues/871#issuecomment-1085569062)  to link to the latest key vault sample |
+| https://aka.ms/spring/msdocs/aad                            | Reference doc for Azure AD |
+| https://aka.ms/spring/msdocs/cosmos                         | Reference doc for Azure Cosmos DB |
+| https://aka.ms/spring/msdocs/keyvault                       | Reference doc for Azure Key Vault |
+| https://aka.ms/spring/msdocs/keyvault/certificates          | Reference doc for Azure Key Vault Certificates|
+| https://aka.ms/spring/msdocs/storage                        | Reference doc for Azure Storage |
+| https://aka.ms/spring/docs/actuator                         | Reference doc for Azure Actuator |
+| https://aka.ms/spring/docs/sleuth                           | Reference doc for Azure Sleuth |
+| https://aka.ms/spring/docs/spring-integration/storage-queue | Reference doc for Azure Integration Storage Queue |
 
