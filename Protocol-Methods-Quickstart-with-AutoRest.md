@@ -48,7 +48,7 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 As an example,
 ```
-python eng/mgmt/automation/generate_data.py --input-file=https://github.com/Azure/azure-rest-api-specs/blob/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/preview/2019-11-01-preview/account.json --service=purview --module=azure-analytics-purview-account
+python eng/mgmt/automation/generate_data.py --spec-readme https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/readme.md --service=purview --module=azure-analytics-purview-account
 ```
 
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
@@ -59,7 +59,7 @@ Tips: The Python script also builds and verifies the generated project. It is po
 
 There is an internal pipeline [java - data-plane generator](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
 
-It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for input-file option, `SERVICE` and `MODULE` variable for service and module option.
+It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
 
 A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
