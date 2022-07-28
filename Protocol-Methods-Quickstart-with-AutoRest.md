@@ -333,7 +333,7 @@ And the classes involved is `FooClient`, `FooAsyncClient`, and `FooClientBuilder
 
 All of these classes can be customized in-place, to enhance the usability of the SDK, or to add new feature.
 
-You can add new class variables and new class methods to these classes, and with `partial-update` option in `swagger/README_SPEC.md`, new code generated via AutoRest will not override your change.
+You can add new class variables and new class methods to these classes, and with `partial-update` option in `swagger/README.md`, new code generated via AutoRest will not override your change.
 
 For modifying the signature or the implementation of a class method, please remove the `@Generated` annotation, so AutoRest.Java can recognize that you have modified the method.
 
