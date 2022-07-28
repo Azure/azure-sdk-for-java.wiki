@@ -31,7 +31,7 @@ Python package `PyYAML` and `requests` is required to be installed, e.g. via `pi
 If you are new to Java development environment, see [Java Development Environment](#java-development-environment-and-autorest) for details.
 
 :ballot_box_with_check: Required options from user:
-- `spec-readme`: URL to README.md, which have OpenAPI 2.0 specification JSON as `input-file`. It is recommended over the alternative `input-file` option.
+- `spec-readme`: URL to README.md, which have OpenAPI 2.0 specification JSON as `input-file`. It is recommended over the `input-file` option below, as the README.md potentially includes more configurations like `security` and `title`.
 - `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
 - `service`: Service name under `sdk/`, sample: `storage`.
 - `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
