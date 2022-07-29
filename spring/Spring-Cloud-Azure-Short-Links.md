@@ -26,16 +26,5 @@
 | https://aka.ms/spring/msdocs/cosmos                         | Reference doc for Azure Cosmos DB |
 | https://aka.ms/spring/msdocs/keyvault                       | Reference doc for Azure Key Vault |
 | https://aka.ms/spring/msdocs/keyvault/certificates          | Reference doc for Azure Key Vault Certificates|
-| https://aka.ms/spring/msdocs/storage                        | Reference doc for Azure Storage |                                                                                                                             | https://aka.ms/spring/msdocs/keyvault/secrets/quickstart                                   | QuickStart for Azure Key Vault Secrets |
-| https://aka.ms/spring/msdocs/keyvault/secrets/reference                                    | Reference doc for Azure Key Vault Secrets |
-| https://aka.ms/spring/msdocs/keyvault/certificates/quickstart                              | QuickStart for Azure Key Vault Certificates |
-| https://aka.ms/spring/msdocs/keyvault/certificates/reference                               | Reference doc for Azure Key Vault Certificates |
-| https://aka.ms/spring/msdocs/eventhubs/quickstart/spring-cloud-stream-binder-event-hubs    | QuickStart for Azure Event Hubs Spring Cloud Stream Binder|
-| https://aka.ms/spring/msdocs/eventhubs/quickstart/spring-kafka                             | QuickStart for Azure Event Hubs Spring Kafka |
-| https://aka.ms/spring/samples/eventhubs/sdk-client                                         | To SDK Client sample code repository |
-| https://aka.ms/spring/samples/eventhubs/spring-integration                                 | To Azure Event Hubs Spring Integration sample code repository |
-| https://aka.ms/spring/samples/eventhubs/spring-cloud-stream                                | To Azure Event Hubs Spring Cloud Stream sample code repository |
-| https://aka.ms/spring/msdocs/eventhubs/reference/spring-integration                        | Reference doc for Azure Event Hubs Spring Integration |
-| https://aka.ms/spring/msdocs/eventhubs/reference/spring-cloud-stream                       | Reference doc for Azure Event Hubs Spring Cloud Stream |
-
+| https://aka.ms/spring/msdocs/storage                        | Reference doc for Azure Storage |                                                                                                                             
 
