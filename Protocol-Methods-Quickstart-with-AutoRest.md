@@ -31,7 +31,7 @@ Python package `PyYAML` and `requests` is required to be installed, e.g. via `pi
 If you are new to Java development environment, see [Java Development Environment](#java-development-environment-and-autorest) for details.
 
 :ballot_box_with_check: Required options from user:
-- `spec-readme`: URL to README.md, which have OpenAPI 2.0 specification JSON as `input-file`. It is recommended over the `input-file` option below, as the README.md potentially includes more configurations like `security` and `title`.
+- `spec-readme`: URL to README.md, which have OpenAPI 2.0 specification JSON as `input-file` in default `tag`. It is recommended over the `input-file` option below, as the README.md potentially includes more configurations like `security` and `title`.
 - `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
 - `service`: Service name under `sdk/`, sample: `storage`.
 - `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
@@ -60,7 +60,7 @@ Tips: The Python script also builds and verifies the generated project. It is po
 
 There is an internal pipeline [java - data-plane generator](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
 
-It takes similar input parameters as the script, e.g. `INPUT_FILE` variable for `input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
+It takes similar input parameters as the script, e.g. `SPEC_README`/`INPUT_FILE` variable for `spec-readme`/`input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
 
 A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
@@ -73,7 +73,7 @@ If you have not installed the AutoRest, please see [[Working with AutoRest]] for
 It requires the installation of Node.js 14 or above.
 
 As an example,
-`autorest --version=3.8.4 --use=@autorest/java@4.1.1 sdk/<service>/<module>/swagger/readme.md`
+`autorest --version=3.8.4 --use=@autorest/java@4.1.2 sdk/<service>/<module>/swagger/readme.md`
 
 :ballot_box_with_check:	It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
 
