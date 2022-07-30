@@ -7,6 +7,7 @@
 * [[Configuration]]
 * [[Performance Tuning]]
 * [[Android Support]]
+* [[Accessor Pattern]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
 * [[Protocol Methods]]
