@@ -1,5 +1,3 @@
-# Accessor Pattern
-
 The [design principles](https://azure.github.io/azure-sdk/general_introduction.html) of Azure SDK for Java outline guidelines that require the APIs in client libraries to be consistent, approachable and backward compatible. So, we should only have public APIs that are needed by the user to interact with Azure services successfully. 
 
 Java classes used only as service response types are read-only models as the users do not need to instantiate or update any properties in such models. So, it's recommended that such models do not include public setter methods. This can be extended to models that are read-write (i.e the models can be created/updated by the user and also be returned from the service) but some properties are read-only. 
