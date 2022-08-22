@@ -2,7 +2,7 @@
 This [Checkstyle Plugin](https://plugins.jetbrains.com/plugin/1065-checkstyle-idea) enables on-demand scanning of Java files so that they conform to our CheckStyle rules, from within IntelliJ IDEA. 
 
 ## Steps: 
-1. Make sure you’ve got [Checkstyle-IDEA plugin](https://plugins.jetbrains.com/plugin/1065) (8.36 version). If not, install via  `File → Settings… → Plugins → Browse Repositories`.
+1. Make sure you’ve got [Checkstyle-IDEA plugin](https://plugins.jetbrains.com/plugin/1065) (9.21 version). If not, install via  `File → Settings… → Plugins → Browse Repositories`.
 
    <img src="https://user-images.githubusercontent.com/16845631/103596404-bbfd0a80-4eb2-11eb-8a6f-9118fe059b61.png" width="750">
 
