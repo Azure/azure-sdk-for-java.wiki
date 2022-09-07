@@ -14,14 +14,14 @@ Table 1: The support status of **Spring Cloud Azure** with the given **Spring Bo
 
 ## Which Version of Spring Cloud Azure Should I Use
 
-Table 2: Mapping from **Spring Boot** / **Spring Cloud** version to **Spring Cloud Azure** version
+Table 2: Mapping from **Spring Boot** / **Spring Cloud** version to **Spring Cloud Azure** / **azure-sdk-bom** version
 
-| Spring Boot version   | Spring Cloud version   | Spring Cloud Azure version                                                                             |
-|-----------------------|------------------------|--------------------------------------------------------------------------------------------------------|
-| 2.7.x                 | 2021.0.x               | [4.3.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.3.0/jar) |
-| 2.6.x                 | 2021.0.x               | [4.3.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.3.0/jar) |
-| 2.5.x                 | 2020.0.x               | [4.3.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.3.0/jar) |
-| 2.4.x                 | 2020.0.x               | [3.14.0](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot/3.14.0/jar)              |
+| Spring Boot version | Spring Cloud version | Spring Cloud Azure version                                                                             | azure-sdk-bom version                                                        |
+|---------------------|----------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| 2.7.x               | 2021.0.x             | [4.3.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.3.0/jar) | [1.2.4](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.4/pom) |
+| 2.6.x               | 2021.0.x             | [4.3.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.3.0/jar) | [1.2.4](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.4/pom) |
+| 2.5.x               | 2020.0.x             | [4.3.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.3.0/jar) | [1.2.4](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.4/pom) |
+| 2.4.x               | 2020.0.x             | [3.14.0](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot/3.14.0/jar)              | [1.1.1](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.1.1/pom) |
 
 **NOTE**: **Spring Cloud Azure** 3.x.x have all reached end of life status and are no longer supported. Please upgrade to 4.x. You can refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.2.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.x.
 
