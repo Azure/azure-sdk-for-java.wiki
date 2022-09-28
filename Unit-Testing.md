@@ -264,4 +264,6 @@ and that will require using the test lifecycle goal. Continuing from before an e
 
 `mvn -f <specific Maven POM to test> surefire:test -Dtest=<the test class I want to test>#<and the specific test method in it> -Dmaven.surefire.debug`
 
-With this you should be able to use the Maven command line to run tests and remotely debug them without needing to use your IDE to run the test.
+With this you should be able to use the Maven command line to run tests and remotely debug them without needing to use your IDE to run the test. If
+you're using PowerShell you'll need to quote `-Dmaven.surefire.debug` (`"-Dmaven.surefire.debug"`) and may need to quote `-Dtest` if your test method
+has a space in it, if you don't PowerShell will incorrectly parse the command.
