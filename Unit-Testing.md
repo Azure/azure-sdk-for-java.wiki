@@ -231,3 +231,37 @@ you can use `@Execution(ExecutionMode.SAME_THREAD)`. This will force the test me
  
 So, combining `@Isolated` and `@Execution(ExecutionMode.SAME_THREAD)` creates a well encapsulated test class run that can help prevent test from 
 failing flakily.
+
+## Remote Debugging
+
+While most the time running tests in your IDE of choice is convenient and easy occasionally you may hit bugs or issues with running tests which becomes
+a complete blocker. To work around this while determining the root cause you can use Maven in the command line to run and remote debug tests, and even
+scope those runs to specific test classes or even test methods. The most basic command is
+
+`mvn -f <specific Maven POM to test> test` (optionally you can include clean to ensure the environment is wiped before running)
+
+This will compile your project and run all tests. You can scope to specific test classes or tests by adding `-Dtest=<test class>#<test method>` where
+`#<test method>` is optional. Continuing from before examples of these would be
+
+`mvn -f <specific Maven POM to test> test -Dtest=<the test class I want to test>`
+
+or
+
+`mvn -f <specific Maven POM to test> test -Dtest=<the test class I want to test>#<and the specific test method in it>`
+
+So far the commands mentioned will only run tests, but as important as just running tests is debugging them. To enable test debugging you can also add
+`-Dmaven.surefire.debug`, or if running integration tests `-Dmaven.failsafe.debug`, which will halt test execution until a connection is made to port
+5005. Continuing from before an example of this would be
+
+`mvn -f <specific Maven POM to test> test -Dtest=<the test class I want to test>#<and the specific test method in it> -Dmaven.surefire.debug`
+
+Here is documentation that explains how to remote debug in [IntelliJ](https://www.jetbrains.com/help/idea/tutorial-remote-debug.html).
+
+Every example above will recompile your project before running tests and this can take a while and some times you just simply want to debug the test,
+or tests, again. Using `surefire:test` or `failsafe:integration-test` instead of `test` will only run the plugin goal instead of the test lifecycle
+which runs all build lifecycles before it (validate and compile), do note that if you make code changes using these goals won't use the updated code
+and that will require using the test lifecycle goal. Continuing from before an example of this would be
+
+`mvn -f <specific Maven POM to test> surefire:test -Dtest=<the test class I want to test>#<and the specific test method in it> -Dmaven.surefire.debug`
+
+With this you should be able to use the Maven command line to run tests and remotely debug them without needing to use your IDE to run the test.
