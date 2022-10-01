@@ -6,6 +6,7 @@ Table 1: The support status of **Spring Cloud Azure** with the given **Spring Bo
 
 |Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure support status|
 | --|--|--| --|
+| 3.0.0-Mx| 2022.0.0-Mx | 6.0.0.beta.x | In Support  |
 | 2.7.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.6.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.5.x| 2020.0 (ilford) | 4.x.x | In Support  |
@@ -18,6 +19,7 @@ Table 2: Mapping from **Spring Boot** / **Spring Cloud** version to **Spring Clo
 
 | Spring Boot version | Spring Cloud version | Spring Cloud Azure version                                                                             | azure-sdk-bom version                                                        |
 |---------------------|----------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| 3.0.0-Mx               | 2022.0.0-Mx             | [6.0.0.beta.2](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/6.0.0.beta.2/jar) | [1.2.5](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.5/pom)~[1.2.6](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.6/pom) |
 | 2.7.x               | 2021.0.x             | [4.0.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0/jar)~[4.5.0_beta.1](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.5.0-beta.1/jar) | [1.2.0](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.0/pom)~[1.2.6](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.6/pom) |
 | 2.6.x               | 2021.0.x             | [4.0.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0/jar)~[4.5.0_beta.1](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.5.0-beta.1/jar) | [1.2.0](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.0/pom)~[1.2.6](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.6/pom) |
 | 2.5.x               | 2020.0.x             | [4.0.0](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.0.0/jar)~[4.5.0_beta.1](https://search.maven.org/artifact/com.azure.spring/spring-cloud-azure-autoconfigure/4.5.0-beta.1/jar) | [1.2.0](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.0/pom)~[1.2.6](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.2.6/pom) |
