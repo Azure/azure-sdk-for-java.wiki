@@ -9,8 +9,9 @@
   - [Authenticating a user account interactively in the browser](#authenticating-a-user-account-interactively-in-the-browser)
   - [Authenticating a user account with auth code flow](#authenticating-a-user-account-with-auth-code-flow)
   - [Authenticating a user account with Azure CLI](#authenticating-a-user-account-with-azure-cli)
+  - [Authenticating a user account with Azure PowerShell](#authenticating-a-user-account-with-azure-powershell)
   - [Authenticating a user account with IntelliJ IDEA](#authenticating-a-user-account-with-intellij-idea)
-  - [Authenticating a user account with Visual Studio Code](#authenticating-a-user-account-with-visual-studio-code)'
+  - [Authenticating a user account with Visual Studio Code](#authenticating-a-user-account-with-visual-studio-code)
   - [Authenticating in Azure with managed identity](#authenticating-in-azure-with-managed-identity)
   - [Chaining credentials](#chaining-credentials)
   - [Authenticating with Azure Stack using Azure Identity](#authenticating-with-azure-stack-using-azure-identity)
@@ -250,6 +251,24 @@ See more about how to configure Azure CLI in [Sign in Azure CLI for AzureCliCred
  */
 public void createAzureCliCredential() {
     AzureCliCredential cliCredential = new AzureCliCredentialBuilder().build();
+
+    // Azure SDK client builders accept the credential as a parameter
+    SecretClient client = new SecretClientBuilder()
+        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
+        .credential(cliCredential)
+        .buildClient();
+}
+```
+
+## Authenticating a user account with Azure PowerShell
+This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `AzurePowerShellCredential` on a workstation with PowerShell and the Azure modules installed and logged in.
+
+```java
+/**
+ * Authenticate with Azure PowerShell.
+ */
+public void createAzurePowerShellCredential() {
+    AzurePowerShellCredential powerShellCredential = new AzurePowerShellCredentialBuilder().build();
 
     // Azure SDK client builders accept the credential as a parameter
     SecretClient client = new SecretClientBuilder()
