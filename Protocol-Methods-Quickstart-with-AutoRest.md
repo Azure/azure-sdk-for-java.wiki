@@ -176,7 +176,7 @@ If this does not happen, upload one manually:
 3. "Create review" at top-left corner.
 4. "Browse" and upload `sdk/<service>/<module>/target/<module>-<version>-sources.jar`.
 
-If you did not find the source jar in step 4, run "mvn source:jar".
+If you did not find the source jar in step 4, run `mvn source:jar`.
 
 # Package Release
 
