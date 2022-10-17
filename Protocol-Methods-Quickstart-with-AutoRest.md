@@ -176,6 +176,8 @@ If this does not happen, upload one manually:
 3. "Create review" at top-left corner.
 4. "Browse" and upload `sdk/<service>/<module>/target/<module>-<version>-sources.jar`.
 
+If you did not find the source jar in step 4, run "mvn source:jar".
+
 # Package Release
 
 See [Release Checklist](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/8/Release-Checklist?anchor=prepare-release-script).
