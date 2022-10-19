@@ -174,13 +174,27 @@ If this does not happen, upload one manually:
 1. [Build the SDK](#build).
 2. Login [apiview](https://apiview.dev/) with GitHub account.
 3. "Create review" at top-left corner.
-4. "Browse" and upload `sdk/<service>/<module>/target/<module>-<version>-sources.jar`.
-
-If you did not find the source jar in step 4, run `mvn source:jar`.
+4. "Browse" and upload `sdk/<service>/<module>/target/<module>-<version>-sources.jar`. If you did not find the source jar in step 4, run `mvn source:jar`.
 
 # Package Release
 
 See [Release Checklist](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/8/Release-Checklist?anchor=prepare-release-script).
+
+## Prepare Release Script
+
+In particular, you need to follow "Prepare Release Script" and make another "prepare release" PR.
+
+Before running the script, make sure your CHANGELOG.md is correct. Except for first release, it should contain following text on dependency updates.
+```markdown
+### Other Changes
+
+#### Dependency Updates
+
+- Upgraded `azure-core` from `1.32.0` to version `1.33.0`.
+- Upgraded `azure-core-http-netty` from `1.12.5` to version `1.12.6`.
+```
+
+After running the script, check the "release date" and make sure it is your scheduled release date.
 
 # Appendix
 
