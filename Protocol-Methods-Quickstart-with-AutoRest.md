@@ -65,6 +65,10 @@ It takes similar input parameters as the script, e.g. `SPEC_README`/`INPUT_FILE`
 A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
 
+## Use Cadl
+
+See [Cadl-Java](https://github.com/Azure/autorest.java/tree/main/cadl-extension).
+
 ## Follow-up code generation
 
 An AutoRest configuration file is generated at `sdk/<service>/<module>/swagger/readme.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
