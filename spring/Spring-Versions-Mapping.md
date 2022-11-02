@@ -31,7 +31,7 @@ Table 2: Mapping from **Spring Boot** / **Spring Cloud** version to **Spring Clo
 If you are using **Spring Boot** in your project, you can find related **Spring Cloud Azure** version from above table. For example: if you are using **Spring Boot** 2.7.x, you should use **Spring Cloud Azure** 4.2.0.
 
 ### I'm Using Spring Cloud Version Y
-If you are using **Spring Cloud** in your project, you can also find related **Spring Cloud Azure** version from above table. For example, if you are using **Spring Cloud** 2021.0.x, you should use **Spring Cloud Azure** 4.2.0.
+If you are using **Spring Cloud** in your project, you can also find related **Spring Cloud Azure** version from above table. For example, if you are using **Spring Cloud** 2021.0.x, you should use **Spring Cloud Azure** 4.4.1.
 
 ## How To Use This Version in My Project
 
@@ -43,7 +43,7 @@ Now that you know which version to use, you can add the **spring-cloud-azure-dep
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>spring-cloud-azure-dependencies</artifactId>
-      <version>4.2.0</version>
+      <version>4.4.1</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
