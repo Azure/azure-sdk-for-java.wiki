@@ -7,7 +7,7 @@ Table 1: The support status of **Spring Cloud Azure** with the given **Spring Bo
 |Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure support status|
 | --|--|--| --|
 | 3.0.0-RCx| 2022.0.0-RCx | 6.0.0.beta.x | In Support  |
-| 3.0.0-M4| 2022.0.0-M4 | 6.0.0.beta.2 | End of life  |
+| 3.0.0-Mx| 2022.0.0-Mx | 6.0.0.beta.2 | End of life  |
 | 2.7.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.6.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
 | 2.5.x| 2020.0 (ilford) | 4.x.x | In Support  |
