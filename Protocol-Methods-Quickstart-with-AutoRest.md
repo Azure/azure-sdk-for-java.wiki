@@ -1,3 +1,28 @@
+<!-- TOC depthfrom:1 depthto:2 orderedlist:false updateonsave:false withlinks:true -->
+
+- [Before you Start](#before-you-start)
+- [Generate SDK](#generate-sdk)
+    - [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation)
+    - [Use Azure pipeline for first-time code generation](#use-azure-pipeline-for-first-time-code-generation)
+    - [Use Cadl](#use-cadl)
+    - [Follow-up code generation](#follow-up-code-generation)
+- [Build](#build)
+- [Install for Local Test](#install-for-local-test)
+- [Improve SDK documentation](#improve-sdk-documentation)
+- [Feature checklist](#feature-checklist)
+- [Review API documentation](#review-api-documentation)
+- [Improve SDK code](#improve-sdk-code)
+- [Code Review](#code-review)
+- [Package Release](#package-release)
+    - [Prepare Release Script](#prepare-release-script)
+- [Appendix](#appendix)
+    - [Java Development Environment and AutoRest](#java-development-environment-and-autorest)
+    - [AutoRest configuration in SDK repository](#autorest-configuration-in-sdk-repository)
+    - [Adding Tests](#adding-tests)
+    - [Partial Update](#partial-update)
+
+<!-- /TOC -->
+
 # Before you Start
 
 [Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the data-plane SDK.
