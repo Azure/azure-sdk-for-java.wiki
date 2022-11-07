@@ -8,10 +8,10 @@
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
-- [Improve SDK documentation](#improve-sdk-documentation)
-- [Feature checklist](#feature-checklist)
-- [Review API documentation](#review-api-documentation)
-- [Improve SDK code](#improve-sdk-code)
+- [Improve SDK Documentation](#improve-sdk-documentation)
+- [Feature Checklist](#feature-checklist)
+- [Review API Documentation](#review-api-documentation)
+- [Improve SDK Code](#improve-sdk-code)
 - [Code Review](#code-review)
 - [Package Release](#package-release)
     - [Prepare Release Script](#prepare-release-script)
@@ -114,6 +114,8 @@ All possible Java flags can be found either from `autorest --help --java`, or fr
 
 See [[Building]] and [[Adding a Module]].
 
+See the [contributing guide](https://github.com/Azure/azure-sdk-for-java/blob/main/CONTRIBUTING.md).
+
 Here is the list of files that you are required to modify/confirm for your new module.
 - `eng/versioning/version_client.txt` for versioning
 - `sdk/<service>/pom.xml` for project
@@ -132,7 +134,7 @@ Tips: Javadoc might fail if other than Java 11. If you see error message like "E
 See [Maven Getting Start Guide](https://maven.apache.org/guides/getting-started/index.html), if you would like to create a client that uses your SDK.
 See `sdk/<service>/<module>/README.md` for adding the SDK to dependency.
 
-# Improve SDK documentation
+# Improve SDK Documentation
 
 There is many information about the SDK that AutoRest will never know. These can only be provided by a contributor.
 
@@ -158,7 +160,7 @@ A `<client>TestBase` file and a collection of generated Java test files (based o
 
 See [Adding Tests](#adding-tests).
 
-# Feature checklist
+# Feature Checklist
 
 ### Authentication and credential
 
@@ -179,14 +181,14 @@ If service uses non-supported or non-standard LRO, you can contact Java SDK for 
 
 AutoRest.Java supports `application/octet-stream`, but it does not support `multipart/form-data`. An [issue](https://github.com/Azure/azure-sdk-for-java/issues/8702) in `azure-core` tracks the status of the feature.
 
-# Review API documentation
+# Review API Documentation
 
 Generate Javadoc:
 `mvn javadoc:javadoc -f sdk/<service>/<module>/pom.xml`
 
 Review the generated API documentation `sdk/<service>/<module>/target/site/apidocs/index.html`
 
-# Improve SDK code
+# Improve SDK Code
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve.
 See [Partial Update](#partial-update) and [Customization](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane-customization.md).
