@@ -337,6 +337,8 @@ The live tests only runs when environment variable `AZURE_TEST_MODE` is set to `
 
 If you are making lots of customization to the SDK, and wish these tests to run every time during continuous integration when you modify code, you can consider changing them to record/playback tests.
 
+:warning: Use `TestBase.setPlaybackSyncPollerPollInterval` on the `SyncPoller` instance, if your test involves LRO API.
+
 #### Record
 
 Firstly, the tests need to be recorded.
