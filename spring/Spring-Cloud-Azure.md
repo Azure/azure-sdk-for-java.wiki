@@ -16,7 +16,7 @@
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 - [[ Passwordless connection support for Spring Cloud Azure ]]
 - [[ Passwordless connection support for MySQL ]]
-- [[ Azure Identity support design for Event Hubs Kafka on Spring Cloud Azure ]]
+- [[ Passwordless connection support for Event Hubs Kafka ]]
 
 ### Versions
 
