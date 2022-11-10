@@ -1,3 +1,17 @@
+- [What is JPMS](#what-is-jpms)
+- [What is a module](#what-is-a-module)
+- [How to create a Java module](#how-to-create-a-java-module)
+  - [Add module descriptor](#add-module-descriptor)
+  - [Automatic module](#automatic-module)
+- [Useful tools](#useful-tools)
+  - [Listing the JDK's modules](#listing-the-jdks-modules)
+  - [Listing the modules for a specific module](#listing-the-modules-for-a-specific-module)
+- [How to make a Spring Cloud Azure library a module](#how-to-make-a-spring-cloud-azure-library-a-module)
+  - [For Spring Cloud Azure library](#for-spring-cloud-azure-library)
+  - [For SDK level library](#for-sdk-level-library)
+  - [How to test](#how-to-test)
+- [References](#references)
+
 ## What is JPMS
 
 JPMS is Java Platform Module System. 
