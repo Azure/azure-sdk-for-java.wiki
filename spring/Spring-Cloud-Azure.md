@@ -37,3 +37,7 @@
 ### API Review
 
 - [[ Spring Cloud Azure 4.0 API Review ]]
+
+### Development
+
+ - [[ Support JPMS for Spring Cloud Azure Libraries ]]
