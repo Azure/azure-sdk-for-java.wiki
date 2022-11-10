@@ -3,15 +3,15 @@
 ### Home
 
 - [[ Spring Cloud Azure ]]
-- [[ Spring Cloud Azure roadmap]]
+- [[ Spring Cloud Azure Roadmap]]
 
 ### Design Docs
 
 - [[ Spring Credential ]]
-- [[ Spring Cloud Azure 4.0 design ]]
-- [[ Spring Cloud Azure auto configure design ]]
-- [[ Spring Cloud Azure Core design]]
-- [[ Spring Cloud Azure Messaging design ]]
+- [[ Spring Cloud Azure 4.0 Design ]]
+- [[ Spring Cloud Azure AutoConfigure Design ]]
+- [[ Spring Cloud Azure Core Design]]
+- [[ Spring Cloud Azure Messaging Design ]]
 - [[ Spring Cloud Azure Service Bus Spring Jms Support Design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 - [[ Passwordless connection support for Spring Cloud Azure ]]
