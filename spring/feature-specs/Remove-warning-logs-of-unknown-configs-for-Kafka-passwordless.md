@@ -72,10 +72,11 @@ For example, we should convert Azure credential/profile properties to JAAS confi
 spring.cloud.stream.kafka.binder.consumer-properties.sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required azure.credential.managed-identity-enabled=“true” key2="xxxxx";
 ```
 
-Test cases
+## Exit criteria
 1. With all the above mentioned 3 scenarios, the application can connect successfully without warning logs.
-2. When developers set other own LoginModule options with our expected JAAS login module and flag, then those options should not be overriden.
-3. When developers set properties from Spring Boot Kafka properties, we should make sure it can be passed to SCS Kafka without warnings.
+2. When developers set other non-Azure-properties via LoginModule options with our expected pattern(JAAS login module and flag), then those options should not be overriden.
+3. When developers set other Azure-properties via LoginModule options with our expected pattern(JAAS login module, flag and property key/values), then those options should only be overriden when there are the same properties configured by other higher priority configs.
+4. When developers set properties from Spring Boot Kafka properties, we should make sure it can be passed to SCS Kafka without warnings.
 
 ## Needs to confirm
 1. what if developers configure JAAS configuration via [static JAAS config file](https://kafka.apache.org/documentation/#security_client_staticjaas)?
