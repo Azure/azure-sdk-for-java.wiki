@@ -20,6 +20,7 @@
     - [AutoRest configuration in SDK repository](#autorest-configuration-in-sdk-repository)
     - [Adding Tests](#adding-tests)
     - [Partial Update](#partial-update)
+    - [Troubleshoot CI Failure](#troubleshoot-ci-failure)
 
 <!-- /TOC -->
 
@@ -391,3 +392,27 @@ If you would like to remove a class method, simply make the method package priva
 
 It is advised that you keep the modifications simple.
 If certain feature requires complicated code, it is better to put the implementation code in some other classes within `implementation` package, and only add the public class method and invocation in these `Client` or `ClientBuilder` classes.
+
+## Troubleshoot CI Failure
+
+### Verify versions in POM files
+
+See the [contributing guide on versioning](https://github.com/Azure/azure-sdk-for-java/blob/main/CONTRIBUTING.md#versions-and-versioning).
+
+### Check spelling
+
+Fix spelling in code or in markdown.
+
+Suppression at `.vscode/cspell.json`.
+
+### Verify Readmes / Verify sample metadata / Verify ChangeLogEntry
+
+Fix corresponding files.
+
+### Run SpotBugs, Checkstyle, RevApi, and Javadoc
+
+Fix code for SpotBugs, Checkstyle, and Javadoc.
+
+Avoid breaking changes for RevApi.
+
+Suppression at `eng/code-quality-reports/src/main/resources`.
