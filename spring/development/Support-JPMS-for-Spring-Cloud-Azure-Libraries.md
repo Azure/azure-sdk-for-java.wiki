@@ -93,9 +93,12 @@ Check this for example https://github.com/Azure/azure-sdk-for-java/blob/main/sdk
 
 
 ### How to test
-If you want to make sure the module you created is correct, you can create an application, and add the `module-info.java` for this application.
+1. Create a new application with java version greater than 9, for example Java 11.
+2. Add a `module-info.java` file for this application
+3. Add the module name you want to test in the file, such as `requires com.azure.identity.providers.mysql` 
+4. Then run the application, if successful proves OK or you need to check again.
 
-Run the application with Java version greater than 9, for example Java 11. 
+BTW, if you do not use codes from the tested module, this test method won't work.
  
 
 ## References
