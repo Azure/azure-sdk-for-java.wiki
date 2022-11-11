@@ -79,5 +79,6 @@ spring.cloud.stream.kafka.binder.consumer-properties.sasl.jaas.config=org.apache
 4. When developers set properties from Spring Boot Kafka properties, we should make sure it can be passed to SCS Kafka without warnings.
 
 ## Needs to confirm
-1. what if developers configure JAAS configuration via [static JAAS config file](https://kafka.apache.org/documentation/#security_client_staticjaas)?
-4. we have required that `flag` of JAAS configuration to be `requried`, can it be [requisite](https://www.ibm.com/docs/en/was-liberty/base?topic=SSEQTP_liberty/com.ibm.websphere.liberty.autogen.nd.doc/ae/rwlp_config_jaasLoginModule.htm)?
+1. What if developers configure JAAS configuration via [static JAAS config file](https://kafka.apache.org/documentation/#security_client_staticjaas)?
+2. We have required that `flag` of JAAS configuration to be `requried`, can it be [requisite](https://www.ibm.com/docs/en/was-liberty/base?topic=SSEQTP_liberty/com.ibm.websphere.liberty.autogen.nd.doc/ae/rwlp_config_jaasLoginModule.htm)?
+3. When developers set JAAS configuration for `KafkaJaasLoginModuleInitializer`, should we take it into consideration?
