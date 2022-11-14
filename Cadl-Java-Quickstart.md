@@ -42,8 +42,7 @@ After `service` and `module`, the `output-dir` would be `<your-local-repository-
 
 ## Use Cadl
 
-See [Cadl-Java](https://github.com/Azure/autorest.java/tree/main/cadl-extension).
-Latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
+See [Cadl-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-extension) or latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
 
 When generating SDK code at your local, use command line `npx cadl compile . --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`. It only generates for Java, and it generates code to the `output-dir` folder.
 
