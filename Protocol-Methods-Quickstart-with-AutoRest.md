@@ -95,6 +95,8 @@ Here is an example PR created by the pipeline: https://github.com/Azure/azure-sd
 
 See [Cadl-Java](https://github.com/Azure/autorest.java/tree/main/cadl-extension).
 
+Latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
+
 ## Follow-up code generation
 
 An AutoRest configuration file is generated at `sdk/<service>/<module>/swagger/readme.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
