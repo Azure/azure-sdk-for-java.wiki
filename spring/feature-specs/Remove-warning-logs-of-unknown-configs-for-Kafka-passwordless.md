@@ -1,14 +1,9 @@
-<!-- vscode-markdown-toc -->
-* 1. [Problem statement](#Problemstatement)
-* 2. [User scenarios](#Userscenarios)
-* 3. [Goal](#Goal)
-* 4. [Exit criteria](#Exitcriteria)
 
-<!-- vscode-markdown-toc-config
-	numbering=true
-	autoSave=true
-	/vscode-markdown-toc-config -->
-<!-- /vscode-markdown-toc -->
+- [1. <a name='Problemstatement'></a>Problem statement](#1-problem-statement)
+- [2. <a name='Userscenarios'></a>User scenarios](#2-user-scenarios)
+- [3. <a name='Goal'></a>Goal](#3-goal)
+- [4. <a name='Exitcriteria'></a>Exit criteria](#4-exit-criteria)
+
 ##  1. <a name='Problemstatement'></a>Problem statement
 As is reported in https://github.com/Azure/azure-sdk-for-java/issues/30800#issuecomment-1254620865, when using Event Hubs for Kafka passwordless-conneciton, there are a batch of warning logs saying, "The configuration 'xxx' was supplied but isn't a known config".
 We should consider preventing those warning logs being printed.

@@ -1,25 +1,19 @@
-<!-- vscode-markdown-toc -->
-* 1. [Context](#Context)
-* 2. [Cause analysis](#Causeanalysis)
-* 3. [Solution design](#Solutiondesign)
-* 4. [Implementation design](#Implementationdesign)
-	* 4.1. [Spring Kafka in Spring Boot applications](#SpringKafkainSpringBootapplications)
-		* 4.1.1. [Merge Azure properties](#MergeAzureproperties)
-		* 4.1.2. [Convert to JAAS configuration](#ConverttoJAASconfiguration)
-		* 4.1.3. [Put to Kafka client properties](#PuttoKafkaclientproperties)
-		* 4.1.4. [Remove Azure configuration](#RemoveAzureconfiguration)
-	* 4.2. [SCS Kafka applications](#SCSKafkaapplications)
-		* 4.2.1. [Merge Azure properties](#MergeAzureproperties-1)
-		* 4.2.2. [Convert to JAAS configuration](#ConverttoJAASconfiguration-1)
-		* 4.2.3. [Put to Kafka client properties](#PuttoKafkaclientproperties-1)
-		* 4.2.4. [Remove Azure configuration](#RemoveAzureconfiguration-1)
-* 5. [Needs to confirm](#Needstoconfirm)
+- [1. <a name='Context'></a>Context](#1-context)
+- [2. <a name='Causeanalysis'></a>Cause analysis](#2-cause-analysis)
+- [3. <a name='Solutiondesign'></a>Solution design](#3-solution-design)
+- [4. <a name='Implementationdesign'></a>Implementation design](#4-implementation-design)
+  - [4.1. <a name='SpringKafkainSpringBootapplications'></a>Spring Kafka in Spring Boot applications](#41-spring-kafka-in-spring-boot-applications)
+    - [4.1.1. <a name='MergeAzureproperties'></a>Merge Azure properties](#411-merge-azure-properties)
+    - [4.1.2. <a name='ConverttoJAASconfiguration'></a>Convert to JAAS configuration](#412-convert-to-jaas-configuration)
+    - [4.1.3. <a name='PuttoKafkaclientproperties'></a>Put to Kafka client properties](#413-put-to-kafka-client-properties)
+    - [4.1.4. <a name='RemoveAzureconfiguration'></a>Remove Azure configuration](#414-remove-azure-configuration)
+  - [4.2. <a name='SCSKafkaapplications'></a>SCS Kafka applications](#42-scs-kafka-applications)
+    - [4.2.1. <a name='MergeAzureproperties-1'></a>Merge Azure properties](#421-merge-azure-properties)
+    - [4.2.2. <a name='ConverttoJAASconfiguration-1'></a>Convert to JAAS configuration](#422-convert-to-jaas-configuration)
+    - [4.2.3. <a name='PuttoKafkaclientproperties-1'></a>Put to Kafka client properties](#423-put-to-kafka-client-properties)
+    - [4.2.4. <a name='RemoveAzureconfiguration-1'></a>Remove Azure configuration](#424-remove-azure-configuration)
+- [5. <a name='Needstoconfirm'></a>Needs to confirm](#5-needs-to-confirm)
 
-<!-- vscode-markdown-toc-config
-	numbering=true
-	autoSave=true
-	/vscode-markdown-toc-config -->
-<!-- /vscode-markdown-toc -->
 ##  1. <a name='Context'></a>Context
 As is reported in https://github.com/Azure/azure-sdk-for-java/issues/30800#issuecomment-1254620865, when using Event Hubs for Kafka passwordless-conneciton, there are a batch of warning logs saying, "The configuration 'xxx' was supplied but isn't a known config".
 We should consider preventing those warning logs being printed.
