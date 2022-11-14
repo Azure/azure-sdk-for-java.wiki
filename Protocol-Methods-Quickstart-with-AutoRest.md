@@ -4,7 +4,6 @@
 - [Generate SDK](#generate-sdk)
     - [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation)
     - [Use Azure pipeline for first-time code generation](#use-azure-pipeline-for-first-time-code-generation)
-    - [Use Cadl](#use-cadl)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
@@ -90,12 +89,6 @@ It takes similar input parameters as the script, e.g. `SPEC_README`/`INPUT_FILE`
 
 A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
-
-## Use Cadl
-
-See [Cadl-Java](https://github.com/Azure/autorest.java/tree/main/cadl-extension).
-
-Latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
 
 ## Follow-up code generation
 

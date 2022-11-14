@@ -2,10 +2,8 @@
 
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
-    - [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation)
-    - [Use Azure pipeline for first-time code generation](#use-azure-pipeline-for-first-time-code-generation)
+    - [Module folder in SDK repository](#module-folder-in-sdk-repository)
     - [Use Cadl](#use-cadl)
-    - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
 - [Improve SDK Documentation](#improve-sdk-documentation)
@@ -17,7 +15,6 @@
     - [Prepare Release Script](#prepare-release-script)
 - [Appendix](#appendix)
     - [Java Development Environment and AutoRest](#java-development-environment-and-autorest)
-    - [AutoRest configuration in SDK repository](#autorest-configuration-in-sdk-repository)
     - [Adding Tests](#adding-tests)
     - [Partial Update](#partial-update)
     - [Troubleshoot CI Failure](#troubleshoot-ci-failure)
@@ -31,41 +28,9 @@ Make sure you are familiar with concepts such as "Service Client" and "Packaging
 
 Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
 
-:warning: Note that if this is not the first time you generate Java SDK code, please go directly to [Follow-up code generation](#follow-up-code-generation).
-
 # Generate SDK
 
-You can choose from
-1. [Python script](#use-python-script-for-first-time-code-generation), Java developer environment required
-2. [Azure pipeline](#use-azure-pipeline-for-first-time-code-generation)
-
-to create your first data-plane client SDK.
-
-:ballot_box_with_check: If you have access to the Azure pipeline, it is recommended to use the pipeline.
-
-If you already have SDK generated, but want to update it (for example, when swagger specification updated, or new api-version added), please see [Follow-up code generation](#follow-up-code-generation).
-
-## Use Python script for first-time code generation
-
-A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate_data.py) in Azure SDK for Java can help generate a minimal data-plane client SDK from [OpenAPI 2.0 specification](https://swagger.io/specification/v2/).
-
-Please see [[Working with AutoRest]] for the installation of `autorest` CLI.
-It also requires the installation of Node.js 14 or above, Java 8 or above, and Python 3.
-
-Python package `PyYAML` and `requests` is required to be installed, e.g. via `pip3 install --upgrade PyYAML requests`.
-
-If you are new to Java development environment, see [Java Development Environment](#java-development-environment-and-autorest) for details.
-
-:ballot_box_with_check: Required options from user:
-- `spec-readme`: URL to README.md, which have OpenAPI 2.0 specification JSON as `input-file` in default `tag`. It is recommended over the `input-file` option below, as the README.md potentially includes more configurations like `security` and `title`.
-- `input-file`: URL to OpenAPI 2.0 specification JSON as input file.
-- `service`: Service name under `sdk/`, sample: `storage`.
-- `module`: Module name under `sdk/<service>/`, sample: `azure-storage-blob`.
-
-Optional options:
-- `security`: Credential types, sample: `AADToken` for AAD credential for OAuth 2.0 authentication. See [Authentication in AutoRest](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md), and we recommend service to define them in OpenAPI.
-- `security-scopes`: OAuth 2.0 scopes, required if security includes `AADToken`.
-- `title`: Client name. The name should always ends with "Client", sample: `BlobClient`, which results in `BlobServiceVersion` as service version class.
+## Module folder in SDK repository
 
 For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs). For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
 
@@ -73,45 +38,18 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 :ballot_box_with_check: Namespace is decided by [SDK arch board](https://github.com/Azure/azure-sdk/).
 
-As an example,
-```
-python eng/mgmt/automation/generate_data.py --spec-readme https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/purview/data-plane/Azure.Analytics.Purview.Account/readme.md --service=purview --module=azure-analytics-purview-account
-```
-
-This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
-
-Tips: The Python script also builds and verifies the generated project. It is possible that the verification fails due to Java code quality requirements. See [Build](#build) section on how to fix.
-
-## Use Azure pipeline for first-time code generation
-
-There is an internal pipeline [java - data-plane generator](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
-
-It takes similar input parameters as the script, e.g. `SPEC_README`/`INPUT_FILE` variable for `spec-readme`/`input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
-
-A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
-Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
+After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `cadl compile`.
 
 ## Use Cadl
 
 See [Cadl-Java](https://github.com/Azure/autorest.java/tree/main/cadl-extension).
-
 Latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
 
-## Follow-up code generation
+When generating SDK code at your local, use command line `npx cadl compile . --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`. It only generates for Java, and it generates code to the `output-dir` folder.
 
-An AutoRest configuration file is generated at `sdk/<service>/<module>/swagger/readme.md` during the first-time code generation. You can now edit it, and generate code through this configuration file.
+### Use Swagger
 
-If you have not installed the AutoRest, please see [[Working with AutoRest]] for the installation of `autorest` CLI.
-It requires the installation of Node.js 14 or above.
-
-As an example,
-`autorest --version=3.9.3 --use=@autorest/java@4.1.8 sdk/<service>/<module>/swagger/readme.md`
-
-:ballot_box_with_check:	It is advised to use the latest version of `@autorest/java` extension (see [AutoRest.Java Release](https://github.com/Azure/autorest.java/releases)).
-
-See [AutoRest flags](https://github.com/Azure/autorest/tree/main/docs/generate), and [Java Data-Plane Client](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane.md) for details.
-
-All possible Java flags can be found either from `autorest --help --java`, or from [AutoRest.Java readme](https://github.com/Azure/autorest.java#settings).
+See Quickstart with [AutoRest-Java](Protocol-Methods-Quickstart-with-AutoRest.md).
 
 # Build
 
@@ -265,13 +203,6 @@ sudo apt -y install python3-pip
 pip3 install --upgrade wheel
 pip3 install --upgrade PyYAML requests
 ```
-
-## AutoRest configuration in SDK repository
-
-Prepare the same AutoRest configuration at `sdk/<service>/<module>/swagger/readme.java.md`.
-In addition to the required flags, do add `input-file` flag pointing to your OpenAPI specs.
-
-Then use [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation) to generate the SDK.
 
 ## Adding Tests
 
