@@ -13,6 +13,7 @@
 * [[Protocol Methods]]
   * [[Protocol Methods - Evolving]]
   * [[Protocol Methods - Quickstart with AutoRest | Protocol Methods Quickstart with AutoRest]]
+  * [[Cadl-Java Quickstart]]
 
 #### Extension Points
 

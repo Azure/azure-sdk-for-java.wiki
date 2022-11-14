@@ -4,7 +4,6 @@
 - [Generate SDK](#generate-sdk)
     - [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation)
     - [Use Azure pipeline for first-time code generation](#use-azure-pipeline-for-first-time-code-generation)
-    - [Use Cadl](#use-cadl)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
@@ -90,10 +89,6 @@ It takes similar input parameters as the script, e.g. `SPEC_README`/`INPUT_FILE`
 
 A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
 Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
-
-## Use Cadl
-
-See [Cadl-Java](https://github.com/Azure/autorest.java/tree/main/cadl-extension).
 
 ## Follow-up code generation
 
@@ -323,7 +318,7 @@ After you finish the test code, call `mvn test` under `sdk/<service>/<module>` t
 If everything works fine, you will see following log.
 
 ```
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.776 s - in com.azure.messaging.webpubsubnew.ClientTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.776 s - in com.azure.messaging.webpubsub.ClientTests
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -394,6 +389,8 @@ It is advised that you keep the modifications simple.
 If certain feature requires complicated code, it is better to put the implementation code in some other classes within `implementation` package, and only add the public class method and invocation in these `Client` or `ClientBuilder` classes.
 
 ## Troubleshoot CI Failure
+
+Check "Build" and "Analyze" first, the "Test"s.
 
 ### Verify versions in POM files
 
