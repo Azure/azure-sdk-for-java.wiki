@@ -14,7 +14,8 @@
 - [[ Spring Cloud Azure Messaging Design ]]
 - [[ Spring Cloud Azure Service Bus Spring Jms Support Design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
-
+- [[ Remove warning logs of unknown configs for Kafka Passwordless ]]
+  
 ### Feature Specs
 
 - [[ Passwordless connection support for Spring Cloud Azure ]]
