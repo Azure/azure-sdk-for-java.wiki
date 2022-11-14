@@ -115,7 +115,7 @@ Cadl-Java supports a [default chained polling strategy](https://azuresdkdocs.blo
 It supports [status monitor LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#long-running-operations-with-status-monitor) and simple `Location`-header-based LRO.
 It does not support [resource based LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#resource-based-long-running-operations), or `Operation-Location` header with relative URL.
 
-If service uses non-supported or non-standard LRO, you can contact Java SDK for guidance on the implementation of a specialized polling strategy, and customization in `swagger/readme.md`.
+If service uses non-supported or non-standard LRO, you can contact Java SDK for guidance on the implementation of a specialized polling strategy, and customization.
 
 ### File upload
 
@@ -306,7 +306,7 @@ And the classes involved is `FooClient`, `FooAsyncClient`, and `FooClientBuilder
 
 All of these classes can be customized in-place, to enhance the usability of the SDK, or to add new feature.
 
-You can add new class variables and new class methods to these classes, and with `partial-update` option in `swagger/README.md`, new code generated via Cadl-Java will not override your change.
+You can add new class variables and new class methods to these classes, and with `partial-update` option in emitter options, new code generated via Cadl-Java will not override your change.
 
 For modifying the signature or the implementation of a class method, please remove the `@Generated` annotation, so Cadl-Java can recognize that you have modified the method.
 
