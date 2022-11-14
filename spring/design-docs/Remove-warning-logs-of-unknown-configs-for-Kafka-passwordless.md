@@ -1,30 +1,30 @@
 <!-- vscode-markdown-toc -->
-- [<a name='Context'></a>Context](#context)
-- [<a name='Causeanalysis'></a>Cause analysis](#cause-analysis)
-- [<a name='Solutiondesign'></a>Solution design](#solution-design)
-- [<a name='Implementationdesign'></a>Implementation design](#implementation-design)
-  - [<a name='SpringKafkainSpringBootapplications'></a>Spring Kafka in Spring Boot applications](#spring-kafka-in-spring-boot-applications)
-    - [<a name='MergeAzureproperties'></a>Merge Azure properties](#merge-azure-properties)
-    - [<a name='ConverttoJAASconfiguration'></a>Convert to JAAS configuration](#convert-to-jaas-configuration)
-    - [<a name='PuttoKafkaclientproperties'></a>Put to Kafka client properties](#put-to-kafka-client-properties)
-    - [<a name='RemoveAzureconfiguration'></a>Remove Azure configuration](#remove-azure-configuration)
-  - [<a name='SCSKafkaapplications'></a>SCS Kafka applications](#scs-kafka-applications)
-    - [<a name='MergeAzureproperties-1'></a>Merge Azure properties](#merge-azure-properties-1)
-    - [<a name='ConverttoJAASconfiguration-1'></a>Convert to JAAS configuration](#convert-to-jaas-configuration-1)
-    - [<a name='PuttoKafkaclientproperties-1'></a>Put to Kafka client properties](#put-to-kafka-client-properties-1)
-    - [<a name='RemoveAzureconfiguration-1'></a>Remove Azure configuration](#remove-azure-configuration-1)
-- [<a name='Needstoconfirm'></a>Needs to confirm](#needs-to-confirm)
+* 1. [Context](#Context)
+* 2. [Cause analysis](#Causeanalysis)
+* 3. [Solution design](#Solutiondesign)
+* 4. [Implementation design](#Implementationdesign)
+	* 4.1. [Spring Kafka in Spring Boot applications](#SpringKafkainSpringBootapplications)
+		* 4.1.1. [Merge Azure properties](#MergeAzureproperties)
+		* 4.1.2. [Convert to JAAS configuration](#ConverttoJAASconfiguration)
+		* 4.1.3. [Put to Kafka client properties](#PuttoKafkaclientproperties)
+		* 4.1.4. [Remove Azure configuration](#RemoveAzureconfiguration)
+	* 4.2. [SCS Kafka applications](#SCSKafkaapplications)
+		* 4.2.1. [Merge Azure properties](#MergeAzureproperties-1)
+		* 4.2.2. [Convert to JAAS configuration](#ConverttoJAASconfiguration-1)
+		* 4.2.3. [Put to Kafka client properties](#PuttoKafkaclientproperties-1)
+		* 4.2.4. [Remove Azure configuration](#RemoveAzureconfiguration-1)
+* 5. [Needs to confirm](#Needstoconfirm)
 
 <!-- vscode-markdown-toc-config
-	numbering=false
+	numbering=true
 	autoSave=true
 	/vscode-markdown-toc-config -->
 <!-- /vscode-markdown-toc -->
-## <a name='Context'></a>Context
+##  1. <a name='Context'></a>Context
 As is reported in https://github.com/Azure/azure-sdk-for-java/issues/30800#issuecomment-1254620865, when using Event Hubs for Kafka passwordless-conneciton, there are a batch of warning logs saying, "The configuration 'xxx' was supplied but isn't a known config".
 We should consider preventing those warning logs being printed.
 
-## <a name='Causeanalysis'></a>Cause analysis
+##  2. <a name='Causeanalysis'></a>Cause analysis
 The warning logs are caused because, in the mentioned 3 cases from the feature spec, there are spring cloud azure credential/profile related properties in the application context, and we put all those credential/profile properties to the client portion of Kafka properties. Here the client portion of Kafka properties refers to:
 1. for Spring Bboot Kafka properties with the prefix as `spring.kafka.`, we put those Azure properties to KafkaProperties bean in the portion like [spring.kafka.producer.properties.{key}](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/kafka/KafkaProperties.java#L517);
 
@@ -32,7 +32,7 @@ The warning logs are caused because, in the mentioned 3 cases from the feature s
 
 Those properties are treated as configuraiton targeted to Kafka clients and will be passed to clients, however since the properties are not Kafka-defined so when Kafka tries to parse them, it fails to recognize and then starts to print warning logs.
 
-## <a name='Solutiondesign'></a>Solution design
+##  3. <a name='Solutiondesign'></a>Solution design
 In the above cases, there are Azure credential/profile properties placed to Kafka client properties. Those Azure properties are valuable since they provide the way to customizd the credentials used in password-less connection, and also mark the information about the target Event Hubs server, which will be picked by our callback handler when execute OAuth2 authentication. The thing is that we chose to place them in Kafka client configs, which breaks Kafka design to some extend. In that case, we need to consider to place those properties via other ways.
 
 According to Kafka [documentation](https://kafka.apache.org/documentation/#security_sasl), Kafka protocol supports SSL and SASL mechanism to go authentication and establish secured conneciton. In our case of password-less connection, we choose Kafka's [SASL/OAUTHBEARER](https://kafka.apache.org/documentation/#security_sasl_oauthbearer) mechanism for the authentication procedure to connect Azure Event Hubs, which uses the OAuth2 framework. And, all of our provided credential/profile properties are used for the SASL/OAUTHBEARER authentication purpose. Referring to Kafka's [security documentation](https://kafka.apache.org/documentation/#security_sasl_jaasconfig), Kafka uses the Java Authentication and Authorization Service (JAAS) for SASL configuration, thus, a more proper position to place our Azure properties should be the [JAAS configuration](https://kafka.apache.org/documentation/#security_jaas_client), which means we should place all the Azure properties from the client portion of Kafka properties to the JAAS portion, and to avoid causing warning logs, all Azure properties configured in client portion should be removed.
@@ -53,7 +53,7 @@ Note, when leveraging JAAS configs to set Azure properties, we should make sure:
 1. When developers set non-Azure-properties via LoginModule options with our expected pattern(JAAS login module and flag), then those options should not be overridden.
 2. When developers set Azure-properties via LoginModule options with our expected pattern(JAAS login module, flag and property key/values), then only when there are the same property configured by other alternatives, like Spring Cloud Azure/Spring Boot Kafka/SCS Kafka properties, can those LoginModule options be overridden with other high priority values.
 
-## <a name='Implementationdesign'></a>Implementation design
+##  4. <a name='Implementationdesign'></a>Implementation design
 The core principle about removing warning logs is to move the Azure properties from client portion of Kafka properties to the JAAS portion. Thus to do this, we should implement the following 4 steps:
 1. For each Kafka client, merge all Azure properties from different sources with priorities.
 2. Convert the merged properties to a set of string following JAAS pattern.
@@ -62,9 +62,9 @@ The core principle about removing warning logs is to move the Azure properties f
 
 For each step, since there are some inconsistency for Spring Boot Kafka properties and SCS Kafka binder properties, so we need to consider them seperatedly.
 
-### <a name='SpringKafkainSpringBootapplications'></a>Spring Kafka in Spring Boot applications
+###  4.1. <a name='SpringKafkainSpringBootapplications'></a>Spring Kafka in Spring Boot applications
 
-#### <a name='MergeAzureproperties'></a>Merge Azure properties
+####  4.1.1. <a name='MergeAzureproperties'></a>Merge Azure properties
 For the Spring Boot Kafka autoconfiguration, the properties can be divided into 4 parts:
 1. The `default` properties which can be passed to all the Kafka clients with the lowest priority.
 2. `Producer` client properties which can only apply to the KafkaProducer client.
@@ -79,13 +79,13 @@ When merging Azure credential/profile properties, we should take configuration f
 
 ![jaas-object](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/jaas-object.png)
 
-#### <a name='ConverttoJAASconfiguration'></a>Convert to JAAS configuration
+####  4.1.2. <a name='ConverttoJAASconfiguration'></a>Convert to JAAS configuration
 To convert the merged properties to a String of JAAS patter, we can just override the `toString` method of `Jaas`.
 
-#### <a name='PuttoKafkaclientproperties'></a>Put to Kafka client properties
+####  4.1.3. <a name='PuttoKafkaclientproperties'></a>Put to Kafka client properties
 Here we should make sure every Kafka client will be configured with its associated JAAS configuration. Therefore, we should put the configuration to the `Kafka-defined` client part of Kafka properties.
 
-#### <a name='RemoveAzureconfiguration'></a>Remove Azure configuration
+####  4.1.4. <a name='RemoveAzureconfiguration'></a>Remove Azure configuration
 We should make sure both the client and default parts get removed. To make sure that the removed properties won't have side effects, we can remove after the properties have converted.
 
 So the whole flow for Spring Boot Kafka application should be:
@@ -94,9 +94,9 @@ So the whole flow for Spring Boot Kafka application should be:
     <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-bpp.png" height="400" />
 </p>
 
-### <a name='SCSKafkaapplications'></a>SCS Kafka applications
+###  4.2. <a name='SCSKafkaapplications'></a>SCS Kafka applications
 
-#### <a name='MergeAzureproperties-1'></a>Merge Azure properties
+####  4.2.1. <a name='MergeAzureproperties-1'></a>Merge Azure properties
 For the SCS Kafka autoconfiguration, the properties can be divided into 4 parts:
 1. The Spring Boot Kafka properties.
 2. The `default` properties which can be passed to all the Kafka clients with the lowest priority.
@@ -109,21 +109,21 @@ For each of the above 4 parts, the properties can be further divided into `kafka
 
 When merging Azure credential/profile properties, we should take configuration from 4 sources into consideration with the priority from low to high: original JAAS configs, Spring Boot Kafka properties(merged with Spring Cloud Azure), Kafka default properties and client properties. However, when parsing the default portion, we should manually collect the Azure properties if any.
 
-#### <a name='ConverttoJAASconfiguration-1'></a>Convert to JAAS configuration
+####  4.2.2. <a name='ConverttoJAASconfiguration-1'></a>Convert to JAAS configuration
 Same as boot.
 
-#### <a name='PuttoKafkaclientproperties-1'></a>Put to Kafka client properties
+####  4.2.3. <a name='PuttoKafkaclientproperties-1'></a>Put to Kafka client properties
 Here we should make sure every Kafka client will be configured with its associated JAAS configuration. Therefore, we should put the configuration to the `Kafka-defined` client part of Kafka properties.
 Since there is no admin part in binder properties, and Kafka binder handles both Spring Boot and binder default properties for admin. The we should put the JAAS configuration to default portion since it has the highest priority for admin. And the hanlding of admin should be the last to avoid it pollutes the property sources of producer and consumer.
 
-#### <a name='RemoveAzureconfiguration-1'></a>Remove Azure configuration
+####  4.2.4. <a name='RemoveAzureconfiguration-1'></a>Remove Azure configuration
 Same as boot.
 
 So the whole flow for SCS Kafka Binder application should be:
 
 <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-bpp.png" height="400" />
 
-## <a name='Needstoconfirm'></a>Needs to confirm
+##  5. <a name='Needstoconfirm'></a>Needs to confirm
 1. What if developers configure JAAS configuration via [static JAAS config file](https://kafka.apache.org/documentation/#security_client_staticjaas)?
 2. We have required that `flag` of JAAS configuration to be `requried`, can it be [requisite](https://www.ibm.com/docs/en/was-liberty/base?topic=SSEQTP_liberty/com.ibm.websphere.liberty.autogen.nd.doc/ae/rwlp_config_jaasLoginModule.htm)?
 3. When developers set JAAS configuration for `KafkaJaasLoginModuleInitializer`, should we take it into consideration?
