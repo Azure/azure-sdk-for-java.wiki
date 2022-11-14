@@ -1,8 +1,8 @@
 <!-- vscode-markdown-toc -->
-- [<a name='Problemstatement'></a>Problem statement](#problem-statement)
-- [<a name='Userscenarios'></a>User scenarios](#user-scenarios)
-- [<a name='Goal'></a>Goal](#goal)
-- [<a name='Exitcriteria'></a>Exit criteria](#exit-criteria)
+* [Problem statement](#Problemstatement)
+* [User scenarios](#Userscenarios)
+* [Goal](#Goal)
+* [Exit criteria](#Exitcriteria)
 
 <!-- vscode-markdown-toc-config
 	numbering=false
