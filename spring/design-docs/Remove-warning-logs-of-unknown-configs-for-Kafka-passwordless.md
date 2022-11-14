@@ -51,6 +51,7 @@ For the Spring Boot Kafka autoconfiguration, the properties can be divided into 
 4. `Admin` client properties which can only apply to the KafkaAdmin client.
 
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones, where the `sasl.jaas.config` is the former one, and any our Azure properties are the latter. The below picture shows the workflow of how the client properties are finally built from Spring Boot Kafka properties. Taking the producer as an example, the `kafka-defined` properties in default part will be passed upward to `kafka-defined` properties in the producer and get merged/overrided. Same for the `customized` configs.
+
 ![sp-kafka-properties](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-properties.png)
 
 When merging Azure credential/profile properties, we should take configuration from 4 sources into consideration with the priority from low to high: original JAAS configs, Spring Cloud Azure properties, Kafka default properties and client properties. To make the merging process easier, we can use a Map for the merged properties and then just iterate the sources and store to the Map. Thus we can use an Object of `Jaas` to abstract those configurqations which are actually the LoginModule-option member within it. And use an Object of `JaasResolver` to perform the merge process.
@@ -67,6 +68,7 @@ Here we should make sure every Kafka client will be configured with its associat
 We should make sure both the client and default parts get removed. To make sure that the removed properties won't have side effects, we can remove after the properties have converted.
 
 So the whole flow for Spring Boot Kafka application should be:
+
 <p align="center">
     <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-bpp.png" height="400" />
 </p>
@@ -81,6 +83,7 @@ For the SCS Kafka autoconfiguration, the properties can be divided into 4 parts:
 4. `Consumer` client properties which can only apply to the KafkaConsumer client.
 
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones. However, the difference between SCS and Spring Boot Kafka is that, the `customized` configs in `default` properties won't be passed upwards to the producer or consumer. The below picture shows the workflow of how the client properties are finally built from SCS Kafka Binder properties. 
+
 ![scs-kafka-properties](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-properties.png)
 
 When merging Azure credential/profile properties, we should take configuration from 4 sources into consideration with the priority from low to high: original JAAS configs, Spring Boot Kafka properties(merged with Spring Cloud Azure), Kafka default properties and client properties. However, when parsing the default portion, we should manually collect the Azure properties if any.
@@ -96,6 +99,7 @@ Since there is no admin part in binder properties, and Kafka binder handles both
 Same as boot.
 
 So the whole flow for SCS Kafka Binder application should be:
+
 <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-bpp.png" height="400" />
 
 ## Needs to confirm
