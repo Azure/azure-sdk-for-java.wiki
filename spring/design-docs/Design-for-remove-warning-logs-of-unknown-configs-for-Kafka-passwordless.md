@@ -77,7 +77,7 @@ For each of the above 4 parts, the properties can be further divided into `kafka
 
 When merging Azure credential/profile properties, we should take configuration from 4 sources into consideration with the priority from low to high: original JAAS configs, Spring Cloud Azure properties, Kafka default properties and client properties. To make the merging process easier, we can use a Map for the merged properties and then just iterate the sources and store to the Map. Thus we can use an Object of `Jaas` to abstract those configurqations which are actually the LoginModule-option member within it. And use an Object of `JaasResolver` to perform the merge process.
 
-![jaas-object](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/jaas-object.png)
+<img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/jaas-object.png" height="250" />
 
 ####  4.1.2. <a name='ConverttoJAASconfiguration'></a>Convert to JAAS configuration
 To convert the merged properties to a String of JAAS patter, we can just override the `toString` method of `Jaas`.
@@ -91,7 +91,7 @@ We should make sure both the client and default parts get removed. To make sure 
 So the whole flow for Spring Boot Kafka application should be:
 
 <p align="center">
-    <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-bpp.png" height="400" />
+    <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-bpp.png" height="500" />
 </p>
 
 ###  4.2. <a name='SCSKafkaapplications'></a>SCS Kafka applications
@@ -121,7 +121,7 @@ Same as boot.
 
 So the whole flow for SCS Kafka Binder application should be:
 
-<img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-bpp.png" height="400" />
+<img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-bpp.png" height="500" />
 
 ##  5. <a name='Needstoconfirm'></a>Needs to confirm
 1. What if developers configure JAAS configuration via [static JAAS config file](https://kafka.apache.org/documentation/#security_client_staticjaas)?
