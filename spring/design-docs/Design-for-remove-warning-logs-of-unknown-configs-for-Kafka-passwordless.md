@@ -143,8 +143,9 @@ So the whole flow for SCS Kafka Binder application should be:
    * Where should we put our converted JAAS configuration? --> We should put to the highest priority to make sure it can take effects.
 
 2. We have required that `flag` of JAAS configuration to be `requried`, can it be [requisite](https://docs.oracle.com/middleware/1212/wls/SECMG/atn.htm#SECMG172)?
-The flag controls the overall behavior as authentication proceeds down the stack. However, it usually is meaningful when there are multiple login modules. While for Kafka client applications, according to the [doc](https://kafka.apache.org/documentation/#security_sasl_clientconfig), the client side should only configure one mechanism. Thus it would be ok for us to use either `required` or `requisite`.
 
-However, should we allow developers to use other flags if they have pre-configured the JAAS configuration? Should we make the flag as a configurable option?
+   The flag controls the overall behavior as authentication proceeds down the stack. However, it usually is meaningful when there are multiple login modules. While for Kafka client applications, according to the [doc](https://kafka.apache.org/documentation/#security_sasl_clientconfig), the client side should only configure one mechanism. Thus it would be ok for us to use either `required` or `requisite`.
+
+   However, should we allow developers to use other flags if they have pre-configured the JAAS configuration? Should we make the flag as a configurable option?
 
 3. When developers set JAAS configuration for `KafkaJaasLoginModuleInitializer`, should we take it into consideration?
