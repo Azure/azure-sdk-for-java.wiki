@@ -82,7 +82,7 @@ For the Spring Boot Kafka autoconfiguration, the properties can be divided into 
 4. `Admin` client properties which can only apply to the KafkaAdmin client.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/63028776/201880932-c832c0d8-44cc-40fb-82a8-b12dc74b1e82.png" height="450" />
+   <img src="https://user-images.githubusercontent.com/63028776/201882937-fbab058a-c341-4cbe-be8b-57dafda044e3.png" height="450" />
 </p>
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones, where the `sasl.jaas.config` is the former one, and any our Azure properties are the latter. The below picture shows the workflow of how the client properties are finally built from Spring Boot Kafka properties. Taking the producer as an example, the `kafka-defined` properties in default part will be passed upward to `kafka-defined` properties in the producer and get merged/overrided. Same for the `customized` configs.
 
