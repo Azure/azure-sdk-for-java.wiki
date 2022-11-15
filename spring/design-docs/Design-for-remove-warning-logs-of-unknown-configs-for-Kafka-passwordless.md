@@ -81,6 +81,9 @@ For the Spring Boot Kafka autoconfiguration, the properties can be divided into 
 3. `Consumer` client properties which can only apply to the KafkaConsumer client.
 4. `Admin` client properties which can only apply to the KafkaAdmin client.
 
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/63028776/201880932-c832c0d8-44cc-40fb-82a8-b12dc74b1e82.png" height="450" />
+</p>
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones, where the `sasl.jaas.config` is the former one, and any our Azure properties are the latter. The below picture shows the workflow of how the client properties are finally built from Spring Boot Kafka properties. Taking the producer as an example, the `kafka-defined` properties in default part will be passed upward to `kafka-defined` properties in the producer and get merged/overrided. Same for the `customized` configs.
 
 ![sp-kafka-properties](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-properties.png)
@@ -112,6 +115,10 @@ For the SCS Kafka autoconfiguration, the properties can be divided into 4 parts:
 2. The `default` properties which can be passed to all the Kafka clients with the lowest priority.
 3. `Producer` client properties which can only apply to the KafkaProducer client.
 4. `Consumer` client properties which can only apply to the KafkaConsumer client.
+
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/63028776/201882149-8edb34c4-5a12-4975-a98d-471a0aece899.png" height="450" />
+</p>
 
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones. However, the difference between SCS and Spring Boot Kafka is that, the `customized` configs in `default` properties won't be passed upwards to the producer or consumer. The below picture shows the workflow of how the client properties are finally built from SCS Kafka Binder properties. 
 
