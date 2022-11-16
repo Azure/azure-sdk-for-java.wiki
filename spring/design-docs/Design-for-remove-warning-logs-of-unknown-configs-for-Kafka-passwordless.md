@@ -1,25 +1,21 @@
-<!-- vscode-markdown-toc -->
-* [Context](#Context)
-* [Cause analysis](#Causeanalysis)
-* [Solution design](#Solutiondesign)
-* [Implementation design](#Implementationdesign)
-	* [Spring Kafka in Spring Boot applications](#SpringKafkainSpringBootapplications)
-		* [Merge Azure properties](#MergeAzureproperties)
-		* [Convert to JAAS configuration](#ConverttoJAASconfiguration)
-		* [Put to Kafka client properties](#PuttoKafkaclientproperties)
-		*  [Remove Azure configuration](#RemoveAzureconfiguration)
-	* [SCS Kafka applications](#SCSKafkaapplications)
-		* [Merge Azure properties](#MergeAzureproperties-1)
-		* [Convert to JAAS configuration](#ConverttoJAASconfiguration-1)
-		* [Put to Kafka client properties](#PuttoKafkaclientproperties-1)
-		*  [Remove Azure configuration](#RemoveAzureconfiguration-1)
-* [Needs to confirm](#Needstoconfirm)
 
-<!-- vscode-markdown-toc-config
-	numbering=true
-	autoSave=true
-	/vscode-markdown-toc-config -->
-<!-- /vscode-markdown-toc -->
+- [1. <a name='Context'></a>Context](#1-context)
+- [2. <a name='Causeanalysis'></a>Cause analysis](#2-cause-analysis)
+- [3. <a name='Solutiondesign'></a>Solution design](#3-solution-design)
+- [4. <a name='Implementationdesign'></a>Implementation design](#4-implementation-design)
+  - [4.1. <a name='SpringKafkainSpringBootapplications'></a>Spring Kafka in Spring Boot applications](#41-spring-kafka-in-spring-boot-applications)
+    - [4.1.1. <a name='MergeAzureproperties'></a>Merge Azure properties](#411-merge-azure-properties)
+    - [4.1.2. <a name='ConverttoJAASconfiguration'></a>Convert to JAAS configuration](#412-convert-to-jaas-configuration)
+    - [4.1.3. <a name='PuttoKafkaclientproperties'></a>Put to Kafka client properties](#413-put-to-kafka-client-properties)
+    - [4.1.4. <a name='RemoveAzureconfiguration'></a>Remove Azure configuration](#414-remove-azure-configuration)
+  - [4.2. <a name='SCSKafkaapplications'></a>SCS Kafka applications](#42-scs-kafka-applications)
+    - [4.2.1. <a name='MergeAzureproperties-1'></a>Merge Azure properties](#421-merge-azure-properties)
+    - [4.2.2. <a name='ConverttoJAASconfiguration-1'></a>Convert to JAAS configuration](#422-convert-to-jaas-configuration)
+    - [4.2.3. <a name='PuttoKafkaclientproperties-1'></a>Put to Kafka client properties](#423-put-to-kafka-client-properties)
+    - [4.2.4. <a name='RemoveAzureconfiguration-1'></a>Remove Azure configuration](#424-remove-azure-configuration)
+- [5. <a name='Needstoconfirm'></a>Needs to confirm](#5-needs-to-confirm)
+
+
 ##  1. <a name='Context'></a>Context
 As is reported in https://github.com/Azure/azure-sdk-for-java/issues/30800#issuecomment-1254620865, when using Event Hubs for Kafka passwordless-conneciton, there are a batch of warning logs saying, "The configuration 'xxx' was supplied but isn't a known config".
 We should consider preventing those warning logs being printed.
@@ -82,7 +78,7 @@ For the Spring Boot Kafka autoconfiguration, the properties can be divided into 
 4. `Admin` client properties which can only apply to the KafkaAdmin client.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/63028776/201882937-fbab058a-c341-4cbe-be8b-57dafda044e3.png" height="450" />
+   <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-prop-code.png" height="450" />
 </p>
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones, where the `sasl.jaas.config` is the former one, and any our Azure properties are the latter. The below picture shows the workflow of how the client properties are finally built from Spring Boot Kafka properties. Taking the producer as an example, the `kafka-defined` properties in default part will be passed upward to `kafka-defined` properties in the producer and get merged/overrided. Same for the `customized` configs.
 
@@ -117,7 +113,7 @@ For the SCS Kafka autoconfiguration, the properties can be divided into 4 parts:
 4. `Consumer` client properties which can only apply to the KafkaConsumer client.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/63028776/201882149-8edb34c4-5a12-4975-a98d-471a0aece899.png" height="450" />
+   <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-prop-code.png" height="450" />
 </p>
 
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones. However, the difference between SCS and Spring Boot Kafka is that, the `customized` configs in `default` properties won't be passed upwards to the producer or consumer. The below picture shows the workflow of how the client properties are finally built from SCS Kafka Binder properties. 
