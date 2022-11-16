@@ -46,7 +46,15 @@ See [Cadl-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-ext
 
 Generally, `namespace` is required in emitter options in "cadl-project.yaml".
 
-When generating SDK code at your local, use command line `npx cadl compile . --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`. It only generates for Java, and it generates code to the `output-dir` folder.
+When generating SDK code at your local, use command line `npx cadl compile . --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`.
+It only generates for Java, and it generates code to the `output-dir` folder.
+
+### Follow-up code generation
+
+If you modify the Cadl source, you will want to re-generate the SDK.
+If you have not customized anything in the SDK, consider deleting `<output-dir>/src/main/java` before re-generate.
+
+This is mainly to avoid previous model/class get remained in Java source files, after Cadl source already renamed them to new name.
 
 ### Use Swagger
 
