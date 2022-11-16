@@ -45,7 +45,7 @@ According to Kafka [documentation](https://kafka.apache.org/documentation/#secur
 
 The JAAS configuration for Kafka is keyed as `sasl.jaas.config`, with the [pattern](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jgss/tutorials/LoginConfigFile.html) of `<LoginModule> <flag> <LoginModule options>;`, where in our password-less support, the login module is `org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule` and flag is `required`. Then the login-module options can be used to place our Azure credential/profile properties, we can move Azure properties to Kafka JAAS configs and make it with the format like `org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required azure.credential.managed-identity-enabled="true" key2="xxxxx";`.
 
-Note here is actually we that move Azure properties to Kafka JAAS configs and fill in Kafka JAAS configs, which is not to let developers to manually configure the credential/profile properties as the above format. Developers should still configure as the same way and not be aware of such changes.
+Note it is we that convert all sources of Azure properties to JAAS configuration and fill in Kafka JAAS configs on the background, not to let developers manually configure the credential/profile properties as the above JAAS format. Developers should still configure the credential/profile properties as the same way and not be aware of such changes.
 
 For example, we should convert Azure credential/profile properties to JAAS configuration with the format like: 
 ```properties
