@@ -84,7 +84,7 @@ For each of the above 4 parts, the properties can be further divided into `kafka
 
 ![sp-kafka-properties](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-properties.png)
 
-When merging Azure credential/profile properties, we should take configuration from 4 sources into consideration with the priority from low to high: original JAAS configs, Spring Cloud Azure properties, Kafka default properties and client properties. To make the merging process easier, we can use a Map for the merged properties and then just iterate the sources and store to the Map. Thus we can use an Object of `Jaas` to abstract those configurqations which are actually the LoginModule-option member within it. And use an Object of `JaasResolver` to perform the merge process.
+When merging Azure credential/profile properties, we should take configuration from 3 sources into consideration with the priority from low to high: Spring Cloud Azure properties, Kafka default properties and client properties. To make the merging process easier, we can use a Map for the merged properties and then just iterate the sources and store to the Map. Thus we can use an Object of `Jaas` to abstract those configurqations which are actually the LoginModule-option member within it. And use an Object of `JaasResolver` to perform the merge process.
 
 <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/jaas-object.png" height="250" />
 
@@ -120,7 +120,7 @@ For each of the above 4 parts, the properties can be further divided into `kafka
 
 ![scs-kafka-properties](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/scs-kafka-properties.png)
 
-When merging Azure credential/profile properties, we should take configuration from 4 sources into consideration with the priority from low to high: original JAAS configs, Spring Boot Kafka properties(merged with Spring Cloud Azure), Kafka default properties and client properties. However, when parsing the default portion, we should manually collect the Azure properties if any.
+When merging Azure credential/profile properties, we should take configuration from 3 sources into consideration with the priority from low to high: Spring Boot Kafka properties(merged with Spring Cloud Azure), Binder Kafka default properties and client properties. However, when parsing the default portion, we should manually collect the Azure properties if any.
 
 ####  4.2.2. <a name='ConverttoJAASconfiguration-1'></a>Convert to JAAS configuration
 Same as boot.
