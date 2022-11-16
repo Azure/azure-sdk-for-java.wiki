@@ -145,15 +145,9 @@ So the whole flow for SCS Kafka Binder application should be:
    * Should we detect both two JAAS configuration alternatives?  --> We may need to detect both to make a complete feature, but to detect `java.security.auth.login.config` may need other efforts can be anther topic?
    * Where should we put our converted JAAS configuration? --> We should put to the highest priority to make sure it can take effects.
 
-2. We have required that `flag` of JAAS configuration to be `required`, can it be [requisite](https://docs.oracle.com/middleware/1212/wls/SECMG/atn.htm#SECMG172)?
+2. When developers set JAAS configuration for `KafkaJaasLoginModuleInitializer`, should we take it into consideration?
 
-   The flag controls the overall behavior as authentication proceeds down the stack. However, it usually is meaningful when there are multiple login modules. While for Kafka client applications, according to the [doc](https://kafka.apache.org/documentation/#security_sasl_clientconfig), the client side should only configure one mechanism. Thus it would be ok for us to use either `required` or `requisite`.
-
-   However, should we allow developers to use other flags if they have pre-configured the JAAS configuration? Should we make the flag as a configurable option?
-
-3. When developers set JAAS configuration for `KafkaJaasLoginModuleInitializer`, should we take it into consideration?
-
-   `KafkaJaasLoginModuleInitializer` is the way to configure JAAS options provided by spring-kafka, and SCS Kafka binder also supports it. It is used to replace the static JAAS configuration system property `java.security.auth.login.config` to provide a more flexiable way of configuration. Taking spring boot kafka application as an example, developers can leverage it instead of using `sasl.jaas.config`:
+   `KafkaJaasLoginModuleInitializer` is the way to configure JAAS options provided by spring-kafka, and SCS Kafka binder also supports it. It is used to replace the static JAAS configuration system property `java.security.auth.login.config` to provide a more flexiable way of configuration. Taking spring boot kafka application as an example, developers can leverage it instead of using `java.security.auth.login.config`:
    ```yaml
    spring:
      kafka:
@@ -170,3 +164,10 @@ So the whole flow for SCS Kafka Binder application should be:
            principal: pricipal-value
    ```
    But in both boot and binder, such properties won't be passed to Kafka client portion. So should we take it into consideration when detecting user configurations?
+
+3. We have required that `flag` of JAAS configuration to be `required`, can it be [requisite](https://docs.oracle.com/middleware/1212/wls/SECMG/atn.htm#SECMG172)?
+
+   The flag controls the overall behavior as authentication proceeds down the stack. However, it usually is meaningful when there are multiple login modules. While for Kafka client applications, according to the [doc](https://kafka.apache.org/documentation/#security_sasl_clientconfig), the client side should only configure one mechanism. Thus it would be ok for us to use either `required` or `requisite`.
+
+   However, should we allow developers to use other flags if they have pre-configured the JAAS configuration? Should we make the flag as a configurable option?
+
