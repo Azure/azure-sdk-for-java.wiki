@@ -143,12 +143,12 @@ So the whole flow for SCS Kafka Binder application should be:
    In our implementation of Kafka passwordless support as well as this design doc, we will analyse the `sasl.jaas.config` configuration and modify it if needed. However, according to Apache Kafka [doc](https://kafka.apache.org/documentation/#security_jaas_client), the JAAS configuration can be specified by two alternatives: client property of `sasl.jaas.config` or static JAAS configuration system property `java.security.auth.login.config`. And the former has higher priority.
 
    So here are two things we need to consider:
-   * Should we detect both two JAAS configuration alternatives?  --> We may need to detect both to make a complete feature, but to detect `java.security.auth.login.config` may need other efforts can be anther topic?
+   * Should we detect both two JAAS configuration alternatives?  --> We may need to detect both to make a complete feature, but to detect `java.security.auth.login.config` may need other efforts, thus we may consider to regard it as another topic/task?
    * Where should we put our converted JAAS configuration? --> We should put to the highest priority to make sure it can take effects.
 
 2. When developers set JAAS configuration for `KafkaJaasLoginModuleInitializer`, should we take it into consideration?
 
-   `KafkaJaasLoginModuleInitializer` is the way to configure JAAS options provided by spring-kafka, and SCS Kafka binder also supports it. It is used to replace the static JAAS configuration system property `java.security.auth.login.config` to provide a more flexiable way of configuration. Taking spring boot kafka application as an example, developers can leverage it instead of using `java.security.auth.login.config`:
+   `KafkaJaasLoginModuleInitializer` is the way to configure JAAS options provided by spring-kafka, and SCS Kafka binder also supports it. It is used to replace the static JAAS configuration system property `java.security.auth.login.config` to provide a more flexible way of configuration. Taking spring boot kafka application as an example, developers can leverage it instead of using `java.security.auth.login.config`:
    ```yaml
    spring:
      kafka:
