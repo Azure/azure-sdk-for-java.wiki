@@ -44,6 +44,8 @@ After `service` and `module`, the `output-dir` would be `<your-local-repository-
 
 See [Cadl-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-extension) or latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
 
+Generally, `namespace` is required in emitter options in "cadl-project.yaml".
+
 When generating SDK code at your local, use command line `npx cadl compile . --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`. It only generates for Java, and it generates code to the `output-dir` folder.
 
 ### Use Swagger
