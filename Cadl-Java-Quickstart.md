@@ -51,10 +51,12 @@ It only generates for Java, and it generates code to the `output-dir` folder.
 
 ### Follow-up code generation
 
-If you modify the Cadl source, you will want to re-generate the SDK.
-If you have not customized anything in the SDK, consider deleting `<output-dir>/src/main/java` before re-generate.
+If you modify the Cadl source, you may need to re-generate the SDK.
+This could happen frequently when you do SDK archboard review, and reviewer might ask you to rename some Cadl models.
 
-This is mainly to avoid previous model/class get remained in Java source files, after Cadl source already renamed them to new name.
+If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `npx cadl compile ...` command line.
+
+The reason is to avoid previous model/class get remained in Java source files, after Cadl source already renamed them to new name.
 
 ### Use Swagger
 
