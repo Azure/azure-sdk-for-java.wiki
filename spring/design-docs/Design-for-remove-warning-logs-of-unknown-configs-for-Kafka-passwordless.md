@@ -80,6 +80,7 @@ For the Spring Boot Kafka autoconfiguration, the properties can be divided into 
 <p align="center">
    <img src="https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-prop-code.png" height="450" />
 </p>
+
 For each of the above 4 parts, the properties can be further divided into `kafka-defined` and `customized` ones, where the `sasl.jaas.config` is the former one, and any our Azure properties are the latter. The below picture shows the workflow of how the client properties are finally built from Spring Boot Kafka properties. Taking the producer as an example, the `kafka-defined` properties in default part will be passed upward to `kafka-defined` properties in the producer and get merged/overrided. Same for the `customized` configs.
 
 ![sp-kafka-properties](https://github.com/Azure/azure-sdk-for-java/wiki/spring/design-docs/resources/sp-kafka-properties.png)
