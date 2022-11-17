@@ -174,7 +174,7 @@ So the whole flow for SCS Kafka Binder application should be:
    
    ```properties
    # When using org.springframework.cloud:spring-cloud-starter-stream-kafka
-   spring.cloud.stream.kafka.binder.consumer-properties.sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required user.defined.key="xxxxx";
+   spring.cloud.stream.kafka.binder.consumer-properties.sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required user.configured.key="xxxxx";
    ```
 
    The user-defined options can be divided into two types:
