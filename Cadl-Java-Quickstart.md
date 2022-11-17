@@ -4,6 +4,7 @@
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
     - [Use Cadl](#use-cadl)
+    - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
 - [Improve SDK Documentation](#improve-sdk-documentation)
@@ -28,6 +29,8 @@ Make sure you are familiar with concepts such as "Service Client" and "Packaging
 
 Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
 
+:warning: If you uses OpenAPI 2.0, please read [Quickstart with AutoRest-Java](Protocol-Methods-Quickstart-with-AutoRest.md) instead.
+
 # Generate SDK
 
 ## Module folder in SDK repository
@@ -38,7 +41,7 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 :ballot_box_with_check: Namespace is decided by [SDK arch board](https://github.com/Azure/azure-sdk/).
 
-After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `cadl compile`.
+After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx cadl compile`.
 
 ## Use Cadl
 
@@ -46,10 +49,14 @@ See [Cadl-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-ext
 
 Generally, `namespace` is required in emitter options in "cadl-project.yaml".
 
-When generating SDK code at your local, use command line `npx cadl compile . --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`.
-It only generates for Java, and it generates code to the `output-dir` folder.
+When generating SDK code at your local, use command line `npx cadl compile <cadl-source> --emitter=@azure-tools/cadl-java --output-dir=<output-dir>`.
 
-### Follow-up code generation
+It only generates for Java, and it generates code to the `<output-dir>` folder.
+
+The `<cadl-source>` usually be either `client.cadl` or `main.cadl`.
+If there is a `client.cadl`, always use this, as it is the source for SDK code generator.
+
+## Follow-up code generation
 
 If you modify the Cadl source, you may need to re-generate the SDK.
 This could happen frequently when you do SDK archboard review, and reviewer might ask you to rename some Cadl models.
@@ -57,10 +64,6 @@ This could happen frequently when you do SDK archboard review, and reviewer migh
 If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `npx cadl compile ...` command line.
 
 The reason is to avoid previous model/class get remained in Java source files, after Cadl source already renamed them to new name.
-
-### Use Swagger
-
-See Quickstart with [AutoRest-Java](Protocol-Methods-Quickstart-with-AutoRest.md).
 
 # Build
 
