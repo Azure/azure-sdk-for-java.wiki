@@ -55,10 +55,6 @@ spring.cloud.stream.kafka.binder.consumer-properties.sasl.jaas.config=org.apache
 spring.kafka.consumer.properties.sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required azure.credential.managed-identity-enabled=“true” key2="xxxxx";
 ```
 
-Note, when leveraging JAAS configs to set Azure properties, we should make sure:
-1. When developers set non-Azure-properties via LoginModule options with our expected pattern(JAAS login module and flag), then those options should not be overridden.
-2. When developers set Azure-properties via LoginModule options with our expected pattern(JAAS login module, flag and property key/values), then only when there are the same property configured by other alternatives, like Spring Cloud Azure/Spring Boot Kafka/SCS Kafka properties, can those LoginModule options be overridden with other high priority values.
-
 ##  4. <a name='Implementationdesign'></a>Implementation design
 The core principle about removing warning logs is to move the Azure properties from client portion of Kafka properties to the JAAS portion. Thus to do this, we should implement the following 4 steps:
 1. For each Kafka client, merge all Azure properties from different sources with priorities.
@@ -172,3 +168,17 @@ So the whole flow for SCS Kafka Binder application should be:
 
    However, should we allow developers to use other flags if they have pre-configured the JAAS configuration? Should we make the flag as a configurable option?
 
+4. How should we treat the original JAAS configuration options configured by users?
+
+   Since we decided to convert Azure credential/profiles properties to JAAS configuraiton, then we should also consider what if there are other JAAS configuration options from users.
+   
+   ```properties
+   # When using org.springframework.cloud:spring-cloud-starter-stream-kafka
+   spring.cloud.stream.kafka.binder.consumer-properties.sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required user.defined.key="xxxxx";
+   ```
+
+   The user-defined options can be divided into two types:
+   1. When developers set non-Azure-properties via LoginModule options with our expected pattern(JAAS login module and flag), then those options should not be overridden.
+   2. When developers set Azure-properties via LoginModule options with our expected pattern(JAAS login module, flag and property key/values), then we can have two kinds of action to them:
+      2.1 We also count those options and should think about the priority of such options. Also if so, we need to introduce it in our doc since it exports new configuration API.
+      2.2 We just discard them.
