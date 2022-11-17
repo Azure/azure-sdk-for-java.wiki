@@ -180,5 +180,6 @@ So the whole flow for SCS Kafka Binder application should be:
    The user-defined options can be divided into two types:
    1. When developers set non-Azure-properties via LoginModule options with our expected pattern(JAAS login module and flag), then those options should not be overridden.
    2. When developers set Azure-properties via LoginModule options with our expected pattern(JAAS login module, flag and property key/values), then we can have two kinds of action to them:
-      2.1 We also count those options and should think about the priority of such options. Also if so, we need to introduce it in our doc since it exports new configuration API.
-      2.2 We just discard them.
+
+       * We also count those options and should think about the priority of such options. Also if so, we need to introduce it in our doc since it exports new configuration API.
+       * We just discard them.
