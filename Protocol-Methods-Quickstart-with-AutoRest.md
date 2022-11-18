@@ -396,6 +396,8 @@ Check "Build" and "Analyze" first, the "Test"s.
 
 See the [contributing guide on versioning](https://github.com/Azure/azure-sdk-for-java/blob/main/CONTRIBUTING.md#versions-and-versioning).
 
+TLDR: run `python eng/versioning/update_versions.py --ut library --bt client --sr`
+
 ### Check spelling
 
 Fix spelling in code or in markdown.
