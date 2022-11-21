@@ -54,7 +54,15 @@ When generating SDK code at your local, use command line `npx cadl compile <cadl
 It only generates for Java, and it generates code to the `<output-dir>` folder.
 
 The `<cadl-source>` usually be either `client.cadl` or `main.cadl`.
-If there is a `client.cadl`, always use this, as it is the source for SDK code generator.
+If there is a `client.cadl`, always use `client.cadl`, as it is the source for SDK code generator.
+
+### client.cadl
+
+`@convenienceAPI` decorator enables generating convenience API for .NET and Java.
+You may use the decorator like [this example](https://github.com/Azure/azure-rest-api-specs/blob/0fb66c2/specification/cognitiveservices/data-plane/AnomalyDetector/stable/v1.1/cadl/client.cadl).
+
+`@client` decorator configures the "Client"s of the SDK.
+If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your Cadl namespace.
 
 ## Follow-up code generation
 
@@ -247,6 +255,9 @@ export AZURE_TEST_MODE=LIVE
 
 Cadl-Java already provided you the generated Java test files at `sdk/<service>/<module>/src/test/java/<namespace>/generated` folder, and a `<client>TestBase` class.
 You should double check the `beforeTest()` method in `<client>TestBase` class, and modify it if necessary.
+
+A sample `<client>TestBase` class can be found [here](https://github.com/Azure/azure-sdk-for-java/blob/3cf0fa7/sdk/loadtestservice/azure-developer-loadtesting/src/test/java/com/azure/developer/loadtesting/LoadTestingClientTestBase.java).
+The "Client" is configured different for different test mode. For "PLAYBACK", it uses a mock `TokenCredential` and a playback `HttpClient`; for "RECORD", it uses a record `HttpPolicy`; for "LIVE", it uses what customer would use.
 
 It is recommended to copy the test files you would like to modify and use to `sdk/<service>/<module>/src/test/java/<namespace>` folder.
 
