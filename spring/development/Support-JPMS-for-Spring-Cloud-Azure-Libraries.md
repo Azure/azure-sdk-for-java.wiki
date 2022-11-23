@@ -45,6 +45,8 @@ Here are some commonly used module directives:
 
 - **requires transitive**: To specify a dependency on another module and to ensure that other modules reading your module also read that dependency—known as implied readability—use requires transitive
 
+- **requires static**: represents the concept of optional dependence such a module is mandatory at compilation and optional at runtime.
+
 - **exports and exports…to**: An exports module directive specifies one of the module’s packages whose public types (and their nested public and protected types) should be accessible to code in all other modules. An exports…to directive enables you to specify in a comma-separated list precisely which module’s or modules’ code can access the exported package—this is known as a qualified export. 
 
 More syntax about module-info.java can see https://www.oracle.com/corporate/features/understanding-java-9-modules.html. 
