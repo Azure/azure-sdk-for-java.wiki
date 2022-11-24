@@ -27,6 +27,8 @@
 [Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the data-plane SDK.
 Make sure you are familiar with concepts such as "Service Client" and "Packaging".
 
+Make sure you are familiar with Git and Maven, especially the [Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html).
+
 Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
 
 :warning: If you uses OpenAPI 2.0, please read [Quickstart with AutoRest-Java](Protocol-Methods-Quickstart-with-AutoRest.md) instead.
@@ -54,7 +56,8 @@ When generating SDK code at your local, use command line `npx cadl compile <cadl
 It only generates for Java, and it generates code to the `<output-dir>` folder.
 
 The `<cadl-source>` usually be either `client.cadl` or `main.cadl`.
-If there is a `client.cadl`, always use `client.cadl`, as it is the source for SDK code generator.
+
+:ballot_box_with_check: If there is a `client.cadl`, always use `client.cadl`, as it is the source for SDK code generator.
 
 ### client.cadl
 
