@@ -345,6 +345,8 @@ If certain feature requires complicated code, it is better to put the implementa
 
 Check "Build" and "Analyze" first, the "Test"s.
 
+It helps to run `mvn clean verify` locally, before checking CI failure.
+
 ### Verify versions in POM files
 
 See the [contributing guide on versioning](https://github.com/Azure/azure-sdk-for-java/blob/main/CONTRIBUTING.md#versions-and-versioning).
