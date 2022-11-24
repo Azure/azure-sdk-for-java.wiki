@@ -159,17 +159,11 @@ For every issue / PR, it should contains these kind of labels: `{mandatory label
 * **Area Labels** – Any Spring related issues / PRs may belongs to an area, for example, docs or samples related, or an EventHub bug etc., then it should be labeled with the area label. Please note, this is a FIXED list, please DO NOT create new ones without talk to your lead first. 
 
    * Azure-spring-bi    TODO – probably we should avoid make BI related public, using internal ADO to track BI issues? 
-
    * Azure-spring-docs 
-
    * Azure-spring-sample 
-
    * Azure-spring-aad 
-
    * Azure-spring-eventhubs 
-
    * Azure-spring-servicebus 
-
    * Azure-spring-storage 
 
 ### GitHub Project
@@ -190,13 +184,14 @@ If there is something urgent request happening, talk to your lead or scrum maste
 
 If you don't know the priority, just leave it blank, no not modify this without talk to your lead or scrum first. 
 
-To keep things simple, we use [0-2] to prioritize our issues. 
+To keep things simple, we use [0-3] to prioritize our issues. 
 
    * 0 – Means this issue MUST be resolved within the current sprint 
-
    * 1 – Means this issue SHOULD be resolved within the current sprint, or it will be promoted to P-0 in the next sprint 
-
    * 2 – Means this issue SHOULD be resolved within the current semester  
+   * 3 – Means this issue will NOT be considered in the current semester  
+
+An issue with empty priority field means that one is not triaged yet .
 
 ### GitHub Issue Workflow 
 
