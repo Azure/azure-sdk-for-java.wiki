@@ -68,6 +68,9 @@ You may use the decorator like [this example](https://github.com/Azure/azure-res
 If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your Cadl namespace.
 You may use the decorator like [this example](https://github.com/haolingdong-msft/autorest.java/blob/adp-new-codegen/cadl-tests/cadl/adp/DataManagement/client.cadl).
 
+Both decorators comes from [cadl-dpg](https://github.com/Azure/cadl-azure/tree/main/packages/cadl-dpg).
+See [augment decorators](https://github.com/microsoft/cadl/blob/main/packages/website/docs/language-basics/decorators.md#augment-decorators).
+
 ## Follow-up code generation
 
 If you modify the Cadl source, you may need to re-generate the SDK.
