@@ -7,7 +7,7 @@
 * [3 Solution design](#3-solution-design)
   * [3.1 Goal](#31-goal)
   * [3.2 Token authentication Converter](#32-token-authentication-converter)
-    * [3.2.1 Enhance the deprecated AadJwtBearerTokenAuthenticationConverter for 4.x](#321-enhance-the-deprecated-aadjwtbearertokenauthentication-converter-for-4x)
+    * [3.2.1 Enhance the deprecated AadJwtBearerTokenAuthenticationConverter for 4.x](#321-enhance-the-deprecated-aadjwtbearertokenauthenticationconverter-for-4x)
     * [3.2.2 Use Spring Security JwtAuthenticationConverter for 6.x](#322-use-spring-security-jwtauthenticationconverter-for-6x)
   * [3.3 Security configurer for Resource Server](#33-security-configurer-for-resource-server)
     * [3.3.1 How a security configurer is used in a Resource Server application](#331-how-a-security-configurer-is-used-in-a-resource-server-application)
