@@ -5,6 +5,9 @@
 - [[ Spring Cloud Azure ]]
 - [[ Spring Cloud Azure Roadmap]]
 
+![spring-cloud-azure-overview](https://user-images.githubusercontent.com/174662/206096284-c52ce96a-87c0-4085-9235-9c040d665c09.jpg)
+
+
 ### Design Docs
 
 - [[ Spring Credential ]]
