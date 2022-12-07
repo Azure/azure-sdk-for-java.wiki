@@ -15,6 +15,7 @@
 - [[ Spring Cloud Azure Service Bus Spring Jms Support Design ]]
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 - [[ Design for Remove warning logs of unknown configs for Kafka Passwordless ]]
+- [[ Design for Enhance AAD token authentication converter to customized granted authorities converter ]]
 
 ### Feature Specs
 
