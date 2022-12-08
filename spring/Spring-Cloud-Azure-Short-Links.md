@@ -30,5 +30,7 @@
 | https://aka.ms/spring/msdocs/cosmos                         | Reference doc for Azure Cosmos DB |
 | https://aka.ms/spring/msdocs/keyvault                       | Reference doc for Azure Key Vault |
 | https://aka.ms/spring/msdocs/keyvault/certificates          | Reference doc for Azure Key Vault Certificates|
-| https://aka.ms/spring/msdocs/storage                        | Reference doc for Azure Storage |                                                                                                                             
+| https://aka.ms/spring/msdocs/storage                        | Reference doc for Azure Storage |
+| https://aka.ms/spring/msdocs/mysql                          | Reference doc for Azure MySQL |      
+| https://aka.ms/spring/msdocs/postgresql                     | Reference doc for Azure PostgreSQL |                                                                                                                                   
 
