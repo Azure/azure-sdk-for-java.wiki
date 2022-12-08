@@ -23,6 +23,7 @@
 | https://aka.ms/spring/docs/4.3.0              | Reference doc of version 4.3.0                                                                                                                       |
 | https://aka.ms/spring/docs/4.4.0              | Reference doc of version 4.4.0                                                                                                                  |
 | https://aka.ms/spring/docs/4.4.1              | Reference doc of version 4.4.1                                                                                                                  |
+| https://aka.ms/spring/docs/4.5.0              | Reference doc of version 4.5.0                                                                                                                  |
 | https://aka.ms/spring/docs/6.0.0-beta.2              | Reference doc of version 6.0.0-beta.2                                                                                                                  |
 | https://aka.ms/spring/docs/6.0.0-beta.3              | Reference doc of version 6.0.0-beta.3                                                                                                                  |
 | https://aka.ms/spring/msdocs                  | MS docs  
