@@ -34,4 +34,7 @@
 | https://aka.ms/spring/msdocs/storage                        | Reference doc for Azure Storage |
 | https://aka.ms/spring/msdocs/mysql                          | Reference doc for Azure MySQL |      
 | https://aka.ms/spring/msdocs/postgresql                     | Reference doc for Azure PostgreSQL |                                                                                                                                   
+| https://aka.ms/spring/azd-template/postgresql                     | PostgreSQL passwordless AZD Template |                                                                                                                                   
+
+
 
