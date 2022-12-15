@@ -1,4 +1,24 @@
-
+- [Context](#context)
+  * [Whole picture.](#whole-picture)
+- [Analysis and improvement options for each step](#analysis-and-improvement-options-for-each-step)
+  * [Analysis and improvement options in step1](#analysis-and-improvement-options-in-step1)
+    + [Analysis](#analysis)
+    + [Improvement options for Spring Cloud Azure](#improvement-options-for-spring-cloud-azure)
+  * [Analysis and improvement options in step2](#analysis-and-improvement-options-in-step2)
+    + [Analysis](#analysis-1)
+    + [Improvement options for Spring Cloud Azure](#improvement-options-for-spring-cloud-azure-1)
+  * [Analysis and improvement options in  step3](#analysis-and-improvement-options-in--step3)
+    + [Analysis](#analysis-2)
+    + [Improvement options](#improvement-options)
+  * [Analysis and improvement options in step4](#analysis-and-improvement-options-in-step4)
+    + [Analysis](#analysis-3)
+    + [Improvement options for Spring Cloud Azure](#improvement-options-for-spring-cloud-azure-2)
+  * [Analysis and improvement options in step5](#analysis-and-improvement-options-in-step5)
+    + [Analysis](#analysis-4)
+    + [Improvement options for Spring Cloud Azure](#improvement-options-for-spring-cloud-azure-3)
+- [Design](#design)
+- [Final Design](#final-design)
+- [Note](#note)
 
 ## Context
 - Spring Security provides an interface [OAuth2UserService](https://github.com/spring-projects/spring-security/blob/7ad4ebd07ad0c3c8a507cf68bb35308b6595042a/oauth2/oauth2-client/src/main/java/org/springframework/security/oauth2/client/userinfo/OAuth2UserService.java#L39) which has only one api [loadUser](https://github.com/spring-projects/spring-security/blob/7ad4ebd07ad0c3c8a507cf68bb35308b6595042a/oauth2/oauth2-client/src/main/java/org/springframework/security/oauth2/client/userinfo/OAuth2UserService.java#L49) .
