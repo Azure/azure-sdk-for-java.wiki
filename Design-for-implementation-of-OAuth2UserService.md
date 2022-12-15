@@ -16,7 +16,7 @@
   * [Analysis and improvement options in step5](#analysis-and-improvement-options-in-step5)
     + [Analysis](#analysis-4)
     + [Improvement options for Spring Cloud Azure](#improvement-options-for-spring-cloud-azure-3)
-- [Design](#design)
+- [Initial Design](#initial-design)
 - [Final Design](#final-design)
 - [Note](#note)
 
@@ -180,7 +180,7 @@ No improvement options, just keep the same as it is.
 #### Improvement options for Spring Cloud Azure
 - No improvement options, it depends on the param values.
 
-## Design
+## Initial Design
 1. Step1-Construct Authorities: Based on the existing implementation, retrive scopes from accessToken and use the scopes to build authorities.
 	- I prefer to choose option1: add the scopes in access token to authorities. **Scope** means permissions, it's also an important part of authorities.
 2. Step2-Construct userInfo: Pass userinfo endpoint url, construct userInfo and use the userInfo to construct result.
