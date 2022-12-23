@@ -16,6 +16,7 @@
 - [[ Design for directory, module name and package path for Spring Cloud Azure messaging ]]
 - [[ Design for Remove warning logs of unknown configs for Kafka Passwordless ]]
 - [[ Design for Enhance AAD token authentication converter to customized granted authorities converter ]]
+- [[ Design for Enhance the ObjectMapper to support Spring Boot's pattern to enable autoconfiguration ]]
 
 ### Feature Specs
 
