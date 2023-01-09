@@ -5,6 +5,7 @@
 * [[Frequently Asked Questions]]
 * [[Azure Identity Examples]]
 * [[Configuration]]
+  * [[Configure HTTP Clients]]
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Accessor Pattern]]
