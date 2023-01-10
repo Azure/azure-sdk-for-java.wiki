@@ -143,7 +143,7 @@ However, if service requires advanced solution (for example, JWT claim or HMAC-S
 Cadl-Java supports a [default chained polling strategy](https://azuresdkdocs.blob.core.windows.net/$web/java/azure-core/latest/com/azure/core/util/polling/DefaultPollingStrategy.html) for long-running operation.
 
 It supports [status monitor LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#long-running-operations-with-status-monitor) and simple `Location`-header-based LRO.
-It does not support [resource based LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#resource-based-long-running-operations).
+It does not support the outdated [resource based LRO](https://github.com/microsoft/api-guidelines/blob/d41b4ec872458e7b399b65fbed54ed5e5dd42209/azure/Guidelines.md#resource-based-long-running-operations).
 
 If service uses non-supported or non-standard LRO, you can contact Java SDK for guidance on the implementation of a specialized polling strategy, and customization.
 
