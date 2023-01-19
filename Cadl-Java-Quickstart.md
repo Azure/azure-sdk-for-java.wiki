@@ -91,8 +91,6 @@ Here is the list of files that you are required to modify/confirm for your new m
 - `sdk/<service>/pom.xml` for project
 - `sdk/<service>/ci.yml` for CI
 
-The Azure pipeline or Python script automatically created/modified these files for you. However, it is still advised that you double check them.
-
 # Install for Local Test
 
 See [[Building]].
