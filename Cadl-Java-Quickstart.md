@@ -61,8 +61,7 @@ The `<cadl-source>` usually be either `client.cadl` or `main.cadl`.
 
 ### client.cadl
 
-`@convenienceAPI` decorator enables generating convenience API for .NET and Java.
-You may use the decorator like [this example](https://github.com/Azure/azure-rest-api-specs/blob/0fb66c2/specification/cognitiveservices/data-plane/AnomalyDetector/stable/v1.1/cadl/client.cadl).
+`@convenientAPI` decorator enables generating convenience API for .NET and Java.
 
 `@client` decorator configures the "Client"s of the SDK.
 If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your Cadl namespace.
