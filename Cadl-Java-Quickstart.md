@@ -61,7 +61,7 @@ The `<cadl-source>` usually be either `client.cadl` or `main.cadl`.
 
 ### client.cadl
 
-`@convenientAPI` decorator enables generating convenience API for .NET and Java.
+`@convenientAPI` decorator enables generating convenience API for .NET and Java. They are by default enabled, hence usually one does not need to specify the decorator.
 
 `@client` decorator configures the "Client"s of the SDK.
 If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your Cadl namespace.
