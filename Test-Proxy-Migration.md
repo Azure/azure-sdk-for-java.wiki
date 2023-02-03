@@ -19,11 +19,11 @@ service can respond with recorded/cached responses.
 
 ## Roll-out strategy
 The roll-out strategy can be split into below phases:
-1) [Re-recording test recordings with the test-proxy integration](#1-re-recording-test-recordings-with-the-test-proxy-integration)
-2) [Migrating updated recordings to assets repo](#2-migrating-updated-recordings-to-assets-repo)
+1) [Record test recordings with the test-proxy integration](#1-recor-test-recordings-with-the-test-proxy-integration)
+2) [Migrate updated recordings to assets repo](#2-migrate-updated-recordings-to-assets-repo)
 3) [Using test proxy going forward](#3-using-test-proxy-going-forward)
 
-### 1) Re-record test recordings with the test-proxy integration
+### 1) Record test recordings with the test-proxy integration
 Each SDK needs to re-record its test recordings using the test-proxy integration to ensure a consolidated recording format with serialized/sanitized requests and their matching responses.
 #### Steps:
 1) To use the proxy, test classes should extend from [`TestProxyTestBase`](https://github.com/Azure/azure-sdk-for-java/blob/596d92852d26e9291665977367a176c07c567070/sdk/core/azure-core-test/src/main/java/com/azure/core/test/TestProxyTestBase.java) instead of `TestBase`
@@ -53,8 +53,8 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
     ```
 4) Check in the updated recordings to the main repo, [example recording](https://github.com/samvaity/azure-sdk-for-java/blob/ed6c25bd9521631080fbd0c2eeeac5180fac4fe4/sdk/formrecognizer/azure-ai-formrecognizer/src/test/resources/session-records/EXAMPLE_DocumentModelAdminClientTest.getModelWithResponse%5B1%5D.json)
 
-### 2) Migrating updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
-Migrating the test recordings to the asset repo will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
+### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
+Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
 #### Steps:
 1) Create an `asset.json` file for each SDK i.e `sdk/tables/assets.json`.
     The [asset.json](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
