@@ -56,6 +56,9 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
 5) Check in the updated recordings to the main repo, [example recording](https://github.com/samvaity/azure-sdk-for-java/blob/ed6c25bd9521631080fbd0c2eeeac5180fac4fe4/sdk/formrecognizer/azure-ai-formrecognizer/src/test/resources/session-records/EXAMPLE_DocumentModelAdminClientTest.getModelWithResponse%5B1%5D.json)
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
+
+<details>
+
 Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
 #### Steps:
 1) Create an `asset.json` file for each SDK i.e `sdk/tables/assets.json`.
@@ -64,7 +67,11 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
     This step will involve using the test proxy for actually [pushing](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#push) the recording assets over to the asset repo.
     Once the recordings are pushed the respective SDK `asset.json` in the main repo also needs to be replaced with the `updated asset.json` holding the new `Tag` information.
 
+</details>
+
 ### 3) Using test proxy going forward
+
+<details>
 
 After moving recordings to the asset repo, live and playback testing will be the same as it was in the past. 
 #### Running tests in `Playback` mode
@@ -129,3 +136,5 @@ Test-Proxy maintains a _separate clone_ for each assets.json. The recording file
 
 
 For more details/doubts on test-proxy workings, follow [Teams channel](https://teams.microsoft.com/l/channel/19%3ab7c3eda7e0864d059721517174502bdb%40thread.skype/Test-Proxy%2520-%2520Questions%252C%2520Help%252C%2520and%2520Discussion?groupId=3e17dcb0-4257-4a30-b843-77f47f1d4121&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47)
+    
+</details>
