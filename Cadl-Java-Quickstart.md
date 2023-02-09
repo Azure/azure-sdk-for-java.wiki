@@ -3,7 +3,8 @@
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
-    - [Use Cadl](#use-cadl)
+    - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
+    - [Use Cadl locally](#use-cadl-locally)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
@@ -45,7 +46,13 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx cadl compile`.
 
-## Use Cadl
+## Use SDK Automation from REST API specifications
+
+:ballot_box_with_check:	It is recommended to configure Cadl Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/cadl-structure-guidelines.md).
+
+After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
+
+## Use Cadl locally
 
 See [Cadl-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-extension) or latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
 
