@@ -321,6 +321,20 @@ Be aware that in playback mode during continuous integration, there is no test e
 
 An example of adding record/playback tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/27647/commits/d0990781a6abc7c3dbf10cd2ca759dfc12c8180d).
 
+### Enable test coverage
+
+Modify pom.xml to enable test coverage.
+
+```diff
+  <properties>
+-    <jacoco.skip>true</jacoco.skip>
++    <jacoco.min.linecoverage>0.25</jacoco.min.linecoverage>
++    <jacoco.min.branchcoverage>0.15</jacoco.min.branchcoverage>
+  </properties>
+```
+
+At preview, one can use any coverage number.
+
 ## Partial Update
 
 You can in-place modify the generated code, and Cadl-Java will keep the hand-written code intact when it re-generates the SDK.
