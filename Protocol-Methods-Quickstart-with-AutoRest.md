@@ -371,7 +371,7 @@ Modify pom.xml to enable test coverage.
   </properties>
 ```
 
-At preview, one can use any coverage number.
+At beta, one can use a lower coverage number.
 
 ## Partial Update
 
@@ -433,3 +433,22 @@ Fix code for SpotBugs, Checkstyle, and Javadoc.
 Avoid breaking changes for RevApi.
 
 Suppression at `eng/code-quality-reports/src/main/resources`.
+
+### Run tests for From Source run
+
+Besides test failure, it could also be caused by insufficient test coverage.
+```
+[WARNING] Rule violated for bundle azure-ai-anomalydetector: lines covered ratio is 0.21, but expected minimum is 0.40
+[WARNING] Rule violated for bundle azure-ai-anomalydetector: branches covered ratio is 0.27, but expected minimum is 0.30
+```
+
+For beta SDK, you are allowed to lower the minimum coverage, by adding following Jacoco settings in pom.xml.
+```diff
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++    <jacoco.min.linecoverage>0.2</jacoco.min.linecoverage>
++    <jacoco.min.branchcoverage>0.2</jacoco.min.branchcoverage> 
+  </properties>
+```
+
+For GA SDK, it is expected to follow the default coverage, which is 0.40 for line coverage, 0.30 for branch coverage.
