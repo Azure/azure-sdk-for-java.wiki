@@ -328,12 +328,10 @@ Modify pom.xml to enable test coverage.
 ```diff
   <properties>
 -    <jacoco.skip>true</jacoco.skip>
-+    <jacoco.min.linecoverage>0.25</jacoco.min.linecoverage>
-+    <jacoco.min.branchcoverage>0.15</jacoco.min.branchcoverage>
   </properties>
 ```
 
-At beta, one can use a lower coverage number.
+At beta, one can use a lower minimum coverage.
 
 ## Partial Update
 
