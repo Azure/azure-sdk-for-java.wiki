@@ -327,6 +327,7 @@ Modify pom.xml to enable test coverage.
 
 ```diff
   <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 -    <jacoco.skip>true</jacoco.skip>
   </properties>
 ```
