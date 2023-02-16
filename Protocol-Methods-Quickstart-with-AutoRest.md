@@ -429,6 +429,8 @@ Fix corresponding files.
 
 Fix code for SpotBugs, Checkstyle, and Javadoc.
 
+If you run it locally, make sure your [build tool](https://github.com/Azure/azure-sdk-for-java/wiki/Building#installing-the-build-tools) is re-installed.
+
 Avoid breaking changes for RevApi.
 
 Suppression at `eng/code-quality-reports/src/main/resources`.
