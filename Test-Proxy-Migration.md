@@ -30,12 +30,9 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
     ```java
     public abstract class DocumentAnalysisClientTestBase extends TestProxyTestBase {}
     ```
-2) Remove `https://localhost:8080` as an endpoint passed to builders.
-    Most existing tests use `localhost` as the endpoint on a client builder when a `PlaybackClient` is being used. This is no longer necessary. Always set the endpoint to the real remote endpoint.
+2) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
 
-3) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
-
-4) Sanitize secrets:
+3) Sanitize secrets:
 
     [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/caf484edbb1b679243ffa960f7960ddf643362d6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L89-L9), similar to use of the `RecordingRedactor` are registered in the `TestProxyUtils`.
     
@@ -53,7 +50,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
         interceptorManager.addRecordSanitizers(customSanitizer);
     }
     ```
-5) Check in the updated recordings to the main repo, [example recording](https://github.com/samvaity/azure-sdk-for-java/blob/ed6c25bd9521631080fbd0c2eeeac5180fac4fe4/sdk/formrecognizer/azure-ai-formrecognizer/src/test/resources/session-records/EXAMPLE_DocumentModelAdminClientTest.getModelWithResponse%5B1%5D.json)
+4) Check in the updated recordings to the main repo, [example recording](https://github.com/samvaity/azure-sdk-for-java/blob/ed6c25bd9521631080fbd0c2eeeac5180fac4fe4/sdk/formrecognizer/azure-ai-formrecognizer/src/test/resources/session-records/EXAMPLE_DocumentModelAdminClientTest.getModelWithResponse%5B1%5D.json)
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
