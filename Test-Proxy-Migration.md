@@ -10,7 +10,7 @@ endpoint. Instead of mocking out the communication with the server, the
 communication can be redirected to a test server.
 
 ## Major benefits
-1) Repo size - Our repos are getting big and the biggest contributor to this issue are recordings. Consolidating on a single solution and recording format makes it easier to have the storage for recordings moved outside of main repo.
+1) Repo size - Our repos are getting big and the biggest contributor to this issue are recordings. Consolidating on a single solution and recording format makes it easier to have the storage for recordings moved outside of the main repo.
 2) Share Code - reusing/centralizing the general code for recording and playback. eg: test server is
 hard-wired for sanitization/redirection defaults
 3) Performance testing - eliminate server-side bottlenecks from
@@ -26,7 +26,7 @@ The roll-out strategy can be split into below phases:
 ### 1) Record test recordings with the test-proxy integration
 Each SDK needs to re-record its test recordings using the test-proxy integration to ensure a consolidated recording format with serialized/sanitized requests and their matching responses.
 #### Steps:
-1) To use the proxy, test classes should extend from [`TestProxyTestBase`](https://github.com/Azure/azure-sdk-for-java/blob/596d92852d26e9291665977367a176c07c567070/sdk/core/azure-core-test/src/main/java/com/azure/core/test/TestProxyTestBase.java) instead of `TestBase`
+1) To use the proxy, test classes should extend from [`TestProxyTestBase`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/TestProxyTestBase.java) instead of `TestBase`
     ```java
     public abstract class DocumentAnalysisClientTestBase extends TestProxyTestBase {}
     ```
@@ -34,18 +34,18 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
 
 3) Sanitize secrets:
 
-    [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/caf484edbb1b679243ffa960f7960ddf643362d6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L89-L9), similar to use of the `RecordingRedactor` are registered in the `TestProxyUtils`.
+    [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` is registered in the `TestProxyUtils`.
     
-    `Custom sanitizers` can be registered using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/596d92852d26e9291665977367a176c07c567070/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) for addressing specific service needs.
+    `Custom sanitizers` can be registered using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) for addressing specific service needs.
     
-    For example, registering a custom sanitizer for redacting the value of json key `modelId` from response body looks like following:
+    For example, registering a custom sanitizer for redacting the value of json key `modelId` from the response body looks like the following:
     ```java   
     
     @Override
     protected void beforeTest() {
         List<TestProxySanitizer> customSanitizer = new ArrayList<>();
         // sanitize value for key: "modelId" in response json body
-        customSanitizer.add(new TestProxySanitizer("$..modelId", REPLACEMENT_TEXT, TestProxySanitizerType.BODY));
+        customSanitizer.add(new TestProxySanitizer("$..modelId", REPLACEMENT_TEXT, TestProxySanitizerType.BODY_KEY));
         // add sanitizer to Test Proxy Policy
         interceptorManager.addRecordSanitizers(customSanitizer);
     }
