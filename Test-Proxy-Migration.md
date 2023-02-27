@@ -26,13 +26,14 @@ The roll-out strategy can be split into below phases:
 ### 1) Record test recordings with the test-proxy integration
 Each SDK needs to re-record its test recordings using the test-proxy integration to ensure a consolidated recording format with serialized/sanitized requests and their matching responses.
 #### Steps:
+1) Delete old recordings from under `src/test/resources/session-records`. (In theory it will overwrite them but it's a good idea to just be explicit.)
 1) To use the proxy, test classes should extend from [`TestProxyTestBase`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/TestProxyTestBase.java) instead of `TestBase`
     ```java
     public abstract class DocumentAnalysisClientTestBase extends TestProxyTestBase {}
     ```
-2) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
+1) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
 
-3) Sanitize secrets:
+1) Sanitize secrets:
 
     [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` is registered in the `TestProxyUtils`.
     
