@@ -17,7 +17,7 @@ hard-wired for sanitization/redirection defaults
 a benchmark so instead of contacting the live service, a test
 service can respond with recorded/cached responses.
 
-## Roll-out strategy
+## Steps:
 The roll-out strategy can be split into below phases:
 1) [Record test recordings with the test-proxy integration](#1-recor-test-recordings-with-the-test-proxy-integration)
 2) [Migrate updated recordings to assets repo](#2-migrate-updated-recordings-to-assets-repo)
