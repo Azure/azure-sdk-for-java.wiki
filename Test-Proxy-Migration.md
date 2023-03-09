@@ -55,6 +55,8 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
 
 #### Potential gotchas!
 
+##### Symmetry
+
 The test proxy is much more exact about matching recordings than the old recorder. You may get errors or strange behavior when you try to playback recording, such as output like this:
 
 ```
@@ -64,6 +66,50 @@ Header differences:
 ```
 
 This indicates that there is something different about your test in playback and record modes. Look for places where you're doing something conditional and ensure it is doing the same thing in both modes. If you think that your test is doing the same thing and you're still hitting problems, please reach out.
+
+##### New pattern for getting the `HttpClient`
+
+Previously, in lots of tests you might have seen something like this:
+
+```java
+SomeClient builder = new SomeClientBuilder()
+    // httpClient being an injected parameter, etc.
+    .httpClient(httpClient == null ? interceptorManager.getPlaybackClient() : httpClient)
+    .build();
+```
+
+This worked because in `PLAYBACK` mode, `TestBase.getHttpClients()` would return `null`. In the new path we want to use the same `HttpClient` for record and playback. This means `getHttpClients()` now always returns a client. Thus, this code should change to look like this:
+
+```java
+SomeClient builder = new SomeClientBuilder()
+    // httpClient being an injected parameter, etc.
+    .httpClient(interceptorManager.isPlaybackMode() ? interceptorManager.getPlaybackClient() : httpClient)
+    .build();
+```
+
+##### Adding record polices where they weren't needed
+
+Consider:
+
+```java
+SomeClientBuilder builder = new SomeClientBuilder()
+    .httpClient(interceptorManager.isPlaybackMode() ? interceptorManager.getPlaybackClient() : httpClient);
+if (getTestMode() != TestMode.PLAYBACK) {
+    builder.addPolicy(interceptorManager.getRecordPolicy());
+}
+return builder.buildClient();
+```
+
+Previously, because `RecordNetworkCallPolicy` had a check for `RECORD` mode this turned out to be a no-op in `LIVE` mode. Arguably this is a bug, and is prohibited in the test proxy path. Simply change this to only happen in `RECORD`:
+
+```java
+SomeClientBuilder builder = new SomeClientBuilder()
+    .httpClient(interceptorManager.isPlaybackMode() ? interceptorManager.getPlaybackClient() : httpClient);
+if (getTestMode() == TestMode.RECORD) {
+    builder.addPolicy(interceptorManager.getRecordPolicy());
+}
+return builder.buildClient();
+```
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
