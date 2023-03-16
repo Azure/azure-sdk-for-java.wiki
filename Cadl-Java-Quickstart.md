@@ -32,7 +32,7 @@ Make sure you are familiar with Git and Maven, especially the [Build Lifecycle](
 
 Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
 
-:warning: If you uses OpenAPI 2.0, please read [Quickstart with AutoRest-Java](Protocol-Methods-Quickstart-with-AutoRest.md) instead.
+:warning: If you uses OpenAPI 2.0, please read [[Protocol Methods Quickstart with AutoRest]].
 
 # Generate SDK
 
