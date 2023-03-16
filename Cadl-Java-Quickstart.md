@@ -4,7 +4,7 @@
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
     - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
-    - [Use Cadl locally](#use-cadl-locally)
+    - [Use TypeSpec locally](#use-typespec-locally)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
@@ -44,47 +44,46 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 :ballot_box_with_check: Namespace is decided by [SDK arch board](https://github.com/Azure/azure-sdk/).
 
-After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx cadl compile`.
+After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
 
 ## Use SDK Automation from REST API specifications
 
-:ballot_box_with_check:	It is recommended to configure Cadl Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/cadl-structure-guidelines.md).
+:ballot_box_with_check:	It is recommended to configure TypeSpec Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/cadl-structure-guidelines.md).
 
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
 
-## Use Cadl locally
+## Use TypeSpec locally
 
-See [Cadl-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-extension) or latest [Cadl-Java NPM](https://www.npmjs.com/package/@azure-tools/cadl-java).
+See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
 
-Generally, `namespace` is required in emitter options in "cadl-project.yaml".
+Generally, `namespace` is required in emitter options in "tspconfig.yaml".
 
-When generating SDK code at your local, use command line `npx cadl compile <cadl-source> --emit=@azure-tools/cadl-java --options='@azure-tools/cadl-java.emitter-output-dir=<output-dir>'`.
+When generating SDK code at your local, use command line `npx tsp compile <tsp-source> --emit=@azure-tools/typespec-java --options='@azure-tools/typespec-java.emitter-output-dir=<output-dir>'`.
 
 It only generates for Java, and it generates code to the `<output-dir>` folder.
 
-The `<cadl-source>` usually be either `client.cadl` or `main.cadl`.
+The `<tsp-source>` usually be either `client.tsp` or `main.tsp`.
 
-:ballot_box_with_check: If there is a `client.cadl`, always use `client.cadl`, as it is the source for SDK code generator.
+:ballot_box_with_check: If there is a `client.tsp`, always use `client.tsp`, as it is the source for SDK code generator.
 
-### client.cadl
+### client.tsp
 
 `@convenientAPI` decorator enables generating convenience API for .NET and Java. They are by default enabled, hence usually one does not need to specify the decorator.
 
 `@client` decorator configures the "Client"s of the SDK.
-If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your Cadl namespace.
-You may use the decorator like [this example](https://github.com/haolingdong-msft/autorest.java/blob/adp-new-codegen/cadl-tests/cadl/adp/DataManagement/client.cadl).
+If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your TypeSpec namespace.
 
-Both decorators are from [cadl-dpg](https://github.com/Azure/cadl-azure/tree/main/packages/cadl-dpg).
-See [augment decorators](https://github.com/microsoft/cadl/blob/main/packages/website/docs/language-basics/decorators.md#augment-decorators).
+Both decorators are from [typespec-client-generator-core](https://github.com/Azure/typespec-azure/tree/main/packages/typespec-client-generator-core).
+See [augment decorators](https://microsoft.github.io/typespec/language-basics/decorators#augment-decorators).
 
 ## Follow-up code generation
 
-If you modify the Cadl source, you may need to re-generate the SDK.
-This could happen frequently when you do SDK archboard review, and reviewer might ask you to rename some Cadl models.
+If you modify the TypeSpec source, you may need to re-generate the SDK.
+This could happen frequently when you do SDK archboard review, and reviewer might ask you to rename some TypeSpec models.
 
-If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `npx cadl compile ...` command line.
+If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `npx tsp compile ...` command line.
 
-The reason is to avoid previous model/class get remained in Java source files, after Cadl source already renamed them to new name.
+The reason is to avoid previous model/class get remained in Java source files, after TypeSpec source already renamed them to new name.
 
 # Build
 
@@ -110,11 +109,11 @@ See `sdk/<service>/<module>/README.md` for adding the SDK to dependency.
 
 # Improve SDK Documentation
 
-There is many information about the SDK that Cadl-Java will never know. These can only be provided by a contributor.
+There is many information about the SDK that TypeSpec-Java will never know. These can only be provided by a contributor.
 
 ### README
 
-A minimal `README.md` is generated by Cadl-Java. Your first task will be improving it.
+A minimal `README.md` is generated by TypeSpec-Java. Your first task will be improving it.
 
 :ballot_box_with_check:	You would want to modify `[product_documentation]` to point to your service documentation.
 
@@ -138,13 +137,13 @@ See [Adding Tests](#adding-tests).
 
 ### Authentication and credential
 
-Cadl-Java supports OAuth2 and ApiKey authentication.
+TypeSpec-Java supports OAuth2 and ApiKey authentication.
 
 However, if service requires advanced solution (for example, JWT claim or HMAC-SHA256 authentication scheme), you are responsible to provide the implementation (usually as a subclass of `HttpPipelinePolicy`), and customize the `ClientBuilder`.
 
 ### Long-running operation
 
-Cadl-Java supports a [default chained polling strategy](https://azuresdkdocs.blob.core.windows.net/$web/java/azure-core/latest/com/azure/core/util/polling/DefaultPollingStrategy.html) for long-running operation.
+TypeSpec-Java supports a [default chained polling strategy](https://azuresdkdocs.blob.core.windows.net/$web/java/azure-core/latest/com/azure/core/util/polling/DefaultPollingStrategy.html) for long-running operation.
 
 It supports [status monitor LRO](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#long-running-operations-with-status-monitor) and simple `Location`-header-based LRO.
 It does not support the outdated [resource based LRO](https://github.com/microsoft/api-guidelines/blob/d41b4ec872458e7b399b65fbed54ed5e5dd42209/azure/Guidelines.md#resource-based-long-running-operations).
@@ -153,7 +152,7 @@ If service uses non-supported or non-standard LRO, you can contact Java SDK for 
 
 ### File upload
 
-Cadl-Java supports `application/octet-stream`, but it does not support `multipart/form-data`. An [issue](https://github.com/Azure/azure-sdk-for-java/issues/8702) in `azure-core` tracks the status of the feature.
+TypeSpec-Java supports `application/octet-stream`, but it does not support `multipart/form-data`. An [issue](https://github.com/Azure/azure-sdk-for-java/issues/8702) in `azure-core` tracks the status of the feature.
 
 # Review API Documentation
 
@@ -264,7 +263,7 @@ Live tests requires one more environment variable:
 export AZURE_TEST_MODE=LIVE
 ```
 
-Cadl-Java already provided you the generated Java test files at `sdk/<service>/<module>/src/test/java/<namespace>/generated` folder, and a `<client>TestBase` class.
+TypeSpec-Java already provided you the generated Java test files at `sdk/<service>/<module>/src/test/java/<namespace>/generated` folder, and a `<client>TestBase` class.
 You should double check the `beforeTest()` method in `<client>TestBase` class, and modify it if necessary.
 
 A sample `<client>TestBase` class can be found [here](https://github.com/Azure/azure-sdk-for-java/blob/3cf0fa7/sdk/loadtestservice/azure-developer-loadtesting/src/test/java/com/azure/developer/loadtesting/LoadTestingClientTestBase.java).
@@ -336,7 +335,7 @@ At beta, one can use a lower minimum coverage.
 
 ## Partial Update
 
-You can in-place modify the generated code, and Cadl-Java will keep the hand-written code intact when it re-generates the SDK.
+You can in-place modify the generated code, and TypeSpec-Java will keep the hand-written code intact when it re-generates the SDK.
 
 The user-facing API is of pattern:
 
@@ -356,9 +355,9 @@ And the classes involved is `FooClient`, `FooAsyncClient`, and `FooClientBuilder
 
 All of these classes can be customized in-place, to enhance the usability of the SDK, or to add new feature.
 
-You can add new class variables and new class methods to these classes, and with `partial-update` option in emitter options, new code generated via Cadl-Java will not override your change.
+You can add new class variables and new class methods to these classes, and with `partial-update` option in emitter options, new code generated via TypeSpec-Java will not override your change.
 
-For modifying the signature or the implementation of a class method, please remove the `@Generated` annotation, so Cadl-Java can recognize that you have modified the method.
+For modifying the signature or the implementation of a class method, please remove the `@Generated` annotation, so TypeSpec-Java can recognize that you have modified the method.
 
 If you would like to remove a class method, simply make the method package private, so it is not exposed to customer. Also you need to remove the `@Generated` annotation.
 
