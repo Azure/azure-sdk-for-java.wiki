@@ -266,7 +266,7 @@ export AZURE_TEST_MODE=LIVE
 TypeSpec-Java already provided you the generated Java test files at `sdk/<service>/<module>/src/test/java/<namespace>/generated` folder, and a `<client>TestBase` class.
 You should double check the `beforeTest()` method in `<client>TestBase` class, and modify it if necessary.
 
-A sample `<client>TestBase` class can be found [here](https://github.com/Azure/azure-sdk-for-java/blob/3cf0fa7/sdk/loadtestservice/azure-developer-loadtesting/src/test/java/com/azure/developer/loadtesting/LoadTestingClientTestBase.java).
+A sample `<client>TestBase` class can be found [here](https://github.com/Azure/azure-sdk-for-java/blob/935bdf975d0027fa45d40aa175fead4f5721c2dd/sdk/devcenter/azure-developer-devcenter/src/test/java/com/azure/developer/devcenter/generated/DevCenterClientTestBase.java).
 The "Client" is configured different for different test mode. For "PLAYBACK", it uses a mock `TokenCredential` and a playback `HttpClient`; for "RECORD", it uses a record `HttpPolicy`; for "LIVE", it uses what customer would use.
 
 It is recommended to copy the test files you would like to modify and use to `sdk/<service>/<module>/src/test/java/<namespace>` folder.
