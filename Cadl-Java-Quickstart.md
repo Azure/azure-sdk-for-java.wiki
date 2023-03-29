@@ -56,7 +56,7 @@ After configuration is completed, making a draft pull request on azure-rest-api-
 
 ## Use TypeSpec locally
 
-See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/cadl-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
+See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/typespec-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
 
 Generally, `namespace` is required in emitter options in "tspconfig.yaml".
 
