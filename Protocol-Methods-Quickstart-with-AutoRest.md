@@ -14,6 +14,7 @@
 - [Code Review](#code-review)
 - [Package Release](#package-release)
     - [Prepare Release Script](#prepare-release-script)
+    - [Merge Increment Versions PR](#merge-increment-versions-pr)
 - [Appendix](#appendix)
     - [Java Development Environment and AutoRest](#java-development-environment-and-autorest)
     - [AutoRest configuration in SDK repository](#autorest-configuration-in-sdk-repository)
@@ -226,6 +227,10 @@ Before running the script, make sure your CHANGELOG.md is correct. Except for fi
 ```
 
 After running the script, check the "release date" and make sure it is your scheduled release date.
+
+## Merge Increment Versions PR
+
+After package release, one will see an "Increment versions for <service> releases" [PR](https://github.com/Azure/azure-sdk-for-java/pulls). Please ping the PR to SDK developer to approve and merge.
 
 # Appendix
 
