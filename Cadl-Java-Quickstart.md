@@ -1,0 +1,1 @@
+Moved to [[TypeSpec-Java Quickstart]].
