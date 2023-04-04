@@ -15,6 +15,7 @@
 - [Code Review](#code-review)
 - [Package Release](#package-release)
     - [Prepare Release Script](#prepare-release-script)
+    - [Merge Increment Versions PR](#merge-increment-versions-pr)
 - [Appendix](#appendix)
     - [Java Development Environment](#java-development-environment)
     - [Adding Tests](#adding-tests)
@@ -202,7 +203,9 @@ Before running the script, make sure your CHANGELOG.md is correct. Except for fi
 
 After running the script, check the "release date" and make sure it is your scheduled release date.
 
-After package release, one will see an "Increment versions for <service> releases" [PR](https://github.com/Azure/azure-sdk-for-java/pulls). Please ping it to SDK developer to approve and merge.
+## Merge Increment Versions PR
+
+After package release, one will see an "Increment versions for <service> releases" [PR](https://github.com/Azure/azure-sdk-for-java/pulls). Please ping the PR to SDK developer to approve and merge.
 
 # Appendix
 
