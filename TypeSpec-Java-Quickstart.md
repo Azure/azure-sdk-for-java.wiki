@@ -48,8 +48,6 @@ After `service` and `module`, the `output-dir` would be `<your-local-repository-
 
 ## Use SDK Automation from REST API specifications
 
-:warning: Due to TypeSpec renaming procedure is not completed in SDK automation, this approach currently does not work. Please follow [use TypeSpec locally](#use-typespec-locally) at present.
-
 :ballot_box_with_check:	It is recommended to configure TypeSpec Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/cadl-structure-guidelines.md).
 
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
@@ -203,6 +201,8 @@ Before running the script, make sure your CHANGELOG.md is correct. Except for fi
 ```
 
 After running the script, check the "release date" and make sure it is your scheduled release date.
+
+After package release, one will see an "Increment versions for <service> releases" [PR](https://github.com/Azure/azure-sdk-for-java/pulls). Please ping it to SDK developer to approve and merge.
 
 # Appendix
 
