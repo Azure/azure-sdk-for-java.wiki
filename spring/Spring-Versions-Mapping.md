@@ -28,10 +28,10 @@ Table 2: Mapping from **Spring Boot** / **Spring Cloud** version to **Spring Clo
 **NOTE**: **Spring Cloud Azure** 3.x.x have all reached end of life status and are no longer supported. Please upgrade to 4.x. You can refer to [Migration Guide for 4.0](https://microsoft.github.io/spring-cloud-azure/4.2.0/reference/html/appendix.html#migration-guide-for-4-0) to migrate to 4.x.
 
 ### I'm Using Spring Boot Version X
-If you are using **Spring Boot** in your project, you can find related **Spring Cloud Azure** version from above table. For example: if you are using **Spring Boot** 2.7.x, you should use **Spring Cloud Azure** 4.2.0.
+If you are using **Spring Boot** in your project, you can find related **Spring Cloud Azure** version from above table. For example: if you are using **Spring Boot** 2.7.x, you should use **Spring Cloud Azure** 4.7.0.
 
 ### I'm Using Spring Cloud Version Y
-If you are using **Spring Cloud** in your project, you can also find related **Spring Cloud Azure** version from above table. For example, if you are using **Spring Cloud** 2021.0.x, you should use **Spring Cloud Azure** 4.4.1.
+If you are using **Spring Cloud** in your project, you can also find related **Spring Cloud Azure** version from above table. For example, if you are using **Spring Cloud** 2021.0.x, you should use **Spring Cloud Azure** 4.7.0.
 
 ## How To Use This Version in My Project
 
