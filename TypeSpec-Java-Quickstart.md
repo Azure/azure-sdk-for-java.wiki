@@ -4,6 +4,7 @@
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
     - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
+    - [Use TypeSpec defined in REST API specifications](#use-typespec-defined-in-rest-api-specifications)
     - [Use TypeSpec locally](#use-typespec-locally)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
@@ -52,6 +53,28 @@ After `service` and `module`, the `output-dir` would be `<your-local-repository-
 :ballot_box_with_check:	It is recommended to configure TypeSpec Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
 
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
+
+## Use TypeSpec defined in REST API specifications
+We will generate an SDK under the SDK project folder of `azure-sdk-for-java`.
+
+### Configuration (optional)
+
+You can update `tsp-location.yaml` under sdk project folder to set the typespec project.
+
+You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/Typespec-Project-Scripts.md#tsp-locationyaml) which describes the supported properties in the file.
+
+### Generate Code
+
+Run the following two scripts from project directory (i.e your current directory is `path/to/azure-sdk-for-java/sdk/servicedirectory/projectdirectory`) to generate the code:
+
+```ps
+../../../eng/common/scripts/TypeSpec-Project-Sync.ps1 .
+```
+followed by
+
+```ps
+../../../eng/common/scripts/TypeSpec-Project-Generate.ps1 .
+```
 
 ## Use TypeSpec locally
 
