@@ -60,7 +60,7 @@ After configuration is completed, making a draft pull request on azure-rest-api-
 
 We will generate an SDK under the SDK project folder of `azure-sdk-for-java`.
 
-### Configuration (optional)
+### Configuration
 
 You can update `tsp-location.yaml` under sdk project folder to set the typespec project.
 
