@@ -463,8 +463,8 @@ For GA SDK, it is expected to follow the default coverage, which is 0.40 for lin
 For first-time onboard:
 - Namespace is approved by SDK arch board review. It helps to comment the link to SDK arch board review PR.
 - Related file for [Build](#build) is added or updated.
-- Comment `/azp run prepare-pipelines` in PR, to create the DevOps CI pipeline (contact SDK developers, if you cannot run it).
-- Comment `/azp run java - <service> - ci` in PR, to start the newly created CI pipeline.
+- [If no CI run] Comment `/azp run prepare-pipelines` in PR, to create the DevOps CI pipeline (contact SDK developers, if you cannot run it).
+- [If no CI run] Comment `/azp run java - <service> - ci` in PR, to start the newly created CI pipeline.
 
 Common for any PR:
 - CI pass. See [Troubleshoot CI Failure](#troubleshoot-ci-failure).
