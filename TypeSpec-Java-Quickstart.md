@@ -279,6 +279,8 @@ Feel free to contact SDK developers, if you encountered issues on client or test
 Before testing the client, it is recommended that you prepare a Bicep or ARM template (or code, or CLI script, equivalent to the ARM template) that creates all required Azure resources and assigns necessary RBAC for your client.
 This ARM template will be very helpful for you to re-run the tests after version update, or for other developers to create their test environment.
 
+:warning: One may see exception `java.lang.IllegalAccessError: class com.azure.core.http.netty.NettyAsyncHttpClient (in unnamed module) cannot access class ...` when running tests in IDE. In this case, one can temporary delete the `module-info.java` and try again.
+
 ### Client authentication
 
 If your service does not support connection string or API key authentication, it would likely use AzureAD OAuth2 token for authentication.
