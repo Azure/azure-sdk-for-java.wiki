@@ -80,6 +80,8 @@ followed by
 ../../../eng/common/scripts/TypeSpec-Project-Generate.ps1 .
 ```
 
+The `typespec-java` version used is configured in [`emitter-package.json`](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
+
 ## Use TypeSpec locally
 
 See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/typespec-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
