@@ -53,9 +53,9 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
     ```
 4) Check in the updated recordings to the main repo, [example recording](https://github.com/samvaity/azure-sdk-for-java/blob/ed6c25bd9521631080fbd0c2eeeac5180fac4fe4/sdk/formrecognizer/azure-ai-formrecognizer/src/test/resources/session-records/EXAMPLE_DocumentModelAdminClientTest.getModelWithResponse%5B1%5D.json)
 
-#### Potential gotchas!
+### Potential gotchas!
 
-##### Symmetry
+#### Symmetry
 
 The test proxy is much more exact about matching recordings than the old recorder. You may get errors or strange behavior when you try to playback recording, such as output like this:
 
@@ -67,7 +67,7 @@ Header differences:
 
 This indicates that there is something different about your test in playback and record modes. Look for places where you're doing something conditional and ensure it is doing the same thing in both modes. If you think that your test is doing the same thing and you're still hitting problems, please reach out.
 
-##### New pattern for getting the `HttpClient`
+#### New pattern for getting the `HttpClient`
 
 Previously, in lots of tests you might have seen something like this:
 
@@ -87,7 +87,7 @@ SomeClient builder = new SomeClientBuilder()
     .build();
 ```
 
-##### Adding record polices where they weren't needed
+#### Adding record polices where they weren't needed
 
 Consider:
 
@@ -110,6 +110,9 @@ if (getTestMode() == TestMode.RECORD) {
 }
 return builder.buildClient();
 ```
+#### Use of @BeforeEach
+Override `beforeTest()` instead of overriding `BeforeEach` to perform any set-up before each test case. Any initialization that occurs in TestBase occurs first before this.
+Overriding the BeforeEach in test classes with Junit5 will result in it not being inherited.
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
