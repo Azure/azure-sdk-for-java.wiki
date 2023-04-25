@@ -71,6 +71,8 @@ You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tool
 
 Run the following two scripts from project directory (i.e your current directory is `path/to/azure-sdk-for-java/sdk/servicedirectory/projectdirectory`) to generate the code:
 
+> NOTE: These scripts require PowerShell version 7 or higher
+
 ```ps
 ../../../eng/common/scripts/TypeSpec-Project-Sync.ps1 .
 ```
