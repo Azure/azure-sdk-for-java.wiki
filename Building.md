@@ -91,12 +91,10 @@ Once this completes, the generated reports are available in the following locati
 
 ### Code snippets in README
 
-See [[JavaDoc with CodeSnippet]]. This [codesnippet-maven-plugin](https://mvnrepository.com/artifact/com.azure.tools/codesnippet-maven-plugin) utility is recommended over the "embedme" utility.
-
 Samples in all `README.md` files should use compliable code to ensure they are updated when the source code is updated. To do so, we use [a utility tool](https://github.com/Azure/azure-sdk-tools/tree/main/packages/java-packages/codesnippet-maven-plugin) to embed source code from Java files into README markdown files. Steps to add code snippets in README using the tool:
 - [Download](https://nodejs.org/en/download/) and install NodeJS 
 - Create `ReadmeSamples.java` file in src/samples/java/<main-package> for which README.md should be updated
-- Add all the code snippets in the above Java file that should be included in README.md, see [How to define a codesnippet reference](https://github.com/Azure/azure-sdk-tools/tree/main/packages/java-packages/codesnippet-maven-plugin#defining-a-codesnippet-reference).
+- Add all the code snippets in the above Java file that should be included in README.md. See [How to define a codesnippet reference](https://github.com/Azure/azure-sdk-tools/tree/main/packages/java-packages/codesnippet-maven-plugin#defining-a-codesnippet-reference).
 - Now, in README.md, add the codesnippet reference. See [How to inject codesnippet into READMEs](https://github.com/Azure/azure-sdk-tools/tree/main/packages/java-packages/codesnippet-maven-plugin#injecting-codesnippets-into-readmes).
 
 - Rebuild the package will embed code automatically, 
