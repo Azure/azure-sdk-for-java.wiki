@@ -130,23 +130,30 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
 
 ### 3) Using test proxy going forward
 
-<details>
-
 After moving recordings to the asset repo, live and playback testing will be the same as it was in the past. 
 #### Running tests in `Playback` mode
-When running tests in Playback mode, the `test-proxy` automatically checks out the appropriate tag in each local assets repo and peforms testing.
+When running tests in Playback mode, the `test-proxy` automatically checks out the appropriate tag in each local assets repo and performs testing.
 
 #### Running tests in `Record` mode
 1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a git-excluded .assets folder at the root of the repo.
 2) You can `cd` into the folder containing your package's recordings and use `git status` to view the recording updates.
 Verify the updates, and use the following command to push these recordings to the `azure-sdk-assets` repo:
 
-    `test-proxy push <path-to-assets-json>`
+```ps
+C:/repo/sdk-for-java/>test-proxy push -a sdk/tables/assets.json
+```
+or running the command providing the context directory
+
+```ps
+test-proxy push -a C:/repo/sdk-for-python/sdk/tables/assets.json
+```
+
 
 3) After pushing your recordings, the `assets.json` file for your package will be updated to point to a new Tag that contains the updates. Include this `assets.json` update in any pull request to update the recordings pointer in the upstream repo.
 
 ## Test Proxy CLI commands.
 The test proxy enables CLI interactions with the external assets repository using the `sdk/<sdk-name>/asset.json` file.
+<details>
 
 #### [Restore operation](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#restore)
 To locally `clone` or `pull` assets/test-recording associated with a particular `asset.json` file.
