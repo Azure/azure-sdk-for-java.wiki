@@ -131,16 +131,17 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
 ### 3) Using test proxy going forward
 
 After moving recordings to the asset repo, live and playback testing will be the same as it was in the past. 
+
 #### Running tests in `Playback` mode
-1)When running tests in Playback mode, the `test-proxy` automatically checks out the appropriate tag in each local assets repo and performs testing.
+1) When running tests in Playback mode, the `test-proxy` automatically checks out the appropriate tag in each local assets repo and performs testing.<br/>
+Here is the result of running tests in `playback-mode` for a couple of packages within the Java repo:
 
-Here is the result of running tests in `playback-mode` for a couple packages within the python repo:
-
-<img width="276" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/0c267dca-bdae-4ba6-a358-c60cff15a20c">
+    <img width="276" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/0c267dca-bdae-4ba6-a358-c60cff15a20c">
 
 
 2) Take a look at `.breadcrumb` file to find which folder contains the recording files for your particular SDK. 
-<img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
+
+    <img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
 
 #### Running tests in `Record` mode
 1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a git-excluded `.assets folder` at the root of the repo.
@@ -157,6 +158,8 @@ test-proxy push -a C:/repo/sdk-for-python/sdk/tables/assets.json
 ```
 
 3) After pushing your recordings, the `assets.json` file for your package will be updated to point to a new Tag that contains the updates. Include this `assets.json` update in any pull request to update the recordings pointer in the upstream repo.
+
+More details on the [asset-sync feature](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/documentation/asset-sync/README.md)
 
 ## Test Proxy CLI commands.
 The test proxy enables CLI interactions with the external assets repository using the `sdk/<sdk-name>/asset.json` file.
