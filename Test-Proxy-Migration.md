@@ -156,6 +156,7 @@ or running the command providing the context directory
 ```ps
 test-proxy push -a C:/repo/sdk-for-python/sdk/tables/assets.json
 ```
+How to set up and use the proxy can be found [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
 
 3) After pushing your recordings, the `assets.json` file for your package will be updated to point to a new Tag that contains the updates. Include this `assets.json` update in any pull request to update the recordings pointer in the upstream repo.
 
