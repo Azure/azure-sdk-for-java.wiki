@@ -3,6 +3,7 @@
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
+    - [Examples](#examples)
     - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
     - [Use TypeSpec defined in REST API specifications](#use-typespec-defined-in-rest-api-specifications)
     - [Use TypeSpec locally](#use-typespec-locally)
@@ -49,6 +50,10 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
 
+## Examples
+
+:ballot_box_with_check: If you have `examples-directory` option on typespec-autorest emitter, you can add the same to typespec-java emitter. typespec-java will load these examples to generate samples and tests.
+
 ## Use SDK Automation from REST API specifications
 
 :ballot_box_with_check:	It is recommended to configure TypeSpec Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
@@ -83,8 +88,6 @@ followed by
 ```
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
-
-:ballot_box_with_check: If you have `examples-directory` option on typespec-autorest emitter, you can add the same to typespec-java emitter. typespec-java will load these examples to generate samples and tests.
 
 ## Use TypeSpec locally
 
