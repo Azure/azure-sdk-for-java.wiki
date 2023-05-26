@@ -84,6 +84,8 @@ followed by
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
 
+:ballot_box_with_check: If you have `examples-directory` option on typespec-autorest emitter, you can add the same to typespec-java emitter. typespec-java will load these examples to generate samples and tests.
+
 ## Use TypeSpec locally
 
 See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/typespec-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
@@ -161,7 +163,7 @@ A blank Java sample file is generated as `ReadmeSamples.java`, which is synchron
 
 Add your sample code between `// BEGIN: ...` and `// END: ...` in `ReadmeSamples.java`, and build the project, you will find your Examples section in README updated with the code.
 
-A collection of generated Java sample files (based on `x-ms-examples` in OpenAPI specs) is generated under `<module>.generated` package. They might not be directly usable as runnable sample codes, however you should get the basic idea on how code works, and may even modify some to be runnable.
+A collection of generated Java sample files (based on `examples-directory` option) is generated under `<module>.generated` package. They might not be directly usable as runnable sample codes, however you should get the basic idea on how code works, and may even modify some to be runnable.
 
 An example of adding samples is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/2258dbcaf2a8c5ba3f7f243cabf9cacc4055049d).
 
@@ -169,7 +171,7 @@ See [Guidelines](https://azure.github.io/azure-sdk/java_introduction.html#sample
 
 ### Tests
 
-A `<client>TestBase` file and a collection of generated Java test files (based on `x-ms-examples` in OpenAPI specs) is generated under `<module>.generated` package.
+A `<client>TestBase` file and a collection of generated Java test files (based on `examples-directory` option) is generated under `<module>.generated` package.
 
 See [Adding Tests](#adding-tests).
 
