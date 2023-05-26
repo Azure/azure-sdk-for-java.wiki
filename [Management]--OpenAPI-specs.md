@@ -26,6 +26,6 @@ It takes similar input parameters as the script, e.g. `README` variable for `rea
 
 In PR on azure-rest-api-specs or azure-rest-api-specs-pr, it is easy to enable the automation for management SDK.
 
-As resource provider, one only need to ensure `- repo: azure-sdk-for-java` is added to `swagger-to-sdk` yaml section, so that Java SDK automation is enabled.
+As resource provider, one only need to ensure `- repo: azure-sdk-for-java` is added to `swagger-to-sdk` yaml section in readme.md, so that Java SDK automation is enabled. Here is the [sample readme.md](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
 
 Reference on [SDK Automation](https://github.com/Azure/azure-rest-api-specs/tree/main/documentation/sdkautomation).
