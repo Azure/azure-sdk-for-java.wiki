@@ -1,4 +1,12 @@
-### Use Python script
+## Automation in azure-rest-api-specs
+
+In PR on azure-rest-api-specs or azure-rest-api-specs-pr, it is easy to enable the automation for management SDK.
+
+As resource provider, one only need to ensure `- repo: azure-sdk-for-java` is added to `swagger-to-sdk` yaml section in readme.md, so that Java SDK automation is enabled. Here is the [sample readme.md](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
+
+Reference on [SDK Automation](https://github.com/Azure/azure-rest-api-specs/tree/main/documentation/sdkautomation).
+
+## Use Python script
 
 A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate.py) in Azure SDK for Java can help generate a management SDK from OpenAPI specs.
 
@@ -16,16 +24,8 @@ This will generate or update the SDK under `sdk/resourcegraph/azure-resourcemana
 
 `--tag` option can be used if one wish to use a specific tag in spec readme.
 
-### Use pipeline
+## Use pipeline
 
 There is an internal pipeline `java - lite generation - mgmt`, which calls the above Python script and create pull request of the generated SDK.
 
 It takes similar input parameters as the script, e.g. `README` variable for `readme` option, `TAG` variable for `tag` option.
-
-### Automation in azure-rest-api-specs
-
-In PR on azure-rest-api-specs or azure-rest-api-specs-pr, it is easy to enable the automation for management SDK.
-
-As resource provider, one only need to ensure `- repo: azure-sdk-for-java` is added to `swagger-to-sdk` yaml section in readme.md, so that Java SDK automation is enabled. Here is the [sample readme.md](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/samplefiles/samplereadme.md#swagger-to-sdk).
-
-Reference on [SDK Automation](https://github.com/Azure/azure-rest-api-specs/tree/main/documentation/sdkautomation).
