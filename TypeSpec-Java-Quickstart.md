@@ -48,7 +48,7 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 :ballot_box_with_check: Namespace is decided by [SDK arch board](https://github.com/Azure/azure-sdk/).
 
-After `service` and `module`, the `output-dir` would be `<your-local-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
+After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
 
 ## Examples
 
@@ -56,13 +56,13 @@ After `service` and `module`, the `output-dir` would be `<your-local-repository-
 
 ## Use SDK Automation from REST API specifications
 
-:ballot_box_with_check:	It is recommended to configure TypeSpec Specs on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to the [Guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
+:ballot_box_with_check:	It is recommended to configure TypeSpec package on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
 
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
 
 ## Use TypeSpec defined in REST API specifications
 
-*NOTE*: The package structure in the azure-rest-api-specs repo should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure)
+:ballot_box_with_check: The package structure in the azure-rest-api-specs repository should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure).
 
 We will generate an SDK under the SDK project folder of `azure-sdk-for-java`.
 
