@@ -51,7 +51,6 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
         interceptorManager.addRecordSanitizers(customSanitizer);
     }
     ```
-4) Check in the updated recordings to the main repo, [example recording](https://github.com/samvaity/azure-sdk-for-java/blob/ed6c25bd9521631080fbd0c2eeeac5180fac4fe4/sdk/formrecognizer/azure-ai-formrecognizer/src/test/resources/session-records/EXAMPLE_DocumentModelAdminClientTest.getModelWithResponse%5B1%5D.json)
 
 ### Potential gotchas!
 
