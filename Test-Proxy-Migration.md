@@ -119,7 +119,7 @@ Overriding the BeforeEach in test classes with Junit5 will result in it not bein
 
 Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
 #### Steps:
-1) Create an `asset.json` file for each SDK i.e `sdk/tables/assets.json`.
+1) Create an `asset.json` file for each SDK i.e `sdk/tables/azure-data-tables/assets.json`.
     The [asset.json](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
 2) Moving files from the main repo to the asset repo. 
     This step will involve using the test proxy for actually [pushing](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#push) the recording assets over to the asset repo.
@@ -148,12 +148,12 @@ Here is the result of running tests in `playback-mode` for a couple of packages 
 Verify the updates, and use the following command to push these recordings to the `azure-sdk-assets` repo:
 
 ```ps
-C:/repo/sdk-for-java/>test-proxy push -a sdk/tables/assets.json
+C:/repo/sdk-for-java/>test-proxy push -a sdk/tables/azure-data-tables/assets.json
 ```
 or running the command providing the context directory
 
 ```ps
-test-proxy push -a C:/repo/sdk-for-python/sdk/tables/assets.json
+test-proxy push -a C:/repo/sdk-for-python/sdk/tables/azure-data-tables/assets.json
 ```
 How to set up and use the proxy can be found [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
 
