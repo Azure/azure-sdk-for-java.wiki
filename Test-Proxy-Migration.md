@@ -26,18 +26,18 @@ The roll-out strategy can be split into below phases:
 ### 1) Record test recordings with the test-proxy integration
 Each SDK needs to re-record its test recordings using the test-proxy integration to ensure a consolidated recording format with serialized/sanitized requests and their matching responses.
 #### Steps:
-1) Delete old recordings from under `src/test/resources/session-records`. (In theory it will overwrite them but it's a good idea to just be explicit.)
-1) To use the proxy, test classes should extend from [`TestProxyTestBase`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/TestProxyTestBase.java) instead of `TestBase`
+1) Delete old recordings from under `src/test/resources/session-records`.
+2) To use the proxy, test classes should extend from [`TestProxyTestBase`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/TestProxyTestBase.java) instead of `TestBase`
     ```java
     public abstract class DocumentAnalysisClientTestBase extends TestProxyTestBase {}
     ```
-1) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
+3) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
 
-1) Sanitize secrets:
+4) Sanitize secrets if required:
 
-    [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` is registered in the `TestProxyUtils`.
+    [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` are already registered in the `TestProxyUtils` for default redactions.
     
-    `Custom sanitizers` can be registered using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) for addressing specific service needs.
+    `Custom sanitizers` can be added using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) & `interceptor.addSanitizer()` method for addressing specific service sanitization needs.
     
     For example, registering a custom sanitizer for redacting the value of json key `modelId` from the response body looks like the following:
     ```java   
@@ -52,8 +52,65 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
     }
     ```
 
-### Potential gotchas!
+### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
+Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
+#### [Reference PR for details](https://github.com/Azure/azure-sdk-for-java/pull/35167)
+
+#### Steps:
+1) Create an `asset.json` file for each SDK i.e `sdk/tables/azure-data-tables/assets.json`.
+    The [asset.json](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
+    #### Prerequisites:
+    - The script [generate-assets-json.ps1](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/transition-scripts/generate-assets-json.ps1) will execute the initial migration of your recordings from within a language repo to the [assets repo](https://github.com/Azure/azure-sdk-assets) as well as creating the assets.json file for those assets.
+
+    - Test-proxy needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
+
+    #### Running the script:
+    The script needs to be executed inside an sdk/ServiceDirectory/Library level. In the case where each library for a given service directory has its own pipelines, at the sdk/ServiceDirectory/Library level, it is recommended that the assets.json is created there. If the ci.yml exists deeper than the sdk/<ServiceDirectory>/<Library> level, then it is recommended to run the script from that directory.
+
+    ```ps
+        C:/repo/sdk-for-java/sdk/formrecognizer/azure-ai-formrecognizer> ..\..\..\eng\common\testproxy\transition-scripts\generate-assets-json.ps1 -    InitialPush
+    ```
+    >Running the script without the -InitialPush option will just create the assets.json with an empty tag. No data movement.
+
+2) After running a script, executing a `git status` from within the language repo, where the script was invoked from, will reflect two primary results:
+    - A new `assets.json` will be present in the directory from which they invoked the transition script.
+    - A bunch of `deleted files` from where their recordings were before they were pushed to the assets repo.
+    
+    Check in these two changes to the language repo.
+
+### 3) Using test proxy going forward
+After moving recordings to the asset repo, live and playback testing will be the same as it was in the past. 
+#### Running tests in `Playback` mode
+1) When running tests in Playback mode, the `test-proxy` automatically checks out the appropriate tag in each local assets repo and performs testing.    <br/>
+    Here is the result of running tests in `playback-mode` for a couple of packages within the Java repo:
+
+        <img width="276" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/0c267dca-bdae-4ba6-a358-c60cff15a20c">
+2) Take a look at `.breadcrumb` file to find which folder contains the recording files for your particular SDK. 
+
+        <img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
+
+#### Running tests in `Record` mode
+1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a     git-excluded `.assets folder` at the root of the repo.
+2) You can `cd` into the folder containing your package's recordings and use `git status` to view the recording updates.
+    Verify the updates, and use the following command to push these recordings to the `azure-sdk-assets` repo:
+
+    ```ps
+        C:/repo/sdk-for-java/>test-proxy push -a sdk/tables/azure-data-tables/assets.json
+    ```
+    or running the command providing the context directory
+
+    ```ps
+        test-proxy push -a C:/repo/sdk-for-python/sdk/tables/azure-data-tables/assets.json
+    ```
+    How to set up and use the proxy can be found [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
+
+3) After pushing your recordings, the `assets.json` file for your package will be updated to point to a new Tag that contains the updates. Include this `assets.json` update in any pull request to update the recordings pointer in the upstream repo.
+
+    Find more details on the `asset-sync` feature [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/documentation/asset-sync/README.md).
+
+### Potential gotchas!
+<details>
 #### Symmetry
 
 The test proxy is much more exact about matching recordings than the old recorder. You may get errors or strange behavior when you try to playback recording, such as output like this:
@@ -112,63 +169,7 @@ return builder.buildClient();
 #### Use of @BeforeEach
 Override `beforeTest()` instead of overriding `BeforeEach` to perform any set-up before each test case. Any initialization that occurs in TestBase occurs first before this.
 Overriding the BeforeEach in test classes with Junit5 will result in it not being inherited.
-
-### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
-
-Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
-#### Steps:
-1) Create an `asset.json` file for each SDK i.e `sdk/tables/azure-data-tables/assets.json`.
-    The [asset.json](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
-#### Prerequisites:
-- The script [generate-assets-json.ps1](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/transition-scripts/generate-assets-json.ps1) will execute the initial migration of your recordings from within a language repo to the [assets repo](https://github.com/Azure/azure-sdk-assets) as well as creating the assets.json file for those assets.
-
-- Test-proxy needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
-
-#### Running the script:
-The script needs to be executed inside an sdk/<ServiceDirectory> or deeper and from within an up-to-date language repository. A good rule here would be look at where the ci.yml is for a service directory. In the case where each library for a given service directory has its own pipelines, at the sdk/<ServiceDirectory>/<Library> level, it is recommended that the assets.json is created there. If the ci.yml exists deeper than the sdk/<ServiceDirectory>/<Library> level, then it is recommended to run the script from that directory.
-
-```ps
-C:/repo/sdk-for-java/sdk/formrecognizer/azure-ai-formrecognizer> ..\..\..\eng\common\testproxy\transition-scripts\generate-assets-json.ps1 -InitialPush
-```
-After running a script, executing a `git status` from within the language repo, where the script was invoked from, will reflect two primary results:
-- A new `assets.json` will be present in the directory from which they invoked the transition script.
-- A bunch of `deleted files` from where their recordings were before they were pushed to the assets repo.
-
->Running the script without the -InitialPush option will just create the assets.json with an empty tag. No data movement.
-
-### 3) Using test proxy going forward
-
-After moving recordings to the asset repo, live and playback testing will be the same as it was in the past. 
-
-#### Running tests in `Playback` mode
-1) When running tests in Playback mode, the `test-proxy` automatically checks out the appropriate tag in each local assets repo and performs testing.<br/>
-Here is the result of running tests in `playback-mode` for a couple of packages within the Java repo:
-
-    <img width="276" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/0c267dca-bdae-4ba6-a358-c60cff15a20c">
-
-
-2) Take a look at `.breadcrumb` file to find which folder contains the recording files for your particular SDK. 
-
-    <img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
-
-#### Running tests in `Record` mode
-1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a git-excluded `.assets folder` at the root of the repo.
-2) You can `cd` into the folder containing your package's recordings and use `git status` to view the recording updates.
-Verify the updates, and use the following command to push these recordings to the `azure-sdk-assets` repo:
-
-```ps
-C:/repo/sdk-for-java/>test-proxy push -a sdk/tables/azure-data-tables/assets.json
-```
-or running the command providing the context directory
-
-```ps
-test-proxy push -a C:/repo/sdk-for-python/sdk/tables/azure-data-tables/assets.json
-```
-How to set up and use the proxy can be found [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
-
-3) After pushing your recordings, the `assets.json` file for your package will be updated to point to a new Tag that contains the updates. Include this `assets.json` update in any pull request to update the recordings pointer in the upstream repo.
-
-More details on the [asset-sync feature](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/documentation/asset-sync/README.md)
+</details>
 
 ## Test Proxy CLI commands.
 The test proxy enables CLI interactions with the external assets repository using the `sdk/<sdk-name>/asset.json` file.
