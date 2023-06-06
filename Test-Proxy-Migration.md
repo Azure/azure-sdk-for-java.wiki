@@ -66,7 +66,7 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
     - Test-proxy needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
 
     #### Running the script:
-    The script needs to be executed inside an sdk/ServiceDirectory/Library level. In the case where each library for a given service directory has its own pipelines, at the sdk/ServiceDirectory/Library level, it is recommended that the assets.json is created there. If the ci.yml exists deeper than the sdk/<ServiceDirectory>/<Library> level, then it is recommended to run the script from that directory.
+    The script needs to be executed inside an sdk/ServiceDirectory/Library level.
 
     ```ps
         C:/repo/sdk-for-java/sdk/formrecognizer/azure-ai-formrecognizer> ..\..\..\eng\common\testproxy\transition-scripts\generate-assets-json.ps1 -    InitialPush
