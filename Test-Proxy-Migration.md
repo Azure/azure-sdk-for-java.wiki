@@ -115,17 +115,26 @@ Overriding the BeforeEach in test classes with Junit5 will result in it not bein
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
-<details>
-
 Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
 #### Steps:
 1) Create an `asset.json` file for each SDK i.e `sdk/tables/azure-data-tables/assets.json`.
     The [asset.json](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
-2) Moving files from the main repo to the asset repo. 
-    This step will involve using the test proxy for actually [pushing](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#push) the recording assets over to the asset repo.
-    Once the recordings are pushed the respective SDK `asset.json` in the main repo also needs to be replaced with the `updated asset.json` holding the new `Tag` information.
+#### Prerequisites:
+- The script [generate-assets-json.ps1](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/transition-scripts/generate-assets-json.ps1) will execute the initial migration of your recordings from within a language repo to the [assets repo](https://github.com/Azure/azure-sdk-assets) as well as creating the assets.json file for those assets.
 
-</details>
+- Test-proxy needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
+
+#### Running the script:
+The script needs to be executed inside an sdk/<ServiceDirectory> or deeper and from within an up-to-date language repository. A good rule here would be look at where the ci.yml is for a service directory. In the case where each library for a given service directory has its own pipelines, at the sdk/<ServiceDirectory>/<Library> level, it is recommended that the assets.json is created there. If the ci.yml exists deeper than the sdk/<ServiceDirectory>/<Library> level, then it is recommended to run the script from that directory.
+
+```ps
+C:/repo/sdk-for-java/sdk/formrecognizer/azure-ai-formrecognizer> ..\..\..\eng\common\testproxy\transition-scripts\generate-assets-json.ps1 -InitialPush
+```
+After running a script, executing a `git status` from within the language repo, where the script was invoked from, will reflect two primary results:
+- A new `assets.json` will be present in the directory from which they invoked the transition script.
+- A bunch of `deleted files` from where their recordings were before they were pushed to the assets repo.
+
+>Running the script without the -InitialPush option will just create the assets.json with an empty tag. No data movement.
 
 ### 3) Using test proxy going forward
 
