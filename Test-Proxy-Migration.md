@@ -34,7 +34,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
 3) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
 
 4) Sanitize secrets if required:
-
+<details>
     [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` are already registered in the `TestProxyUtils` for default redactions.
     
     `Custom sanitizers` can be added using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) & `interceptor.addSanitizer()` method for addressing specific service sanitization needs.
@@ -51,6 +51,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
         interceptorManager.addSanitizers(customSanitizer);
     }
     ```
+</details>
 **Note: Sanitizers must only be added once the playback client or record policy is registered. Look at the [TableClientTestBase](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/tables/azure-data-tables/src/test/java/com/azure/data/tables/TableClientTestBase.java#L61) class for example.**
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
@@ -92,6 +93,8 @@ After moving recordings to the asset repo, live and playback testing will be the
    <img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
 
 #### Running tests in `Record` mode
+[Prerequisites](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration#prerequisites)
+
 1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a     git-excluded `.assets folder` at the root of the repo.
 2) You can `cd` into the folder containing your package's recordings and use `git status` to view the recording updates.
     Verify the updates, and use the following command to push these recordings to the `azure-sdk-assets` repo:
