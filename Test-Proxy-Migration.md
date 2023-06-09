@@ -34,7 +34,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
 3) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
 
 4) Sanitize secrets if required:
-<details>
+    <details>
     [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` are already registered in the `TestProxyUtils` for default redactions.
     
     `Custom sanitizers` can be added using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) & `interceptor.addSanitizer()` method for addressing specific service sanitization needs.
@@ -51,7 +51,8 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
         interceptorManager.addSanitizers(customSanitizer);
     }
     ```
-</details>
+    </details>
+
 **Note: Sanitizers must only be added once the playback client or record policy is registered. Look at the [TableClientTestBase](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/tables/azure-data-tables/src/test/java/com/azure/data/tables/TableClientTestBase.java#L61) class for example.**
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
