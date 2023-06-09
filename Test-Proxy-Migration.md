@@ -51,7 +51,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
         interceptorManager.addSanitizers(customSanitizer);
     }
     ```
-**Note: Sanitizers must only be added once the playback client or record policy is registered.**
+**Note: Sanitizers must only be added once the playback client or record policy is registered. Look at the [TableClientTestBase](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/tables/azure-data-tables/src/test/java/com/azure/data/tables/TableClientTestBase.java#L61) class for example.**
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
