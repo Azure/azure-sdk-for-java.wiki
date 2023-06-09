@@ -48,9 +48,10 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
         // sanitize value for key: "modelId" in response json body
         customSanitizer.add(new TestProxySanitizer("$..modelId", REPLACEMENT_TEXT, TestProxySanitizerType.BODY_KEY));
         // add sanitizer to Test Proxy Policy
-        interceptorManager.addRecordSanitizers(customSanitizer);
+        interceptorManager.addSanitizers(customSanitizer);
     }
     ```
+**Note: Sanitizers must only be added once the playback client or record policy is registered.**
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
 
