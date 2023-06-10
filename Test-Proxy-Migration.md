@@ -35,6 +35,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
 
 4) Sanitize secrets if required:
     <details>
+
     [`Default sanitizers`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/utils/TestProxyUtils.java#L118-L125), similar to the use of the `RecordingRedactor` are already registered in the `TestProxyUtils` for default redactions.
     
     `Custom sanitizers` can be added using [`TestProxySanitizer`](https://github.com/Azure/azure-sdk-for-java/blob/92c67a8d11f1e5f2cf4c31d469ff53237f722af6/sdk/core/azure-core-test/src/main/java/com/azure/core/test/models/TestProxySanitizer.java) & `interceptor.addSanitizer()` method for addressing specific service sanitization needs.
