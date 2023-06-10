@@ -124,7 +124,8 @@ After moving recordings to the asset repo, live and playback testing will be the
 
 ### Potential gotchas!
 <details>
-#### Symmetry
+
+#### 1) Symmetry
 
 The test proxy is much more exact about matching recordings than the old recorder. You may get errors or strange behavior when you try to playback recording, such as output like this:
 
@@ -136,7 +137,7 @@ Header differences:
 
 This indicates that there is something different about your test in playback and record modes. Look for places where you're doing something conditional and ensure it is doing the same thing in both modes. If you think that your test is doing the same thing and you're still hitting problems, please reach out.
 
-#### New pattern for getting the `HttpClient`
+#### 2) New pattern for getting the `HttpClient`
 
 Previously, in lots of tests you might have seen something like this:
 
@@ -156,7 +157,7 @@ SomeClient builder = new SomeClientBuilder()
     .build();
 ```
 
-#### Adding record polices where they weren't needed
+#### 3) Adding record polices where they weren't needed
 
 Consider:
 
@@ -179,9 +180,13 @@ if (getTestMode() == TestMode.RECORD) {
 }
 return builder.buildClient();
 ```
-#### Use of @BeforeEach
+#### 4) Use of @BeforeEach
 Override `beforeTest()` instead of overriding `BeforeEach` to perform any set-up before each test case. Any initialization that occurs in TestBase occurs first before this.
 Overriding the BeforeEach in test classes with Junit5 will result in it not being inherited.
+
+#### 4) Adding Sanitizers before registering Playback Client or Record Policy
+It is required to register a Playback Client or Record Policy before adding sanitizers so that the sanitizers are correctly attached to the respective client when running tests.
+
 </details>
 
 ## Test Proxy CLI commands.
