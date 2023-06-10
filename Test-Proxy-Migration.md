@@ -31,7 +31,7 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
     ```java
     public abstract class DocumentAnalysisClientTestBase extends TestProxyTestBase {}
     ```
-3) Run tests in `Record` mode using the [test-proxy integration](https://github.com/Azure/azure-sdk-for-java/pull/32668).
+3) Run tests in `Record` mode to get [updated recordings](https://github.com/Azure/azure-sdk-for-java/pull/33902).
 
 4) Sanitize secrets if required:
     <details>
@@ -53,9 +53,16 @@ Each SDK needs to re-record its test recordings using the test-proxy integration
     ```
     </details>
 
-**Note: Sanitizers must only be added once the playback client or record policy is registered. Look at the [TableClientTestBase](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/tables/azure-data-tables/src/test/java/com/azure/data/tables/TableClientTestBase.java#L61) class for example.**
+    **Note: Sanitizers must only be added once the playback client or record policy is registered. Look at the [TableClientTestBase](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/tables/azure-data-tables/src/test/java/com/azure/data/tables/TableClientTestBase.java#L61) class for example.**
+
+5) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a     git-excluded `.assets folder` at the root of the repo.
+
+    To push these recordings to the [assets repo](https://github.com/Azure/azure-sdk-assets/) follow the steps [here 2)](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration#running-tests-in-record-mode)
+
+    If you do not have an existing [`asset.json`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file in your `serviceDirectory/LibraryLevel/` follow the steps [here](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration#2-migrate-updated-recordings-to-assets-repo)
 
 ### 2) Migrate updated recordings to [assets repo](https://github.com/Azure/azure-sdk-assets/blob/main/README.md)
+This is only a one-time setup. You only need to do this if there isn't an existing [`asset.json`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file in your `serviceDirectory/LibraryLevel/` 
 
 Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
 #### [Reference PR for details](https://github.com/Azure/azure-sdk-for-java/pull/35167)
@@ -66,7 +73,7 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
     #### Prerequisites:
     - The script [generate-assets-json.ps1](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/transition-scripts/generate-assets-json.ps1) will execute the initial migration of your recordings from within a language repo to the [assets repo](https://github.com/Azure/azure-sdk-assets) as well as creating the assets.json file for those assets.
 
-    - Test-proxy needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
+    - `test-proxy` needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
 
     #### Running the script:
     The script needs to be executed inside an sdk/ServiceDirectory/Library level.
@@ -94,7 +101,7 @@ After moving recordings to the asset repo, live and playback testing will be the
    <img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
 
 #### Running tests in `Record` mode
-[Prerequisites](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration#prerequisites)
+[Prerequisites here](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration#prerequisites)
 
 1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a     git-excluded `.assets folder` at the root of the repo.
 2) You can `cd` into the folder containing your package's recordings and use `git status` to view the recording updates.
