@@ -68,15 +68,18 @@ This is only a one-time setup. You only need to do this if there isn't an existi
 Migrating the test recordings to the `asset repo` will enable the test proxy to work against repositories and will not require them to emplace their test recordings directly alongside their test implementations.
 #### [Reference PR for details](https://github.com/Azure/azure-sdk-for-java/pull/35167)
 
+#### Prerequisites
+
+To be able to leverage the asset-sync workflow:
+
+- To push recordings to the `"azure-sdk-assets"` repo, you should be part of `azure-sdk-write` group. Request [here](https://repos.opensource.microsoft.com/orgs/Azure/teams/azure-sdk-team) to get added in the group 
+- Install [Powershell]
+  - Make sure "pwsh" command works at this step (If you follow the above link, "pwsh" is typically added to the system environment variables by default)
+- `test-proxy` needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
+
 #### Steps:
 1) Create an `asset.json` file for each SDK i.e `sdk/tables/azure-data-tables/assets.json`.
     The [asset.json](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
-    #### Prerequisites:
-    - The script needs to be run on Powershell 7>.
-    - The script [generate-assets-json.ps1](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/transition-scripts/generate-assets-json.ps1) will execute the initial migration of your recordings from within a language repo to the [assets repo](https://github.com/Azure/azure-sdk-assets) as well as creating the assets.json file for those assets.
-
-    - `test-proxy` needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
-
     #### Running the script:
     The script needs to be executed inside an sdk/ServiceDirectory/Library level.
 
