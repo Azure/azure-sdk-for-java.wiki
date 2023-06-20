@@ -70,12 +70,14 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
 
 #### Prerequisites
 
-To be able to leverage the asset-sync workflow:
+### Migration script prerequisites
 
-- To push recordings to the `"azure-sdk-assets"` repo, you should be part of `azure-sdk-write` group. Request [here](https://repos.opensource.microsoft.com/orgs/Azure/teams/azure-sdk-team) to get added in the group 
-- Install [Powershell]
-  - Make sure "pwsh" command works at this step (If you follow the above link, "pwsh" is typically added to the system environment variables by default)
-- `test-proxy` needs to be on the machine and in the path. Instructions for that are [here](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md#installation).
+- The targeted library is already migrated to use the test proxy.
+- Git version > 2.25.0 is to on the machine and in the path. Git is used by the script and test proxy.
+- [PowerShell Core](https://learn.microsoft.com/powershell/scripting/install/installing-powershell?view=powershell-latest) >= 7.0 is installed.
+- Global [git config settings](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) are configured for `user.name` and `user.email`.
+    - These settings can be overridden with environment variables `GIT_COMMIT_OWNER` and `GIT_COMMIT_EMAIL`, respectively.
+- Membership in the `azure-sdk-write` GitHub group.
 
 #### Steps:
 1) Create an `asset.json` file for each SDK i.e `sdk/tables/azure-data-tables/assets.json`.
