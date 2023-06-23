@@ -13,6 +13,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 * [[Performance Tuning]]
 * [[Android Support]]
 * [[Unit Testing]]
+* [[Test Proxy Migration]]
 * [[JavaDoc with CodeSnippet]]
 * [[Serialization]]
 
