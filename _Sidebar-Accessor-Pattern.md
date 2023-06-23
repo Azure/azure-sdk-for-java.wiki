@@ -11,6 +11,7 @@
 * [[Accessor Pattern]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
+* [[Test Proxy Migration]]
 * [[Protocol Methods]]
   * [[Protocol Methods - Evolving]]
   * [[Protocol Methods - Quickstart with AutoRest | Protocol Methods Quickstart with AutoRest]]
