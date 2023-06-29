@@ -46,7 +46,7 @@ Now that you know which version to use, you can add the **spring-cloud-azure-dep
     <dependency>
       <groupId>com.azure.spring</groupId>
       <artifactId>spring-cloud-azure-dependencies</artifactId>
-      <version>4.8.0</version>
+      <version>4.9.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
