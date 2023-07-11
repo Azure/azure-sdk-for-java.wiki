@@ -143,6 +143,44 @@ Header differences:
 
 This indicates that there is something different about your test in playback and record modes. Look for places where you're doing something conditional and ensure it is doing the same thing in both modes. If you think that your test is doing the same thing and you're still hitting problems, please reach out.
 
+##### Example: Mismatched headers
+
+```
+Header differences:
+    <Authorization> is absent in request, value <Sanitized>
+```
+Indicates the recording contains an "Authorization" header, but the playback HTTP request does not.  When running in RECODE mode, the credential was available to calculate an Authorization header value.  But in PLAYBACK mode, there is no credential to calculate the Authorization header value.
+
+###### __Code: Broken__
+```java
+if (getTestMode() == RECORD || getTestMode() == LIVE) {
+   builder.credential(new DefaultCredentialBuilder().build())
+       .endpoint(endpoint)
+       .buildClient();
+} else {
+   builder.endpoint(fakeEndpoint)
+       .buildCLient();
+}
+```
+
+###### __Code: Fixed__
+```java
+if (getTestMode() == RECORD || getTestMode() == LIVE) {
+   builder.credential(new DefaultCredentialBuilder().build())
+       .endpoint(endpoint)
+       .buildClient();
+} else {
+   var mockedTokenCredential = mock(TokenCredential.class);
+   when(mockedTokenCredential.getToken(any()).return(.....);
+
+   builder.credential(mockedTokenCredential)
+       .endpoint(fakeEndpoint)
+       .buildClient();
+}
+```
+
+
+
 #### 2) New pattern for getting the `HttpClient`
 
 Previously, in lots of tests you might have seen something like this:
