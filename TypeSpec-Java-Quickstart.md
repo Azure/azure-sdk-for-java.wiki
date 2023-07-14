@@ -312,7 +312,7 @@ On Windows, it is `set`.
 
 ### Live tests
 
-Live tests requires one more environment variable:
+Live tests require one more environment variable:
 ```
 export AZURE_TEST_MODE=LIVE
 ```
