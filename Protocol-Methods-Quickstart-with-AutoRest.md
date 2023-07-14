@@ -307,7 +307,7 @@ On Windows, it is `set`.
 
 ### Live tests
 
-Live tests requires one more environment variable:
+Live tests require one more environment variable:
 ```
 export AZURE_TEST_MODE=LIVE
 ```
@@ -338,11 +338,14 @@ An example of adding live tests is demonstrated in this [commit](https://github.
 
 ### Record/playback tests
 
-The live tests only runs when environment variable `AZURE_TEST_MODE` is set to `LIVE`, and hence it is usually run manually.
+The live tests only run when environment variable `AZURE_TEST_MODE` is set to `LIVE`, and hence it is usually run manually.
 
-If you are making lots of customization to the SDK, and wish these tests to run every time during continuous integration when you modify code, you can consider changing them to record/playback tests.
+Next step, you will convert the live tests to record/playback tests.
 
-:warning: Use `TestBase.setPlaybackSyncPollerPollInterval` on the `SyncPoller` instance, if your test involves LRO API.
+:warning: Record/playback tests MUST use the [Test Proxy](https://github.com/Azure/azure-sdk-tools/blob/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy/README.md) tool.
+If your previous tests is recorded in repository, please follow [Test Proxy Migration](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration).
+
+:warning: Use `TestBase.setPlaybackSyncPollerPollInterval` on the `SyncPoller` instance, if your test involves long-running operation API.
 
 #### Record
 
@@ -355,16 +358,16 @@ export AZURE_TEST_MODE=RECORD
 ```
 
 Then call `mvn test` as if this is live tests.
-Different from live tests, a folder `sdk/<service>/<module>/target/test-classes/session-records/` is created with the recorded request/response of the REST APIs.
-Copy the folder to `sdk/<service>/<module>/src/test/resources/session-records/` and commit it to the SDK repository.
+
+Please follow this [guide](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/core/azure-core-test#run-and-record-tests) on updating the test recordings.
+
+:ballot_box_with_check: Permission is required for updating the asserts repository. If you failed in `test-proxy push`, please [join a partner write team](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/785/Externalizing-Recordings-(Asset-Sync)?anchor=permissions-to-%60azure/azure-sdk-assets%60).
 
 #### Playback
 
-After `session-records` folder added to SDK repository, these recorded tests can now be run in playback mode automatically (it can be run locally via the same `mvn test` call, by setting environment variable `AZURE_TEST_MODE` to `PLAYBACK`).
+These recorded tests can now be run in playback mode automatically (it can be run locally via the same `mvn test` call, by setting environment variable `AZURE_TEST_MODE` to `PLAYBACK`).
 
 Be aware that in playback mode during continuous integration, there is no test environment nor environment variables available. Hence if you rely on `Configuration.getGlobalConfiguration().get("<env_variable>")`, make sure you provide a second parameter as the default value, for the case when `<env_variable>` is not available.
-
-An example of adding record/playback tests is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/27647/commits/d0990781a6abc7c3dbf10cd2ca759dfc12c8180d).
 
 ### Enable test coverage
 
