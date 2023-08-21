@@ -12,7 +12,7 @@ Reference
 
 A [Python script](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/mgmt/automation/generate.py) in Azure SDK for Java can help generate a management SDK from OpenAPI specs.
 
-Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 10 or above, Java 11 or above, and Python 3.
+Please see [[Working with AutoRest]] for the installation of `autorest` CLI. It also requires the installation of Node.js 16 or above, Java 11 or above, and Python 3.
 
 Python package `PyYAML` and `requests` is required to be installed, e.g. via `pip3 install --upgrade PyYAML requests`.
 
