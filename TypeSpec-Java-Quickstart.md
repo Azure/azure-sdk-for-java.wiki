@@ -79,12 +79,12 @@ Run the following two scripts from project directory (i.e your current directory
 > NOTE: These scripts require PowerShell version 7 or higher
 
 ```ps
-../../../eng/common/scripts/TypeSpec-Project-Sync.ps1 .
+pwsh ../../../eng/common/scripts/TypeSpec-Project-Sync.ps1 .
 ```
 followed by
 
 ```ps
-../../../eng/common/scripts/TypeSpec-Project-Generate.ps1 .
+pwsh ../../../eng/common/scripts/TypeSpec-Project-Generate.ps1 .
 ```
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
