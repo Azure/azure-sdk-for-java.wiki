@@ -80,13 +80,13 @@ Migrating the test recordings to the `asset repo` will enable the test proxy to 
 - Membership in the `azure-sdk-write` GitHub group.
 
 #### Steps:
-1) Create an [`asset.json`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file for each SDK i.e `sdk/tables/azure-data-tables/assets.json` using the [`generate-assets-json.ps1`](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/transition-scripts/generate-assets-json.ps1)
+1) Create an [`asset.json`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/documentation/asset-sync#the-assetsjson-and-how-it-enables-external-recordings) file for each SDK i.e `sdk/tables/azure-data-tables/assets.json` using the [`generate-assets-json.ps1`](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/common/testproxy/onboarding/generate-assets-json.ps1)
     The asset.json file basically will allow the test-proxy to restore a set of recordings to a path, then load the recording from that newly gathered data.
     #### Running the script:
     The script needs to be executed inside an `sdk/ServiceDirectory/Library` level.
 
     ```ps
-        C:/repo/sdk-for-java/sdk/formrecognizer/azure-ai-formrecognizer> ..\..\..\eng\common\testproxy\transition-scripts\generate-assets-json.ps1 -InitialPush
+        C:/repo/sdk-for-java/sdk/formrecognizer/azure-ai-formrecognizer> ..\..\..\eng\common\testproxy\onboarding\generate-assets-json.ps1 -InitialPush
     ```
     >Running the script without the -InitialPush option will just create the assets.json with an empty tag. No data movement.
 
