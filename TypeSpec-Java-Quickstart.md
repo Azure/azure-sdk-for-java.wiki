@@ -89,6 +89,8 @@ pwsh ../../../eng/common/scripts/TypeSpec-Project-Generate.ps1 .
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
 
+:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `TypeSpec-Project-Generate.ps1` with `-SaveInputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec within for next run. Remember that all changes would be temporary.
+
 ## Use TypeSpec locally
 
 See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/typespec-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
