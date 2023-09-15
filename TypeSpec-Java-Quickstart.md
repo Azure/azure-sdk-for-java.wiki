@@ -455,6 +455,10 @@ Avoid breaking changes for RevApi.
 
 Suppression at `eng/code-quality-reports/src/main/resources`.
 
+### Verify TypeSpec Code Generation
+
+The generated code maybe out-dated. Generate it again with [scripts](#use-typespec-defined-in-rest-api-specifications).
+
 ### Run tests for From Source run
 
 Besides test failure, it could also be caused by insufficient test coverage.
