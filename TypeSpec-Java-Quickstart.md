@@ -42,7 +42,7 @@ Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on t
 
 ## Module folder in SDK repository
 
-For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs). For instance, if the JSON is under `specification/storage`, the service would normally be `storage`.
+For `service`, it is usually your service name in [REST API specifications](https://github.com/Azure/azure-rest-api-specs). For instance, if the TypeSpec is under `specification/storage`, the service would normally be `storage`.
 
 For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java_introduction.html#namespaces) in Java Guideline. For example, if the namespace is `com.azure.storage.blob`, the module should be `azure-storage-blob`.
 
