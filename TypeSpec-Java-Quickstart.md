@@ -48,7 +48,7 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 :ballot_box_with_check: Namespace is decided by [SDK arch board](https://github.com/Azure/azure-sdk/).
 
-After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
+After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sdk/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
 
 ## Examples
 
@@ -71,6 +71,9 @@ We will generate an SDK under the SDK project folder of `azure-sdk-for-java`.
 You can update `tsp-location.yaml` under sdk project folder to set the typespec project.
 
 You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/TypeSpec-Project-Scripts.md#tsp-locationyaml) which describes the supported properties in the file.
+
+- "parameters.service-dir.default" would be `sdk/<service>`
+- "options.@azure-tools/typespec-java.package-dir" would be `<module>`
 
 ### Generate Code
 
