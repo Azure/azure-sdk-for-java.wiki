@@ -54,6 +54,8 @@ After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sd
 
 :ballot_box_with_check: If you have `examples-directory` option on typespec-autorest emitter, you can add the same to typespec-java emitter. typespec-java will load these examples to generate samples and tests.
 
+See [samples](#samples).
+
 ## Use SDK Automation from REST API specifications
 
 :ballot_box_with_check:	It is recommended to configure TypeSpec package on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
