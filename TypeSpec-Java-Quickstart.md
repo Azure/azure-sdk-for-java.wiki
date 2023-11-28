@@ -450,6 +450,8 @@ Suppression at `.vscode/cspell.json`.
 
 Fix corresponding files.
 
+For sample metadata error "invalid slug", see [Taxonomies for Learn](https://review.learn.microsoft.com/help/platform/metadata-taxonomies).
+
 ### Run SpotBugs, Checkstyle, RevApi, and Javadoc
 
 Fix code for SpotBugs, Checkstyle, and Javadoc.
@@ -500,5 +502,5 @@ Common for any PR:
 - Test recordings does not contain "secret" ("Build Compliance" CI likely able to flag it).
 
 For PR with GA (e.g. 1.0.0) release:
-- `README.md` and samples must be in high quality.
+- `README.md` and samples must be of high quality.
 - Good test coverage. It is recommended that every operation is covered in tests.
