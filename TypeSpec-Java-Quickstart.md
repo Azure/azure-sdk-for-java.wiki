@@ -461,7 +461,7 @@ Suppression at `.vscode/cspell.json`.
 
 Fix corresponding files.
 
-For sample metadata error "invalid slug", see [Taxonomies for Learn](https://review.learn.microsoft.com/help/platform/metadata-taxonomies).
+For sample metadata error "invalid slug", see [Taxonomies for Learn](https://review.learn.microsoft.com/help/platform/metadata-taxonomies). Update [Test-SampleMetadata.ps1 script](https://github.com/Azure/azure-sdk-tools/blob/main/eng/common/scripts/Test-SampleMetadata.ps1) after Taxonomies added.
 
 ### Run SpotBugs, Checkstyle, RevApi, and Javadoc
 
