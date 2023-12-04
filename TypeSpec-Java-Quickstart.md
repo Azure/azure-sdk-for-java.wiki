@@ -22,6 +22,7 @@
     - [Java Development Environment](#java-development-environment)
     - [Adding Tests](#adding-tests)
     - [Partial Update](#partial-update)
+    - [Customization](#customization)
     - [Troubleshoot CI Failure](#troubleshoot-ci-failure)
     - [Review Checklist](#review-checklist)
 
@@ -219,7 +220,7 @@ Review the generated API documentation `sdk/<service>/<module>/target/site/apido
 # Improve SDK Code
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve.
-See [Partial Update](#partial-update) and [Customization](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane-customization.md).
+See [Partial Update](#partial-update) and [Customization](#customization).
 
 # Code Review
 
@@ -438,6 +439,23 @@ If you would like to remove a class method, simply make the method package priva
 
 It is advised that you keep the modifications simple.
 If certain feature requires complicated code, it is better to put the implementation code in some other classes within `implementation` package, and only add the public class method and invocation in these `Client` or `ClientBuilder` classes.
+
+## Customization
+
+The customization is an advanced feature, that requires developer to code the customization that may modify the abstract syntax tree directly.
+
+It is usually used on customization on class annotation or class signature, where [Partial Update](#partial-update) `@Generated` annotation is not able to exactly specify.
+
+You can add the `customization-class` option in emitter options. TypeSpec-Java will load and compile the class, and execute it to modify the generated code.
+
+```diff
+  "@azure-tools/typespec-java":
+    package-dir: "azure-contoso-widgetmanager"
+    namespace: com.azure.contoso.widgetmanager
++    customization-class: customization/src/main/java/MyCustomization.java
+```
+
+Here is an [example](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/communication/azure-communication-jobrouter/customization/src/main/java/JobRouterSdkCustomization.java) of the customization code that modifies the class signature.
 
 ## Troubleshoot CI Failure
 
