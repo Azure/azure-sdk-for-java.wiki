@@ -8,7 +8,7 @@ Adding a new module to Azure SDKs for Java will require changes to Maven and Azu
 
 _If the module is in a new group a new directory will need to be added under `sdk/`, such as `sdk/<new group>`._
 
-Being by adding a new directory in the directory group for the module, such as `sdk/<group>/<new module>`. The directory name should match the package name sans the starting com, so if the package is `com.azure.newservice.newpackage` the directory will be `azure-newservice-newpackage`.
+Begin by adding a new directory in the directory group for the module, such as `sdk/<group>/<new module>`. The directory name should match the package name sans the starting com, so if the package is `com.azure.newservice.newpackage` the directory will be `azure-newservice-newpackage`.
 
 After the directory has been added there are a few required files that must be added, they are the following:
 
