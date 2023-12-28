@@ -4,16 +4,18 @@ This wiki is to help you find the corresponding Spring Cloud Azure version and i
 
 Table 1: The support status of **Spring Cloud Azure** with the given **Spring Boot** / **Spring Cloud** version.
 
-|Spring Boot version| Spring Cloud version | Spring Cloud Azure version |Spring Cloud Azure support status|
-| --|--|--| --|
-| 3.2.x| 2023.0.x | 5.x.x | In Support  |
-| 3.1.x| 2022.0.x | 5.x.x | In Support  |
-| 3.0.x| 2022.0.x | 5.x.x | In Support  |
-| 2.7.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
-| 2.6.x| 2021.0 (Jubilee)| 4.x.x | In Support  |
-| 2.5.x| 2020.0 (ilford) | 4.x.x | In Support  |
-| 2.4.x| 2020.0 (ilford) | 3.x.x | End of Life |
-| 2.3.x| Hoxton          | 3.x.x | End of Life |
+| Spring Boot version | Spring Cloud version | Spring Framework version | Spring Cloud Azure version | Spring Cloud Azure support status |
+| ------------------- | -------------------- | ------------------------ | -------------------------- | --------------------------------- |
+| 3.2.x               | 2023.0.x             | 6.1.x                    | 5.x.x                      | In Support                        |
+| 3.1.x               | 2022.0.x             | 6.0.x                    | 5.x.x                      | In Support                        |
+| 3.0.x               | 2022.0.x             | 6.0.x                    | 5.x.x                      | In Support                        |
+| 2.7.x               | 2021.0 (Jubilee)     | 5.3.x                    | 4.x.x                      | In Support                        |
+| 2.6.x               | 2021.0 (Jubilee)     | 5.3.x                    | 4.x.x                      | In Support                        |
+| 2.5.x               | 2020.0 (ilford)      | 5.3.x                    | 4.x.x                      | In Support                        |
+| 2.4.x               | 2020.0 (ilford)      | 5.3.x                    | 3.x.x                      | End of Life                       |
+| 2.3.x               | Hoxton               | 5.2.x                         | 3.x.x                      | End of Life                       |
+
+**NOTE**: Spring Boot 2.x requires Java 8 as minimum version, and Spring Boot 3.x requires Java 17 or higher. Please reference to [Spring Framework JDK Version Range](https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-Versions#jdk-version-range) for detailed JDK version range   a Spring Framework version supports. 
 
 ## Which Version of Spring Cloud Azure Should I Use
 
