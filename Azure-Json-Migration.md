@@ -130,3 +130,8 @@ these API breaks. Here is an example of current suppressions, they should be eas
 ```
 
 https://github.com/Azure/azure-sdk-for-java/blob/main/eng/code-quality-reports/src/main/resources/revapi/revapi.json#L328
+
+## Finalization
+
+Finally, just run your test suite, both in playback and live testing, to make sure there are no regressions or bugs introduced as part
+of migration.
