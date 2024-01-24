@@ -1,4 +1,4 @@
-## Azure Json
+# Azure Json
 
 `com.azure:azure-json` is a library that defines interfaces for reading and writing JSON using streaming APIs, or in other words,
 APIs where you explicitly define the behavior of the JSON being written. For example, a simple object with a single string property
@@ -12,7 +12,7 @@ jsonWriter.writeStartObject()
 
 `com.azure:azure-json` contains no external dependencies and provides a default implementation of the reader and writer interfaces.
 
-## Benefits
+# Benefits
 
 1. `azure-json` contains no external dependencies, removing possible dependency conflicts with popular JSON serialization libraries
 such as Jackson and GSON.
@@ -24,7 +24,7 @@ is configured incorrectly or a `SecurityManager` is being used to limit permissi
 5. Since reading and writing logic are interfaces the backing implementation could conform to the environment running the Azure SDK
 code. For example, you can use a GSON or Jackson implementation instead of the default.
 
-## Migration guide
+# Migration guide
 
 _As of January 24th 2024, `azure-json` is only supported by Swagger code generation. TypeSpec code generation doesn't have the one-off
 per-SDK code generation configurations that Swagger does, it will be enabled in a future release._
@@ -36,7 +36,7 @@ require manual intervention.
 As part of this migration, you'll be implementing (either through code generation or manually) `JsonSerializable<T>` on all your models and
 removing the ability for Jackson Databind to reflectively access and serialize your models (functionality replaced by `JsonSerializable<T>`).
 
-### Update project configurations
+## Update project configurations
 
 Start by adding the following dependency to your project's `pom.xml`.
 
@@ -79,7 +79,7 @@ opens com.azure.sdk.implementation to com.azure.core;
 If your POM has the property `javaModulesSurefireArgLine` configured, remove any `--add-exports`, `--add-opens`, and `--add-reads` using
 `com.fasterxml.jackson.databind`.
 
-### Update code generation
+## Update code generation
 
 Updating code generation may not apply to every library.
 
@@ -94,7 +94,7 @@ Additionally, you can view the template project's Swagger configuration for a go
 
 https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/template/azure-sdk-template/swagger/README.md#configuration
 
-### Update handwritten code
+## Update handwritten code
 
 Updating handwritten code requires removing usage of Jackson as much as possible, ideally completely. Unfortunately, this step isn't as quick,
 but use the following as ways to help scope work.
@@ -104,7 +104,7 @@ but use the following as ways to help scope work.
 
 If you have questions reach out to the Azure SDK for Java team, we'll be more than happy to help.
 
-### Update build
+## Update build
 
 There are two things that may require updating after completing code migration.
 
