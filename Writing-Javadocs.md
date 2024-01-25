@@ -28,7 +28,7 @@ The below sample uses `azure-data-appconfiguration` as an example, which you can
 
 ```java 
 /**
- * // Instrduce the service
+ * // Instroduce the service
  *
  * <p><a href="https://learn.microsoft.com/azure/azure-app-configuration/">Azure App Configuration Service</a>
  * is a managed service provided by Microsoft Azure that allows developers to centralize configuration settings for
