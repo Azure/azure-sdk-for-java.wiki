@@ -16,7 +16,7 @@
 * [[Protocol Methods]]
   * [[Protocol Methods - Evolving]]
   * [[Protocol Methods - Quickstart with AutoRest | Protocol Methods Quickstart with AutoRest]]
-  * [[TypeSpec-Java Quickstart]]
+* [[TypeSpec-Java Quickstart]]
 
 #### Extension Points
 
