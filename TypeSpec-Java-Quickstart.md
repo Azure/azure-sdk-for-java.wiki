@@ -97,6 +97,8 @@ The version of TypeSpec-Java is configured in [emitter-package.json](https://git
 
 ## Use TypeSpec locally
 
+:warning: It is highly recommend to generate code via [REST API specifications](#use-typespec-defined-in-rest-api-specifications).
+
 See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/typespec-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
 
 Generally, `namespace` is required in emitter options in "tspconfig.yaml".
