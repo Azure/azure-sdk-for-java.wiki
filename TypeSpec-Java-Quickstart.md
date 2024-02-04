@@ -83,22 +83,17 @@ You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tool
 
 ### Generate Code
 
-Run the following two scripts from project directory (i.e your current directory is `path/to/azure-sdk-for-java/sdk/servicedirectory/projectdirectory`) to generate the code:
-
-> NOTE: These scripts require PowerShell version 7 or higher
+With `tsp-location.yaml` ready, run the following [`tsp-client`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/tsp-client) command from project directory (i.e. your current directory is `<sdk-repository-dir>/sdk/<service>/<module>`) to generate the code:
 
 ```ps
-pwsh ../../../eng/common/scripts/TypeSpec-Project-Sync.ps1 .
+tsp-client update
 ```
-followed by
 
-```ps
-pwsh ../../../eng/common/scripts/TypeSpec-Project-Generate.ps1 .
-```
+:ballot_box_with_check: `tsp-client` can be installed globally via `npm install -g @azure-tools/typespec-client-generator-cli`.
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
 
-:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `TypeSpec-Project-Generate.ps1` with `-SaveInputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec within for next run. Remember that all changes would be temporary.
+:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `tsp-client update` with `--save-inputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec within for next run. Remember that all changes would be temporary.
 
 ## Use TypeSpec locally
 
@@ -129,7 +124,7 @@ See [augment decorators](https://microsoft.github.io/typespec/language-basics/de
 If you modify the TypeSpec source, you may need to re-generate the SDK.
 This could happen frequently when you do SDK arch board review, and reviewer might ask you to rename some TypeSpec models.
 
-If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `npx tsp compile ...` command line.
+If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `tsp-client update` or `npx tsp compile ...` command line.
 
 The reason is to avoid previous model/class get remained in Java source files, after TypeSpec source already renamed them to new name.
 
