@@ -118,6 +118,8 @@ The `<tsp-source>` usually be either `client.tsp` or `main.tsp`.
 `@client` decorator configures the "Client"s of the SDK.
 If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your TypeSpec namespace.
 
+`@clientName` decorator configures the name of class/property/method in certain language.
+
 Both decorators are from [typespec-client-generator-core](https://github.com/Azure/typespec-azure/tree/main/packages/typespec-client-generator-core).
 See [augment decorators](https://microsoft.github.io/typespec/language-basics/decorators#augment-decorators).
 
@@ -215,6 +217,8 @@ Generate Javadoc:
 Review the generated API documentation `sdk/<service>/<module>/target/site/apidocs/index.html`
 
 # Improve SDK Code
+
+Certain customization (particularly, renaming) can be done via `client.tsp`, see [Typespec documentations](https://azure.github.io/typespec-azure/docs/howtos/DataPlane%20Generation%20-%20DPG/04renaming).
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve.
 See [Partial Update](#partial-update) and [Customization](#customization).
