@@ -462,6 +462,8 @@ Here is an [example](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/c
 
 Check "Build" and "Analyze" first, the "Test"s.
 
+Make sure the branch of the PR is updated from latest main branch.
+
 It helps to run `mvn clean verify` locally, before checking CI failure.
 
 ### Verify versions in POM files
