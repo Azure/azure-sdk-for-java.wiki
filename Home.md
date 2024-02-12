@@ -35,6 +35,7 @@ This section contains guidance for people *building* the Azure Java SDK:
 * [[Deprecation|Deprecation]]
 * [[BOM guidelines]]
 * [[Release process]]
+* [[Access helpers]]
 
 ## Management Library
 
