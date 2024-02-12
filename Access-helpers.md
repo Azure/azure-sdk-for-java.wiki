@@ -6,7 +6,7 @@ For example, `azure-core` is lowercasing `HttpHeader` names contained in `HttpHe
 
 ## Design
 
-Access helpers are defined in `implementation` packages, general recommendation is `implementation.accesshelpers` so all access helpers can be found in one place. There will be two types defined, the utility class and the interface defining functionality. The utility class should be named `<Class being access helped>AccessHelper`, in the `azure-core` example it would be `HttpHeadersAccessHelper`. And the interface class should be named `<Class being access helped>Accessor, again in the `azure-core` example it would be `HttpHeadersAccessor`.
+Access helpers are defined in `implementation` packages, general recommendation is `implementation.accesshelpers` so all access helpers can be found in one place. There will be two types defined, the utility class and the interface defining functionality, where the interface is a subtype within the utility class. The utility class should be named `<Class being access helped>AccessHelper`, in the `azure-core` example it would be `HttpHeadersAccessHelper`. And the interface class should be named `<Class being access helped>Accessor, again in the `azure-core` example it would be `HttpHeadersAccessor`.
 
 The `AccessHelper` class will have a static field for the `Accessor` and have one static method per interface method defined on the `Accessor` plus a static method to set the static `Accessor` field. The `Accessor` will define one or more methods to access internal members of the class being access helped, and these can be anything from constructor calls, getters and setters, and field access.
 
