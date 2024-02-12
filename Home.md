@@ -9,14 +9,23 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
 ## Client Library
 
 * [[Frequently Asked Questions]]
+* [[Azure Identity Examples]]
 * [[Configuration]]
+  * [[Configure HTTP Clients]]
 * [[Performance Tuning]]
 * [[Android Support]]
+* [[Accessor Pattern]]
 * [[Unit Testing]]
+  * [[Parameterized test for SDK live test]]
 * [[Test Proxy Migration]]
+* [[Azure Json Migration]]
 * [[Writing Javadocs]]
 * [[JavaDoc with CodeSnippet]]
 * [[Serialization]]
+* [[Protocol Methods]]
+  * [[Protocol Methods - Evolving]]
+  * [[Protocol Methods - Quickstart with AutoRest | Protocol Methods Quickstart with AutoRest]]
+* [[TypeSpec-Java Quickstart]]
 
 #### Extension Points
 
