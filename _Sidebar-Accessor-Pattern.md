@@ -25,11 +25,15 @@
 
 ### Contributor Guides
 
+* [[Getting Started Guidance]]
 * [[Adding a Module]]
 * [[Building|Building]]
+* [[Writing Performance Tests]]
+* [[Working with AutoRest]]
 * [[Deprecation|Deprecation]]
-* [[Configuring custom SDK checkstyle with IntelliJ]]
-* [[JavaDoc with CodeSnippet]]
+* [[BOM guidelines]]
+* [[Release process]]
+* [[Access helpers]]
 
 ## Management Library
 
