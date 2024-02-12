@@ -1,6 +1,6 @@
 # Access helpers
 
-Access helpers are a way to provide access to private and package-private members of classes without needing to expose public APIs. This allows for circumventing the Java scoping system in scenarios where functionality should be internal to the package but access needs to happen across package boundaries. 
+Access helpers are a way to provide access to private and package-private members of classes across package boundaries without needing to expose public APIs. This allows for circumventing the Java scoping system in scenarios where functionality should be internal to the package but access needs to happen across package boundaries. 
 
 For example, `azure-core` is lowercasing `HttpHeader` names contained in `HttpHeaders` to remove headers from logging, but `HttpHeaders` has a backing `Map<String, HttpHeader>` where the key value of the `Map` is known to be lowercased already. This functionality is internal to `azure-core`, therefore `HttpHeaders` shouldn't add an API to expose the backing `Map`, instead it creates an access helper to expose the backing map without adding a public API.
 
