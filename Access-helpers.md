@@ -1,20 +1,24 @@
-# Access helpers
+The [design principles](https://azure.github.io/azure-sdk/general_introduction.html) of Azure SDK for Java outline guidelines that require the APIs in client libraries to be consistent, approachable and backward compatible. So, we should only have public APIs that are needed by the user to interact with Azure services successfully. 
 
-Access helpers are a way to provide access to private and package-private members of classes across package boundaries without needing to expose public APIs. This allows for circumventing the Java scoping system in scenarios where functionality should be internal to the package but access needs to happen across package boundaries. 
+## Access helpers
+
+Access helpers are a way to provide access to private and package-private members of classes across package boundaries without needing to expose public APIs. This allows for circumventing the Java scoping system in scenarios where functionality should be internal to the package, but access needs to happen across package boundaries. 
 
 For example, `azure-core` is lowercasing `HttpHeader` names contained in `HttpHeaders` to remove headers from logging, but `HttpHeaders` has a backing `Map<String, HttpHeader>` where the key value of the `Map` is known to be lowercased already. This functionality is internal to `azure-core`, therefore `HttpHeaders` shouldn't add an API to expose the backing `Map`, instead it creates an access helper to expose the backing map without adding a public API.
 
-## Design
+### Design
 
-Access helpers are defined in `implementation` packages, general recommendation is `implementation.accesshelpers` so all access helpers can be found in one place. There will be two types defined, the utility class and the interface defining functionality, where the interface is a subtype within the utility class. The utility class should be named `<Class being access helped>AccessHelper`, in the `azure-core` example it would be `HttpHeadersAccessHelper`. And the interface class should be named `<Class being access helped>Accessor`, again in the `azure-core` example it would be `HttpHeadersAccessor`.
+Access helpers are defined in `implementation` packages and should be defined in the package `implementation.accesshelpers`, so all access helpers can be found in one place. You should have a one-to-one mapping of public class to access helper class so that the access helper is only associated with one class, this will keep the access helper simpler.
 
-The `AccessHelper` class will have a static field for the `Accessor` and have one static method per interface method defined on the `Accessor` plus a static method to set the static `Accessor` field. The `Accessor` will define one or more methods to access internal members of the class being access helped, and these can be anything from constructor calls, getters and setters, and field access.
+There will be two types defined, the utility access helper class and the accessor interface defining functionality, where the accessor interface is an inner type within the access helper utility class. The access helper utility class should be named `<Class being access helped>AccessHelper`, in the `azure-core` example it would be `HttpHeadersAccessHelper`. And the accessor interface should be named `<Class being access helped>Accessor`, again in the `azure-core` example it would be `HttpHeadersAccessor`.
 
-The class being access helped will add a static constructor that sets the static `Accessor` in the `AccessHelper`, and defines all the interface methods.
+The `AccessHelper` class will have a private static field for the `Accessor` and have one public static method per interface method defined on the `Accessor` plus a public static method to set the static `Accessor` field. The `Accessor` will define one or more methods to access internal members of the class being access helped, and these can be anything from constructor calls, getters and setters, and field access.
+
+The class being access helped will add a static constructor that sets the static `Accessor` in the `AccessHelper`.
 
 **Note**: If you have constructor calls, it is possible for these to be made before the class is loaded and therefore before the class calls its static constructor to set the accessor. To remedy this, if the class has a public constructor create an instance with dummy values to load the class, otherwise you'll need to load the class with the class loader.
 
-## Example
+### Example
 
 Continuing with the `HttpHeaders` example.
 
