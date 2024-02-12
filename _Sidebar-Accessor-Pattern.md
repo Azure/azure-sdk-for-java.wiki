@@ -8,7 +8,6 @@
   * [[Configure HTTP Clients]]
 * [[Performance Tuning]]
 * [[Android Support]]
-* [[Accessor Pattern]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
 * [[Test Proxy Migration]]
