@@ -14,7 +14,6 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
   * [[Configure HTTP Clients]]
 * [[Performance Tuning]]
 * [[Android Support]]
-* [[Accessor Pattern]]
 * [[Unit Testing]]
   * [[Parameterized test for SDK live test]]
 * [[Test Proxy Migration]]
