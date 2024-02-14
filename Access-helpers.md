@@ -16,7 +16,7 @@ The `AccessHelper` class will have a private static field for the `Accessor` and
 
 The class being access helped will add a static constructor that sets the static `Accessor` in the `AccessHelper`.
 
-**Note**: If you have constructor calls, it is possible for these to be made before the class is loaded and therefore before the class calls its static constructor to set the accessor. To remedy this, if the class has a public constructor create an instance with dummy values to load the class, otherwise you'll need to load the class with the class loader.
+>**Note**: If you have constructor calls, it is possible for these to be made before the class is loaded and therefore before the class calls its static constructor to set the accessor. To remedy this, if the class has a public constructor create an instance with dummy values to load the class, otherwise you'll need to load the class with the class loader.
 
 ### Example
 
