@@ -260,6 +260,19 @@ Before running the script, make sure your CHANGELOG.md is correct. Except for fi
 
 After running the script, check the "release date" and make sure it is your scheduled release date.
 
+For first release, the CHANGELOG.md may look like this.
+```markdown
+# Release History
+
+## 1.0.0-beta.1 (<release date>)
+
+- <describe the client library>
+
+### Features Added
+
+- <describe the features>
+```
+
 ## Merge Increment Versions PR
 
 After package release, one will see an "Increment versions for <service> releases" [PR](https://github.com/Azure/azure-sdk-for-java/pulls). Please ping this PR to SDK developers to approve and merge.
