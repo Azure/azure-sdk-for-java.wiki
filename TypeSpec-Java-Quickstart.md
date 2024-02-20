@@ -264,13 +264,13 @@ For first release, the CHANGELOG.md may look like this.
 ```markdown
 # Release History
 
-## 1.0.0-beta.1 (<release date>)
+## 1.0.0-beta.1 ({release date})
 
-- <describe the client library>
+- {describe the client library}
 
 ### Features Added
 
-- <describe the features>
+- {describe the features}
 ```
 
 ## Merge Increment Versions PR
