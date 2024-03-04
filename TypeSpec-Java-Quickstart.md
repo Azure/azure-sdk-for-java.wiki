@@ -6,7 +6,6 @@
     - [Examples](#examples)
     - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
     - [Use TypeSpec defined in REST API specifications](#use-typespec-defined-in-rest-api-specifications)
-    - [Use TypeSpec locally](#use-typespec-locally)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
@@ -93,42 +92,14 @@ tsp-client update
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
 
-:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `tsp-client update` with `--save-inputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec within for next run. Remember that all changes would be temporary.
-
-## Use TypeSpec locally
-
-:warning: It is highly recommend to generate code via [REST API specifications](#use-typespec-defined-in-rest-api-specifications).
-
-See [TypeSpec-Java readme](https://github.com/Azure/autorest.java/tree/main/typespec-extension) or latest [TypeSpec-Java NPM](https://www.npmjs.com/package/@azure-tools/typespec-java).
-
-Generally, `namespace` is required in emitter options in "tspconfig.yaml".
-
-When generating SDK code at your local, use command line `npx tsp compile <tsp-source> --emit=@azure-tools/typespec-java --options='@azure-tools/typespec-java.emitter-output-dir=<output-dir>'`.
-
-It only generates for Java, and it generates code to the `<output-dir>` folder.
-
-The `<tsp-source>` usually be either `client.tsp` or `main.tsp`.
-
-:ballot_box_with_check: If there is a `client.tsp`, always use `client.tsp`, as it is the source for SDK code generator.
-
-### client.tsp
-
-`@convenientAPI` decorator enables generating convenience API for .NET and Java. They are by default enabled, hence usually one does not need to specify the decorator.
-
-`@client` decorator configures the "Client"s of the SDK.
-If no `@client` is provided, SDK uses a single Client with name from `service-name`, or your TypeSpec namespace.
-
-`@clientName` decorator configures the name of class/property/method in certain language.
-
-Both decorators are from [typespec-client-generator-core](https://github.com/Azure/typespec-azure/tree/main/packages/typespec-client-generator-core).
-See [augment decorators](https://microsoft.github.io/typespec/language-basics/decorators#augment-decorators).
+:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `tsp-client update` with `--save-inputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec and then run `tsp-client generate --save-inputs`. Remember that all changes in "TempTypeSpecFiles" folder would be temporary.
 
 ## Follow-up code generation
 
 If you modify the TypeSpec source, you may need to re-generate the SDK.
 This could happen frequently when you do SDK arch board review, and reviewer might ask you to rename some TypeSpec models.
 
-If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `tsp-client update` or `npx tsp compile ...` command line.
+If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `tsp-client update`.
 
 The reason is to avoid previous model/class get remained in Java source files, after TypeSpec source already renamed them to new name.
 
