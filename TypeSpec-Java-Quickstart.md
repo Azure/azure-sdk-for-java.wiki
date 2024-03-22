@@ -442,6 +442,8 @@ You can add the `customization-class` option in emitter options. TypeSpec-Java w
 
 Here is an [example](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/communication/azure-communication-jobrouter/customization/src/main/java/JobRouterSdkCustomization.java) of the customization code that modifies the class signature.
 
+:warning: At present, customization may fail due to certain caching problem. Deleting the "autorest-java-language-server" folder under system temporary mp folder (typically `\Users\<user>\AppData\Local\Temp` on Windows) may solve the problem.
+
 ## Troubleshoot CI Failure
 
 Check "Build" and "Analyze" first, the "Test"s.
