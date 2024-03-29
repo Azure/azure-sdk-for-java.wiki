@@ -104,6 +104,91 @@ but use the following as ways to help scope work.
 
 If you have questions reach out to the Azure SDK for Java team, we'll be more than happy to help.
 
+### Example
+
+Code using Jackson annotations.
+
+```java
+public final class FileSystemEncryptionScopeOptions {
+
+    /*
+     * Optional.  Version 2021-06-08 and later. Specifies the default
+     * encryption scope to set on the container and use for all future writes.
+     */
+    @JsonProperty(value = "DefaultEncryptionScope")
+    private String defaultEncryptionScope;
+
+    /*
+     * Optional.  Version 2021-06-08 and newer. If true, prevents any request
+     * from specifying a different encryption scope than the scope set on the
+     * container.
+     */
+    @JsonProperty(value = "EncryptionScopeOverridePrevented")
+    private Boolean encryptionScopeOverridePrevented;
+}
+```
+
+Code migrated to azure-json.
+
+```java
+public final class FileSystemEncryptionScopeOptions implements JsonSerializable<FileSystemEncryptionScopeOptions> {
+
+    /*
+     * Optional.  Version 2021-06-08 and later. Specifies the default
+     * encryption scope to set on the container and use for all future writes.
+     */
+    private String defaultEncryptionScope;
+
+    /*
+     * Optional.  Version 2021-06-08 and newer. If true, prevents any request
+     * from specifying a different encryption scope than the scope set on the
+     * container.
+     */
+    private Boolean encryptionScopeOverridePrevented;
+
+    @Override
+    public JsonWriter toJson(JsonWriter jsonWriter) throws IOException {
+        jsonWriter.writeStartObject();
+        jsonWriter.writeStringField("DefaultEncryptionScope", defaultEncryptionScope);
+        jsonWriter.writeBooleanField("EncryptionScopeOverridePrevented", encryptionScopeOverridePrevented);
+        jsonWriter.writeEndObject();
+        return jsonWriter;
+    }
+
+    /**
+     * Reads a JSON stream into a {@link FileSystemEncryptionScopeOptions}.
+     * 
+     * @param jsonReader The {@link JsonReader} being read.
+     * @return The {@link FileSystemEncryptionScopeOptions} that the JSON stream represented, or null if it pointed to JSON null.
+     * @throws IOException If an I/O error occurs.
+     */
+    public static FileSystemEncryptionScopeOptions fromJson(JsonReader jsonReader) throws IOException {
+        return jsonReader.readObject(reader -> {
+            FileSystemEncryptionScopeOptions fileSystemEncryptionScopeOptions = new FileSystemEncryptionScopeOptions();
+            
+            while (reader.nextToken() != JsonToken.END_OBJECT) {
+                String fieldName = reader.getFieldName(); // Get the name of the field.
+                reader.nextToken(); // Progress to the value.
+
+                if ("DefaultEncryptionScope".equals(fieldName)) {
+                    fileSystemEncryptionScopeOptions.defaultEncryptionScope = reader.getString();
+                } else if ("EncryptionScopeOverridePrevented".equals(fieldName)) {
+                    fileSystemEncryptionScopeOptions.encryptionScopeOverridePrevented = reader.getNullable(JsonReader::getBoolean);
+                } else {
+                    // Skip unknown values.
+                    // If the type supported additional properties, this is where they would be handled.
+                    reader.skipChildren();
+                }
+            }
+
+            return fileSystemEncryptionScopeOptions;
+        });
+    };
+}
+```
+
+**Note**: `toJson` doesn't need to call `JsonWriter.flush()` as that is handled by the caller.
+
 ## Update build
 
 There are two things that may require updating after completing code migration.
