@@ -18,6 +18,7 @@ Welcome to the Azure SDK for Java wiki! This wiki contains useful content and li
   * [[Parameterized test for SDK live test]]
 * [[Test Proxy Migration]]
 * [[Azure Json Migration]]
+* [[New Checkstyle and Spotbugs pattern migration]]
 * [[Writing Javadocs]]
 * [[JavaDoc with CodeSnippet]]
 * [[Serialization]]
