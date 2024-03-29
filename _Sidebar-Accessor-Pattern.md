@@ -12,6 +12,7 @@
   * [[Parameterized test for SDK live test]]
 * [[Test Proxy Migration]]
 * [[Azure Json Migration]]
+* [[New Checkstyle and Spotbugs pattern migration]]
 * [[Protocol Methods]]
   * [[Protocol Methods - Evolving]]
   * [[Protocol Methods - Quickstart with AutoRest | Protocol Methods Quickstart with AutoRest]]
