@@ -408,6 +408,8 @@ And the classes involved is `FooClient`, `FooAsyncClient`, and `FooClientBuilder
 
 All of these classes, as well as classes under `models` package can be customized in-place, to enhance the usability of the SDK, or to add new feature.
 
+Javadoc in `package-info.java` can be customized in-place.
+
 You can add new class variables and new class methods to these classes.
 With `partial-update` option in emitter options, new code generated via TypeSpec-Java will not override your change.
 
@@ -424,6 +426,14 @@ If you would like to remove a class method, simply make the method package priva
 
 It is advised that you keep the modifications simple.
 If certain feature requires complicated code, it is better to put the implementation code in some other classes within `implementation` package, and only add the public class method and invocation in these `Client` or `ClientBuilder` classes.
+
+### Formatter
+
+TypeSpec-Java will format the Java file.
+
+`<!-- @formatter:off -->` and `<!-- @formatter:on -->` can be added to a block of Javadoc to disable the formatter.
+
+`// @formatter:off` and `// @formatter:on` can be added to a block of code to disable the formatter.
 
 ## Customization
 
