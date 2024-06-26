@@ -103,15 +103,16 @@ After moving recordings to the asset repo, live and playback testing will be the
     Here is the result of running tests in `playback-mode` for a couple of packages within the Java repo:
 
     <img width="276" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/0c267dca-bdae-4ba6-a358-c60cff15a20c">
-2) Take a look at `.breadcrumb` file to find which folder contains the recording files for your particular SDK. 
-
-   <img width="180" alt="image" src="https://github.com/Azure/azure-sdk-for-java/assets/16845631/7a2229b9-5cca-4de0-b8ff-710e3fc9bbd4">
+2) To find the location `test-proxy` is storing your files locally, you can run:
+```
+test-proxy config  locate -a .\assets.json
+```
 
 #### Running tests in `Record` mode
 [Prerequisites here](https://github.com/Azure/azure-sdk-for-java/wiki/Test-Proxy-Migration#prerequisites)
 
 1) After running tests in record mode, the newly updated recordings no longer be in the azure-sdk-for-java repo. These updates will be reflected in a     git-excluded `.assets folder` at the root of the repo.
-2) You can `cd` into the folder containing your package's recordings and use `git status` to view the recording updates.
+2) You can `cd` into the folder containing your package's recordings (see above for finding it) and use `git status` to view the recording updates.
     Verify the updates, and use the following command to push these recordings to the `azure-sdk-assets` repo:
 
     ```ps
