@@ -41,7 +41,7 @@ Because some of the filenames in our repo are long, if you are using Windows you
 1. On Windows 10 using regedit go to `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem` and set LongPathsEnabled to 1 (should be 0 by default)
 2. In an administrator-privileged command prompt, run the following two commands:
    1. `REG ADD HKLM\SYSTEM\CurrentControlSet\Control\FileSystem /v LongPathsEnabled /t REG_DWORD  /d 1`
-   2. `git config --system core.longpaths true`
+   2. `git config --global core.longpaths true`
 
 ## Adding a new module
 
