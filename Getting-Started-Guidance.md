@@ -16,12 +16,12 @@ The preferred IDE is [IntelliJ IDEA](https://www.jetbrains.com/idea/). The free 
 
 Currently our libraries are built and tested against JDK 8, JDK 11, JDK 17 and JDK 21. Therefore, it is encouraged to install the latest LTS JDK version (Java 21) on your development machine so that you may do local builds to validate your code.
 
-If you do not have JDK installed on your development machine, consider downloading it from one of the following links:
+If you do not have JDK installed on your development machine, consider downloading it from one of the following links (select the version that is appropriate for your OS and machine architecture):
 
-* [OpenJDK 8 (with Hotspot)](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot)
-* [OpenJDK 11 (with Hotspot)](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
-* [Oracle JDK 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
-* [Oracle JDK 21](https://www.oracle.com/java/technologies/downloads/#java21)
+* [OpenJDK 8](https://adoptium.net/temurin/releases/?package=jdk&version=8)
+* [OpenJDK 11](https://adoptium.net/temurin/releases/?package=jdk&version=11)
+* [OpenJDK 17](https://adoptium.net/temurin/releases/?package=jdk&version=17)
+* [OpenJDK 21](https://adoptium.net/temurin/releases/?package=jdk&version=21)
 
 Once Java is installed, add a `JAVA_HOME` environment variable to point to JDK installation location. Once this is done, you should be able to run `java -version` from your terminal and see a Java version printed out. If this fails, you will need to add `JAVA_HOME` to your `PATH`, by appending the following: `%JAVA_HOME%\bin`.
 
