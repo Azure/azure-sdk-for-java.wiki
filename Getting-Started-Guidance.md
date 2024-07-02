@@ -14,13 +14,14 @@ The preferred IDE is [IntelliJ IDEA](https://www.jetbrains.com/idea/). The free 
 
 #### Java
 
-Currently our libraries are built and tested against JDK 8 and JDK 11. Therefore, it is encouraged to install both JDK versions on your development machine so that you may do local builds to validate your code.
+Currently our libraries are built and tested against JDK 8, JDK 11, JDK 17 and JDK 21. Therefore, it is encouraged to install the latest LTS JDK version (Java 21) on your development machine so that you may do local builds to validate your code.
 
 If you do not have JDK 8 and 11 on your development machine, consider downloading it from the AdoptOpenJDK project by following these two links:
 
 * [OpenJDK 8 (with Hotspot)](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot)
 * [OpenJDK 11 (with Hotspot)](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 * [Oracle JDK 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
+* [Oracle JDK 21](https://www.oracle.com/java/technologies/downloads/#java21)
 
 Once Java is installed, add a `JAVA_HOME` environment variable to point to JDK 8. Once this is done, you should be able to run `java -version` from your terminal and see a Java version printed out. If this fails, you will need to add `JAVA_HOME` to your `PATH`, by appending the following: `%JAVA_HOME%\bin`.
 
