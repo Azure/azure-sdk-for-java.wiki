@@ -54,7 +54,7 @@ Then add the following requires to your project's `module-info.java`.
 requires com.azure.json;
 ```
 
-Also, in the project's `module-info.java`, ensure that all packages that currently `opens to` `com.fasterxml.jackson,databind`
+Also, in the project's `module-info.java`, ensure that all packages that currently `opens to` `com.fasterxml.jackson.databind`
 `opens to` `com.azure.core` and they remove the `opens to` `com.fasterxml.jackson.databind`. This will ensure two things:
 
 1. `azure-core` will be able to deserialize your models using `JsonSerializable.fromJson(JsonReader)` that is required
