@@ -213,13 +213,13 @@ If this does not happen, upload one manually:
 
 # Package Release
 
-See [Release Checklist](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/8/Release-Checklist?anchor=prepare-release-script).
+See [Release SDK](https://aka.ms/azsdk/releases/partnerinfo).
 
 ## Prepare Release Script
 
-In particular, you need to follow "Prepare Release Script" and make another "prepare release" PR.
+In particular, you need to follow "Review release documentation" and "mark your package as in release".
 
-Before running the script, make sure your CHANGELOG.md is correct. Except for first release, it should contain following text on dependency updates.
+Before running the "Prepare-Release.ps1" script, make sure your CHANGELOG.md is correct. Except for first release, it should contain following text on dependency updates.
 ```markdown
 ### Other Changes
 
