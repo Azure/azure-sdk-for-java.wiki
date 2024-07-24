@@ -83,6 +83,8 @@ If your POM has the property `javaModulesSurefireArgLine` configured, remove any
 
 Updating code generation may not apply to every library.
 
+### Swagger
+
 In your Autorest configuration, enabling `azure-json` is just adding the configuration `stream-style-serialization: true`. In a future release
 of Autorest this will become the default configuration.
 
@@ -93,6 +95,17 @@ of Autorest Java: https://github.com/Azure/autorest.java/releases. An example of
 Additionally, you can view the template project's Swagger configuration for a good set of default configurations to use:
 
 https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/template/azure-sdk-template/swagger/README.md#configuration
+
+### TypeSpec
+
+TypeSpec configurations are managed centrally in the [Azure REST API Specs](https://github.com/Azure/azure-rest-api-specs) repository. Similar to 
+Swagger, stream style serialization is enabled in newer versions of TypeSpec Java (which is universally upgraded in the Azure SDK for Java repository,
+so there aren't any requirements to change a generator tool version).
+
+At this time, the only scenario where stream style serialization code generation is disabled with TypeSpec is when the configuration in the REST API
+specs repo contains an explicit `stream-style-serialization: false`. If that happens, you'll need to file a PR against the configuration to remove that
+configuration line and update the `tsp-location.yaml`'s `commit` SHA to the merged PR (for testing validation you can point to the commit SHA to make
+sure everything is working correctly, then point to the merged SHA afterwards).
 
 ## Update handwritten code
 
