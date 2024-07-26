@@ -26,9 +26,6 @@ code. For example, you can use a GSON or Jackson implementation instead of the d
 
 # Migration guide
 
-_As of January 24th 2024, `azure-json` is only supported by Swagger code generation. TypeSpec code generation doesn't have the one-off
-per-SDK code generation configurations that Swagger does, it will be enabled in a future release._
-
 Migration to `azure-json` is dependent on the library being migrated. Code generated libraries will require Autorest configuration changes
 to enable generating code with `azure-json`. Handwritten libraries, or portions of code generated libraries that were handwritten, will
 require manual intervention.
