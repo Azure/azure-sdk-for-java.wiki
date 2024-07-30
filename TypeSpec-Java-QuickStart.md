@@ -54,6 +54,8 @@ After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sd
 
 :ballot_box_with_check: If you have `examples-directory` option on typespec-autorest emitter, you can add the same to typespec-java emitter. TypeSpec-Java will load these examples to generate samples and tests.
 
+The typical configure is `examples-directory: "{project-root}/examples"`.
+
 See [samples](#samples).
 
 ## Use SDK Automation from REST API specifications
