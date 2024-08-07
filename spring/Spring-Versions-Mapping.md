@@ -36,6 +36,7 @@ Table 2: Mapping from **Spring Boot** / **Spring Cloud** version to **Spring Clo
 | 2.3.x               | Hoxton               | [3.2.0](https://search.maven.org/artifact/com.azure.spring/azure-spring-boot/3.2.0/jar) | [1.0.2](https://search.maven.org/artifact/com.azure/azure-sdk-bom/1.0.2/pom) |
 
 **NOTE**: **Spring Cloud Azure** 4.x.x have all reached end of life status and only support hotfixes of 4.19.0 until June 2025. So if you use Spring Boot 3, please upgrade to 5.x.
+
 **NOTE**: **Spring Cloud Azure** 3.x.x have all reached end of life status and are no longer supported. Please upgrade to 4.x. You can refer to [Migration Guide for 4.0](https://learn.microsoft.com/en-us/azure/developer/java/spring-framework/migration-guide-for-4.0) to migrate to 4.x.
 
 ### I'm Using Spring Boot Version X
