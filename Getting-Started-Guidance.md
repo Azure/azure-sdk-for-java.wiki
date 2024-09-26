@@ -36,9 +36,12 @@ You can now verify installation by running `mvn -version` from the terminal.
 
 If you're using [Windows Dev Drive](https://learn.microsoft.com/windows/dev-drive/) you should also configure the environment variable `MAVEN_OPTS` to
 direct Maven to use a path on your Dev Drive as the Maven cache location. For example, if your `D:` drive is your Dev Drive you can configure 
-`MAVEN_OPTS` to use `D:\maven` as your Maven cache location with `MAVEN_OPTS: -Dmaven.repo.local=D:\maven`. `maven.repo.local` is the `MAVEN_OPTS`
+`MAVEN_OPTS` to use `D:\maven` as your Maven cache location with `MAVEN_OPTS: -Dmaven.repo.local=D:\maven`. `maven.repo.local` as the `MAVEN_OPTS`
 configuration that specifies the Maven local cache location. Using this configuration will also configure other tools that leverage Maven, such as
 IntelliJ, to use this cache location as well.
+
+![image](https://github.com/user-attachments/assets/69e336cc-c35f-4f83-9c20-782988690791)
+
 
 #### Git
 
