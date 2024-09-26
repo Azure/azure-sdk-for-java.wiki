@@ -34,6 +34,12 @@ Once Java is installed, add a `JAVA_HOME` environment variable to point to JDK i
 
 You can now verify installation by running `mvn -version` from the terminal.
 
+If you're using [Windows Dev Drive](https://learn.microsoft.com/windows/dev-drive/) you should also configure the environment variable `MAVEN_OPTS` to
+direct Maven to use a path on your Dev Drive as the Maven cache location. For example, if your `D:` drive is your Dev Drive you can configure 
+`MAVEN_OPTS` to use `D:\maven` as your Maven cache location with `MAVEN_OPTS: -Dmaven.repo.local=D:\maven`. `maven.repo.local` is the `MAVEN_OPTS`
+configuration that specifies the Maven local cache location. Using this configuration will also configure other tools that leverage Maven, such as
+IntelliJ, to use this cache location as well.
+
 #### Git
 
 Because some of the filenames in our repo are long, if you are using Windows you should enable paths longer than 260 characters:
