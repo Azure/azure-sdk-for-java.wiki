@@ -56,6 +56,9 @@ After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sd
 Particularly, here is a sample for [tspconfig.yaml](https://github.com/Azure/azure-rest-api-specs/blob/main/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml).
 Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) is correctly configured.
 
+- "parameters.service-dir.default" would be `sdk/<service>`
+- "options.@azure-tools/typespec-java.package-dir" would be `<module>`
+
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
 
 ## Use TypeSpec defined in REST API specifications
@@ -69,9 +72,6 @@ SDK will be generated under the SDK project folder of `azure-sdk-for-java`.
 You can update `tsp-location.yaml` under SDK project folder to track the TypeSpec project.
 
 You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/TypeSpec-Project-Scripts.md#tsp-locationyaml) which describes the supported properties in the file.
-
-- "parameters.service-dir.default" would be `sdk/<service>`
-- "options.@azure-tools/typespec-java.package-dir" would be `<module>`
 
 ### Generate Code
 
