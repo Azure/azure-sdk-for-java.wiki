@@ -17,6 +17,8 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 - "parameters.service-dir.default" would be `sdk/<service>`
 - "options.@azure-tools/typespec-java.package-dir" would be `<module>`
 
+If you have your namespace reviewed, and finalized as e.g. `com.azure.resourcemanager.standbypool`, `<service>` would be `standbypool`, `module` would be `azure-resourcemanager-standbypool`.
+
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
 
 ## Use TypeSpec defined in REST API specifications
