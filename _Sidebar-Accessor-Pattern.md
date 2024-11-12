@@ -43,6 +43,7 @@
 * [[ Client configuration| [Management]-Configuration ]]
 * [[ Synchronous calls| [Management]-Synchronous-calls ]]
 * [[ Asynchronous calls| [Management]-Asynchronous-calls ]]
+* [[ Generate code from TypeSpec ]]
 
 ### Contributor Guides
 
