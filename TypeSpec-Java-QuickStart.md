@@ -429,6 +429,8 @@ If you would like to remove a class method, simply make the method package priva
 It is advised that you keep the modifications simple.
 If certain feature requires complicated code, it is better to put the implementation code in some other classes within `implementation` package, and only add the public class method and invocation in these `Client` or `ClientBuilder` classes.
 
+Here are a few [examples](https://github.com/Azure/autorest.java/blob/main/docs/generate/dataplane-customization.md).
+
 ### Formatter
 
 TypeSpec-Java will format the Java file.
