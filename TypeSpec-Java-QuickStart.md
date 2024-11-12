@@ -3,7 +3,6 @@
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
-    - [Examples](#examples)
     - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
     - [Use TypeSpec defined in REST API specifications](#use-typespec-defined-in-rest-api-specifications)
     - [Follow-up code generation](#follow-up-code-generation)
