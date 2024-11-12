@@ -50,14 +50,6 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sdk/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
 
-## Examples
-
-:ballot_box_with_check: If you have `examples-dir` option on typespec-autorest emitter, you can add the same to typespec-java emitter. TypeSpec-Java will load these examples to generate samples and tests.
-
-The typical configure is `examples-dir: "{project-root}/examples"`.
-
-See [samples](#samples).
-
 ## Use SDK Automation from REST API specifications
 
 :ballot_box_with_check:	It is recommended to configure TypeSpec package on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
