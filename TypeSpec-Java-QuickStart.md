@@ -142,7 +142,7 @@ Add your sample code between `// BEGIN: ...` and `// END: ...` in `ReadmeSamples
 
 A collection of generated Java sample files (based on `examples-directory` option) is generated under `<module>.generated` package. They might not be directly usable as runnable sample code, however you should get the basic idea on how code works, and may even modify some to be runnable.
 
-:ballot_box_with_check:	If there is [Partial Update](#partial-update) or [Customization](#customization), the generated samples may not compile pass. This is expected. as we'd like dev only use them as reference. You are free to delete the `/generated` folder, if it causes trouble in the CI.
+:warning: If there is [Partial Update](#partial-update) or [Customization](#customization), the generated samples may not compile pass. This is expected. as we'd like dev only use them as reference. You are free to delete the `/generated` folder, if it causes trouble in the CI.
 
 `generate-samples=false` in emitter options turns off the generated Java sample files.
 
