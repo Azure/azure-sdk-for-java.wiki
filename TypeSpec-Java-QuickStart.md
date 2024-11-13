@@ -140,7 +140,11 @@ A blank Java sample file is generated as `ReadmeSamples.java`, which is synchron
 
 Add your sample code between `// BEGIN: ...` and `// END: ...` in `ReadmeSamples.java`, and build the project, you will find your Examples section in README updated with the code.
 
-A collection of generated Java sample files (based on `examples-directory` option) is generated under `<module>.generated` package. They might not be directly usable as runnable sample codes, however you should get the basic idea on how code works, and may even modify some to be runnable.
+A collection of generated Java sample files (based on `examples-directory` option) is generated under `<module>.generated` package. They might not be directly usable as runnable sample code, however you should get the basic idea on how code works, and may even modify some to be runnable.
+
+:ballot_box_with_check:	If there is [Partial Update](#partial-update) or [Customization](#customization), the generated samples may not compile pass. This is expected. as we'd like dev only use them as reference. You are free to delete the `/generated` folder, if it causes trouble in the CI.
+
+`generate-samples=false` in emitter options turns off the generated Java sample files.
 
 An example of adding samples is demonstrated in this [commit](https://github.com/Azure/azure-sdk-for-java/pull/26473/commits/2258dbcaf2a8c5ba3f7f243cabf9cacc4055049d).
 
@@ -149,6 +153,8 @@ See [Guidelines](https://azure.github.io/azure-sdk/java_introduction.html#sample
 ### Tests
 
 A `<client>TestBase` file and a collection of generated Java test files (based on `examples-directory` option) is generated under `<module>.generated` package.
+
+`generate-tests=false` in emitter options turns off the generated Java sample files.
 
 See [Adding Tests](#adding-tests).
 
