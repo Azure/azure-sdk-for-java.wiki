@@ -19,11 +19,9 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 
 If you have your namespace reviewed and finalized as e.g. `azure-resourcemanager-elasticsearch (com.azure.resourcemanager.elasticsearch)`, `<service>` would be `elasticsearch`, `module` would be `azure-resourcemanager-elasticsearch`.
 
-SDK will be generated under the SDK project folder of `azure-sdk-for-java`.
+SDK module would be generated under the SDK project folder at `sdk/<service>/<module>`.
 
 ### Generate Code
-
-With `tsp-location.yaml` ready, run the following [`tsp-client`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/tsp-client) command from project directory (i.e. your current directory is `<sdk-repository-dir>/sdk/<service>/<module>`) to generate the code:
 
 Install `tsp-client` CLI tool
 
