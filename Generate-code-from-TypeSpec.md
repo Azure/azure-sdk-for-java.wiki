@@ -5,6 +5,8 @@ Make sure you are familiar with concepts such as "Service Client" and "Packaging
 
 Make sure you are familiar with Git and Maven, especially the [Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html).
 
+See [Prerequisite](https://www.npmjs.com/package/@azure-tools/typespec-java) of `@azure-tools/typespec-java`. Make sure that NodeJS, JDK, Maven is installed.
+
 # Generate SDK
 
 ## Use TypeSpec defined in REST API specifications
