@@ -21,14 +21,6 @@ If you have your namespace reviewed and finalized as e.g. `azure-resourcemanager
 
 SDK will be generated under the SDK project folder of `azure-sdk-for-java`.
 
-### Configuration
-
-You can update `tsp-location.yaml` under SDK project folder to track the TypeSpec project.
-
-You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/TypeSpec-Project-Scripts.md#tsp-locationyaml) which describes the supported properties in the file.
-
-Here is an [example](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/standbypool/azure-resourcemanager-standbypool/tsp-location.yaml).
-
 ### Generate Code
 
 With `tsp-location.yaml` ready, run the following [`tsp-client`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/tsp-client) command from project directory (i.e. your current directory is `<sdk-repository-dir>/sdk/<service>/<module>`) to generate the code:
