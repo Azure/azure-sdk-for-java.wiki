@@ -41,7 +41,7 @@ npm install -g @azure-tools/typespec-client-generator-cli
 
 For initial set up, from the root of the SDK repo, call
 
-```ps
+```
 tsp-client init -c <url-to-tspconfig>
 ```
 
