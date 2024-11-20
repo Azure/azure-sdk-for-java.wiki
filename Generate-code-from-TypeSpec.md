@@ -31,8 +31,6 @@ SDK will be generated under the SDK project folder of `azure-sdk-for-java`.
 
 You can update `tsp-location.yaml` under SDK project folder to track the TypeSpec project.
 
-Here is an example
-
 You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/TypeSpec-Project-Scripts.md#tsp-locationyaml) which describes the supported properties in the file.
 
 Here is an [example](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/standbypool/azure-resourcemanager-standbypool/tsp-location.yaml).
