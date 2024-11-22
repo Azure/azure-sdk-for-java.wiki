@@ -128,7 +128,7 @@ In this case, you can create a new separate module wrapping library causing conf
 
 If you want to reduce the third library dependency shaded classes in the shaded jar, which means only shading the classes your library used, for the unused part will be dropped.
 
-For this scenario, you can use a shading execution (id is `minimize-shade`) to only minimize the third dependency, use another shading execution (id is `full-shade`) to shade specific library and exclude the third dependency that has been minimized, then the final jar will include the smallest shaded classes from Bouncy Castle. The following steps show an example of shading and minimizing Bouncy Castle libraries under a new JAR:
+For this scenario, you can use a shading execution (id is `minimize-shade`) to only minimize the third dependency, use `bcpkix-lts8on` as example, use another shading execution (id is `full-shade`) to shade other specific library and exclude the `bcpkix-lts8on` that has been minimized, then the final jar will include the smallest shaded classes from `bcpkix-lts8on`. Here is the detail information of the example:
 
 ```xml
 <dependencies>
