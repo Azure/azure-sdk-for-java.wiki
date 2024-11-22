@@ -123,3 +123,107 @@ In this case, you can create a new separate module wrapping library causing conf
   </executions>
 </plugin>
 ```
+
+### Shading and minimizing specific library
+
+If you want to reduce the third library dependency shaded classes in the shaded jar, which means only shading the classes your library used, for the unused part will be dropped.
+
+For this scenario, you can use a shading execution (id is `minimize-shade`) to only minimize the third dependency, use another shading execution (id is `full-shade`) to shade specific library and exclude the third dependency that has been minimized, then the final jar will include the smallest shaded classes from Bouncy Castle. The following steps show an example of shading and minimizing Bouncy Castle libraries under a new JAR:
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>org.bouncycastle</groupId>
+    <artifactId>bcpkix-lts8on</artifactId>
+    <version>2.73.6</version>
+    <optional>true</optional>
+  </dependency>
+  <dependency>
+    <groupId>com.azure</groupId>
+    <artifactId>azure-json</artifactId>
+    <version>1.3.0</version>
+    <optional>true</optional>
+  </dependency>
+</dependencies>
+```
+
+```xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-shade-plugin</artifactId>
+  <version>3.6.0</version>
+  <executions>
+    <execution>
+      <id>minimize-shade</id>
+      <goals>
+        <goal>shade</goal>
+      </goals>
+      <configuration>
+        <shadeTestJar>false</shadeTestJar>
+        <createSourcesJar>true</createSourcesJar>
+        <shadeSourcesContent>true</shadeSourcesContent>
+        <minimizeJar>true</minimizeJar>
+        <artifactSet>
+          <includes>
+            <include>org.bouncycastle:*</include>
+          </includes>
+        </artifactSet>
+        <filters>
+          <filter>
+            <artifact>org.bouncycastle:*</artifact>
+            <excludes>
+              <exclude>META-INF/*.SF</exclude>
+              <exclude>META-INF/*.DSA</exclude>
+              <exclude>META-INF/*.RSA</exclude>
+              <exclude>META-INF/services/java.security.Provider</exclude>
+            </excludes>
+          </filter>
+        </filters>
+        <relocations>
+          <relocation>
+            <pattern>org.bouncycastle</pattern>
+            <shadedPattern>com.azure.security.keyvault.jca.implementation.shaded.org.bouncycastle</shadedPattern>
+          </relocation>
+        </relocations>
+        <transformers>
+          <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+        </transformers>
+      </configuration>
+    </execution>
+    <execution>
+      <id>full-shade</id>
+      <goals>
+        <goal>shade</goal>
+      </goals>
+      <configuration>
+        <shadeTestJar>false</shadeTestJar>
+        <createSourcesJar>true</createSourcesJar>
+        <shadeSourcesContent>true</shadeSourcesContent>
+        <artifactSet>
+          <excludes>
+            <exclude>org.bouncycastle:*</exclude>
+          </excludes>
+        </artifactSet>
+        <filters>
+          <filter>
+            <artifact>com.azure:azure-json</artifact>
+            <excludes>
+              <exclude>META-INF/*.SF</exclude>
+              <exclude>META-INF/*.RSA</exclude>
+            </excludes>
+          </filter>
+        </filters>
+        <relocations>
+          <relocation>
+            <pattern>com.azure.json</pattern>
+            <shadedPattern>com.azure.security.keyvault.jca.implementation.shaded.com.azure.json</shadedPattern>
+          </relocation>
+        </relocations>
+        <transformers>
+          <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+        </transformers>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
