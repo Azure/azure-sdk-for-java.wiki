@@ -9,7 +9,7 @@ See [Prerequisite](https://www.npmjs.com/package/@azure-tools/typespec-java) of 
 
 # Generate SDK
 
-## Verify that TypeSpec and its configuration is correctly defined in REST API specifications
+## Verify that TypeSpec Source is Correct
 
 :ballot_box_with_check: The package structure in the azure-rest-api-specs repository should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure).
 
@@ -96,7 +96,7 @@ Review the generated files.
 For initial set up, from the root of the SDK repo, call
 
 ```ps
-tsp-client init -c <url-to-tspconfig>
+tsp-client init -c URL_TO_TSPCONFIG_YAML
 ```
 
 For updating TypeSpec generated SDK, call below in the SDK module folder (`sdk/<service>/<module>`) where `tsp-location.yaml` exists
