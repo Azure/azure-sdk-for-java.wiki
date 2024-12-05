@@ -42,7 +42,7 @@ pip install --upgrade wheel PyYAML requests
 
 Install tsp-client.
 ```ps
-npm install -g @azure-tools/typespec-client-generator-cli`
+npm install -g "@azure-tools/typespec-client-generator-cli"`
 ```
 
 ## Local clone the repositories
@@ -51,8 +51,8 @@ Make sure that you have [forked `Azure/azure-rest-api-specs`](https://github.com
 
 Clone the fork to your local
 ```ps
-git clone https://github.com/{YOUR_GITHUB_USERNAME}/azure-rest-api-specs.git
-git clone https://github.com/{YOUR_GITHUB_USERNAME}/azure-sdk-for-java.git
+git clone "https://github.com/{YOUR_GITHUB_USERNAME}/azure-rest-api-specs.git"
+git clone "https://github.com/{YOUR_GITHUB_USERNAME}/azure-sdk-for-java.git"
 ```
 
 If you already have the repositories on your local, make sure you are on `main` branch, and the code is latest.
@@ -93,14 +93,12 @@ Review the generated files.
 
 ## Generate code without the script
 
-For initial set up, from the root of the SDK repo, call
-
+For initial set up, from the root of the SDK repo, run script
 ```ps
-tsp-client init -c URL_TO_TSPCONFIG_YAML
+tsp-client init -c "URL_TO_TSPCONFIG_YAML"
 ```
 
-For updating TypeSpec generated SDK, call below in the SDK module folder (`sdk/<service>/<module>`) where `tsp-location.yaml` exists
-
+For updating TypeSpec generated SDK, run script below in the SDK module folder (`sdk/<service>/<module>`) where `tsp-location.yaml` exists
 ```ps
 tsp-client update
 ```
