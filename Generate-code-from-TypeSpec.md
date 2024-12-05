@@ -7,9 +7,7 @@ Make sure you are familiar with Git and Maven, especially the [Build Lifecycle](
 
 See [Prerequisite](https://www.npmjs.com/package/@azure-tools/typespec-java) of `@azure-tools/typespec-java`. Make sure that NodeJS, JDK, Maven is installed.
 
-# Generate SDK
-
-## Verify that TypeSpec Source is Correct
+# Verify that TypeSpec Source is Correct
 
 :ballot_box_with_check: The package structure in the azure-rest-api-specs repository should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure).
 
@@ -22,6 +20,8 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 If you have your namespace reviewed and finalized as e.g. `azure-resourcemanager-elasticsearch (com.azure.resourcemanager.elasticsearch)`, `<service>` would be `elasticsearch`, `module` would be `azure-resourcemanager-elasticsearch`.
 
 SDK module would be generated under the SDK project folder at `sdk/<service>/<module>`.
+
+# Generate SDK
 
 ## Prerequisite
 
