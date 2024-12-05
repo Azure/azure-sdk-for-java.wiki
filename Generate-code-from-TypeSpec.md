@@ -9,7 +9,7 @@ See [Prerequisite](https://www.npmjs.com/package/@azure-tools/typespec-java) of 
 
 # Generate SDK
 
-## Use TypeSpec defined in REST API specifications
+## Verify that TypeSpec and its configuration is correctly defined in REST API specifications
 
 :ballot_box_with_check: The package structure in the azure-rest-api-specs repository should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure).
 
@@ -23,17 +23,79 @@ If you have your namespace reviewed and finalized as e.g. `azure-resourcemanager
 
 SDK module would be generated under the SDK project folder at `sdk/<service>/<module>`.
 
-### Generate Code
+## Prerequisite
 
-Install `tsp-client` CLI tool
+Install [Node.js](https://nodejs.org/) 20 or above. (Verify by running `node --version`)
 
+Install [Java](https://docs.microsoft.com/java/openjdk/download) 11 or above. (Verify by running `java --version`)
+
+Install [Maven](https://maven.apache.org/install.html). (Verify by running `mvn --version`)
+
+Install [Python](https://www.python.org/downloads/). (Verify by running `python --version`)
+
+Install [Git](https://git-scm.com/downloads). (Verify by running `git --version`)
+
+Install Python lib.
 ```ps
-npm install -g @azure-tools/typespec-client-generator-cli
+pip install --upgrade wheel PyYAML requests
 ```
+
+Install tsp-client.
+```ps
+npm install -g @azure-tools/typespec-client-generator-cli`
+```
+
+## Local clone the repositories
+
+Make sure that you have [forked `Azure/azure-rest-api-specs`](https://github.com/Azure/azure-rest-api-specs/fork) and [`Azure/azure-sdk-for-java`](https://github.com/Azure/azure-sdk-for-java/fork).
+
+Clone the fork to your local
+```ps
+git clone https://github.com/{YOUR_GITHUB_USERNAME}/azure-rest-api-specs.git
+git clone https://github.com/{YOUR_GITHUB_USERNAME}/azure-sdk-for-java.git
+```
+
+If you already have the repositories on your local, make sure you are on `main` branch, and the code is latest.
+```ps
+git checkout main
+git pull
+```
+
+## Generate
+
+Create a local json file named `generatedInput.json` with content similar to that shown below.
+```json
+{
+  "dryRun": false,
+  "specFolder": "LOCAL_AZURE-REST-API-SPECS_REPO_ROOT",
+  "headSha": "SHA_OF_AZURE-REST-API-SPECS_REPO",
+  "repoHttpsUrl": "https://github.com/Azure/azure-rest-api-specs",
+  "relatedTypeSpecProjectFolder": [
+    "specification/SERVICE_DIRECTORY_NAME/PACKAGE_DIRECTORY_NAME/"
+  ]
+}
+```
+
+Run the generate script at the root folder of your cloned `azure-sdk-for-java`.
+```ps
+python eng/automation/generate.py PATH_TO_generatedInput.json generatedOutput.json
+```
+
+Review the generated files.
+
+# [Build](https://github.com/Azure/azure-sdk-for-java/wiki/TypeSpec-Java-QuickStart#build)
+
+# [Create Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
+
+# [Package Release](https://github.com/Azure/azure-sdk-for-java/wiki/TypeSpec-Java-QuickStart#package-release)
+
+# Appendix
+
+## Generate code without the script
 
 For initial set up, from the root of the SDK repo, call
 
-```
+```ps
 tsp-client init -c <url-to-tspconfig>
 ```
 
@@ -42,7 +104,3 @@ For updating TypeSpec generated SDK, call below in the SDK module folder (`sdk/<
 ```ps
 tsp-client update
 ```
-
-# Build
-
-See [Build](https://github.com/Azure/azure-sdk-for-java/wiki/TypeSpec-Java-QuickStart#build).
