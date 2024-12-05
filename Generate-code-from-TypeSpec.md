@@ -25,6 +25,8 @@ SDK module would be generated under the SDK project folder at `sdk/<service>/<mo
 
 ## Prerequisite
 
+Install [Git](https://git-scm.com/downloads). (Verify by running `git --version`)
+
 Install [Node.js](https://nodejs.org/) 20 or above. (Verify by running `node --version`)
 
 Install [Java](https://docs.microsoft.com/java/openjdk/download) 11 or above. (Verify by running `java --version`)
@@ -32,8 +34,6 @@ Install [Java](https://docs.microsoft.com/java/openjdk/download) 11 or above. (V
 Install [Maven](https://maven.apache.org/install.html). (Verify by running `mvn --version`)
 
 Install [Python](https://www.python.org/downloads/). (Verify by running `python --version`)
-
-Install [Git](https://git-scm.com/downloads). (Verify by running `git --version`)
 
 Install Python lib.
 ```ps
