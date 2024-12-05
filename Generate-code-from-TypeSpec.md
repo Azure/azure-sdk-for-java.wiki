@@ -78,7 +78,7 @@ Create a local json file named `generatedInput.json` with content similar to tha
 
 Run the generate script at the root folder of your cloned `azure-sdk-for-java`.
 ```ps
-python eng/automation/generate.py PATH_TO_generatedInput.json generatedOutput.json
+python eng/automation/generate.py "PATH_TO_generatedInput.json" "generatedOutput.json"
 ```
 
 Review the generated files.
