@@ -1,3 +1,19 @@
+<!-- TOC depthfrom:1 depthto:2 orderedlist:false updateonsave:false withlinks:true -->
+
+- [Before you Start](#before-you-start)
+- [Verify that TypeSpec Source is Correct](#verify-that-typespec-source-is-correct)
+- [Generate SDK](#generate-sdk)
+    - [Prerequisite](#prerequisite)
+    - [Local clone the repositories](#local-clone-the-repositories)
+    - [Generate](#generate)
+- [Build](#build)
+- [Create Pull Request](#create-pull-request)
+- [Package Release](#package-release)
+- [Appendix](#appendix)
+    - [Generate code without the script](#generate-code-without-the-script)
+
+<!-- /TOC -->
+
 # Before you Start
 
 [Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the client SDK.
