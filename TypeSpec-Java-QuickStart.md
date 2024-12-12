@@ -61,6 +61,11 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
 
+### Java specific options for tspconfig.yaml
+
+- `service-name`: Used for ARM libraries. It is the name of the service. It will in the README.md and other places that refers to the service.
+- `partial-update`: Used for data-plane libraries. See [Partial Update](#partial-update).
+
 ## Use TypeSpec defined in REST API specifications
 
 :ballot_box_with_check: The package structure in the azure-rest-api-specs repository should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure).
