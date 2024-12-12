@@ -63,8 +63,10 @@ After configuration is completed, making a draft pull request on azure-rest-api-
 
 ### Java specific options for tspconfig.yaml
 
-- `service-name`: Used for ARM libraries. It is the name of the service. It will in the README.md and other places that refers to the service.
-- `partial-update`: Used for data-plane libraries. See [Partial Update](#partial-update).
+- `generate-samples`: Default as `true`. Generates sample codes with the SDK. See [Samples](#samples).
+- `generate-tests`: Default as `true`. Generates test codes with the SDK. See [Tests](#tests).
+- `partial-update`: Default as `false`. Used for data-plane libraries. See [Partial Update](#partial-update).
+- `service-name`: Used for ARM libraries. It is the name of the service. It will appear in the README.md and other places that refers to the service.
 
 ## Use TypeSpec defined in REST API specifications
 
@@ -159,7 +161,7 @@ See [Guidelines](https://azure.github.io/azure-sdk/java_introduction.html#sample
 
 A `<client>TestBase` file and a collection of generated Java test files (based on `examples-directory` option) is generated under `<module>.generated` package.
 
-`generate-tests=false` in emitter options turns off the generated Java sample files.
+`generate-tests=false` in emitter options turns off the generated Java test files.
 
 See [Adding Tests](#adding-tests).
 
