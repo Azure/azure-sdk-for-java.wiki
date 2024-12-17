@@ -12,8 +12,8 @@ Table 1: The support status of **Spring Cloud Azure** with the given **Spring Bo
 | 3.1.x               | 2022.0.x             | 5.x.x                      | In Support                        | 6.0.x                    | JDK 17-21         |
 | 3.0.x               | 2022.0.x             | 5.x.x                      | In Support                        | 6.0.x                    | JDK 17-21         |
 | 2.7.x               | 2021.0 (Jubilee)     | 4.x.x                      | In Support                        | 5.3.x                    | JDK 8-21          |
-| 2.6.x               | 2021.0 (Jubilee)     | 4.x.x                      | In Support                        | 5.3.x                    | JDK 8-21          |
-| 2.5.x               | 2020.0 (ilford)      | 4.x.x                      | In Support                        | 5.3.x                    | JDK 8-21          |
+| 2.6.x               | 2021.0 (Jubilee)     | 4.x.x                      | End of Life                       | 5.3.x                    | JDK 8-21          |
+| 2.5.x               | 2020.0 (ilford)      | 4.x.x                      | End of Life                       | 5.3.x                    | JDK 8-21          |
 | 2.4.x               | 2020.0 (ilford)      | 3.x.x                      | End of Life                       | 5.3.x                    | JDK 8-21          | 
 | 2.3.x               | Hoxton               | 3.x.x                      | End of Life                       | 5.2.x                    | JDK 8-13                  |
 
