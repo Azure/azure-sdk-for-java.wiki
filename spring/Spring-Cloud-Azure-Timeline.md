@@ -17,6 +17,12 @@ This wiki page is used to track the timeline for Spring Cloud Azure. So we can g
 ## Timeline
  - **2024-12-20**: In "java - spring - compatibility - tests" pipeline, run unit tests:
    - spring-boot-dependencies:3.4.1 and spring-cloud-dependencies:2024.0.0.
+   - spring-boot-dependencies:3.3.7 and spring-cloud-dependencies:2023.0.5.
+   - spring-boot-dependencies:3.2.12 and spring-cloud-dependencies:2023.0.3.
+   - spring-boot-dependencies:3.1.12 and spring-cloud-dependencies:2022.0.5.
+   - spring-boot-dependencies:3.0.13 and spring-cloud-dependencies:2022.0.5(running in "spring - tests").
+ - **2024-12-20**: In "java - spring - compatibility - tests" pipeline, run unit tests:
+   - spring-boot-dependencies:3.4.1 and spring-cloud-dependencies:2024.0.0.
    - spring-boot-dependencies:3.3.7 and spring-cloud-dependencies:2023.0.4.
    - spring-boot-dependencies:3.2.12 and spring-cloud-dependencies:2023.0.3.
    - spring-boot-dependencies:3.1.12 and spring-cloud-dependencies:2022.0.5.
