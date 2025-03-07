@@ -5,7 +5,6 @@
   - [Authenticating a service principal with a client secret](#authenticating-a-service-principal-with-a-client-secret)
   - [Authenticating a service principal with a client certificate](#authenticating-a-service-principal-with-a-client-certificate)
   - [Authenticating a user account with device code flow](#authenticating-a-user-account-with-device-code-flow)
-  - [Authenticating a user account with username and password](#authenticating-a-user-account-with-username-and-password)
   - [Authenticating a user account interactively in the browser](#authenticating-a-user-account-interactively-in-the-browser)
   - [Authenticating a user account with auth code flow](#authenticating-a-user-account-with-auth-code-flow)
   - [Authenticating a user account with Azure CLI](#authenticating-a-user-account-with-azure-cli)
@@ -160,29 +159,6 @@ public void createDeviceCodeCredential() {
     SecretClient client = new SecretClientBuilder()
         .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
         .credential(deviceCodeCredential)
-        .buildClient();
-}
-```
-
-## Authenticating a user account with username and password
-This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `UsernamePasswordCredential`. The user must **not** have Multi-factor auth turned on. There's also [a compilable sample](https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java) to create a Key Vault secret client you can copy-paste. 
-
-<!-- embedme https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L108-L123 -->
-```java
-/**
- * Authenticate with username, password.
- */
-public void createUserNamePasswordCredential() {
-    UsernamePasswordCredential usernamePasswordCredential = new UsernamePasswordCredentialBuilder()
-        .clientId("<YOUR_CLIENT_ID>")
-        .username("<YOUR_USERNAME>")
-        .password("<YOUR_PASSWORD>")
-        .build();
-
-    // Azure SDK client builders accept the credential as a parameter
-    SecretClient client = new SecretClientBuilder()
-        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
-        .credential(usernamePasswordCredential)
         .buildClient();
 }
 ```
