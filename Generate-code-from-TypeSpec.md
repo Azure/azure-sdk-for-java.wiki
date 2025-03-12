@@ -58,7 +58,7 @@ pip install --upgrade wheel PyYAML requests
 
 Install tsp-client.
 ```ps
-npm install -g "@azure-tools/typespec-client-generator-cli"`
+npm install -g "@azure-tools/typespec-client-generator-cli"
 ```
 
 ## Local clone the repositories
