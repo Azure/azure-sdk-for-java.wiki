@@ -61,6 +61,8 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 
 After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
 
+:ballot_box_with_check:	The output and preview pull request can be find at "SDK azure-sdk-for-java" in CI/Checks.
+
 ### Java specific options for tspconfig.yaml
 
 - `generate-samples`: Default as `true`. Generates sample codes with the SDK. See [Samples](#samples).
