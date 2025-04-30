@@ -6,7 +6,32 @@ The goal of this wiki is to provide relevant information to assist in writing Op
 
 ### Recipe Structure
 
+#### The Uber Recipe: _The recipe-representation of Azure OpenRewrite_
+
+The uber-recipe containing all of the Azure OpenRewrite migrations is thr `rewrite.yml` recipe, located in the `..\azure-openrewrite\src\main\resources\META-INF\` directory. The `recipeList` for this recipe should only contain migration recipes. Recipes that directly perform the code migrations should not be placed here and should instead be encapsulated by migration recipes (often multi-encapsulated within package-level recipes).
+
+#### Migration Recipes: _recipes responsible for containing the recipes related to the migration of a singular SDK_
+
+A migration recipe is the representation of all OpenRewrite recipes pertaining to a particular SDK. There should always be a one-to-one mapping between SDK libraries and migration recipes. When writing a migration recipe, the recipe should be identified by the following:
+
+* The recipe's `name` should be prefixed with "com.azure.openrewrite.migration". It should then be followed by the SDK's module name (excluding "com.").
+  * ex.: `com.azure.openrewrite.migration.azure.core`
+* The recipe file should exist under the following directory structure: `..\azure-openrewrite\src\main\resources\META-INF\rewrite\migrationRecipes\<SdkName>\LibraryMigration.yml`.
+  * ex.: The `azure-core` migration recipe exists in the file `..\azure-openrewrite\src\main\resources\META-INF\rewrite\migrationRecipes\core\LibraryMigration.yml`
+
+#### Package Recipes: _the encapsulating recipe for individual translation recipes_
+
+Package recipes contain a collection of related translation recipes. The relation used to identify which package recipe a translation recipe should be placed within is the containing package for the API that the translation recipe manipulates (hence the name "package recipe"). This layer of encapsulation is intended to maintain readability of the recipe files and to improve the recipe debugging experience. When writing a package recipe, the recipe should be identified by the following:
+
+* The recipe `name` should be prefixed with "com.azure.openrewrite.recipe". It should then be followed by the package name of the SDK package that it represents translations for.
+  * ex.: `com.azure.openrewrite.recipe.azure.core.exception`
+* The file containing the package recipe should be a yaml file with a name mirroring the package name (as identified by an import statement).
+  * ex.: The azure core exception yaml file name would be `com.azure.core.exception.yml`
+* The recipe file should live in a directory structure of the following format: `..\azure-openrewrite\src\main\resources\META-INF\rewrite\migrationRecipes\
+
 ### Best Practices
+
+
 
 ## Testing Library Migration Recipes
 
