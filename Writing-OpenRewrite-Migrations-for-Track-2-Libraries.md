@@ -27,11 +27,22 @@ Package recipes contain a collection of related translation recipes. The relatio
   * ex.: `com.azure.openrewrite.recipe.azure.core.exception`
 * The file containing the package recipe should be a yaml file with a name mirroring the package name (as identified by an import statement).
   * ex.: The azure core exception yaml file name would be `com.azure.core.exception.yml`
-* The recipe file should live in a directory structure of the following format: `..\azure-openrewrite\src\main\resources\META-INF\rewrite\migrationRecipes\
+* The recipe file should live in a directory structure of the following format: `..\azure-openrewrite\src\main\resources\META-INF\rewrite\migrationRecipes\<SdkName>\`
+  * ex.: The azure.core.http package recipe location is: `..\azure-openrewrite\src\main\resources\META-INF\rewrite\migrationRecipes\core\com.azure.core.http.yml`
+
+#### Translation Recipes: _The recipes that perform the migration tasks_
+
+These are the recipes that fundamentally preform the migration tasks. These recipes will either be declarative (recipes written in yaml) or imperative (recipes written in Java).
+
+**When writing a declarative recipe**, one should write it directly into the recipe list of the encapsulating package recipe. Reference the recipe using the recipe name which is either provided (when using a recipe from the OpenRewrite Java catalog) or identified deterministically by the combination of the Java recipe file name prefixed by its containing package (when using an imperative recipe written locally elsewhere within Azure OpenRewrite)
+
+**When writing an imperative recipe**, one should write it in a java file mirroring it's containing package recipe's name. The name of the recipe should also contain the phrase "custom" to indicate that the recipe performs api-specifc migrations not possible through use of declarative recipes alone.
+
+Example:
 
 ### Best Practices
 
-
+_To be completed_
 
 ## Testing Library Migration Recipes
 
@@ -68,4 +79,6 @@ Running the sample compiler requires two steps:
 ## Troubleshooting
 
 ### Potential Gotchas
+
+_To be completed_
  
