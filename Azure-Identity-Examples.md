@@ -10,7 +10,6 @@
   - [Authenticating a user account with Azure CLI](#authenticating-a-user-account-with-azure-cli)
   - [Authenticating a user account with Azure PowerShell](#authenticating-a-user-account-with-azure-powershell)
   - [Authenticating a user account with IntelliJ IDEA](#authenticating-a-user-account-with-intellij-idea)
-  - [Authenticating a user account with Visual Studio Code](#authenticating-a-user-account-with-visual-studio-code)
   - [Authenticating in Azure with managed identity](#authenticating-in-azure-with-managed-identity)
   - [Chaining credentials](#chaining-credentials)
   - [Authenticating with Azure Stack using Azure Identity](#authenticating-with-azure-stack-using-azure-identity)
@@ -278,27 +277,6 @@ public void createIntelliJCredential() {
 }
 ```
 
-## Authenticating a user account with Visual Studio Code
-This example demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `VisualStudioCodeCredential` on a workstation with Visual Studio Code installed, and the user has signed in with an Azure account.
-
-See more about how to configure your Visual Studio Code in [Sign in Visual Studio Code Azure Account Extension for VisualStudioCodeCredential](https://github.com/Azure/azure-sdk-for-java/wiki/Set-up-Your-Environment-for-Authentication#sign-in-visual-studio-code-azure-account-extension-for-visualstudiocodecredential)
-
-<!-- embedme https://github.com/Azure/azure-sdk-for-java/tree/master/sdk/keyvault/azure-security-keyvault-secrets/src/samples/java/com/azure/security/keyvault/secrets/IdentityReadmeSamples.java#L186-L197 -->
-```java
-/**
- * Authenticate with Visual Studio Code.
- */
-public void createVisualStudioCodeCredential() {
-    VisualStudioCodeCredential visualStudioCodeCredential = new VisualStudioCodeCredentialBuilder().build();
-
-    // Azure SDK client builders accept the credential as a parameter
-    SecretClient client = new SecretClientBuilder()
-        .vaultUrl("https://{YOUR_VAULT_NAME}.vault.azure.net")
-        .credential(visualStudioCodeCredential)
-        .buildClient();
-}
-```
-
 ## Authenticating in Azure with managed identity
 This examples demonstrates authenticating the `SecretClient` from the [azure-security-keyvault-secrets][secrets_client_library] client library using the `ManagedIdentityCredential` in a virtual machine, app service, function app, cloud shell, or AKS environment on Azure, with system assigned, or user assigned managed identity enabled.
 
@@ -419,26 +397,30 @@ In the Code Setup below, we use the Msal4j library to retrieve an AccessToken as
 
 ```java
 
-    TokenCredential credential = tokenRequestContext -> {
-        return Mono.defer(() -> {
-            String authorityUrl = AzureAuthorityHosts.AZURE_PUBLIC_CLOUD + "/" + "<YOUR-TENANT>";
-            PublicClientApplication.Builder publicClientApplicationBuilder = PublicClientApplication.builder("YOUR-CLIENT-ID");
+        TokenCredential credential = tokenRequestContext -> {
+            return Mono.defer(() -> {
+                String authorityUrl = AzureAuthorityHosts.AZURE_PUBLIC_CLOUD + "/" + "<YOUR-TENANT>";
+                PublicClientApplication.Builder publicClientApplicationBuilder = PublicClientApplication.builder("YOUR-CLIENT-ID");
 
-            try {
-                publicClientApplicationBuilder = publicClientApplicationBuilder.authority(authorityUrl);
-            } catch (MalformedURLException e) {
-                return Mono.error(e);
-            }
+                try {
+                    publicClientApplicationBuilder = publicClientApplicationBuilder.authority(authorityUrl);
+                } catch (MalformedURLException e) {
+                    return Mono.error(e);
+                }
+                Consumer<DeviceCode> deviceCodeConsumer = (DeviceCode deviceCode) ->
+                        System.out.println(deviceCode.message());
+                
+                PublicClientApplication application = publicClientApplicationBuilder.build();
+                DeviceCodeFlowParameters parameters =
+                        DeviceCodeFlowParameters
+                                .builder(Collections.singleton("<Your-Azure-Service-Scope>"), deviceCodeConsumer)
+                                .build();
 
-            PublicClientApplication application = publicClientApplicationBuilder.build();
-            UserNamePasswordParameters.UserNamePasswordParametersBuilder userNamePasswordParametersBuilder =
-                    UserNamePasswordParameters.builder(new HashSet<>(tokenRequestContext.getScopes()),
-                            "Your-Username", "Your-Password".toCharArray());
-
-            return Mono.fromFuture(application.acquireToken(userNamePasswordParametersBuilder.build()));
-        }).map(result -> new AccessToken(result.accessToken(),
-                OffsetDateTime.ofInstant(result.expiresOnDate().toInstant(), ZoneOffset.UTC)));
-    AccessToken accessToken = credential.getToken(new TokenRequestContext().addScopes("Your-Azure-Service-Scope")).block();
+                return Mono.fromFuture(application.acquireToken(parameters));
+            }).map(result -> new AccessToken(result.accessToken(),
+                    OffsetDateTime.ofInstant(result.expiresOnDate().toInstant(), ZoneOffset.UTC)));
+        };
+        AccessToken accessToken = credential.getToken(new TokenRequestContext().addScopes("Your-Azure-Service-Scope")).block();
 ```
 
 <!-- LINKS -->
