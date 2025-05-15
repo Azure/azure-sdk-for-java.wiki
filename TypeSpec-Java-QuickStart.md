@@ -3,7 +3,7 @@
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
-    - [Use SDK Automation from REST API specifications](#use-sdk-automation-from-rest-api-specifications)
+    - [Use SDK Generation Pipeline from REST API specifications](#use-sdk-generation-pipeline-from-rest-api-specifications)
     - [Use TypeSpec defined in REST API specifications](#use-typespec-defined-in-rest-api-specifications)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
@@ -49,21 +49,24 @@ For `module`, please refer to [Namespace](https://azure.github.io/azure-sdk/java
 
 After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sdk/<service>/<module>`. This is where the SDK code should be generated when you call `npx tsp compile`.
 
-## Use SDK Automation from REST API specifications
+## Use SDK Generation Pipeline
 
 :ballot_box_with_check:	It is recommended to configure TypeSpec package on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
 
-Particularly, here is a sample for [tspconfig.yaml](https://github.com/Azure/azure-rest-api-specs/blob/main/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml).
+Particularly, here is a sample for [`tspconfig.yaml`](https://github.com/Azure/azure-rest-api-specs/blob/main/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml).
 Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) is correctly configured.
 
 - "parameters.service-dir.default" would be `sdk/<service>`
 - "options.@azure-tools/typespec-java.package-dir" would be `<module>`
 
-After configuration is completed, making a draft pull request on azure-rest-api-specs repository would automatically trigger SDK generation for all configured SDKs. The automation will create new pull request on azure-sdk-for-java repository. One can fork it for further development.
+After configuration is completed, run the [SDK Generation Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=7421) to generate the SDK.
 
-:ballot_box_with_check:	The output and preview pull request can be find at "SDK azure-sdk-for-java" in CI/Checks.
+One need to input the path to the `tspconfig.yaml`, and the `api-version` of the service.
+If the Pull Request of the service is not merged, one can use the branch/tag or the commit ID to run the pipeline.
 
-### Java specific options for tspconfig.yaml
+Here is an [example PR](https://github.com/Azure/azure-sdk-for-java/pull/45342) created by the SDK Generation Pipeline.
+
+### Java specific options for `tspconfig.yaml`
 
 - `generate-samples`: Default as `true`. Generates sample codes with the SDK. See [Samples](#samples).
 - `generate-tests`: Default as `true`. Generates test codes with the SDK. See [Tests](#tests).
