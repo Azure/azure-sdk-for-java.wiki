@@ -62,9 +62,11 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 After configuration is completed, run the [SDK Generation Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=7421) to generate the SDK.
 
 One need to input the path to the `tspconfig.yaml`, and the `api-version` of the service.
-If the Pull Request of the service is not merged, one can use the branch/tag or the commit ID to run the pipeline.
+If the Pull Request of the service have not been merged, one can use the branch/tag or the commit ID to run the pipeline.
 
-Here is an [example PR](https://github.com/Azure/azure-sdk-for-java/pull/45342) created by the SDK Generation Pipeline.
+![Screenshot 2025-05-15 161507](https://github.com/user-attachments/assets/23cd847d-90bc-43b8-bde2-a0bacfcd63e3)
+
+Here is an [example PR](https://github.com/Azure/azure-sdk-for-java/pull/45342) that is created by the SDK Generation Pipeline.
 
 ### Java specific options for `tspconfig.yaml`
 
