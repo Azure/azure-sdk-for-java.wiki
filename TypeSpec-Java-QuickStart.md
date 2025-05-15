@@ -3,9 +3,9 @@
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
     - [Module folder in SDK repository](#module-folder-in-sdk-repository)
-    - [Use SDK Generation Pipeline from REST API specifications](#use-sdk-generation-pipeline-from-rest-api-specifications)
-    - [Use TypeSpec defined in REST API specifications](#use-typespec-defined-in-rest-api-specifications)
-    - [Follow-up code generation](#follow-up-code-generation)
+    - [Use SDK Generation Pipeline](#use-sdk-generation-pipeline)
+    - [First-time Code Generation in Local](#first-time-code-generation-in-local)
+    - [Follow-up Code Generation in Local](#follow-up-code-generation-in-local)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
 - [Improve SDK Documentation](#improve-sdk-documentation)
@@ -33,9 +33,9 @@ Make sure you are familiar with concepts such as "Service Client" and "Packaging
 
 Make sure you are familiar with Git and Maven, especially the [Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html).
 
-Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on the overview of the typical protocol methods from minimal data-plane client SDK.
+Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] for an overview of the typical protocol methods from minimal data-plane client SDK.
 
-:warning: If you uses OpenAPI 2.0, please read [[Protocol Methods Quickstart with AutoRest]].
+:warning: If you use OpenAPI 2.0, please read [[Protocol Methods Quickstart with AutoRest]].
 
 # Generate SDK
 
@@ -61,8 +61,8 @@ Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) i
 
 After configuration is completed, run the [SDK Generation Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=7421) to generate the SDK.
 
-One need to input the path to the `tspconfig.yaml`, and the `api-version` of the service.
-If the Pull Request of the service have not been merged, one can use the branch/tag or the commit ID to run the pipeline.
+You need to configure the path to the `tspconfig.yaml`, and the `api-version` of the service.
+If the Pull Request of the service have not been merged, you can use the branch/tag or the commit ID to run the pipeline.
 
 ![Screenshot 2025-05-15 161507](https://github.com/user-attachments/assets/23cd847d-90bc-43b8-bde2-a0bacfcd63e3)
 
@@ -70,45 +70,52 @@ Here is an [example PR](https://github.com/Azure/azure-sdk-for-java/pull/45342) 
 
 ### Java specific options for `tspconfig.yaml`
 
-- `generate-samples`: Default as `true`. Generates sample codes with the SDK. See [Samples](#samples).
-- `generate-tests`: Default as `true`. Generates test codes with the SDK. See [Tests](#tests).
-- `partial-update`: Default as `false`. Used for data-plane libraries. See [Partial Update](#partial-update).
-- `service-name`: Used for ARM libraries. It is the name of the service. It will appear in the README.md and other places that refers to the service.
+- `generate-samples`: Default is `true`. Generates sample code with the SDK. See [Samples](#samples).
+- `generate-tests`: Default is `true`. Generates test code with the SDK. See [Tests](#tests).
+- `partial-update`: Default is `false`. Used for data-plane libraries. See [Partial Update](#partial-update).
+- `service-name`: Used for ARM libraries. It is the name of the service. It will appear in the README.md and other places that refer to the service.
 
-## Use TypeSpec defined in REST API specifications
+## First-time Code Generation in Local
 
-:ballot_box_with_check: The package structure in the azure-rest-api-specs repository should follow [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md#structure).
+:ballot_box_with_check: It is highly recommended to [Use SDK Generation Pipeline](#use-sdk-generation-pipeline), if this is first-time to generate SDK code.
+The pipeline helps configure the versioning, POM, as well as the SDK release pipeline.
 
-SDK will be generated under the SDK project folder of `azure-sdk-for-java`.
+Ensure that [required development environment](#java-development-environment) is installed in local, before proceed.
 
-### Configuration
-
-You can update `tsp-location.yaml` under SDK project folder to track the TypeSpec project.
-
-You can refer to the [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/TypeSpec-Project-Scripts.md#tsp-locationyaml) which describes the supported properties in the file.
-
-### Generate Code
-
-With `tsp-location.yaml` ready, run the following [`tsp-client`](https://github.com/Azure/azure-sdk-tools/tree/main/tools/tsp-client) command from project directory (i.e. your current directory is `<sdk-repository-dir>/sdk/<service>/<module>`) to generate the code:
+In root of the SDK repository, invoke `tsp-client` to generate the code
 
 ```ps
-tsp-client update
+tsp-client init --tsp-config <url-to-tspconfig-yaml>
+```
+
+Note that the URL to `tspconfig.yaml` must be on a commit ID, e.g.
+
+```ps
+tsp-client init --tsp-config https://github.com/Azure/azure-rest-api-specs/blob/b63d54b2c0e8b1d9685fa08f514743f7c7eda1b7/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml
 ```
 
 :ballot_box_with_check: `tsp-client` can be installed globally via `npm install -g @azure-tools/typespec-client-generator-cli`.
 
 The version of TypeSpec-Java is configured in [emitter-package.json](https://github.com/Azure/azure-sdk-for-java/blob/main/eng/emitter-package.json). Change it in local, if you would like to use a different version of `typespec-java`.
 
-:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `tsp-client update` with `--save-inputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec and then run `tsp-client generate --save-inputs`. Remember that all changes in "TempTypeSpecFiles" folder would be temporary.
-
-## Follow-up code generation
+## Follow-up Code Generation in Local
 
 If you modify the TypeSpec source, you may need to re-generate the SDK.
 This could happen frequently when you do SDK arch board review, and reviewer might ask you to rename some TypeSpec models.
 
+Ensure that [required development environment](#java-development-environment) is installed in local, before proceed.
+
+In project directory (i.e. your current directory is `<sdk-repository-dir>/sdk/<service>/<module>`), invoke `tsp-client` to generate the code
+
+```ps
+tsp-client update
+```
+
 If you have not customized anything in the SDK, it is advised to delete `<output-dir>/src/main/java` folder, before re-generate with the same `tsp-client update`.
 
-The reason is to avoid previous model/class get remained in Java source files, after TypeSpec source already renamed them to new name.
+The reason is to avoid unused model/class get remained in Java source files, after TypeSpec source already renamed them to new name.
+
+:ballot_box_with_check: If you would like to test with locally modified TypeSpec, invoke `tsp-client update` with `--save-inputs` option. This tells the command not to delete the "TempTypeSpecFiles" folder, therefore you can modify the TypeSpec and then run `tsp-client generate --save-inputs`. Remember that all changes in "TempTypeSpecFiles" folder would be temporary.
 
 # Build
 
@@ -267,11 +274,13 @@ After package release, one will see an "Increment versions for <service> release
 
 ### Windows
 
-Download [Java](https://www.microsoft.com/openjdk), install.
+Download [Java](https://www.microsoft.com/openjdk) (recommend version 21), install.
 
 Download [Maven](https://maven.apache.org/), unpack, set to PATH.
 
-Download [Node.js](https://nodejs.org/en/), install.
+Download [Node.js](https://nodejs.org/en/) (recommend version 22), install.
+
+Install [tsp-client](https://github.com/Azure/azure-sdk-tools/tree/main/tools/tsp-client).
 
 Optional for Git:
 - Download [Git](https://gitforwindows.org/), install.
@@ -285,6 +294,8 @@ sudo apt -y install maven
 
 curl -sL https://deb.nodesource.com/setup_16.x | sudo bash -
 sudo apt -y install nodejs
+
+npm install -g @azure-tools/typespec-client-generator-cli
 ```
 
 ## Adding Tests
