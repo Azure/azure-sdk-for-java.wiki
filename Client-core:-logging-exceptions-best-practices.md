@@ -1,20 +1,22 @@
 This guidance extends the general [Azure SDK exception policy](https://azure.github.io/azure-sdk/java_introduction.html).
 
-1. DO log exceptions when creating new instances of exceptions.
+1. **DO log exceptions when creating new instances of exceptions.**
 
    For example, write
 
    ```java
+   // good
    throw logger.throwableAtError().log("This is a test exception", CoreException::from);
    ```
 
    instead of
 
    ```java
-    throw new RuntimeException("This is a test exception");
-    ```
+   // bad
+   throw new RuntimeException("This is a test exception");
+   ```
 
-2. It's not required to log trivial input parameter validation errors.
+2. **It's not required to log trivial input parameter validation errors.**
 
    For example, write
 
@@ -30,13 +32,14 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
    }
    ```
 
-   DO log exceptions in non-trivial cases, for example when validating network responses.
+   **DO log exceptions in non-trivial cases, for example when validating network responses.**
 
-3. DO add all important context about the error into the exception message and log record using `logger.throwableAt*().addKeyValue(key, value)` methods.
+3. **DO add all important context about the error into the exception message and log record using `logger.throwableAt*().addKeyValue(key, value)` methods.**
 
    For example, write
 
    ```java
+   // good
    try {
        uploadBlob(containerId, blobId, data);
    } catch (RuntimeException ex) {
@@ -63,12 +66,13 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
 
    Avoid providing dynamic messages - this makes log analysis and grepping more complicated.
 
-4. DO log exceptions that you're rethrowing only if they came from an external dependency.
-   DO make the best effort not to log the same exception as it bubbles up through the stack trace.
+4. **DO log exceptions that you're rethrowing only if they came from an external dependency.**
+   **DO make the best effort not to log the same exception as it bubbles up through the stack trace.**
 
    For example, write:
 
    ```java
+   // good
    try {
        return createIfNotExist(resourceId);
    } catch (HttpResponseException ex) {
@@ -83,23 +87,26 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
    }
    ```
 
-5. DO NOT create exceptions that you aren't throwing:
+5. **DO NOT create exceptions that you aren't throwing:**
 
    For example, don't create fake exception causes. Write
 
    ```java
+   // good
    throw logger.throwableAtError().log("File does not exist", CoreException::from);
    ```
 
    instead of
 
    ```java
+   // bad
    throw logger.throwableAtError().log("File does not exist", new FileNotFoundException(), CoreException::from);
    ```
 
    You can always log error without exception:
 
    ```java
+   // good
    logger.atError()
        .addKeyValue("providerType", providerType)
        .addKeyValue("supportedTypes", KNOWN_TYPES)
