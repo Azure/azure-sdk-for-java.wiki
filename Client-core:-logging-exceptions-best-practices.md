@@ -102,6 +102,7 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
    ```java
    // bad
    throw logger.throwableAtError().log("File does not exist", new FileNotFoundException(), CoreException::from);
+   throw UncheckedIOException(new FileNotFoundException());
    ```
 
    You can always log error without exception:
