@@ -54,14 +54,15 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
    This code produces an exception message similar to
 
    ```log
-   io.clientcore.core.models.CoreException$CoreExceptionImpl: Error when uploading blob; {"endpoint":"www.xyz.com","blobId":"foo",
-   "containerId":"bar","cause.type":"java.net.UnknownHostException","cause.message":"Unable to resolve host www.xyz.com"}
+   io.clientcore.core.models.CoreException$CoreExceptionImpl: Error when uploading blob; {"endpoint":"www.xyz.com",
+   "blobId":"foo", "containerId":"bar","cause.type":"java.net.UnknownHostException", "cause.message":"Unable to resolve host www.xyz.com"}
    ```
 
    which is consistent with the structured log record
 
    ```json
-   {"message":"Error when uploading blob", "endpoint":"www.xyz.com", "exception.type":"io.clientcore.core.models.CoreException.CoreExceptionImpl", "blobId":"foo", "containerId":"bar", "cause.type":"java.net.UnknownHostException", "cause.message":"Unable to resolve host www.xyz.com"}
+   {"message":"Error when uploading blob", "endpoint":"www.xyz.com", "exception.type":"io.clientcore.core.models.CoreException.CoreExceptionImpl", 
+    "blobId":"foo", "containerId":"bar", "cause.type":"java.net.UnknownHostException", "cause.message":"Unable to resolve host www.xyz.com"}
    ```
 
    Avoid providing dynamic messages - this makes log analysis and grepping more complicated.
