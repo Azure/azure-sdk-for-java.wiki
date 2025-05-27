@@ -29,7 +29,3 @@ Azure SDK for Java V2 libraries support multiple HTTP client implementations. De
     ```
 - See [instructions]() to add this library as dependency
 
-## How to Choose
-
-- **Java 8–10:** Use **Netty** or **OkHttp**.
-- **Java 12+:** All above options are available, including **JDK HttpClient**.
