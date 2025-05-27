@@ -50,3 +50,7 @@
 * [[Generate code from OpenAPI Specs |  [Management] -OpenAPI-specs]]
 
 ## [[Spring Cloud Azure]]
+
+## Azure V2
+
+* [[HTTP Clients]]
