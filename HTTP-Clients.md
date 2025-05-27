@@ -27,5 +27,5 @@ Azure SDK for Java V2 libraries support multiple HTTP client implementations. De
       <version>LATEST</version>
     </dependency>
     ```
-- See [instructions]() to add this library as dependency
+- See [instructions](https://github.com/Azure/azure-sdk-for-java/wiki/Add-OkHttp-dependency) to add this library as dependency.
 
