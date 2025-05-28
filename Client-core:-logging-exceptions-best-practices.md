@@ -100,7 +100,7 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
    instead of
 
    ```java
-   // bad
+   // bad - we create CoreException and don't throw it
    logger.throwableAtError().log("File does not exist", CoreException::from);
    ```
 
