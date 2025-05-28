@@ -1,4 +1,4 @@
-## HTTP Client Implementations for Azure V2 Libraries (Java 8–12)
+## HTTP Client Implementations for Azure V2 Libraries
 
 Azure SDK for Java V2 libraries support multiple HTTP client implementations. Depending on your Java version and requirements, you can choose one of the following:
 
@@ -29,3 +29,5 @@ Azure SDK for Java V2 libraries support multiple HTTP client implementations. De
     ```
 - See [instructions](https://github.com/Azure/azure-sdk-for-java/wiki/Add-OkHttp-dependency) to add this library as dependency.
 
+### 4. Custom implementation
+Refer to [this wiki](https://github.com/Azure/azure-sdk-for-java/wiki/Custom-HTTP-Clients) to implement a custom HTTP client
