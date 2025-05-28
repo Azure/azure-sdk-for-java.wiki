@@ -70,7 +70,7 @@ This guidance extends the general [Azure SDK exception policy](https://azure.git
 4. **DO log exceptions that you're rethrowing only if they came from an external dependency.**
    **DO make the best effort not to log the same exception as it bubbles up through the stack trace.**
 
-   For example, write:
+   Write:
 
    ```java
    // good
