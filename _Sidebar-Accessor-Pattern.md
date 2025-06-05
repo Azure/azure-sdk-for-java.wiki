@@ -53,5 +53,6 @@
 
 ## Azure V2
 
+* [[ Logging Best Practices ]]
 * [[HTTP Clients]]
   * [[Add OkHttp dependency]]
