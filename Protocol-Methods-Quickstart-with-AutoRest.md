@@ -23,7 +23,7 @@
 
 <!-- /TOC -->
 
-:warning: Java SDK discourages generate Java SDK from Swagger. It is recommended to use [TypeSpec as source that specifies your service](https://github.com/Azure/azure-sdk-for-java/wiki/TypeSpec-Java-Quickstart).
+:warning: We discourage generate Java SDK from Swagger. It is recommended to use [TypeSpec as source that specifies your service](https://github.com/Azure/azure-sdk-for-java/wiki/TypeSpec-Java-Quickstart).
 
 # Before you Start
 
