@@ -3,7 +3,6 @@
 - [Before you Start](#before-you-start)
 - [Generate SDK](#generate-sdk)
     - [Use Python script for first-time code generation](#use-python-script-for-first-time-code-generation)
-    - [Use Azure pipeline for first-time code generation](#use-azure-pipeline-for-first-time-code-generation)
     - [Follow-up code generation](#follow-up-code-generation)
 - [Build](#build)
 - [Install for Local Test](#install-for-local-test)
@@ -24,6 +23,8 @@
 
 <!-- /TOC -->
 
+:warning: Java SDK discourages generate Java SDK from Swagger. It is recommended to use [TypeSpec as source](https://github.com/Azure/azure-sdk-for-java/wiki/TypeSpec-Java-Quickstart).
+
 # Before you Start
 
 [Java Azure SDK Design Guidelines](https://azure.github.io/azure-sdk/java_introduction.html) is the overall design guideline of the data-plane SDK.
@@ -37,13 +38,7 @@ Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] on t
 
 # Generate SDK
 
-You can choose from
-1. [Python script](#use-python-script-for-first-time-code-generation), Java developer environment required
-2. [Azure pipeline](#use-azure-pipeline-for-first-time-code-generation)
-
-to create your first data-plane client SDK.
-
-:ballot_box_with_check: If you have access to the Azure pipeline, it is recommended to use the pipeline.
+You can use [Python script](#use-python-script-for-first-time-code-generation) to create your first data-plane client SDK. Java developer environment is required.
 
 If you already have SDK generated, but want to update it (for example, when swagger specification updated, or new api-version added), please see [Follow-up code generation](#follow-up-code-generation).
 
@@ -83,15 +78,6 @@ python eng/mgmt/automation/generate_data.py --spec-readme https://raw.githubuser
 This will generate the SDK under `sdk/purview/azure-analytics-purview-account`. And your follow-up work will mostly happen in this SDK folder.
 
 Tips: The Python script also builds and verifies the generated project. It is possible that the verification fails due to Java code quality requirements. See [Build](#build) section on how to fix.
-
-## Use Azure pipeline for first-time code generation
-
-There is an internal pipeline [java - data-plane generator](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3590), which invokes the the Python script, generate the code, and create pull request of the generated SDK.
-
-It takes similar input parameters as the script, e.g. `SPEC_README`/`INPUT_FILE` variable for `spec-readme`/`input-file` option, `SERVICE` and `MODULE` variable for `service` and `module` option.
-
-A draft pull request will be created at [pull requests](https://github.com/Azure/azure-sdk-for-java/pulls), named as `[Automation] Generate Data-plane SDK for <module>`.
-Here is an example PR created by the pipeline: https://github.com/Azure/azure-sdk-for-java/pull/28336
 
 ## Follow-up code generation
 
