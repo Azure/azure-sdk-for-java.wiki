@@ -209,7 +209,7 @@ Review the generated API documentation `sdk/<service>/<module>/target/site/apido
 
 # Improve SDK Code
 
-Certain customization (particularly, renaming) can be done via `client.tsp`, see [Typespec documentations](https://azure.github.io/typespec-azure/docs/howtos/DataPlane%20Generation%20-%20DPG/04renaming).
+Certain customization (particularly, renaming) can be done via `client.tsp`, see [Typespec documentations](https://azure.github.io/typespec-azure/docs/howtos/generate-client-libraries/09renaming/).
 
 `ClientBuilder`, `Client`, `AsyncClient` is the user-facing API surface that you might be interested to improve.
 See [Partial Update](#partial-update) and [Customization](#customization).
