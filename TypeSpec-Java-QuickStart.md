@@ -198,7 +198,7 @@ If service uses non-supported or non-standard LRO, you can contact Java SDK for 
 
 ### File upload
 
-TypeSpec-Java supports `application/octet-stream`, but it does not support `multipart/form-data`. An [issue](https://github.com/Azure/azure-sdk-for-java/issues/8702) in `azure-core` tracks the status of the feature.
+TypeSpec-Java supports `application/octet-stream` and `multipart/form-data`.
 
 # Review API Documentation
 
