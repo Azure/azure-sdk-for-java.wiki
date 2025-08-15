@@ -492,7 +492,7 @@ It helps to run `mvn clean verify` locally, before checking CI failure.
 
 See the [contributing guide on versioning](https://github.com/Azure/azure-sdk-for-java/blob/main/CONTRIBUTING.md#versions-and-versioning).
 
-TLDR: run `python eng/versioning/update_versions.py --ut library --bt client --sr`
+TLDR: run `python eng/versioning/update_versions.py --sr`
 
 ### Check spelling
 
