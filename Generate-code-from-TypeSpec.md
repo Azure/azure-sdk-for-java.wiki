@@ -3,9 +3,8 @@
 - [Before you Start](#before-you-start)
 - [Verify that TypeSpec Source is Correct](#verify-that-typespec-source-is-correct)
 - [Generate SDK](#generate-sdk)
-    - [Prerequisite](#prerequisite)
-    - [Local clone the repositories](#local-clone-the-repositories)
-    - [Generate](#generate)
+    - [Use SDK Generation Pipeline](#use-sdk-generation-pipeline)
+    - [Code Generation in Local](#code-generation-in-local)
 - [Build](#build)
 - [Create Pull Request](#create-pull-request)
 - [Package Release](#package-release)
@@ -39,7 +38,22 @@ SDK module would be generated under the SDK project folder at `sdk/<service>/<mo
 
 # Generate SDK
 
-## Prerequisite
+## Use SDK Generation Pipeline
+
+:ballot_box_with_check:	It is recommended to configure TypeSpec package on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
+
+After configuration is completed, run the [SDK Generation Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=7421) to generate the SDK.
+
+You need to configure the path to the `tspconfig.yaml`, and the `api-version` of the service.
+If the Pull Request of the service have not been merged, you can use the branch/tag or the commit ID to run the pipeline.
+
+![Screenshot 2025-05-15 161507](https://github.com/user-attachments/assets/23cd847d-90bc-43b8-bde2-a0bacfcd63e3)
+
+Here is an [example PR](https://github.com/Azure/azure-sdk-for-java/pull/46348) that is created by the SDK Generation Pipeline.
+
+## Code Generation in Local
+
+### Prerequisite
 
 Install [Git](https://git-scm.com/downloads). (Verify by running `git --version`)
 
@@ -61,7 +75,7 @@ Install tsp-client.
 npm install -g "@azure-tools/typespec-client-generator-cli"
 ```
 
-## Local clone the repositories
+### Local clone the repositories
 
 Make sure that you have [forked `Azure/azure-rest-api-specs`](https://github.com/Azure/azure-rest-api-specs/fork) and [`Azure/azure-sdk-for-java`](https://github.com/Azure/azure-sdk-for-java/fork).
 
@@ -77,7 +91,7 @@ git checkout main
 git pull
 ```
 
-## Generate
+### Generate
 
 Create a local json file named `generatedInput.json` with content similar to that shown below.
 ```json
