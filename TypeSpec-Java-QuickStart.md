@@ -54,10 +54,10 @@ After `service` and `module`, the `output-dir` would be `<sdk-repository-dir>/sd
 :ballot_box_with_check:	It is recommended to configure TypeSpec package on [REST API specifications](https://github.com/Azure/azure-rest-api-specs). Please refer to [these guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/typespec-structure-guidelines.md).
 
 Particularly, here is a sample for [`tspconfig.yaml`](https://github.com/Azure/azure-rest-api-specs/blob/main/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml).
-Please make sure `service-dir`, `package-dir`, `namespace` (for typespec-java) is correctly configured.
+Please make sure `service-dir`, `emitter-output-dir`, `namespace` (for typespec-java) is correctly configured.
 
 - "parameters.service-dir.default" would be `sdk/<service>`
-- "options.@azure-tools/typespec-java.package-dir" would be `<module>`
+- "options.@azure-tools/typespec-java.emitter-output-dir" would be `{output-dir}/{service-dir}/<module>`
 
 After configuration is completed, run the [SDK Generation Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=7421) to generate the SDK.
 
@@ -439,7 +439,7 @@ With `partial-update` option in emitter options, new code generated via TypeSpec
 
 ```diff
   "@azure-tools/typespec-java":
-    package-dir: "azure-contoso-widgetmanager"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-contoso-widgetmanager"
     namespace: com.azure.contoso.widgetmanager
 +    partial-update: true
 ```
@@ -471,7 +471,7 @@ You can add the `customization-class` option in emitter options. TypeSpec-Java w
 
 ```diff
   "@azure-tools/typespec-java":
-    package-dir: "azure-contoso-widgetmanager"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-contoso-widgetmanager"
     namespace: com.azure.contoso.widgetmanager
 +    customization-class: customization/src/main/java/MyCustomization.java
 ```
