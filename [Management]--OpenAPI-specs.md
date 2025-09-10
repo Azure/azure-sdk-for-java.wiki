@@ -49,4 +49,4 @@ Then, follow the README.md and SAMPLE.md to test the SDK.
 
 ## Add live test
 
-Follow this [guide](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/resourcemanager/docs/HOW_TO_ADD_LIVE_TESTS.md) to add live test that runs end-to-end for the service.
+Follow this [guide](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/resourcemanager/docs/HOW_TO_ADD_LIVE_TESTS.md) to add live test that runs end-to-end for the service in CI.
