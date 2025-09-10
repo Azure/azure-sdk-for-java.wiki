@@ -39,12 +39,13 @@ It takes similar input parameters as the script, e.g. `README` variable for `rea
 ## Local test
 
 Build and install the package to your local maven repository.
+Run this in your project folder (e.g. under `sdk/resourcegraph/azure-resourcemanager-resourcegraph`).
 
 ```
 mvn install
 ```
 
-Then, follow README.md and SAMPLE.md to test the SDK.
+Then, follow the README.md and SAMPLE.md to test the SDK.
 
 ## Add live test
 
