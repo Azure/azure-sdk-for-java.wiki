@@ -1,3 +1,5 @@
+# Generate SDK
+
 ## Automation in azure-rest-api-specs
 
 In PR on azure-rest-api-specs or azure-rest-api-specs-pr, it is easy to enable the automation for management SDK.
@@ -31,3 +33,19 @@ This will generate or update the SDK under `sdk/resourcegraph/azure-resourcemana
 There is an internal pipeline `java - lite generation - mgmt`, which calls the above Python script and create pull request of the generated SDK.
 
 It takes similar input parameters as the script, e.g. `README` variable for `readme` option, `TAG` variable for `tag` option.
+
+# Test SDK
+
+## Local test
+
+Build and install the package to your local maven repository.
+
+```
+mvn install
+```
+
+Then, follow README.md and SAMPLE.md to test the SDK.
+
+## Add live test
+
+Follow this [guide](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/resourcemanager/docs/HOW_TO_ADD_LIVE_TESTS.md) to add live test that runs end-to-end for the service.
