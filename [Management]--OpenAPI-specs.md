@@ -45,7 +45,7 @@ Run this in your project folder (e.g. under `sdk/resourcegraph/azure-resourceman
 mvn install
 ```
 
-Then, follow the README.md and SAMPLE.md, create a new Maven project to test the SDK.
+Then, create an empty Maven project, follow the guidance in README.md and SAMPLE.md in project folder to test the SDK.
 
 ```
 mvn archetype:generate -DgroupId=com.mycompany.app -DartifactId=my-test-app -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
