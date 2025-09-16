@@ -53,6 +53,6 @@
 
 ## Azure V2
 
-* [Logging Best Practices](https://github.com/Azure/azure-sdk-for-java/wiki/Client-core:-logging-exceptions-best-practices)
+* [[Logging Best Practices]]
 * [[HTTP Clients]]
   * [[Add OkHttp dependency]]
