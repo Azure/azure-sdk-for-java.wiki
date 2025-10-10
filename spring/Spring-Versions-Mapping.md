@@ -6,7 +6,7 @@ Table 1: The support status of **Spring Cloud Azure** with the given **Spring Bo
 
 | Spring Boot version | Spring Cloud version | Spring Cloud Azure version | Spring Cloud Azure support status | Spring Framework version | JDK Version Range |
 | ------------------- | -------------------- | -------------------------- | --------------------------------- | ------------------------ | ----------------- |
-| 3.5.x               | 2025.0.x             | 5.x.x, 6.x.x               | In Support                        | 6.2.x                    | JDK 17-23         |
+| 3.5.x               | 2025.0.x             | 5.x.x, 6.x.x               | In Support                        | 6.2.x                    | JDK 17-24         |
 | 3.4.x               | 2024.0.x             | 5.x.x                      | In Support                        | 6.2.x                    | JDK 17-23         |
 | 3.3.x               | 2023.0.x             | 5.x.x                      | In Support                        | 6.1.x                    | JDK 17-23         |
 | 3.2.x               | 2023.0.x             | 5.x.x                      | In Support                        | 6.1.x                    | JDK 17-23         |
