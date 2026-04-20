@@ -45,10 +45,6 @@
 * [[ Asynchronous calls| [Management]-Asynchronous-calls ]]
 * [[ Generate code from TypeSpec ]]
 
-### Contributor Guides
-
-* [[Generate code from OpenAPI Specs |  [Management] -OpenAPI-specs]]
-
 ## [[Spring Cloud Azure]]
 
 ## Azure V2
