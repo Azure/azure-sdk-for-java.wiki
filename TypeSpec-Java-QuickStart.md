@@ -35,8 +35,6 @@ Make sure you are familiar with Git and Maven, especially the [Build Lifecycle](
 
 Please also take a look at [[Protocol Methods|Protocol Methods - Evolving]] for an overview of the typical protocol methods from minimal data-plane client SDK.
 
-:warning: If you use OpenAPI 2.0, please read [[Protocol Methods Quickstart with AutoRest]].
-
 # Generate SDK
 
 ## Module folder in SDK repository
