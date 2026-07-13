@@ -29,7 +29,6 @@
 * [[Adding a Module]]
 * [[Building|Building]]
 * [[Writing Performance Tests]]
-* [[Working with AutoRest]]
 * [[Deprecation|Deprecation]]
 * [[BOM guidelines]]
 * [[Release process]]
